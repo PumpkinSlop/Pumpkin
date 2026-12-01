@@ -832,13 +832,17 @@ impl ToFromWasmEvent for PlayerInteractEvent {
 
     fn from_wasm_event(event: Event, state: &mut PluginHostState) -> Self {
         match event {
-            Event::PlayerInteractEvent(data) => Self {
-                player: consume_player(state, &data.player),
-                action: from_wasm_interact_action(data.action),
-                clicked_pos: data.clicked_pos.map(from_wasm_block_position),
-                block: from_wasm_block_name(&data.block),
-                cancelled: data.cancelled,
-            },
+            Event::PlayerInteractEvent(data) => {
+                let player = consume_player(state, &data.player);
+                Self {
+                    world: player.world(),
+                    player,
+                    action: from_wasm_interact_action(data.action),
+                    clicked_pos: data.clicked_pos.map(from_wasm_block_position),
+                    block: from_wasm_block_name(&data.block),
+                    cancelled: data.cancelled,
+                }
+            }
             _ => panic!("unexpected event type"),
         }
     }

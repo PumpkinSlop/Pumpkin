@@ -45,6 +45,7 @@ impl JavaClient {
                 InteractAction::RightClickBlock,
                 block,
                 Some(position),
+                world.clone(),
             );
 
             send_cancellable_blocking! {{
@@ -89,6 +90,7 @@ impl JavaClient {
             InteractAction::RightClickBlock,
             block,
             Some(position),
+            world.clone(),
         );
 
         send_cancellable_blocking! {{

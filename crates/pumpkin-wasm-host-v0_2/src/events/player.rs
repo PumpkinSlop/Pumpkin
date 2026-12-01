@@ -826,9 +826,13 @@ impl ToFromWasmEvent for PlayerInteractEvent {
         let player = state
             .add(self.player.clone())
             .expect("failed to add player resource");
+        let target_world = state
+            .add(self.world.clone())
+            .expect("failed to add world resource");
 
         Self::Wit {
             player,
+            target_world,
             action: to_wasm_interact_action(&self.action),
             clicked_pos: self.clicked_pos.map(to_wasm_block_position),
             block: self.block.name.to_string(),
@@ -839,6 +843,7 @@ impl ToFromWasmEvent for PlayerInteractEvent {
     fn from_wasm_event(data: Self::Wit, state: &mut PluginHostState) -> Self {
         Self {
             player: consume_player(state, &data.player),
+            world: consume_world(state, &data.target_world),
             action: from_wasm_interact_action(data.action),
             clicked_pos: data.clicked_pos.map(from_wasm_block_position),
             block: from_wasm_block_name(&data.block),

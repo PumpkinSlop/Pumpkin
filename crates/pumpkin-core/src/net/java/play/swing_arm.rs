@@ -37,8 +37,13 @@ impl JavaClient {
         ));
 
         if hit.is_miss {
-            let event =
-                PlayerInteractEvent::new(player, InteractAction::LeftClickAir, &Block::AIR, None);
+            let event = PlayerInteractEvent::new(
+                player,
+                InteractAction::LeftClickAir,
+                &Block::AIR,
+                None,
+                player.world(),
+            );
             send_cancellable_blocking! {{
                 &server;
                 event;

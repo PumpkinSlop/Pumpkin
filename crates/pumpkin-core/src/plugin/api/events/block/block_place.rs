@@ -4,18 +4,23 @@ use pumpkin_util::math::position::BlockPos;
 use std::sync::Arc;
 
 use crate::entity::player::Player;
+use crate::world::World;
 
 use super::BlockEvent;
 
 /// An event that occurs when a block is placed.
 ///
-/// This event contains information about the player placing the block, the block being placed,
-/// the block being placed against, and whether the player can build.
+/// This event contains information about the player placing the block, the world the block is
+/// placed in, the block being placed, the block being placed against, and whether the player can
+/// build.
 #[cancellable]
 #[derive(Event, Clone)]
 pub struct BlockPlaceEvent {
     /// The player placing the block.
     pub player: Arc<Player>,
+
+    /// The world the block is being placed in.
+    pub world: Arc<World>,
 
     /// The block that is being placed.
     pub block_placed: &'static Block,
@@ -38,9 +43,11 @@ impl BlockPlaceEvent {
         block_placed_against: &'static Block,
         block_position: BlockPos,
         can_build: bool,
+        world: Arc<World>,
     ) -> Self {
         Self {
             player,
+            world,
             block_placed,
             block_placed_against,
             block_position,

@@ -166,6 +166,7 @@ impl CleanupEvent for wit_event::PlayerInteractEntityEvent {
 impl CleanupEvent for wit_event::PlayerInteractEvent {
     fn cleanup_event(&self, state: &mut PluginHostState) {
         cleanup_player(state, &self.player);
+        cleanup_world(state, &self.target_world);
     }
 }
 
@@ -216,6 +217,7 @@ impl CleanupEvent for wit_event::BlockBreakEvent {
         if let Some(res) = &self.player {
             cleanup_player(state, res);
         }
+        cleanup_world(state, &self.target_world);
     }
 }
 
@@ -240,6 +242,7 @@ impl CleanupEvent for wit_event::BlockGrowEvent {
 impl CleanupEvent for wit_event::BlockPlaceEvent {
     fn cleanup_event(&self, state: &mut PluginHostState) {
         cleanup_player(state, &self.player);
+        cleanup_world(state, &self.target_world);
     }
 }
 
