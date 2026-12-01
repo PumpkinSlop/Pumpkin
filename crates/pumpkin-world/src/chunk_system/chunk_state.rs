@@ -290,6 +290,7 @@ impl Chunk {
                 inhabited_time: AtomicU64::new(0),
                 custom_data: Mutex::new(NbtCompound::new()),
                 preserved_tags: Mutex::new(NbtCompound::new()),
+                plugin_states: Mutex::new(FxHashMap::default()),
             })),
         ) {
             Self::Proto(proto) => proto,
@@ -338,6 +339,7 @@ impl Chunk {
             inhabited_time: AtomicU64::new(0),
             custom_data: Mutex::new(NbtCompound::new()),
             preserved_tags: Mutex::new(NbtCompound::new()),
+            plugin_states: Mutex::new(FxHashMap::default()),
         };
 
         *self = Self::Level(Arc::new(chunk));

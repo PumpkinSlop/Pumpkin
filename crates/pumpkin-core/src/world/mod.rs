@@ -2230,9 +2230,9 @@ impl World {
             if updates.len() == 1 {
                 let (block_pos, block_state_id) = updates[0];
                 let be_block_id = BlockState::to_be_network_id(block_state_id);
-                self.broadcast_to_chunk_editioned(
+                self.send_java_translated_block_updates(chunk_pos, &updates);
+                self.broadcast_to_chunk_bedrock(
                     chunk_pos,
-                    &CBlockUpdate::new(block_pos, i32::from(block_state_id.as_u16()).into()),
                     &pumpkin_protocol::bedrock::client::CUpdateBlock::new(block_pos, be_block_id),
                 );
                 if let Some(block_entity) = self.get_block_entity(&block_pos)
@@ -2256,7 +2256,6 @@ impl World {
                 }
             } else {
                 let players = self.players.load();
-                let mut java_recipients = Vec::new();
 
                 let recipients = players.iter().filter(|p| {
                     p.watched_section
@@ -2279,12 +2278,8 @@ impl World {
 
                 let mut bedrock_recipients = Vec::new();
                 for p in recipients {
-                    match p.client.as_ref() {
-                        ClientPlatform::Java(java_client) => java_recipients.push(java_client),
-                        ClientPlatform::Bedrock(be_client) => {
-                            bedrock_recipients.push(be_client);
-                        }
-                        ClientPlatform::SimulatedPlayer(_) => {}
+                    if let ClientPlatform::Bedrock(be_client) = p.client.as_ref() {
+                        bedrock_recipients.push(be_client);
                     }
                 }
 
@@ -2301,10 +2296,7 @@ impl World {
                     }
                 }
 
-                Self::broadcast_java_clients(
-                    &CMultiBlockUpdate::new(&updates),
-                    java_recipients.into_iter(),
-                );
+                self.send_java_translated_block_updates(chunk_pos, &updates);
 
                 for (block_pos, _) in &updates {
                     if let Some(block_entity) = self.get_block_entity(block_pos)
@@ -6145,6 +6137,7 @@ impl World {
         let (chunk_coordinate, relative) = position.chunk_and_chunk_relative_position();
         self.level
             .read_chunk_sync(&chunk_coordinate, |chunk| {
+                chunk.clear_plugin_state(position);
                 let replaced_block_state_id = chunk.set_block_absolute_y_if(
                     relative.x as usize,
                     relative.y,
@@ -6159,6 +6152,45 @@ impl World {
                 Some(replaced_block_state_id)
             })
             .flatten()
+    }
+
+    /// Palette id plus plugin overlay, so WIT sees plugin state ids.
+    #[must_use]
+    pub fn get_logical_block_state_id(&self, position: &BlockPos) -> u16 {
+        if !self.is_in_build_limit(*position) {
+            return 0;
+        }
+        let (chunk_coordinate, _) = position.chunk_and_chunk_relative_position();
+        self.level
+            .read_chunk_sync(&chunk_coordinate, |chunk| {
+                chunk.logical_block_state_id(*position)
+            })
+            .unwrap_or(0)
+    }
+
+    /// Sets a vanilla or plugin-registered state. Plugin ids live in the overlay.
+    pub fn set_logical_block_state(
+        self: &Arc<Self>,
+        position: &BlockPos,
+        state_id: u16,
+        flags: BlockFlags,
+    ) -> Result<BlockStateId, String> {
+        if let Some(vanilla) = BlockStateId::new(state_id) {
+            return Ok(self.set_block_state(position, vanilla, flags));
+        }
+        let fallback_id = crate::plugin::block_registry::with_plugin_blocks(|registry| {
+            registry.get_by_id(state_id).map(|entry| entry.fallback_id)
+        })
+        .ok_or_else(|| "unknown block state id".to_string())?;
+        let fallback = BlockStateId::new(fallback_id)
+            .ok_or_else(|| "plugin fallback is not a vanilla state".to_string())?;
+        let replaced = self.set_block_state(position, fallback, flags);
+        let (chunk_coordinate, _) = position.chunk_and_chunk_relative_position();
+        self.level.read_chunk_sync(&chunk_coordinate, |chunk| {
+            chunk.set_plugin_state(*position, state_id);
+            chunk.mark_dirty(true);
+        });
+        Ok(replaced)
     }
 
     /// Everything `set_block_state` does after the chunk write: callbacks, neighbour updates,
@@ -8253,6 +8285,52 @@ impl World {
             None
         });
         Self::broadcast_bedrock_grouped(packet, recipients);
+    }
+
+    fn send_java_translated_block_updates(
+        &self,
+        chunk_pos: Vector2<i32>,
+        updates: &[(BlockPos, BlockStateId)],
+    ) {
+        let players = self.players.load();
+        let mut vanilla = Vec::new();
+        let mut companion = Vec::new();
+        for player in players.iter() {
+            if !player
+                .watched_section
+                .load()
+                .is_within_distance(chunk_pos.x, chunk_pos.y)
+            {
+                continue;
+            }
+            if let ClientPlatform::Java(java_client) = player.client.as_ref() {
+                if player.sees_plugin_block_ids() {
+                    companion.push(java_client);
+                } else {
+                    vanilla.push(java_client);
+                }
+            }
+        }
+        if !vanilla.is_empty() {
+            if updates.len() == 1 {
+                let (pos, id) = updates[0];
+                Self::broadcast_java_clients(
+                    &CBlockUpdate::new(pos, i32::from(id.as_u16()).into()),
+                    vanilla.into_iter(),
+                );
+            } else {
+                Self::broadcast_java_clients(&CMultiBlockUpdate::new(updates), vanilla.into_iter());
+            }
+        }
+        if !companion.is_empty() {
+            for (pos, _) in updates {
+                let logical = self.get_logical_block_state_id(pos);
+                Self::broadcast_java_clients(
+                    &CBlockUpdate::new(*pos, i32::from(logical).into()),
+                    companion.iter().copied(),
+                );
+            }
+        }
     }
 
     pub fn broadcast_to_chunk_editioned<J: ClientPacket, B: BClientPacket>(

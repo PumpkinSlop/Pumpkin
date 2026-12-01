@@ -2479,6 +2479,21 @@ impl pumpkin::plugin::player::HostPlayer for PluginHostState {
         Ok(player.open_screen_id())
     }
 
+    fn sees_plugin_block_ids(&mut self, player: Resource<Player>) -> wasmtime::Result<bool> {
+        let player = self.get(&player)?;
+        Ok(player.sees_plugin_block_ids())
+    }
+
+    fn set_sees_plugin_block_ids(
+        &mut self,
+        player: Resource<Player>,
+        enabled: bool,
+    ) -> wasmtime::Result<()> {
+        let player = self.get(&player)?;
+        player.set_sees_plugin_block_ids(enabled);
+        Ok(())
+    }
+
     fn get_health(&mut self, player: Resource<Player>) -> wasmtime::Result<f32> {
         let player = self.get(&player)?;
         Ok(player.living_entity.health.load())

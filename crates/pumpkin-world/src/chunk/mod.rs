@@ -87,6 +87,9 @@ pub struct ChunkData {
     /// `carving_mask` and others; writing the chunk back without them loses
     /// map data that nothing here can regenerate.
     pub preserved_tags: std::sync::Mutex<NbtCompound>,
+    /// Plugin state ids above the vanilla range. Palette cells keep the vanilla
+    /// fallback so `from_id` stays in bounds; WIT and companion packets read this.
+    pub plugin_states: std::sync::Mutex<FxHashMap<BlockPos, u16>>,
 }
 
 pub struct ChunkEntityData {
@@ -651,12 +654,57 @@ impl ChunkData {
             inhabited_time: std::sync::atomic::AtomicU64::new(0),
             custom_data: std::sync::Mutex::new(NbtCompound::new()),
             preserved_tags: std::sync::Mutex::new(NbtCompound::new()),
+            plugin_states: std::sync::Mutex::new(FxHashMap::default()),
         }
     }
 
     #[must_use]
     pub fn empty_sync(x: i32, z: i32) -> std::sync::Arc<Self> {
         std::sync::Arc::new(Self::empty(x, z))
+    }
+
+    /// Stores a plugin state id at `pos`. Palette cells keep the vanilla fallback.
+    pub fn set_plugin_state(&self, pos: BlockPos, id: u16) {
+        self.plugin_states
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .insert(pos, id);
+    }
+
+    /// Drops the overlay entry so native reads use the palette again.
+    pub fn clear_plugin_state(&self, pos: &BlockPos) {
+        self.plugin_states
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .remove(pos);
+    }
+
+    /// Overlay id when present, otherwise the palette id (or air).
+    #[must_use]
+    pub fn logical_block_state_id(&self, pos: BlockPos) -> u16 {
+        let overlay_id = self
+            .plugin_states
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .get(&pos)
+            .copied();
+        if let Some(id) = overlay_id {
+            return id;
+        }
+        let (_, relative) = pos.chunk_and_chunk_relative_position();
+        self.section
+            .get_block_absolute_y(relative.x as usize, relative.y, relative.z as usize)
+            .unwrap_or(Block::AIR.default_state.id)
+            .as_u16()
+    }
+
+    #[must_use]
+    pub fn has_plugin_states(&self) -> bool {
+        !self
+            .plugin_states
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .is_empty()
     }
 
     /// Returns the replaced block state ID
@@ -1134,5 +1182,27 @@ mod tests {
         chunk.remove_custom_data("my_plugin", "test_key");
         assert!(!chunk.has_custom_data("my_plugin", "test_key"));
         assert!(chunk.has_custom_data("my_plugin", "number_key"));
+    }
+
+    #[test]
+    fn plugin_overlay_is_logical_and_palette_stays_fallback() {
+        use pumpkin_util::math::position::BlockPos;
+
+        let chunk = super::ChunkData::empty(0, 0);
+        let pos = BlockPos::new(3, 64, 5);
+        chunk
+            .section
+            .set_block_absolute_y(3, 64, 5, Block::STONE.default_state.id);
+        chunk.set_plugin_state(pos, 40_000);
+        assert_eq!(chunk.logical_block_state_id(pos), 40_000);
+        assert_eq!(
+            chunk.section.get_block_absolute_y(3, 64, 5),
+            Some(Block::STONE.default_state.id)
+        );
+        chunk.clear_plugin_state(&pos);
+        assert_eq!(
+            chunk.logical_block_state_id(pos),
+            Block::STONE.default_state.id.as_u16()
+        );
     }
 }

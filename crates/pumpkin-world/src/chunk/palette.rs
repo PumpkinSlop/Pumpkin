@@ -886,6 +886,22 @@ impl BlockPalette {
         }
     }
 
+    /// Like [`Self::convert_network`], but each cell can be remapped (plugin overlay ids).
+    #[must_use]
+    pub fn convert_network_mapped(
+        &self,
+        mut map: impl FnMut(usize, usize, usize, u16) -> u16,
+    ) -> NetworkSerialization<u16> {
+        let mut ids = vec![0u16; Self::VOLUME];
+        for (i, slot) in ids.iter_mut().enumerate() {
+            let y = i / (Self::SIZE * Self::SIZE);
+            let z = (i / Self::SIZE) % Self::SIZE;
+            let x = i % Self::SIZE;
+            *slot = map(x, y, z, self.get(x, y, z).as_u16());
+        }
+        pack_block_network_ids(&ids)
+    }
+
     #[must_use]
     pub fn convert_be_network(&self) -> BeNetworkSerialization<u32> {
         match self {
@@ -1305,6 +1321,73 @@ const BLOCK_NETWORK_MIN_MAP_BITS: u8 = 4;
 const BLOCK_NETWORK_MAX_MAP_BITS: u8 = 8;
 pub(crate) const BLOCK_NETWORK_MAX_BITS: u8 = 16;
 
+fn pack_block_network_ids(ids: &[u16]) -> NetworkSerialization<u16> {
+    debug_assert_eq!(ids.len(), BlockPalette::VOLUME);
+
+    let mut unique = Vec::new();
+    let mut index_of = HashMap::new();
+    for &id in ids {
+        if let std::collections::hash_map::Entry::Vacant(entry) = index_of.entry(id) {
+            entry.insert(unique.len());
+            unique.push(id);
+        }
+    }
+
+    if unique.len() == 1 {
+        return NetworkSerialization {
+            bits_per_entry: 0,
+            palette: NetworkPalette::Single(unique[0]),
+            packed_data: Box::new([]),
+        };
+    }
+
+    let raw_bits_per_entry = encompassing_bits(unique.len());
+    if raw_bits_per_entry > BLOCK_NETWORK_MAX_MAP_BITS {
+        let bits_per_entry = BLOCK_NETWORK_MAX_BITS;
+        let values_per_i64 = 64 / bits_per_entry;
+        let mut packed_data = Vec::with_capacity(ids.len().div_ceil(values_per_i64 as usize));
+        let mut current_idx = 0;
+        while current_idx < ids.len() {
+            let mut acc = 0u64;
+            for i in 0..values_per_i64 as usize {
+                if current_idx + i < ids.len() {
+                    let value = ids[current_idx + i];
+                    acc |= u64::from(value) << (u64::from(bits_per_entry) * i as u64);
+                }
+            }
+            packed_data.push(acc as i64);
+            current_idx += values_per_i64 as usize;
+        }
+        return NetworkSerialization {
+            bits_per_entry,
+            palette: NetworkPalette::Direct,
+            packed_data: packed_data.into_boxed_slice(),
+        };
+    }
+
+    let bits_per_entry = raw_bits_per_entry.max(BLOCK_NETWORK_MIN_MAP_BITS);
+    let values_per_i64 = 64 / bits_per_entry;
+    let mut packed_data = Vec::with_capacity(ids.len().div_ceil(values_per_i64 as usize));
+    let mut current_idx = 0;
+    while current_idx < ids.len() {
+        let mut acc = 0u64;
+        for i in 0..values_per_i64 as usize {
+            if current_idx + i < ids.len() {
+                let index = index_of[&ids[current_idx + i]] as u64;
+                acc |= index << (u64::from(bits_per_entry) * i as u64);
+            }
+        }
+        packed_data.push(acc as i64);
+        current_idx += values_per_i64 as usize;
+    }
+
+    NetworkSerialization {
+        bits_per_entry,
+        palette: NetworkPalette::Indirect(unique.into_boxed_slice()),
+        packed_data: packed_data.into_boxed_slice(),
+    }
+}
+
 pub type BiomePalette = PalettedContainer<u8, 4>;
 const BIOME_DISK_MIN_BITS: u8 = 0;
 const BIOME_NETWORK_MIN_MAP_BITS: u8 = 1;
@@ -1474,5 +1557,22 @@ mod tests {
                 .count(),
             1
         );
+    }
+
+    #[test]
+    fn mapped_identity_matches_convert_network() {
+        let mut palette = BlockPalette::default();
+        palette.set(1, 2, 3, Block::STONE.default_state.id);
+        palette.set(4, 5, 6, Block::DIRT.default_state.id);
+        let plain = palette.convert_network();
+        let mapped = palette.convert_network_mapped(|_, _, _, id| id);
+        assert_eq!(plain.bits_per_entry, mapped.bits_per_entry);
+        assert_eq!(plain.packed_data, mapped.packed_data);
+        match (plain.palette, mapped.palette) {
+            (NetworkPalette::Single(a), NetworkPalette::Single(b)) => assert_eq!(a, b),
+            (NetworkPalette::Indirect(a), NetworkPalette::Indirect(b)) => assert_eq!(a, b),
+            (NetworkPalette::Direct, NetworkPalette::Direct) => {}
+            _ => panic!("palette kinds differ"),
+        }
     }
 }

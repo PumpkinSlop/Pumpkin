@@ -690,6 +690,9 @@ pub struct Player {
     pub subscribed_debug_sample: AtomicBool,
     /// Whether the client has reported that it has loaded.
     pub client_loaded: AtomicBool,
+    /// Companion clients set this after Hello so chunk and block packets carry plugin state ids.
+    /// Vanilla clients stay false and receive `note_block` / `chorus_plant` fallbacks.
+    pub sees_plugin_block_ids: AtomicBool,
     pub bedrock_spawned: AtomicBool,
     /// Whether the player is frozen in place (movement locked for dialogues/cutscenes).
     pub is_movement_locked: AtomicBool,
@@ -1027,6 +1030,7 @@ impl Player {
             ping: AtomicU32::new(0),
             last_attacked_ticks: AtomicU32::new(0),
             client_loaded: AtomicBool::new(initially_loaded),
+            sees_plugin_block_ids: AtomicBool::new(false),
             bedrock_spawned: AtomicBool::new(false),
             client_loaded_timeout: AtomicU32::new(if initially_loaded { 0 } else { 60 }),
             chat_spam_tick_count: AtomicU32::new(0),
@@ -2990,19 +2994,25 @@ impl Player {
     }
 
     pub fn send_block_change(&self, location: BlockPos, state_id: u16) {
-        let je_packet = CBlockUpdate::new(location, (state_id as i32).into());
+        let java_id = if self.sees_plugin_block_ids() {
+            state_id
+        } else {
+            crate::plugin::block_registry::plugin_fallback_id(state_id)
+        };
+        let be_id = crate::plugin::block_registry::plugin_fallback_id(state_id);
+        let je_packet = CBlockUpdate::new(location, i32::from(java_id).into());
         let be_packet = pumpkin_protocol::bedrock::client::update_block::CUpdateBlock::new(
             location,
             pumpkin_data::BlockState::to_be_network_id(pumpkin_data::BlockStateId::new_or_air(
-                state_id,
+                be_id,
             )),
         );
         self.try_enqueue_packet_editioned(&je_packet, &be_packet);
     }
 
     pub fn reset_block_change(&self, location: BlockPos) {
-        let state_id = self.world().get_block_state_id(&location);
-        self.send_block_change(location, state_id.as_u16());
+        let state_id = self.world().get_logical_block_state_id(&location);
+        self.send_block_change(location, state_id);
     }
 
     pub fn send_hurt_animation(&self, yaw: f32) {
@@ -3591,10 +3601,14 @@ impl Player {
                         }
                         _ => Vec::new(),
                     };
-                    let encoded = crate::net::ChunkSender::encode_batch_shared(
-                        &batch,
-                        &world.encoded_chunk_cache,
-                    );
+                    let encoded = if self.sees_plugin_block_ids() {
+                        crate::net::ChunkSender::encode_batch_plugin_ids(&batch)
+                    } else {
+                        crate::net::ChunkSender::encode_batch_shared(
+                            &batch,
+                            &world.encoded_chunk_cache,
+                        )
+                    };
                     let current_epoch = self.chunk_send_epoch.load(Ordering::Relaxed);
                     let sent = self.chunk_sender.try_lock().map_or_else(
                         |_| Vec::new(),
@@ -7126,6 +7140,24 @@ impl Player {
                     .unwrap_or_else(std::sync::PoisonError::into_inner)
                     .sync_id(),
             )
+        }
+    }
+
+    /// Whether chunk and block-update packets carry plugin state ids.
+    #[must_use]
+    pub fn sees_plugin_block_ids(&self) -> bool {
+        self.sees_plugin_block_ids.load(Ordering::Relaxed)
+    }
+
+    /// Sets the companion chunk translation flag. Re-queues held chunks when it changes.
+    pub fn set_sees_plugin_block_ids(&self, enabled: bool) {
+        let previous = self.sees_plugin_block_ids.swap(enabled, Ordering::Relaxed);
+        if previous != enabled {
+            let mut sender = self
+                .chunk_sender
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            sender.requeue_sent_chunks();
         }
     }
 

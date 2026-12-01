@@ -172,6 +172,27 @@ impl PluginBlockRegistry {
             .get(&state_id)
             .map_or(state_id, |entry| entry.fallback_id)
     }
+
+    #[must_use]
+    pub fn is_plugin_state(&self, state_id: u16) -> bool {
+        self.by_id.contains_key(&state_id)
+    }
+}
+
+/// Vanilla fallback for `state_id`, or `state_id` itself when it is vanilla.
+#[must_use]
+pub fn plugin_fallback_id(state_id: u16) -> u16 {
+    with_plugin_blocks(|registry| registry.fallback_id(state_id))
+}
+
+/// Java packet id: plugin ids for companion clients, fallbacks otherwise.
+#[must_use]
+pub fn java_network_block_id(logical: u16, sees_plugin: bool) -> u16 {
+    if sees_plugin {
+        logical
+    } else {
+        plugin_fallback_id(logical)
+    }
 }
 
 impl Default for PluginBlockRegistry {
@@ -307,5 +328,26 @@ mod tests {
                 )
                 .is_err()
         );
+    }
+
+    #[test]
+    fn java_network_id_uses_fallback_until_companion_flag() {
+        let states = with_plugin_blocks(|registry| {
+            registry.register_block(
+                "test:network-id".into(),
+                vec![Vec::new()],
+                FallbackKind::FullBlock,
+            )
+        })
+        .unwrap();
+        let logical = states[0].id;
+        let fallback = states[0].fallback_id;
+        assert_eq!(java_network_block_id(logical, false), fallback);
+        assert_eq!(java_network_block_id(logical, true), logical);
+        assert_eq!(java_network_block_id(0, false), 0);
+        assert!(with_plugin_blocks(
+            |registry| registry.is_plugin_state(logical)
+        ));
+        assert!(!with_plugin_blocks(|registry| registry.is_plugin_state(0)));
     }
 }
