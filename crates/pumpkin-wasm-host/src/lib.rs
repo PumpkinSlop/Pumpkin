@@ -21,6 +21,9 @@ use pumpkin_core::plugin::{
     loader::{LoaderError, PluginLoadFuture, PluginLoader, PluginUnloadFuture},
 };
 
+#[cfg(not(any(feature = "v0_1", feature = "v0_2")))]
+compile_error!("pumpkin-wasm-host requires the `v0_1` and/or `v0_2` feature");
+
 mod runtime;
 mod scheduler;
 

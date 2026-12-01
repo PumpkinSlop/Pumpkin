@@ -1,0 +1,56 @@
+# PumpkinSlop fork-only CI. Upstream workflows in this directory still run.
+# See FORK.md.
+name: Fork v0.2 plugin host
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-Dwarnings"
+
+jobs:
+  v0_2_default:
+    name: Default v0.2 host and sample guest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - run: rustup update stable && rustup default stable
+      - run: rustup target add wasm32-wasip2 wasm32-wasip3
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: fork-v0_2-${{ runner.os }}-${{ runner.arch }}
+      - name: Pumpkin binary must not link the v0.1 host
+        run: |
+          if cargo tree -p pumpkin --edges normal,build | grep -F 'pumpkin-wasm-host-v0_1'; then
+            echo "pumpkin default features still depend on pumpkin-wasm-host-v0_1" >&2
+            exit 1
+          fi
+      - name: Build pumpkin with default features (v0.2 host)
+        run: cargo build -p pumpkin --locked
+      - name: Build sample v0.2 guest plugin
+        run: |
+          set -euo pipefail
+          build_guest() {
+            cargo build -p pumpkin-plugin-api-v0_2 --locked --example sdk_helpers --target "$1"
+          }
+          if build_guest wasm32-wasip2; then
+            echo "guest_target=wasm32-wasip2" >> "$GITHUB_ENV"
+          else
+            echo "wasm32-wasip2 guest build failed; falling back to wasm32-wasip3" >&2
+            build_guest wasm32-wasip3
+            echo "guest_target=wasm32-wasip3" >> "$GITHUB_ENV"
+          fi
+      - name: Guest wasm artifact exists
+        run: |
+          test -f "target/${guest_target}/debug/examples/sdk_helpers.wasm"
