@@ -1040,10 +1040,16 @@ interface player {
         /// Forces the player to respawn.
         respawn: async func ();
 
-        /// Opens a GUI for the player.
-        open-gui: async func (gui-ref: gui);
+        /// Opens a GUI for the player and returns the vanilla container sync id (`1`-`100`).
+        open-gui: async func (gui-ref: gui) -> u8;
         /// Closes the player's currently open container or GUI screen.
         close-inventory: async func ();
+        /// Closes the currently open screen if its sync id matches `screen-id`.
+        /// Returns false when that screen is not the one currently open.
+        close-screen: async func (screen-id: u8) -> bool;
+        /// Returns the vanilla container sync id of the currently open external screen.
+        /// `none` when the player's own inventory is showing.
+        open-screen-id: func () -> option<u8>;
         /// Returns whether the player currently has an external container or GUI screen open.
         has-open-inventory: func () -> bool;
         /// Drops the item currently held in the player's main hand into the world.

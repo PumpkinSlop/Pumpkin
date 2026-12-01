@@ -25,6 +25,7 @@ bindgen!({
         "pumpkin:plugin/player@0.2.0.[method]player.kill": async | store | trappable,
         "pumpkin:plugin/player@0.2.0.[method]player.open-ender-chest": async | store | trappable,
         "pumpkin:plugin/player@0.2.0.[method]player.open-gui": async | store | trappable,
+        "pumpkin:plugin/player@0.2.0.[method]player.close-screen": async | store | trappable,
         "pumpkin:plugin/player@0.2.0.[method]player.respawn": async | store | trappable,
         "pumpkin:plugin/player@0.2.0.[method]player.set-experience-level": async | store | trappable,
         "pumpkin:plugin/player@0.2.0.[method]player.set-experience-points": async | store | trappable,

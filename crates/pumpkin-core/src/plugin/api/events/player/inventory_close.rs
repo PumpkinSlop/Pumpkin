@@ -14,6 +14,9 @@ pub struct InventoryCloseEvent {
 
     /// The window type of the inventory that was closed.
     pub window_type: Option<WindowType>,
+
+    /// Vanilla container sync id of the screen that closed.
+    pub screen_id: u8,
 }
 
 impl InventoryCloseEvent {
@@ -23,14 +26,16 @@ impl InventoryCloseEvent {
     ///
     /// - `player`: A reference-counted pointer to the player who triggered the event.
     /// - `window_type`: The window type of the inventory.
+    /// - `screen_id`: Vanilla container sync id of the screen that closed.
     ///
     /// # Returns
     ///
     /// A new `InventoryCloseEvent` instance with the specified data.
-    pub fn new(player: &Arc<Player>, window_type: Option<WindowType>) -> Self {
+    pub fn new(player: &Arc<Player>, window_type: Option<WindowType>, screen_id: u8) -> Self {
         Self {
             player: Arc::clone(player),
             window_type,
+            screen_id,
         }
     }
 }

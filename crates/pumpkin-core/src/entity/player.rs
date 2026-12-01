@@ -7107,6 +7107,39 @@ impl Player {
         self.on_handled_screen_closed();
     }
 
+    /// Vanilla container sync id of the currently open external screen.
+    /// `None` when the player's own inventory is the current handler.
+    pub fn open_screen_id(&self) -> Option<u8> {
+        let current = self
+            .current_screen_handler
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone();
+        let player_inventory: Arc<std::sync::Mutex<dyn ScreenHandler>> =
+            self.player_screen_handler.clone();
+        if Arc::ptr_eq(&current, &player_inventory) {
+            None
+        } else {
+            Some(
+                current
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
+                    .sync_id(),
+            )
+        }
+    }
+
+    /// Closes the currently open screen when its sync id matches `screen_id`.
+    /// Returns whether a screen was closed.
+    pub fn close_screen(&self, screen_id: u8) -> bool {
+        if self.open_screen_id() == Some(screen_id) {
+            self.close_handled_screen();
+            true
+        } else {
+            false
+        }
+    }
+
     pub fn on_handled_screen_closed(&self) {
         let current_screen_handler: Arc<std::sync::Mutex<dyn ScreenHandler>> = self
             .current_screen_handler
@@ -7114,13 +7147,14 @@ impl Player {
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .clone();
 
-        let window_type = {
+        let (window_type, screen_id) = {
             let mut handler = current_screen_handler
                 .lock()
                 .unwrap_or_else(std::sync::PoisonError::into_inner);
             let wt = handler.window_type();
+            let sid = handler.sync_id();
             handler.on_closed(self);
-            wt
+            (wt, sid)
         };
 
         let world = self.living_entity.entity.world.load();
@@ -7132,6 +7166,7 @@ impl Player {
                 crate::plugin::api::events::player::inventory_close::InventoryCloseEvent::new(
                     &player_arc,
                     window_type,
+                    screen_id,
                 );
             server.plugin_manager.fire_blocking(&server, event);
         }
@@ -7562,6 +7597,7 @@ impl Player {
                 InventoryClickEvent::new(
                     self,
                     window_type,
+                    sync_id,
                     click_type,
                     slot,
                     raw_slot,
@@ -7621,6 +7657,7 @@ impl Player {
             InventoryClickEvent::new(
                 self,
                 window_type,
+                sync_id,
                 click_type,
                 slot,
                 raw_slot,

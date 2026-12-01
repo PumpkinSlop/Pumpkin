@@ -204,13 +204,20 @@ impl ToFromWasmEvent for InventoryCloseEvent {
         Self::Wit {
             player,
             window_type: self.window_type.map(to_wit_screen),
+            screen_id: self.screen_id,
         }
+    }
+
+    fn apply_wasm_event(&mut self, data: Self::Wit, state: &mut PluginHostState) {
+        data.cleanup_event(state);
+        self.window_type = data.window_type.map(from_wit_screen);
     }
 
     fn from_wasm_event(data: Self::Wit, state: &mut PluginHostState) -> Self {
         Self {
             player: consume_player(state, &data.player),
             window_type: data.window_type.map(from_wit_screen),
+            screen_id: data.screen_id,
         }
     }
 }
@@ -226,6 +233,7 @@ impl ToFromWasmEvent for InventoryClickEvent {
         Self::Wit {
             player,
             window_type: self.window_type.map(to_wit_screen),
+            screen_id: self.screen_id,
             click_type: to_wasm_click_type(self.click_type),
             slot: self.slot,
             raw_slot: self.raw_slot,
@@ -244,10 +252,21 @@ impl ToFromWasmEvent for InventoryClickEvent {
         }
     }
 
+    fn apply_wasm_event(&mut self, data: Self::Wit, state: &mut PluginHostState) {
+        data.cleanup_event(state);
+        self.window_type = data.window_type.map(from_wit_screen);
+        self.click_type = from_wasm_click_type(data.click_type);
+        self.slot = data.slot;
+        self.raw_slot = data.raw_slot;
+        self.hotbar_button = data.hotbar_button;
+        self.cancelled = data.cancelled;
+    }
+
     fn from_wasm_event(data: Self::Wit, state: &mut PluginHostState) -> Self {
         Self {
             player: consume_player(state, &data.player),
             window_type: data.window_type.map(from_wit_screen),
+            screen_id: data.screen_id,
             click_type: from_wasm_click_type(data.click_type),
             slot: data.slot,
             raw_slot: data.raw_slot,
