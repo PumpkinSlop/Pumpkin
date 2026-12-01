@@ -224,6 +224,8 @@ interface event {
     record inventory-click-event {
         player: player,
         window-type: option<screen>,
+        /// Vanilla container sync id. `0` is the player's own inventory; other screens use `1`-`100`.
+        screen-id: u8,
         click-type: click-type,
         slot: s16,
         raw-slot: s16,
@@ -235,7 +237,9 @@ interface event {
 
     record inventory-close-event {
         player: player,
-        window-type: option<screen>
+        window-type: option<screen>,
+        /// Vanilla container sync id of the screen that closed.
+        screen-id: u8
     }
 
     record block-redstone-event {

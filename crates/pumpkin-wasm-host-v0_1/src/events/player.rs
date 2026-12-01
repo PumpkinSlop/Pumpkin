@@ -158,12 +158,27 @@ impl ToFromWasmEvent for InventoryCloseEvent {
         })
     }
 
+    fn apply_wasm_event(&mut self, event: Event, state: &mut PluginHostState) {
+        match event {
+            Event::InventoryCloseEvent(data) => {
+                self.player = consume_player(state, &data.player);
+                self.window_type = data.window_type.map(from_wit_screen);
+            }
+            _ => panic!("unexpected event type"),
+        }
+    }
+
     fn from_wasm_event(event: Event, state: &mut PluginHostState) -> Self {
         match event {
-            Event::InventoryCloseEvent(data) => Self {
-                player: consume_player(state, &data.player),
-                window_type: data.window_type.map(from_wit_screen),
-            },
+            Event::InventoryCloseEvent(data) => {
+                let player = consume_player(state, &data.player);
+                let screen_id = player.open_screen_id().unwrap_or(0);
+                Self {
+                    player,
+                    window_type: data.window_type.map(from_wit_screen),
+                    screen_id,
+                }
+            }
             _ => panic!("unexpected event type"),
         }
     }
@@ -196,19 +211,41 @@ impl ToFromWasmEvent for InventoryClickEvent {
         })
     }
 
+    fn apply_wasm_event(&mut self, event: Event, state: &mut PluginHostState) {
+        match event {
+            Event::InventoryClickEvent(data) => {
+                self.player = consume_player(state, &data.player);
+                self.window_type = data.window_type.map(from_wit_screen);
+                self.click_type = from_wasm_click_type(data.click_type);
+                self.slot = data.slot;
+                self.raw_slot = data.raw_slot;
+                self.clicked_item = None;
+                self.cursor = None;
+                self.hotbar_button = data.hotbar_button;
+                self.cancelled = data.cancelled;
+            }
+            _ => panic!("unexpected event type"),
+        }
+    }
+
     fn from_wasm_event(event: Event, state: &mut PluginHostState) -> Self {
         match event {
-            Event::InventoryClickEvent(data) => Self {
-                player: consume_player(state, &data.player),
-                window_type: data.window_type.map(from_wit_screen),
-                click_type: from_wasm_click_type(data.click_type),
-                slot: data.slot,
-                raw_slot: data.raw_slot,
-                clicked_item: None, // We don't change clicked_item from WASM
-                cursor: None,       // We don't change cursor from WASM
-                hotbar_button: data.hotbar_button,
-                cancelled: data.cancelled,
-            },
+            Event::InventoryClickEvent(data) => {
+                let player = consume_player(state, &data.player);
+                let screen_id = player.open_screen_id().unwrap_or(0);
+                Self {
+                    player,
+                    window_type: data.window_type.map(from_wit_screen),
+                    screen_id,
+                    click_type: from_wasm_click_type(data.click_type),
+                    slot: data.slot,
+                    raw_slot: data.raw_slot,
+                    clicked_item: None, // We don't change clicked_item from WASM
+                    cursor: None,       // We don't change cursor from WASM
+                    hotbar_button: data.hotbar_button,
+                    cancelled: data.cancelled,
+                }
+            }
             _ => panic!("unexpected event type"),
         }
     }

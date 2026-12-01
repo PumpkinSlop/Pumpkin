@@ -17,6 +17,9 @@ pub struct InventoryClickEvent {
     /// The window type of the inventory being interacted with.
     pub window_type: Option<WindowType>,
 
+    /// Vanilla container sync id. `0` is the player's own inventory; other screens use `1`-`100`.
+    pub screen_id: u8,
+
     /// The type of click performed.
     pub click_type: ClickType,
 
@@ -44,6 +47,7 @@ impl InventoryClickEvent {
     ///
     /// - `player`: A reference-counted pointer to the player who triggered the event.
     /// - `window_type`: The window type of the inventory.
+    /// - `screen_id`: Vanilla container sync id of the open screen.
     /// - `click_type`: The type of click.
     /// - `slot`: The slot index that was clicked.
     /// - `raw_slot`: The raw slot index.
@@ -58,6 +62,7 @@ impl InventoryClickEvent {
     pub fn new(
         player: &Arc<Player>,
         window_type: Option<WindowType>,
+        screen_id: u8,
         click_type: ClickType,
         slot: i16,
         raw_slot: i16,
@@ -68,6 +73,7 @@ impl InventoryClickEvent {
         Self {
             player: Arc::clone(player),
             window_type,
+            screen_id,
             click_type,
             slot,
             raw_slot,

@@ -2474,6 +2474,11 @@ impl pumpkin::plugin::player::HostPlayer for PluginHostState {
         Ok(!Arc::ptr_eq(&current, &player_screen_handler))
     }
 
+    fn open_screen_id(&mut self, player: Resource<Player>) -> wasmtime::Result<Option<u8>> {
+        let player = self.get(&player)?;
+        Ok(player.open_screen_id())
+    }
+
     fn get_health(&mut self, player: Resource<Player>) -> wasmtime::Result<f32> {
         let player = self.get(&player)?;
         Ok(player.living_entity.health.load())
@@ -3444,7 +3449,7 @@ impl pumpkin::plugin::player::HostPlayerWithStore<PluginHostState> for HasSelf<P
         accessor: &Accessor<PluginHostState, Self>,
         player: Resource<Player>,
         gui: Resource<pumpkin::plugin::gui::Gui>,
-    ) -> wasmtime::Result<()> {
+    ) -> wasmtime::Result<u8> {
         let (player, gui) = accessor.with(|mut host| -> wasmtime::Result<_> {
             let state = host.get();
             let gui = state.take(gui)?;
@@ -3477,6 +3482,7 @@ impl pumpkin::plugin::player::HostPlayerWithStore<PluginHostState> for HasSelf<P
                 allow_put_items,
             )));
             player.open_handled_screen_direct(screen_handler, &title);
+            sync_id
         })
         .await
     }
@@ -3490,6 +3496,15 @@ impl pumpkin::plugin::player::HostPlayerWithStore<PluginHostState> for HasSelf<P
             player.close_handled_screen();
         })
         .await
+    }
+
+    async fn close_screen(
+        accessor: &Accessor<PluginHostState, Self>,
+        player: Resource<Player>,
+        screen_id: u8,
+    ) -> wasmtime::Result<bool> {
+        let player = accessor.get_res(&player)?;
+        run_blocking(accessor, move || player.close_screen(screen_id)).await
     }
 
     async fn drop_held_item(
