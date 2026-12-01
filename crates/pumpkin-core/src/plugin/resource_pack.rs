@@ -24,6 +24,19 @@ const MAX_ASSETS: usize = 4096;
 const MAX_PATH_LEN: usize = 256;
 const MAX_ZIP_BYTES: usize = 64 * 1024 * 1024;
 
+/// One file in a built pack, keyed by the SHA-1 of its raw bytes.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct HashedAsset {
+    /// Path inside the zip.
+    pub path: String,
+    /// 40-character lowercase hex SHA-1 of the file bytes.
+    pub sha1: String,
+    /// HTTP URL for this file.
+    pub url: String,
+    /// Size of the file bytes.
+    pub size: u64,
+}
+
 /// A zip stored for HTTP download.
 #[derive(Clone)]
 pub struct BuiltPluginPack {
@@ -35,11 +48,14 @@ pub struct BuiltPluginPack {
     pub url: String,
     /// Zip contents.
     pub bytes: Arc<[u8]>,
+    /// Per-file hashes, sorted by path.
+    pub assets: Arc<[HashedAsset]>,
 }
 
-/// Content-addressed store of plugin-built resource packs.
+/// Content-addressed store of plugin-built resource packs and files.
 pub struct PluginPackRegistry {
     packs: DashMap<String, BuiltPluginPack>,
+    files: DashMap<String, Arc<[u8]>>,
 }
 
 static PLUGIN_PACKS: OnceLock<PluginPackRegistry> = OnceLock::new();
@@ -55,12 +71,19 @@ impl PluginPackRegistry {
     pub fn new() -> Self {
         Self {
             packs: DashMap::new(),
+            files: DashMap::new(),
         }
     }
 
     /// Stores `bytes` under its SHA-1. A second insert of the same hash returns the first pack.
     #[must_use]
-    pub fn insert(&self, sha1: String, bytes: Vec<u8>, url: String) -> BuiltPluginPack {
+    pub fn insert(
+        &self,
+        sha1: String,
+        bytes: Vec<u8>,
+        url: String,
+        assets: Vec<HashedAsset>,
+    ) -> BuiltPluginPack {
         if let Some(existing) = self.packs.get(&sha1) {
             return existing.clone();
         }
@@ -69,14 +92,25 @@ impl PluginPackRegistry {
             sha1: sha1.clone(),
             url,
             bytes: bytes.into(),
+            assets: assets.into(),
         };
         self.packs.insert(sha1, pack.clone());
         pack
     }
 
+    /// Stores file bytes under their SHA-1. Identical content keeps the first copy.
+    pub fn insert_file(&self, sha1: String, bytes: Vec<u8>) {
+        self.files.entry(sha1).or_insert_with(|| bytes.into());
+    }
+
     #[must_use]
     pub fn get(&self, sha1: &str) -> Option<BuiltPluginPack> {
         self.packs.get(sha1).map(|entry| entry.clone())
+    }
+
+    #[must_use]
+    pub fn get_file(&self, sha1: &str) -> Option<Arc<[u8]>> {
+        self.files.get(sha1).map(|entry| Arc::clone(&entry))
     }
 }
 
@@ -164,19 +198,51 @@ pub fn sha1_hex(bytes: &[u8]) -> String {
     hex::encode(hasher.finalize())
 }
 
-/// Client download URL for a pack with this SHA-1.
-pub fn pack_url(config: &PluginResourcePackConfig, sha1: &str) -> Result<String, String> {
-    let base = if !config.public_url.is_empty() {
-        config.public_url.trim_end_matches('/').to_string()
+fn public_base(config: &PluginResourcePackConfig) -> Result<String, String> {
+    if !config.public_url.is_empty() {
+        Ok(config.public_url.trim_end_matches('/').to_string())
     } else if !config.bind.is_empty() {
-        format!("http://{}", config.bind)
+        Ok(format!("http://{}", config.bind))
     } else {
-        return Err(
+        Err(
             "plugin resource pack HTTP is disabled: set resource_pack.plugin.bind or resource_pack.plugin.public_url"
                 .into(),
-        );
-    };
-    Ok(format!("{base}/resource-packs/{sha1}.zip"))
+        )
+    }
+}
+
+/// Client download URL for a pack with this SHA-1.
+pub fn pack_url(config: &PluginResourcePackConfig, sha1: &str) -> Result<String, String> {
+    Ok(format!(
+        "{}/resource-packs/{sha1}.zip",
+        public_base(config)?
+    ))
+}
+
+/// Client download URL for a single file with this SHA-1.
+pub fn asset_url(config: &PluginResourcePackConfig, sha1: &str) -> Result<String, String> {
+    Ok(format!("{}/resource-assets/{sha1}", public_base(config)?))
+}
+
+/// Hashes each file, stores the bytes, and returns path/sha1/url in path order.
+pub fn store_hashed_assets(
+    assets: &BTreeMap<String, Vec<u8>>,
+    config: &PluginResourcePackConfig,
+) -> Result<Vec<HashedAsset>, String> {
+    let registry = plugin_packs();
+    let mut hashed = Vec::with_capacity(assets.len());
+    for (path, data) in assets {
+        let sha1 = sha1_hex(data);
+        let url = asset_url(config, &sha1)?;
+        registry.insert_file(sha1.clone(), data.clone());
+        hashed.push(HashedAsset {
+            path: path.clone(),
+            sha1,
+            url,
+            size: data.len() as u64,
+        });
+    }
+    Ok(hashed)
 }
 
 /// Serves stored packs until `stop` is cancelled.
@@ -191,7 +257,9 @@ pub async fn serve_plugin_resource_packs(bind: SocketAddr, stop: CancellationTok
     let actual = listener.local_addr().unwrap_or(bind);
     info!("Plugin resource pack HTTP is listening on {actual}");
 
-    let app = Router::new().route("/resource-packs/{file}", get(get_pack));
+    let app = Router::new()
+        .route("/resource-packs/{file}", get(get_pack))
+        .route("/resource-assets/{file}", get(get_asset));
     let server = axum::serve(listener, app).with_graceful_shutdown(async move {
         stop.cancelled().await;
     });
@@ -200,19 +268,43 @@ pub async fn serve_plugin_resource_packs(bind: SocketAddr, stop: CancellationTok
     }
 }
 
+fn parse_sha1_hex(file: &str) -> Option<String> {
+    if file.len() != 40 || !file.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return None;
+    }
+    Some(file.to_ascii_lowercase())
+}
+
 async fn get_pack(Path(file): Path<String>) -> Response {
-    let sha1 = file.strip_suffix(".zip").unwrap_or(&file);
-    if sha1.len() != 40 || !sha1.bytes().all(|b| b.is_ascii_hexdigit()) {
+    let Some(sha1) = parse_sha1_hex(file.strip_suffix(".zip").unwrap_or(&file)) else {
         return StatusCode::BAD_REQUEST.into_response();
-    }
-    match plugin_packs().get(&sha1.to_ascii_lowercase()) {
-        Some(pack) => (
-            [(header::CONTENT_TYPE, "application/zip")],
-            pack.bytes.to_vec(),
-        )
-            .into_response(),
-        None => StatusCode::NOT_FOUND.into_response(),
-    }
+    };
+    plugin_packs().get(&sha1).map_or_else(
+        || StatusCode::NOT_FOUND.into_response(),
+        |pack| {
+            (
+                [(header::CONTENT_TYPE, "application/zip")],
+                pack.bytes.to_vec(),
+            )
+                .into_response()
+        },
+    )
+}
+
+async fn get_asset(Path(file): Path<String>) -> Response {
+    let Some(sha1) = parse_sha1_hex(&file) else {
+        return StatusCode::BAD_REQUEST.into_response();
+    };
+    plugin_packs().get_file(&sha1).map_or_else(
+        || StatusCode::NOT_FOUND.into_response(),
+        |bytes| {
+            (
+                [(header::CONTENT_TYPE, "application/octet-stream")],
+                bytes.to_vec(),
+            )
+                .into_response()
+        },
+    )
 }
 
 #[cfg(test)]
@@ -275,5 +367,30 @@ mod tests {
         );
         let disabled = PluginResourcePackConfig::default();
         assert!(pack_url(&disabled, "abc").is_err());
+    }
+
+    #[test]
+    fn hashed_assets_are_content_addressed() {
+        let config = PluginResourcePackConfig {
+            bind: "127.0.0.1:9".into(),
+            public_url: String::new(),
+        };
+        let mut assets = BTreeMap::new();
+        add_asset(&mut assets, "pack.mcmeta".into(), sample_mcmeta()).unwrap();
+        add_asset(&mut assets, "assets/a.json".into(), b"{}".to_vec()).unwrap();
+        add_asset(&mut assets, "assets/b.json".into(), b"{}".to_vec()).unwrap();
+        let hashed = store_hashed_assets(&assets, &config).unwrap();
+        assert_eq!(hashed.len(), 3);
+        assert_eq!(hashed[0].path, "assets/a.json");
+        assert_eq!(hashed[1].path, "assets/b.json");
+        assert_eq!(hashed[0].sha1, hashed[1].sha1);
+        assert_eq!(hashed[0].url, hashed[1].url);
+        assert_ne!(hashed[0].sha1, hashed[2].sha1);
+        assert_eq!(
+            hashed[0].url,
+            format!("http://127.0.0.1:9/resource-assets/{}", hashed[0].sha1)
+        );
+        let stored = plugin_packs().get_file(&hashed[0].sha1).unwrap();
+        assert_eq!(&*stored, b"{}");
     }
 }

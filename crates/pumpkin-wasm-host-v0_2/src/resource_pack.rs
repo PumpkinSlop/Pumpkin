@@ -1,12 +1,12 @@
 use super::AccessorExt;
 use crate::pumpkin::plugin::resource_pack::{
-    BuiltPack as WitBuiltPack, Host, HostPackBuilder, HostPackBuilderWithStore,
-    PackBuilder as WitPackBuilder,
+    BuiltPack as WitBuiltPack, HashedAsset as WitHashedAsset, Host, HostPackBuilder,
+    HostPackBuilderWithStore, PackBuilder as WitPackBuilder,
 };
 use crate::uuid::UuidExt;
 use crate::{pumpkin, run_blocking};
 use pumpkin_core::plugin::resource_pack::{
-    add_asset, pack_url, plugin_packs, sha1_hex, zip_assets,
+    add_asset, pack_url, plugin_packs, sha1_hex, store_hashed_assets, zip_assets,
 };
 use pumpkin_wasm_host_common::state::PluginHostState;
 use std::collections::BTreeMap;
@@ -18,6 +18,16 @@ fn to_wit_built_pack(pack: pumpkin_core::plugin::resource_pack::BuiltPluginPack)
         sha1: pack.sha1,
         url: pack.url,
         size: pack.bytes.len() as u64,
+        assets: pack
+            .assets
+            .iter()
+            .map(|asset| WitHashedAsset {
+                path: asset.path.clone(),
+                sha1: asset.sha1.clone(),
+                url: asset.url.clone(),
+                size: asset.size,
+            })
+            .collect(),
     }
 }
 
@@ -67,16 +77,17 @@ impl HostPackBuilderWithStore<PluginHostState> for HasSelf<PluginHostState> {
         };
 
         let zipped = run_blocking(accessor, move || {
+            let hashed = store_hashed_assets(&assets, &config)?;
             let bytes = zip_assets(&assets)?;
             let sha1 = sha1_hex(&bytes);
             let url = pack_url(&config, &sha1)?;
-            Ok::<_, String>((sha1, bytes, url))
+            Ok::<_, String>((sha1, bytes, url, hashed))
         })
         .await?;
 
         match zipped {
-            Ok((sha1, bytes, url)) => {
-                let pack = plugin_packs().insert(sha1, bytes, url);
+            Ok((sha1, bytes, url, hashed)) => {
+                let pack = plugin_packs().insert(sha1, bytes, url, hashed);
                 Ok(Ok(to_wit_built_pack(pack)))
             }
             Err(err) => Ok(Err(err)),

@@ -1,6 +1,16 @@
 interface resource-pack {
     use uuid.{uuid};
 
+    /// One file in a built pack, addressed by the SHA-1 of its raw bytes.
+    record hashed-asset {
+        path: string,
+        /// 40-character lowercase hex SHA-1 of the file bytes (not the zip entry).
+        sha1: string,
+        /// HTTP URL for this file. Identical bytes share one URL across packs.
+        url: string,
+        size: u64,
+    }
+
     /// A zip built from plugin assets and served by SHA-1.
     record built-pack {
         id: uuid,
@@ -9,6 +19,8 @@ interface resource-pack {
         /// HTTP URL clients should download this pack from.
         url: string,
         size: u64,
+        /// Per-file hashes so a companion client can cache by content.
+        assets: list<hashed-asset>,
     }
 
     /// Collects files, then zips them into a Java resource pack.
