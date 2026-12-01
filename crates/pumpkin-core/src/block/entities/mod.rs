@@ -494,7 +494,7 @@ pub fn block_entity_from_nbt(nbt: &NbtCompound) -> Option<Arc<dyn BlockEntity>> 
         potent_sulfur::PotentSulfurBlockEntity::ID => Some(Arc::new(
             potent_sulfur::PotentSulfurBlockEntity::from_nbt(nbt, pos),
         )),
-        _ => None,
+        _ => crate::plugin::block_entity::from_nbt(nbt, pos),
     }
 }
 

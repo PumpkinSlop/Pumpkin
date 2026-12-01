@@ -61,7 +61,10 @@ use crate::{
     error::PumpkinError,
     net::{ClientPlatform, bedrock::BedrockClient, java::JavaClient},
     plugin::{
-        block::block_break::BlockBreakEvent,
+        block::{
+            block_break::BlockBreakEvent, plugin_block_entity_tick::PluginBlockEntityTickEvent,
+        },
+        block_entity::PluginBlockEntity,
         player::{
             player_change_world::PlayerChangeWorldEvent, player_join::PlayerJoinEvent,
             player_leave::PlayerLeaveEvent, player_respawn::PlayerRespawnEvent,
@@ -2114,6 +2117,27 @@ impl World {
                 be.tick(self);
             }
         });
+        if server
+            .plugin_manager
+            .has_handlers::<PluginBlockEntityTickEvent>()
+        {
+            for be in &block_entities {
+                let Some(plugin) = be.as_any().downcast_ref::<PluginBlockEntity>() else {
+                    continue;
+                };
+                if !plugin.ticking {
+                    continue;
+                }
+                server.plugin_manager.fire_blocking(
+                    server,
+                    PluginBlockEntityTickEvent::new(
+                        Arc::clone(self),
+                        plugin.position,
+                        plugin.type_name.to_string(),
+                    ),
+                );
+            }
+        }
         // Drained after all ticks, so changes (hopper -> chest) land in the same tick.
         self.flush_comparator_updates(&block_entities);
         let block_entity_elapsed = t_be.elapsed();
@@ -7690,6 +7714,24 @@ impl World {
                     }),
             )
             .collect()
+    }
+
+    /// Places a registered plugin block entity at `pos`, replacing any existing one.
+    pub fn set_plugin_block_entity(&self, pos: BlockPos, type_name: &str) -> Result<(), String> {
+        let entity = crate::plugin::block_entity::create(type_name, pos)?;
+        self.remove_block_entity(&pos);
+        self.add_block_entity(entity);
+        Ok(())
+    }
+
+    /// Plugin block-entity type name at `pos`, if a plugin block entity is present.
+    #[must_use]
+    pub fn get_plugin_block_entity_type(&self, pos: &BlockPos) -> Option<String> {
+        self.get_block_entity(pos).and_then(|be| {
+            be.as_any()
+                .downcast_ref::<PluginBlockEntity>()
+                .map(|entity| entity.type_name.to_string())
+        })
     }
 
     pub fn add_block_entity(&self, block_entity: Arc<dyn BlockEntity>) {

@@ -1428,6 +1428,27 @@ impl pumpkin::plugin::world::HostWorld for PluginHostState {
         Ok(Ok(()))
     }
 
+    fn set_plugin_block_entity(
+        &mut self,
+        world: Resource<World>,
+        pos: WitBlockPos,
+        type_name: String,
+    ) -> wasmtime::Result<Result<(), String>> {
+        let world_ref = self.get(&world)?.clone();
+        let internal_pos = BlockPos::new(pos.x, pos.y, pos.z);
+        Ok(world_ref.set_plugin_block_entity(internal_pos, &type_name))
+    }
+
+    fn get_plugin_block_entity_type(
+        &mut self,
+        world: Resource<World>,
+        pos: WitBlockPos,
+    ) -> wasmtime::Result<Option<String>> {
+        let world_ref = self.get(&world)?.clone();
+        let internal_pos = BlockPos::new(pos.x, pos.y, pos.z);
+        Ok(world_ref.get_plugin_block_entity_type(&internal_pos))
+    }
+
     fn set_chunk_generator(
         &mut self,
         world: Resource<World>,

@@ -36,6 +36,8 @@ world plugin {
     import resource-pack;
     /// Provides plugin block state ids above the vanilla range.
     import block-registry;
+    /// Provides plugin-defined block-entity types.
+    import plugin-block-entity;
     /// Provides world information and block manipulation.
     import %world;
     /// Provides entity types and manipulation.
