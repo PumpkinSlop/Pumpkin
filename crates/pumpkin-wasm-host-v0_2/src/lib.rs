@@ -17,6 +17,7 @@ mod bindings;
 
 pub mod advancement;
 pub mod block_entity;
+pub mod block_registry;
 pub mod boss_bar;
 pub mod commands;
 pub mod common;

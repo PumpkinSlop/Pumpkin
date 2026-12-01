@@ -23,6 +23,8 @@ use tokio::{
 use tracing::{error, info, warn};
 
 pub mod api;
+/// Plugin block states above the vanilla range, with vanilla client fallbacks.
+pub mod block_registry;
 pub mod cache;
 pub mod loader;
 /// Constants for plugin permissions.

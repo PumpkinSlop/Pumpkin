@@ -1,0 +1,35 @@
+interface block-registry {
+    /// Vanilla client appearance for a plugin state.
+    enum fallback-kind {
+        /// Unused `note_block` states. About 1,350 unique slots.
+        full-block,
+        /// Unused `chorus_plant` states. Always this for cables; 64 unique slots.
+        cable,
+    }
+
+    /// One plugin-allocated state above the vanilla range.
+    record plugin-block-state {
+        /// Server-side state id. Vanilla last id is 35,722; plugin ids start at 35,723.
+        id: u16,
+        /// Vanilla state a client without the companion sees.
+        fallback-id: u16,
+        /// Namespaced block id, e.g. `jos:controller`.
+        name: string,
+        properties: list<tuple<string, string>>,
+    }
+
+    /// Allocates state ids and unique vanilla fallbacks for `name`.
+    /// Re-registering the same name and properties returns the original ids.
+    register-block: func(
+        name: string,
+        states: list<list<tuple<string, string>>>,
+        kind: fallback-kind,
+    ) -> result<list<plugin-block-state>, string>;
+
+    /// Looks up a plugin state by its allocated id.
+    get-by-id: func(id: u16) -> option<plugin-block-state>;
+    /// All states registered under `name`.
+    get-by-name: func(name: string) -> list<plugin-block-state>;
+    /// Vanilla fallback for a plugin id, or `state-id` itself when it is vanilla.
+    fallback-id: func(state-id: u16) -> u16;
+}
