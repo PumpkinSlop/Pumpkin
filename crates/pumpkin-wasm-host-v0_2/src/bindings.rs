@@ -163,6 +163,7 @@ bindgen!({
         "pumpkin:plugin/recipe@0.2.0.[method]recipe-manager.register-cooking": async | trappable,
         "pumpkin:plugin/recipe@0.2.0.[method]recipe-manager.register-shaped": async | trappable,
         "pumpkin:plugin/recipe@0.2.0.[method]recipe-manager.register-shapeless": async | trappable,
+        "pumpkin:plugin/resource-pack@0.2.0.[method]pack-builder.build": async | trappable,
         "pumpkin:plugin/server@0.2.0.[method]server.get-all-enchantment-ids": async | trappable,
         "pumpkin:plugin/server@0.2.0.[method]server.get-enchantment": async | trappable,
         "pumpkin:plugin/world@0.2.0.[method]living-entity.set-equipment": async | trappable,

@@ -1,0 +1,26 @@
+interface resource-pack {
+    use uuid.{uuid};
+
+    /// A zip built from plugin assets and served by SHA-1.
+    record built-pack {
+        id: uuid,
+        /// 40-character lowercase hex SHA-1 of the zip bytes.
+        sha1: string,
+        /// HTTP URL clients should download this pack from.
+        url: string,
+        size: u64,
+    }
+
+    /// Collects files, then zips them into a Java resource pack.
+    resource pack-builder {
+        /// Adds or replaces a file. Path uses `/` separators and must not contain `..`.
+        add-asset: func(path: string, data: list<u8>) -> result<_, string>;
+        /// Zips the assets, stores the pack for HTTP serving, and returns URL plus SHA-1.
+        build: async func() -> result<built-pack, string>;
+    }
+
+    /// Starts an empty builder.
+    create-builder: func() -> pack-builder;
+    /// Looks up a previously built pack by its SHA-1 hex string.
+    get-by-sha1: func(sha1: string) -> option<built-pack>;
+}
