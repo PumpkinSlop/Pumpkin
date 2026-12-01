@@ -4,6 +4,16 @@ interface inventory {
     use item-stack.{item-stack};
     use common.{hand};
 
+    /// A container face. Same order as vanilla `Direction` / Pumpkin `BlockDirection`.
+    enum container-face {
+        down,
+        up,
+        north,
+        south,
+        west,
+        east,
+    }
+
     /// Common inventory resource used across GUIs, player inventories, and containers.
     resource inventory {
         /// Returns the number of slots in this inventory.
@@ -92,6 +102,18 @@ interface inventory {
 
         /// Checks if the entire given item stack can fit into this inventory.
         has-space-for: async func(item: item-stack) -> bool;
+
+        /// Vanilla `WorldlyContainer`. False for chests, player inventories, and other unsided containers.
+        is-sided: func() -> bool;
+
+        /// Vanilla `WorldlyContainer.getSlotsForFace`. Empty when the inventory is not sided.
+        slots-for-face: func(face: container-face) -> list<u32>;
+
+        /// Vanilla `WorldlyContainer.canPlaceItemThroughFace`. `none` item is an empty stack; `none` face is an insert with no facing.
+        can-place-item-through-face: async func(slot: u32, item: option<item-stack>, face: option<container-face>) -> bool;
+
+        /// Vanilla `WorldlyContainer.canTakeItemThroughFace`.
+        can-take-item-through-face: async func(slot: u32, item: item-stack, face: container-face) -> bool;
     }
 
     /// Specialized player inventory handle providing access to main inventory, armor, offhand, and hotbar.

@@ -12,6 +12,7 @@ use crate::pumpkin::plugin::item_stack::{
     DataComponentValue as WitDataComponentValue, EnchantmentValue as WitEnchantmentValue,
     Host as ItemStackInterfaceHost, HostItemStack,
     ItemAttributeModifier as WitItemAttributeModifier, ItemStack as ItemStackHandle,
+    TypedComponent as WitTypedComponent,
 };
 use crate::pumpkin::plugin::text::TextComponent as WitTextComponent;
 use pumpkin_wasm_host_common::state::PluginHostState;
@@ -25,7 +26,11 @@ use pumpkin_data::attributes::Attributes;
 use pumpkin_data::data_component::DataComponent;
 use pumpkin_data::data_component_impl::combat::{Modifier, Operation};
 use pumpkin_data::data_component_impl::{
-    AttributeModifiersImpl, CustomNameImpl, EnchantmentsImpl, LoreImpl, MAX_ENCHANTMENT_LEVEL,
+    AttributeModifiersImpl, BlockEntityDataImpl, CreativeSlotLockImpl, CustomDataImpl,
+    CustomNameImpl, DamageImpl, EnchantmentGlintOverrideImpl, EnchantmentsImpl, GliderImpl,
+    IntangibleProjectileImpl, ItemModelImpl, ItemNameImpl, LoreImpl, MAX_ENCHANTMENT_LEVEL,
+    MaxDamageImpl, MaxStackSizeImpl, NoteBlockSoundImpl, PotionDurationScaleImpl, RepairCostImpl,
+    TooltipStyleImpl, UnbreakableImpl,
 };
 use pumpkin_nbt::tag::NbtTag;
 use pumpkin_protocol::codec::data_component::{deserialize, serialize};
@@ -49,6 +54,159 @@ pub(crate) fn to_wit_enchantment(id: &Enchantment) -> WitEnchantment {
 pub(crate) fn from_wit_enchantment(id: WitEnchantment) -> &'static Enchantment {
     // Safety: WIT enum is generated in the same order as the internal enum
     Enchantment::from_id(id as u8).expect("valid enchantment ID")
+}
+
+#[derive(Debug)]
+enum TypedComponentPayload {
+    Present,
+    Bool(bool),
+    U8(u8),
+    S32(i32),
+    F32(f32),
+    String(String),
+    Text(pumpkin_util::text::TextComponent),
+    Nbt(NbtTag),
+    Bytes(Vec<u8>),
+}
+
+fn read_typed_component(
+    stack: &pumpkin_data::item_stack::ItemStack,
+    id: DataComponent,
+) -> Option<TypedComponentPayload> {
+    match id {
+        DataComponent::Unbreakable => stack
+            .get_data_component::<UnbreakableImpl>()
+            .map(|_| TypedComponentPayload::Present),
+        DataComponent::IntangibleProjectile => stack
+            .get_data_component::<IntangibleProjectileImpl>()
+            .map(|_| TypedComponentPayload::Present),
+        DataComponent::CreativeSlotLock => stack
+            .get_data_component::<CreativeSlotLockImpl>()
+            .map(|_| TypedComponentPayload::Present),
+        DataComponent::Glider => stack
+            .get_data_component::<GliderImpl>()
+            .map(|_| TypedComponentPayload::Present),
+        DataComponent::EnchantmentGlintOverride => stack
+            .get_data_component::<EnchantmentGlintOverrideImpl>()
+            .map(|component| TypedComponentPayload::Bool(component.glint)),
+        DataComponent::MaxStackSize => stack
+            .get_data_component::<MaxStackSizeImpl>()
+            .map(|component| TypedComponentPayload::U8(component.size)),
+        DataComponent::Damage => stack
+            .get_data_component::<DamageImpl>()
+            .map(|component| TypedComponentPayload::S32(component.damage)),
+        DataComponent::MaxDamage => stack
+            .get_data_component::<MaxDamageImpl>()
+            .map(|component| TypedComponentPayload::S32(component.max_damage)),
+        DataComponent::RepairCost => stack
+            .get_data_component::<RepairCostImpl>()
+            .map(|component| TypedComponentPayload::S32(component.cost)),
+        DataComponent::PotionDurationScale => stack
+            .get_data_component::<PotionDurationScaleImpl>()
+            .map(|component| TypedComponentPayload::F32(component.scale)),
+        DataComponent::ItemModel => stack
+            .get_data_component::<ItemModelImpl>()
+            .map(|component| TypedComponentPayload::String(component.id.to_string())),
+        DataComponent::TooltipStyle => stack
+            .get_data_component::<TooltipStyleImpl>()
+            .map(|component| TypedComponentPayload::String(component.id.clone())),
+        DataComponent::NoteBlockSound => stack
+            .get_data_component::<NoteBlockSoundImpl>()
+            .map(|component| TypedComponentPayload::String(component.sound.clone())),
+        DataComponent::ItemName => stack
+            .get_data_component::<ItemNameImpl>()
+            .map(|component| TypedComponentPayload::String(component.name.to_string())),
+        DataComponent::CustomName => stack
+            .get_data_component::<CustomNameImpl>()
+            .map(|component| TypedComponentPayload::Text(component.name.clone())),
+        DataComponent::CustomData => stack
+            .get_data_component::<CustomDataImpl>()
+            .map(|component| TypedComponentPayload::Nbt(NbtTag::Compound(component.data.clone()))),
+        DataComponent::BlockEntityData => stack
+            .get_data_component::<BlockEntityDataImpl>()
+            .map(|component| TypedComponentPayload::Nbt(NbtTag::Compound(component.nbt.clone()))),
+        _ => {
+            let data = stack.get_data_component_by_id(id)?;
+            let mut buf = Vec::new();
+            serialize(id, data, &mut buf).ok()?;
+            Some(TypedComponentPayload::Bytes(buf))
+        }
+    }
+}
+
+fn write_typed_component(
+    stack: &mut pumpkin_data::item_stack::ItemStack,
+    id: DataComponent,
+    value: TypedComponentPayload,
+) -> bool {
+    if let TypedComponentPayload::Bytes(value) = value {
+        let mut cursor = std::io::Cursor::new(value);
+        let Ok(component_impl) = deserialize(id, &mut cursor) else {
+            return false;
+        };
+        if let Some((_, data)) = stack.patch.iter_mut().find(|(pid, _)| *pid == id) {
+            *data = Some(component_impl);
+        } else {
+            stack.patch.push((id, Some(component_impl)));
+        }
+        return true;
+    }
+
+    match (id, value) {
+        (DataComponent::Unbreakable, TypedComponentPayload::Present) => {
+            stack.set_data_component(UnbreakableImpl);
+        }
+        (DataComponent::IntangibleProjectile, TypedComponentPayload::Present) => {
+            stack.set_data_component(IntangibleProjectileImpl);
+        }
+        (DataComponent::CreativeSlotLock, TypedComponentPayload::Present) => {
+            stack.set_data_component(CreativeSlotLockImpl);
+        }
+        (DataComponent::Glider, TypedComponentPayload::Present) => {
+            stack.set_data_component(GliderImpl);
+        }
+        (DataComponent::EnchantmentGlintOverride, TypedComponentPayload::Bool(glint)) => {
+            stack.set_data_component(EnchantmentGlintOverrideImpl { glint });
+        }
+        (DataComponent::MaxStackSize, TypedComponentPayload::U8(size)) => {
+            stack.set_data_component(MaxStackSizeImpl { size });
+        }
+        (DataComponent::Damage, TypedComponentPayload::S32(damage)) => {
+            stack.set_damage(damage);
+        }
+        (DataComponent::MaxDamage, TypedComponentPayload::S32(max_damage)) => {
+            stack.set_data_component(MaxDamageImpl { max_damage });
+        }
+        (DataComponent::RepairCost, TypedComponentPayload::S32(cost)) => {
+            stack.set_repair_cost(cost);
+        }
+        (DataComponent::PotionDurationScale, TypedComponentPayload::F32(scale)) => {
+            stack.set_data_component(PotionDurationScaleImpl { scale });
+        }
+        (DataComponent::ItemModel, TypedComponentPayload::String(id)) => {
+            stack.set_data_component(ItemModelImpl { id: id.into() });
+        }
+        (DataComponent::TooltipStyle, TypedComponentPayload::String(id)) => {
+            stack.set_data_component(TooltipStyleImpl { id });
+        }
+        (DataComponent::NoteBlockSound, TypedComponentPayload::String(sound)) => {
+            stack.set_data_component(NoteBlockSoundImpl { sound });
+        }
+        (DataComponent::ItemName, TypedComponentPayload::String(name)) => {
+            stack.set_data_component(ItemNameImpl { name: name.into() });
+        }
+        (DataComponent::CustomName, TypedComponentPayload::Text(name)) => {
+            stack.set_data_component(CustomNameImpl { name });
+        }
+        (DataComponent::CustomData, TypedComponentPayload::Nbt(NbtTag::Compound(data))) => {
+            stack.set_data_component(CustomDataImpl { data });
+        }
+        (DataComponent::BlockEntityData, TypedComponentPayload::Nbt(NbtTag::Compound(nbt))) => {
+            stack.set_data_component(BlockEntityDataImpl { nbt });
+        }
+        _ => return false,
+    }
+    true
 }
 
 #[must_use]
@@ -958,5 +1116,120 @@ impl HostItemStackWithStore<PluginHostState> for HasSelf<PluginHostState> {
         let id = from_wit_data_component(component);
         stack.patch.retain(|(pid, _)| *pid != id);
         Ok(())
+    }
+
+    async fn get_typed_component(
+        accessor: &Accessor<PluginHostState, Self>,
+        res: Resource<ItemStackHandle>,
+        component: WitDataComponent,
+    ) -> wasmtime::Result<Option<WitTypedComponent>> {
+        let stack = accessor.get_res(&res)?;
+        let stack = stack.lock().await;
+        let Some(payload) = read_typed_component(&stack, from_wit_data_component(component)) else {
+            return Ok(None);
+        };
+        drop(stack);
+        match payload {
+            TypedComponentPayload::Present => Ok(Some(WitTypedComponent::Present)),
+            TypedComponentPayload::Bool(value) => Ok(Some(WitTypedComponent::BoolValue(value))),
+            TypedComponentPayload::U8(value) => Ok(Some(WitTypedComponent::U8Value(value))),
+            TypedComponentPayload::S32(value) => Ok(Some(WitTypedComponent::S32Value(value))),
+            TypedComponentPayload::F32(value) => Ok(Some(WitTypedComponent::F32Value(value))),
+            TypedComponentPayload::String(value) => Ok(Some(WitTypedComponent::StringValue(value))),
+            TypedComponentPayload::Text(value) => {
+                Ok(Some(WitTypedComponent::TextValue(accessor.add_res(value)?)))
+            }
+            TypedComponentPayload::Nbt(value) => {
+                Ok(Some(WitTypedComponent::NbtValue(to_wit_nbt_tree(value))))
+            }
+            TypedComponentPayload::Bytes(value) => Ok(Some(WitTypedComponent::BytesValue(value))),
+        }
+    }
+
+    async fn set_typed_component(
+        accessor: &Accessor<PluginHostState, Self>,
+        res: Resource<ItemStackHandle>,
+        component: WitDataComponent,
+        value: WitTypedComponent,
+    ) -> wasmtime::Result<bool> {
+        let payload = match value {
+            WitTypedComponent::Present => TypedComponentPayload::Present,
+            WitTypedComponent::BoolValue(value) => TypedComponentPayload::Bool(value),
+            WitTypedComponent::U8Value(value) => TypedComponentPayload::U8(value),
+            WitTypedComponent::S32Value(value) => TypedComponentPayload::S32(value),
+            WitTypedComponent::F32Value(value) => TypedComponentPayload::F32(value),
+            WitTypedComponent::StringValue(value) => TypedComponentPayload::String(value),
+            WitTypedComponent::TextValue(value) => {
+                TypedComponentPayload::Text(accessor.take_res(value)?)
+            }
+            WitTypedComponent::NbtValue(value) => {
+                TypedComponentPayload::Nbt(from_wit_nbt_tree(&value).map_err(wasmtime::Error::msg)?)
+            }
+            WitTypedComponent::BytesValue(value) => TypedComponentPayload::Bytes(value),
+        };
+        let stack = accessor.get_res(&res)?;
+        let mut stack = stack.lock().await;
+        Ok(write_typed_component(
+            &mut stack,
+            from_wit_data_component(component),
+            payload,
+        ))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use pumpkin_data::item::Item;
+    use pumpkin_data::item_stack::ItemStack;
+
+    #[test]
+    fn typed_damage_round_trips_and_feeds_get_damage() {
+        let mut stack = ItemStack::new(1, &Item::DIAMOND_PICKAXE);
+        assert!(write_typed_component(
+            &mut stack,
+            DataComponent::Damage,
+            TypedComponentPayload::S32(12)
+        ));
+        assert_eq!(stack.get_damage(), 12);
+        match read_typed_component(&stack, DataComponent::Damage) {
+            Some(TypedComponentPayload::S32(12)) => {}
+            other => panic!("expected s32 12, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn typed_max_stack_size_reads_item_default() {
+        let stack = ItemStack::new(1, &Item::DIAMOND);
+        match read_typed_component(&stack, DataComponent::MaxStackSize) {
+            Some(TypedComponentPayload::U8(64)) => {}
+            other => panic!("expected default max stack 64, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn typed_unbreakable_uses_present_payload() {
+        let mut stack = ItemStack::new(1, &Item::DIAMOND_PICKAXE);
+        assert!(write_typed_component(
+            &mut stack,
+            DataComponent::Unbreakable,
+            TypedComponentPayload::Present
+        ));
+        assert!(stack.is_unbreakable());
+        match read_typed_component(&stack, DataComponent::Unbreakable) {
+            Some(TypedComponentPayload::Present) => {}
+            other => panic!("expected present, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn typed_wrong_payload_is_rejected() {
+        let mut stack = ItemStack::new(1, &Item::DIAMOND);
+        assert!(!write_typed_component(
+            &mut stack,
+            DataComponent::Damage,
+            TypedComponentPayload::U8(1)
+        ));
+        assert_eq!(stack.get_damage(), 0);
     }
 }

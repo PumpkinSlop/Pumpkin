@@ -8,11 +8,12 @@ use wasmtime::component::{Accessor, HasSelf, Resource};
 use crate::pumpkin::plugin::{
     common::Hand as WitHand,
     inventory::{
-        Host as InventoryHost, HostInventory, HostPlayerInventory, Inventory as WitInventory,
-        PlayerInventory as WitPlayerInventory,
+        ContainerFace as WitContainerFace, Host as InventoryHost, HostInventory,
+        HostPlayerInventory, Inventory as WitInventory, PlayerInventory as WitPlayerInventory,
     },
     item_stack::ItemStack as WitHostItemStack,
 };
+use pumpkin_data::BlockDirection;
 use pumpkin_inventory::player::player_inventory::PlayerInventory;
 use pumpkin_inventory::{Clearable, Inventory};
 use pumpkin_protocol::codec::item_stack_seralizer::ItemStackSerializer;
@@ -23,6 +24,28 @@ const fn from_wasm_hand(hand: WitHand) -> pumpkin_util::Hand {
     match hand {
         WitHand::Right => pumpkin_util::Hand::Right,
         WitHand::Left => pumpkin_util::Hand::Left,
+    }
+}
+
+const fn from_wit_container_face(face: WitContainerFace) -> BlockDirection {
+    match face {
+        WitContainerFace::Down => BlockDirection::Down,
+        WitContainerFace::Up => BlockDirection::Up,
+        WitContainerFace::North => BlockDirection::North,
+        WitContainerFace::South => BlockDirection::South,
+        WitContainerFace::West => BlockDirection::West,
+        WitContainerFace::East => BlockDirection::East,
+    }
+}
+
+fn with_provider_inventory<R>(
+    provider: &InventoryProvider,
+    f: impl FnOnce(&dyn Inventory) -> R,
+) -> R {
+    match provider {
+        InventoryProvider::Generic(inv) => f(inv.as_ref()),
+        InventoryProvider::PlayerMain(player) => f(player.inventory().as_ref()),
+        InventoryProvider::PlayerEnderChest(player) => f(player.ender_chest_inventory().as_ref()),
     }
 }
 
@@ -326,6 +349,26 @@ impl HostInventory for PluginHostState {
             }
         }
         Ok(slots)
+    }
+
+    fn is_sided(&mut self, res: Resource<WitInventory>) -> wasmtime::Result<bool> {
+        let provider = self.get(&res)?;
+        Ok(with_provider_inventory(provider, |inv| inv.is_sided()))
+    }
+
+    fn slots_for_face(
+        &mut self,
+        res: Resource<WitInventory>,
+        face: WitContainerFace,
+    ) -> wasmtime::Result<Vec<u32>> {
+        let direction = from_wit_container_face(face);
+        let provider = self.get(&res)?;
+        Ok(with_provider_inventory(provider, |inv| {
+            inv.get_slots_for_face(direction)
+                .iter()
+                .map(|&slot| slot as u32)
+                .collect()
+        }))
     }
 
     fn drop(&mut self, rep: Resource<WitInventory>) -> wasmtime::Result<()> {
@@ -738,6 +781,40 @@ impl HostInventoryWithStore<PluginHostState> for HasSelf<PluginHostState> {
         }
 
         Ok(remaining == 0)
+    }
+
+    async fn can_place_item_through_face(
+        accessor: &Accessor<PluginHostState, Self>,
+        res: Resource<WitInventory>,
+        slot: u32,
+        item: Option<Resource<WitHostItemStack>>,
+        face: Option<WitContainerFace>,
+    ) -> wasmtime::Result<bool> {
+        let stack = if let Some(item) = item {
+            accessor.take_res(item)?.lock().await.clone()
+        } else {
+            pumpkin_data::item_stack::ItemStack::EMPTY.clone()
+        };
+        let direction = face.map(from_wit_container_face);
+        let provider = accessor.get_res(&res)?;
+        Ok(with_provider_inventory(&provider, |inv| {
+            inv.can_place_item_through_face(slot as usize, &stack, direction)
+        }))
+    }
+
+    async fn can_take_item_through_face(
+        accessor: &Accessor<PluginHostState, Self>,
+        res: Resource<WitInventory>,
+        slot: u32,
+        item: Resource<WitHostItemStack>,
+        face: WitContainerFace,
+    ) -> wasmtime::Result<bool> {
+        let stack = accessor.take_res(item)?.lock().await.clone();
+        let direction = from_wit_container_face(face);
+        let provider = accessor.get_res(&res)?;
+        Ok(with_provider_inventory(&provider, |inv| {
+            inv.can_take_item_through_face(slot as usize, &stack, direction)
+        }))
     }
 }
 
@@ -1245,5 +1322,76 @@ impl HostPlayerInventoryWithStore<PluginHostState> for HasSelf<PluginHostState> 
         Self::clear_armor(accessor, Resource::new_borrow(res.rep())).await?;
         Self::set_off_hand(accessor, Resource::new_borrow(res.rep()), None).await?;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use pumpkin_core::block::entities::brewing_stand::BrewingStandBlockEntity;
+    use pumpkin_inventory::SimpleInventory;
+    use pumpkin_util::math::position::BlockPos;
+    use wasmtime::component::Resource;
+
+    #[test]
+    fn brewing_stand_host_exposes_vanilla_sided_slots() {
+        let stand = Arc::new(BrewingStandBlockEntity::new(BlockPos::new(0, 64, 0)));
+        let mut state = PluginHostState::new();
+        let res = state
+            .add(InventoryProvider::Generic(stand))
+            .expect("insert brewing stand");
+
+        assert!(HostInventory::is_sided(&mut state, Resource::new_borrow(res.rep())).unwrap());
+        assert_eq!(
+            HostInventory::slots_for_face(
+                &mut state,
+                Resource::new_borrow(res.rep()),
+                WitContainerFace::Up
+            )
+            .unwrap(),
+            vec![3]
+        );
+        assert_eq!(
+            HostInventory::slots_for_face(
+                &mut state,
+                Resource::new_borrow(res.rep()),
+                WitContainerFace::Down
+            )
+            .unwrap(),
+            vec![0, 1, 2, 3]
+        );
+        assert_eq!(
+            HostInventory::slots_for_face(
+                &mut state,
+                Resource::new_borrow(res.rep()),
+                WitContainerFace::North
+            )
+            .unwrap(),
+            vec![0, 1, 2, 4]
+        );
+
+        HostInventory::drop(&mut state, res).expect("drop inventory");
+    }
+
+    #[test]
+    fn simple_inventory_is_not_sided() {
+        let inv = Arc::new(SimpleInventory::new(27));
+        let mut state = PluginHostState::new();
+        let res = state
+            .add(InventoryProvider::Generic(inv))
+            .expect("insert chest");
+
+        assert!(!HostInventory::is_sided(&mut state, Resource::new_borrow(res.rep())).unwrap());
+        assert!(
+            HostInventory::slots_for_face(
+                &mut state,
+                Resource::new_borrow(res.rep()),
+                WitContainerFace::Up
+            )
+            .unwrap()
+            .is_empty()
+        );
+
+        HostInventory::drop(&mut state, res).expect("drop inventory");
     }
 }
