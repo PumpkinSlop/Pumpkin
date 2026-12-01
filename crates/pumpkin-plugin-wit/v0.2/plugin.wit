@@ -34,6 +34,8 @@ world plugin {
     import scheduler;
     /// Provides plugin resource pack building and SHA-1 serving.
     import resource-pack;
+    /// Provides plugin block state ids above the vanilla range.
+    import block-registry;
     /// Provides world information and block manipulation.
     import %world;
     /// Provides entity types and manipulation.
