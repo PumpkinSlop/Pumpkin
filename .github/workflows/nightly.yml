@@ -39,6 +39,7 @@ jobs:
     timeout-minutes: 240
     strategy:
       fail-fast: false
+      # Fork-only: Windows/macOS rows omitted. Restore from upstream. See FORK.md.
       matrix:
         include:
           - os: ubuntu-latest
@@ -48,15 +49,6 @@ jobs:
             rustflags: -C target-cpu=x86-64-v3
           - os: ubuntu-26.04-arm
             asset: pumpkin-ARM64-Linux
-          - os: windows-latest
-            asset: pumpkin-X64-Windows.exe
-          - os: windows-latest
-            asset: pumpkin-X64-v3-Windows.exe
-            rustflags: -C target-cpu=x86-64-v3
-          - os: windows-11-arm
-            asset: pumpkin-ARM64-Windows.exe
-          - os: macos-latest
-            asset: pumpkin-ARM64-macOS
     env:
       RUSTFLAGS: -Dwarnings ${{ matrix.rustflags }}
     steps:
@@ -86,7 +78,8 @@ jobs:
   build_android:
     name: Build pumpkin-aarch64-android
     needs: check
-    if: needs.check.outputs.changed == 'true'
+    # Fork-only: off until Linux is stable. Restore the original `if:` from upstream. See FORK.md.
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
@@ -122,6 +115,7 @@ jobs:
       contents: write
     needs: [build, build_android]
     runs-on: ubuntu-latest
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     steps:
       - uses: actions/checkout@v7
         with:

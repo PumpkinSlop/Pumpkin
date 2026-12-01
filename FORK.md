@@ -28,6 +28,7 @@ known files, not a tangle.
 - v0.1 plugin host disabled unless `--features v0_1` is passed to `pumpkin-wasm-host`
 - This file
 - Fork-specific CI under `.github/workflows/fork.yml`
+- Windows/macOS/Android/Nix CI jobs disabled (`if: false`) until Linux is stable
 
 **Upstream-bound** (bug fixes, vanilla parity, features Pumpkin should have):
 
@@ -60,3 +61,16 @@ compile for `wasm32-wasip3` because they exercise async WASI 0.3 imports.
 Upstream workflows under `.github/workflows/` are inherited (format, clippy, tests, GameTest,
 multi-platform builds). `.github/workflows/fork.yml` is extra: default-feature pumpkin build
 plus a sample v0.2 guest plugin.
+
+This fork's merge gates are Linux x64 tests, clippy, fmt, WIT validation, typos, GameTests,
+and the fork v0.2 host job.
+
+Windows, macOS, Android, and Nix jobs are disabled on every trigger (pull_request, push,
+schedule, workflow_dispatch) until the port is stable on Linux. Those jobs use `if: false`,
+and the rust test matrices in `.github/scripts/ci_packages.py` are Linux x64 only. Do not
+send this upstream.
+
+To re-enable a job: drop its `if: false` (or restore the original `if:` from the matching
+file on Pumpkin-MC/Pumpkin) and put the Windows/macOS rows back in the matrices in
+`.github/scripts/ci_packages.py`, `.github/workflows/rust.yml`, `.github/workflows/nightly.yml`,
+and `.github/workflows/release.yml`.
