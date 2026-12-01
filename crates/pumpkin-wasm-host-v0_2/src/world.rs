@@ -159,17 +159,16 @@ async fn set_block_state_with_store(
     state: u16,
     update_flags: WitBlockFlags,
 ) -> wasmtime::Result<()> {
-    let Some(state_id) = BlockStateId::new(state) else {
-        return Err(wasmtime::Error::msg("Invalid BlockStateId"));
-    };
     let internal_pos = BlockPos::new(pos.x, pos.y, pos.z);
     let internal_flags = from_wit_block_flags(update_flags);
     let world = accessor.with(|mut host| world_from_state(host.get(), &world))?;
 
     run_blocking(accessor, move || {
-        world.set_block_state(&internal_pos, state_id, internal_flags);
+        world.set_logical_block_state(&internal_pos, state, internal_flags)
     })
-    .await
+    .await?
+    .map_err(wasmtime::Error::msg)?;
+    Ok(())
 }
 
 pub(crate) const fn to_wasm_block_direction(dir: InternalBlockDirection) -> WitBlockDirection {
@@ -851,7 +850,7 @@ impl pumpkin::plugin::world::HostWorld for PluginHostState {
     ) -> wasmtime::Result<u16> {
         let world_ref = self.get(&world)?;
         let internal_pos = BlockPos::new(pos.x, pos.y, pos.z);
-        Ok(world_ref.get_block_state_id(&internal_pos).as_u16())
+        Ok(world_ref.get_logical_block_state_id(&internal_pos))
     }
 
     fn get_block_state(
@@ -2038,11 +2037,8 @@ impl pumpkin::plugin::world::HostChunk for PluginHostState {
         pos: WitBlockPos,
     ) -> wasmtime::Result<u16> {
         let chunk_data = loaded_chunk_data(self, &chunk)?;
-        Ok(chunk_data
-            .section
-            .get_block_absolute_y(pos.x as usize, pos.y, pos.z as usize)
-            .unwrap_or(BlockStateId::AIR)
-            .as_u16())
+        let world_pos = BlockPos::new(chunk_data.x * 16 + pos.x, pos.y, chunk_data.z * 16 + pos.z);
+        Ok(chunk_data.logical_block_state_id(world_pos))
     }
 
     fn get_block_state(
@@ -2113,20 +2109,29 @@ impl pumpkin::plugin::world::HostChunk for PluginHostState {
             return Err(wasmtime::Error::msg("Chunk unloaded"));
         };
 
-        let Some(state) = BlockStateId::new(state) else {
+        let absolute_pos =
+            BlockPos::new(chunk_data.x * 16 + pos.x, pos.y, chunk_data.z * 16 + pos.z);
+        if let Some(vanilla) = BlockStateId::new(state) {
+            chunk_data.clear_plugin_state(&absolute_pos);
+            let replaced =
+                chunk_data.set_block_absolute_y(pos.x as usize, pos.y, pos.z as usize, vanilla);
+            if replaced != vanilla {
+                chunk_data.mark_dirty(true);
+                world.register_block_change(absolute_pos, vanilla);
+            }
+            return Ok(());
+        }
+        let fallback_id = pumpkin_core::plugin::block_registry::with_plugin_blocks(|registry| {
+            registry.get_by_id(state).map(|entry| entry.fallback_id)
+        })
+        .ok_or_else(|| wasmtime::Error::msg("Invalid BlockStateId"))?;
+        let Some(fallback) = BlockStateId::new(fallback_id) else {
             return Err(wasmtime::Error::msg("Invalid BlockStateId"));
         };
-
-        let replaced =
-            chunk_data.set_block_absolute_y(pos.x as usize, pos.y, pos.z as usize, state);
-
-        if replaced != state {
-            chunk_data.mark_dirty(true);
-            let absolute_pos =
-                BlockPos::new(chunk_data.x * 16 + pos.x, pos.y, chunk_data.z * 16 + pos.z);
-            world.register_block_change(absolute_pos, state);
-        }
-
+        chunk_data.set_block_absolute_y(pos.x as usize, pos.y, pos.z as usize, fallback);
+        chunk_data.set_plugin_state(absolute_pos, state);
+        chunk_data.mark_dirty(true);
+        world.register_block_change(absolute_pos, fallback);
         Ok(())
     }
 

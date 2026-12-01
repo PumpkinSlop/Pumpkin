@@ -168,6 +168,13 @@ impl ChunkSender {
         self.send_quota = 0.0;
     }
 
+    /// Re-offers held chunks so they are encoded again (companion id flag change).
+    pub fn requeue_sent_chunks(&mut self) {
+        for pos in self.sent_chunks.iter().copied() {
+            self.pending_chunks.insert(pos);
+        }
+    }
+
     #[must_use]
     pub fn is_chunk_sent(&self, pos: &Vector2<i32>) -> bool {
         self.sent_chunks.contains(pos)
@@ -552,6 +559,36 @@ impl ChunkSender {
                 };
                 cache.insert(pos, encoded.clone());
                 Some(encoded)
+            })
+            .collect()
+    }
+
+    /// Encodes with plugin overlay ids. Not cached: vanilla and companion encodings must not mix.
+    #[must_use]
+    pub fn encode_batch_plugin_ids(batch: &PreparedBatch) -> Vec<EncodedChunk> {
+        batch
+            .chunks
+            .par_iter()
+            .filter_map(|candidate| {
+                let chunk = &candidate.chunk;
+                let mut chunk_buf = Vec::with_capacity(32 * 1024);
+                if chunk_buf
+                    .write_var_int(&VarInt(CChunkData::to_id(CURRENT_MC_VERSION)))
+                    .is_err()
+                {
+                    return None;
+                }
+                if CChunkData(chunk)
+                    .write_packet_data_with_plugin_ids(&mut chunk_buf, &CURRENT_MC_VERSION)
+                    .is_err()
+                {
+                    return None;
+                }
+                Some(EncodedChunk {
+                    position: candidate.position,
+                    payload: Bytes::from(chunk_buf),
+                    chunk_ref: Arc::downgrade(chunk),
+                })
             })
             .collect()
     }

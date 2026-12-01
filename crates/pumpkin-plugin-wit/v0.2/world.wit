@@ -739,7 +739,8 @@ interface %world {
         set-inhabited-time: func(time: s64);
 
         /// Gets the block state ID at the specified position relative to the chunk.
-        /// X and Z must be in the range [0, 15].
+        /// X and Z must be in the range [0, 15]. Plugin-registered ids are returned
+        /// when that block was placed through this API.
         get-block-state-id: func(pos: block-pos) -> u16;
 
         /// Gets detailed block state information at the specified position relative to the chunk.
@@ -935,12 +936,16 @@ interface %world {
         get-force-loaded-chunks: func() -> list<tuple<s32, s32>>;
 
         /// Gets the block state ID at the specified position.
+        /// Plugin-registered ids (above the vanilla range) are returned when that
+        /// block was placed through this API; native physics still uses the fallback.
         get-block-state-id: func(pos: block-pos) -> u16;
 
         /// Gets detailed block state information at the specified position.
         get-block-state: func(pos: block-pos) -> block-state;
 
         /// Sets the block state at the specified position.
+        /// Plugin-registered ids are stored in the chunk overlay; vanilla clients
+        /// see the registered fallback (note_block or chorus_plant).
         set-block-state: async func(pos: block-pos, state: u16, update-flags: block-flags);
 
         /// Breaks the block at the specified position, playing break particles/sounds and optionally dropping its loot.

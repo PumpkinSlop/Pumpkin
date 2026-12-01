@@ -53,6 +53,7 @@ const MODELLED_ROOT_TAGS: &[&str] = &[
     "InhabitedTime",
     "PumpkinCustomData",
     "BukkitValues",
+    "PumpkinPluginBlocks",
 ];
 
 fn preserved_root_tags(root_tag: &NbtCompound) -> NbtCompound {
@@ -63,6 +64,55 @@ fn preserved_root_tags(root_tag: &NbtCompound) -> NbtCompound {
         }
     }
     preserved
+}
+
+const MAX_PLUGIN_STATES: usize = 65_536;
+
+fn plugin_states_from_nbt(list: Option<&[pumpkin_nbt::tag::NbtTag]>) -> FxHashMap<BlockPos, u16> {
+    let mut map = FxHashMap::default();
+    let Some(list) = list else {
+        return map;
+    };
+    for tag in list.iter().take(MAX_PLUGIN_STATES) {
+        let pumpkin_nbt::tag::NbtTag::Compound(compound) = tag else {
+            continue;
+        };
+        let Some(x) = compound.get_int("x") else {
+            continue;
+        };
+        let Some(y) = compound.get_int("y") else {
+            continue;
+        };
+        let Some(z) = compound.get_int("z") else {
+            continue;
+        };
+        let Some(id) = compound.get_int("id") else {
+            continue;
+        };
+        if let Ok(id) = u16::try_from(id) {
+            map.insert(BlockPos::new(x, y, z), id);
+        }
+    }
+    map
+}
+
+fn plugin_states_to_nbt(
+    plugin_states: &std::sync::Mutex<FxHashMap<BlockPos, u16>>,
+) -> Vec<pumpkin_nbt::tag::NbtTag> {
+    let overlay = plugin_states
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    overlay
+        .iter()
+        .map(|(pos, id)| {
+            let mut compound = NbtCompound::new();
+            compound.put_int("x", pos.0.x);
+            compound.put_int("y", pos.0.y);
+            compound.put_int("z", pos.0.z);
+            compound.put_int("id", i32::from(*id));
+            pumpkin_nbt::tag::NbtTag::Compound(compound)
+        })
+        .collect()
 }
 
 impl SingleChunkDataSerializer for ChunkData {
@@ -520,6 +570,9 @@ impl ChunkData {
             inhabited_time: AtomicU64::new(root_tag.get_long("InhabitedTime").unwrap_or(0) as u64),
             custom_data: std::sync::Mutex::new(custom_data),
             preserved_tags: std::sync::Mutex::new(preserved_root_tags(&root_tag)),
+            plugin_states: std::sync::Mutex::new(plugin_states_from_nbt(
+                root_tag.get_list("PumpkinPluginBlocks"),
+            )),
         })
     }
 
@@ -736,6 +789,11 @@ impl ChunkData {
             root_compound.put_compound("PumpkinCustomData", custom_data.clone());
         }
 
+        let plugin_blocks = plugin_states_to_nbt(&self.plugin_states);
+        if !plugin_blocks.is_empty() {
+            root_compound.put_list("PumpkinPluginBlocks", plugin_blocks);
+        }
+
         let nbt = pumpkin_nbt::Nbt::from(root_compound);
         nbt.write()
     }
@@ -779,6 +837,11 @@ impl ChunkData {
             .preserved_tags
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let plugin_states = self
+            .plugin_states
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let has_plugin_states = !plugin_states.is_empty();
 
         let ws = heightmap_lock
             .world_surface
@@ -811,6 +874,9 @@ impl ChunkData {
         // Unmodeled Anvil root tags, so Anvil -> Pump -> Anvil keeps them.
         if has_preserved {
             flags |= 1 << 5;
+        }
+        if has_plugin_states {
+            flags |= 1 << 6;
         }
 
         let status_u8 = match self.status {
@@ -916,6 +982,16 @@ impl ChunkData {
                 pumpkin_nbt::Nbt::new(String::new(), preserved_tags.clone()).write_unnamed();
             out.put_u32(bytes.len() as u32);
             out.extend_from_slice(&bytes);
+        }
+
+        if has_plugin_states {
+            out.put_u32(plugin_states.len() as u32);
+            for (pos, id) in plugin_states.iter() {
+                out.put_i32(pos.0.x);
+                out.put_i32(pos.0.y);
+                out.put_i32(pos.0.z);
+                out.put_u16(*id);
+            }
         }
 
         out.into()
@@ -1199,6 +1275,28 @@ impl ChunkData {
             NbtCompound::default()
         };
 
+        let mut plugin_states = FxHashMap::default();
+        if (flags & (1 << 6)) != 0 {
+            if buf.remaining() < 4 {
+                return Err(ChunkParsingError::ErrorDeserializingChunk(
+                    "Unexpected EOF reading plugin block count".into(),
+                ));
+            }
+            let count = buf.get_u32() as usize;
+            if count > MAX_PLUGIN_STATES || buf.remaining() < count * 14 {
+                return Err(ChunkParsingError::ErrorDeserializingChunk(
+                    "Invalid plugin block count".into(),
+                ));
+            }
+            for _ in 0..count {
+                let x = buf.get_i32();
+                let y = buf.get_i32();
+                let z = buf.get_i32();
+                let id = buf.get_u16();
+                plugin_states.insert(BlockPos::new(x, y, z), id);
+            }
+        }
+
         Ok(Self {
             section,
             heightmap: std::sync::Mutex::new(heightmaps),
@@ -1215,6 +1313,7 @@ impl ChunkData {
             inhabited_time: AtomicU64::new(inhabited_time),
             custom_data: std::sync::Mutex::new(custom_data),
             preserved_tags: std::sync::Mutex::new(preserved_tags),
+            plugin_states: std::sync::Mutex::new(plugin_states),
         })
     }
 

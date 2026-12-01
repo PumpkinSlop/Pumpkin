@@ -497,8 +497,15 @@ mod tests {
             inhabited_time: AtomicU64::new(12345),
             custom_data: Mutex::new(NbtCompound::default()),
             preserved_tags: Mutex::new(NbtCompound::default()),
+            plugin_states: Mutex::new(FxHashMap::default()),
         };
         chunk.set_custom_data("test_ns", "flag", NbtTag::Int(99));
+        let overlay_pos = pumpkin_util::math::position::BlockPos::new(
+            chunk_pos.x * 16 + 2,
+            -60,
+            chunk_pos.y * 16 + 4,
+        );
+        chunk.set_plugin_state(overlay_pos, 40_000);
         // A root tag Pumpkin does not model, like vanilla's `carving_mask`.
         let carving_mask = NbtTag::ByteArray(vec![1i8, 2, 3].into_boxed_slice());
         chunk
@@ -539,6 +546,7 @@ mod tests {
             parsed_pump.get_custom_data("test_ns", "flag"),
             Some(NbtTag::Int(99))
         );
+        assert_eq!(parsed_pump.logical_block_state_id(overlay_pos), 40_000);
         assert_eq!(
             parsed_pump
                 .preserved_tags
@@ -568,6 +576,7 @@ mod tests {
             parsed_anvil.get_custom_data("test_ns", "flag"),
             Some(NbtTag::Int(99))
         );
+        assert_eq!(parsed_anvil.logical_block_state_id(overlay_pos), 40_000);
         let mut cursor = std::io::Cursor::new(anvil_decoded.as_ref());
         let mut reader = pumpkin_nbt::deserializer::NbtReadHelperJava::new(&mut cursor);
         let root = pumpkin_nbt::Nbt::read(&mut reader).unwrap().root_tag;

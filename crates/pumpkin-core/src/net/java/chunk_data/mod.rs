@@ -30,6 +30,14 @@ impl<'a> CChunkData<'a> {
     pub const fn new(chunk: &'a ChunkData) -> Self {
         Self(chunk)
     }
+
+    pub fn write_packet_data_with_plugin_ids(
+        &self,
+        write: impl Write,
+        version: &JavaMinecraftVersion,
+    ) -> Result<(), WritingError> {
+        v1_18::write_chunk_data(self.0, write, version, true)
+    }
 }
 
 impl ClientPacket for CChunkData<'_> {
@@ -38,7 +46,7 @@ impl ClientPacket for CChunkData<'_> {
         write: impl Write,
         version: &JavaMinecraftVersion,
     ) -> Result<(), WritingError> {
-        v1_18::write_chunk_data(self.0, write, version)
+        v1_18::write_chunk_data(self.0, write, version, false)
     }
 }
 
@@ -105,5 +113,25 @@ mod tests {
                 "Serialized buffer must not be empty for version {version:?}"
             );
         }
+    }
+
+    #[test]
+    fn companion_chunk_bytes_include_overlay_ids() {
+        let chunk = ChunkData::empty(0, 0);
+        let stone = pumpkin_data::Block::STONE.default_state.id;
+        chunk.section.set_block_absolute_y(0, 64, 0, stone);
+        chunk.set_plugin_state(
+            pumpkin_util::math::position::BlockPos::new(0, 64, 0),
+            40_000,
+        );
+        let packet = CChunkData(&chunk);
+        let version = JavaMinecraftVersion::V_26_3;
+        let mut vanilla = Vec::new();
+        let mut companion = Vec::new();
+        packet.write_packet_data(&mut vanilla, &version).unwrap();
+        packet
+            .write_packet_data_with_plugin_ids(&mut companion, &version)
+            .unwrap();
+        assert_ne!(vanilla, companion);
     }
 }

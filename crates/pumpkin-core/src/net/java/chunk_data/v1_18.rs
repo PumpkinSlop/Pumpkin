@@ -16,6 +16,7 @@ pub fn write_chunk_data(
     chunk: &ChunkData,
     mut write: impl Write,
     version: &JavaMinecraftVersion,
+    include_plugin_ids: bool,
 ) -> Result<(), WritingError> {
     write.write_i32_be(chunk.x)?;
     write.write_i32_be(chunk.z)?;
@@ -70,6 +71,18 @@ pub fn write_chunk_data(
     drop(heightmaps);
 
     {
+        let overlay = if include_plugin_ids {
+            chunk
+                .plugin_states
+                .lock()
+                .map_err(|_| WritingError::Message("plugin_states lock poisoned".into()))?
+                .clone()
+        } else {
+            rustc_hash::FxHashMap::default()
+        };
+        let remap_plugin_ids = include_plugin_ids && !overlay.is_empty();
+        let min_y = chunk.section.min_y;
+
         let mut blocks_and_biomes_buf = Vec::new();
         let block_sections = chunk
             .section
@@ -84,7 +97,9 @@ pub fn write_chunk_data(
 
         let mut zero_bytes_count = 0;
 
-        for (block_palette, biome_palette) in block_sections.iter().zip(biome_sections.iter()) {
+        for (section_index, (block_palette, biome_palette)) in
+            block_sections.iter().zip(biome_sections.iter()).enumerate()
+        {
             let non_empty_block_count = block_palette.non_air_block_count() as i16;
             blocks_and_biomes_buf.write_i16_be(non_empty_block_count)?;
             if version >= &JavaMinecraftVersion::V_26_1 {
@@ -93,7 +108,19 @@ pub fn write_chunk_data(
                 blocks_and_biomes_buf.write_i16_be(liquid_count)?;
             }
 
-            let block_network = block_palette.convert_network();
+            let block_network = if remap_plugin_ids {
+                let section_min_y = min_y + (section_index as i32) * 16;
+                block_palette.convert_network_mapped(|x, y, z, palette_id| {
+                    let pos = pumpkin_util::math::position::BlockPos::new(
+                        chunk.x * 16 + x as i32,
+                        section_min_y + y as i32,
+                        chunk.z * 16 + z as i32,
+                    );
+                    overlay.get(&pos).copied().unwrap_or(palette_id)
+                })
+            } else {
+                block_palette.convert_network()
+            };
             blocks_and_biomes_buf.write_u8(block_network.bits_per_entry)?;
 
             match block_network.palette {
