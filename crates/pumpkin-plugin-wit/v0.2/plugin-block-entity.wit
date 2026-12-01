@@ -1,0 +1,10 @@
+interface plugin-block-entity {
+    /// Registers a plugin-defined block-entity type.
+    /// `name` must be namespaced (`plugin:controller`).
+    /// `ticking` asks the host to fire `plugin-block-entity-tick` each world tick.
+    /// Re-registering the same name updates `ticking` and succeeds.
+    register-type: func(name: string, ticking: bool) -> result<_, string>;
+
+    /// Returns whether `name` is a registered plugin block-entity type.
+    is-registered: func(name: string) -> bool;
+}

@@ -473,6 +473,12 @@ interface event {
         cancelled: bool
     }
 
+    record plugin-block-entity-tick-event {
+        target-world: %world,
+        position: block-pos,
+        type-name: string
+    }
+
     record entity-damage-event {
         entity-id: s32,
         damage: f32,
@@ -2034,6 +2040,7 @@ interface event {
         chunk-load,
         chunk-save,
         chunk-send,
+        plugin-block-entity-tick,
         entity-damage,
         entity-death,
         player-death,
@@ -2419,6 +2426,9 @@ interface event {
 
         get-chunk-send: func() -> result<chunk-send-event>;
         set-chunk-send: func(data: chunk-send-event) -> result;
+
+        get-plugin-block-entity-tick: func() -> result<plugin-block-entity-tick-event>;
+        set-plugin-block-entity-tick: func(data: plugin-block-entity-tick-event) -> result;
 
         get-entity-damage: func() -> result<entity-damage-event>;
         set-entity-damage: func(data: entity-damage-event) -> result;

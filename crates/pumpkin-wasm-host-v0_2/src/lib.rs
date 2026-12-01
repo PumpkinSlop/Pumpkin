@@ -41,6 +41,7 @@ pub mod logging;
 pub mod mob;
 pub mod permission;
 pub mod player;
+pub mod plugin_block_entity;
 pub mod recipe;
 pub mod resource_pack;
 pub mod scheduler;

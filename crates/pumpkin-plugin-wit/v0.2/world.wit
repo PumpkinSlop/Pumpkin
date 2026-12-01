@@ -1138,7 +1138,15 @@ interface %world {
 
         /// Restores a block entity from raw NBT bytes at the given position.
         /// The NBT must contain a valid "id" field (e.g. "minecraft:chest").
+        /// Plugin-registered types are accepted the same way as vanilla ids.
         set-block-entity-nbt: func(pos: block-pos, nbt-data: list<u8>) -> result<_, string>;
+
+        /// Places a plugin block entity of the given registered type at `pos`.
+        /// Replaces any existing block entity there. Vanilla clients are not sent a block-entity packet.
+        set-plugin-block-entity: func(pos: block-pos, type-name: string) -> result<_, string>;
+
+        /// Returns the plugin block-entity type name at `pos`, if a plugin block entity is present.
+        get-plugin-block-entity-type: func(pos: block-pos) -> option<string>;
 
         /// Returns the name of this world (e.g. "world", "world_nether", "arena_1").
         get-name: func() -> string;

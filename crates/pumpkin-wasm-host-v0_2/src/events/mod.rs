@@ -396,6 +396,11 @@ impl pumpkin::plugin::event::HostEvent for PluginHostState {
         set_chunk_send
     );
     impl_event_getter_setter!(
+        pumpkin_core::plugin::events::block::PluginBlockEntityTickEvent,
+        get_plugin_block_entity_tick,
+        set_plugin_block_entity_tick
+    );
+    impl_event_getter_setter!(
         pumpkin_core::plugin::events::entity::EntityDamageEvent,
         get_entity_damage,
         set_entity_damage

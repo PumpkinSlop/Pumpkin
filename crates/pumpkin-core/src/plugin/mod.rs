@@ -23,6 +23,8 @@ use tokio::{
 use tracing::{error, info, warn};
 
 pub mod api;
+/// Plugin-defined block-entity types and NBT-backed instances.
+pub mod block_entity;
 /// Plugin block states above the vanilla range, with vanilla client fallbacks.
 pub mod block_registry;
 pub mod cache;

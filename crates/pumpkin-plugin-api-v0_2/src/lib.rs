@@ -89,7 +89,7 @@ pub use wit::pumpkin::plugin::{
     entity_types::EntityType,
     event as events_wit, game_events as game_events_wit, gui, i18n, inventory as inventory_wit,
     ipc, item_stack, java_dialogs, java_packets, particles, permission, player,
-    potions as potions_wit, recipe as recipe_wit, resource_pack, scoreboard,
+    plugin_block_entity, potions as potions_wit, recipe as recipe_wit, resource_pack, scoreboard,
     screens as screens_wit, server, statistics as statistics_wit, uuid, world,
 };
 

@@ -35,9 +35,11 @@ use crate::{
         FluidLevelChangeEvent as FluidLevelChangeEventData,
         InventoryBlockStartEvent as InventoryBlockStartEventData,
         LeavesDecayEvent as LeavesDecayEventData, MoistureChangeEvent as MoistureChangeEventData,
-        NotePlayEvent as NotePlayEventData, SculkBloomEvent as SculkBloomEventData,
-        SignChangeEvent as SignChangeEventData, SpongeAbsorbEvent as SpongeAbsorbEventData,
-        TntPrimeEvent as TntPrimeEventData, VaultDisplayItemEvent as VaultDisplayItemEventData,
+        NotePlayEvent as NotePlayEventData,
+        PluginBlockEntityTickEvent as PluginBlockEntityTickEventData,
+        SculkBloomEvent as SculkBloomEventData, SignChangeEvent as SignChangeEventData,
+        SpongeAbsorbEvent as SpongeAbsorbEventData, TntPrimeEvent as TntPrimeEventData,
+        VaultDisplayItemEvent as VaultDisplayItemEventData,
     },
 };
 use pumpkin_core::plugin::block::{
@@ -80,6 +82,7 @@ use pumpkin_core::plugin::block::{
     leaves_decay::LeavesDecayEvent,
     moisture_change::MoistureChangeEvent,
     note_play::NotePlayEvent,
+    plugin_block_entity_tick::PluginBlockEntityTickEvent,
     sculk_bloom::SculkBloomEvent,
     sign_change::SignChangeEvent,
     sponge_absorb::SpongeAbsorbEvent,
@@ -1288,6 +1291,29 @@ impl ToFromWasmEvent for SculkBloomEvent {
             world: consume_world(state, &data.target_world),
             charge: data.charge,
             cancelled: data.cancelled,
+        }
+    }
+}
+
+impl ToFromWasmEvent for PluginBlockEntityTickEvent {
+    type Wit = PluginBlockEntityTickEventData;
+
+    fn to_wasm_event(&self, state: &mut PluginHostState) -> Self::Wit {
+        let target_world = state
+            .add(self.world.clone())
+            .expect("failed to add world resource");
+        Self::Wit {
+            target_world,
+            position: to_wasm_block_position(self.position),
+            type_name: self.type_name.clone(),
+        }
+    }
+
+    fn from_wasm_event(data: Self::Wit, state: &mut PluginHostState) -> Self {
+        Self {
+            world: consume_world(state, &data.target_world),
+            position: from_wasm_block_position(data.position),
+            type_name: data.type_name,
         }
     }
 }

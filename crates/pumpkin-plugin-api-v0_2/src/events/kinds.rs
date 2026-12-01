@@ -64,6 +64,7 @@ event_kinds! {
         ChunkLoadEvent => ChunkLoad, get_chunk_load, set_chunk_load;
         ChunkSaveEvent => ChunkSave, get_chunk_save, set_chunk_save;
         ChunkSendEvent => ChunkSend, get_chunk_send, set_chunk_send;
+        PluginBlockEntityTickEvent => PluginBlockEntityTick, get_plugin_block_entity_tick, set_plugin_block_entity_tick;
         EntityDamageEvent => EntityDamage, get_entity_damage, set_entity_damage;
         EntityDeathEvent => EntityDeath, get_entity_death, set_entity_death;
         PlayerDeathEvent => PlayerDeath, get_player_death, set_player_death;
