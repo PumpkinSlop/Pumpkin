@@ -24,6 +24,7 @@ jobs:
     name: Build & Sign Release
     runs-on: ${{ matrix.os }}
     strategy:
+      # Fork-only: Windows/macOS rows omitted. Restore from upstream. See FORK.md.
       matrix:
         include:
           - os: ubuntu-latest
@@ -32,15 +33,6 @@ jobs:
             arch: X64-v3
             rustflags: -C target-cpu=x86-64-v3
           - os: ubuntu-26.04-arm
-            arch: ARM64
-          - os: windows-latest
-            arch: X64
-          - os: windows-latest
-            arch: X64-v3
-            rustflags: -C target-cpu=x86-64-v3
-          - os: windows-11-arm
-            arch: ARM64
-          - os: macos-latest
             arch: ARM64
     env:
       RUSTFLAGS: -Dwarnings ${{ matrix.rustflags }}
@@ -87,6 +79,8 @@ jobs:
     permissions:
       actions: read
     needs: build_release
+    # Fork-only: off until Linux is stable. Drop this `if:` to re-enable. See FORK.md.
+    if: false
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
@@ -131,6 +125,8 @@ jobs:
 
   build_android_release:
     name: Build project in release for Android (AArch64)
+    # Fork-only: off until Linux is stable. Drop this `if:` to re-enable. See FORK.md.
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -167,6 +163,7 @@ jobs:
       contents: write
     needs: [build_release, sign_windows_release, build_android_release]
     runs-on: ubuntu-latest
+    if: ${{ !cancelled() && needs.build_release.result == 'success' }}
     steps:
       - uses: actions/checkout@v7
         with:

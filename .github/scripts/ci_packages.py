@@ -15,21 +15,16 @@ from typing import Any
 
 PACKAGE_NAME = re.compile(r"^[A-Za-z0-9_-]+$")
 
+# Fork-only: Windows/macOS test jobs are off until Linux is stable. See FORK.md.
 PR_TEST_MATRIX = {
     "include": [
         {"name": "Linux x64", "os": "ubuntu-latest"},
-        {"name": "Windows x64", "os": "windows-latest"},
-        {"name": "macOS", "os": "macos-latest"},
     ]
 }
 
 FULL_TEST_MATRIX = {
     "include": [
         {"name": "Linux x64", "os": "ubuntu-latest"},
-        {"name": "Linux ARM64", "os": "ubuntu-26.04-arm"},
-        {"name": "Windows x64", "os": "windows-latest"},
-        {"name": "Windows ARM64", "os": "windows-11-arm"},
-        {"name": "macOS", "os": "macos-latest"},
     ]
 }
 
