@@ -336,6 +336,7 @@ impl BedrockClient {
                         InteractAction::RightClickAir,
                         &pumpkin_data::Block::AIR,
                         None,
+                        player.world(),
                     );
 
                     let stack_for_use = held.clone();

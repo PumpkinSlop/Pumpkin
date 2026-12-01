@@ -856,6 +856,7 @@ impl BlockRegistry {
             clicked_block,
             final_block_pos,
             true,
+            world.clone(),
         );
         event = server.plugin_manager.fire_blocking(server, event);
         if event.cancelled {

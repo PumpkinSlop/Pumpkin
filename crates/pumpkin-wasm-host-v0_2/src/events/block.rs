@@ -127,9 +127,13 @@ impl ToFromWasmEvent for BlockBreakEvent {
                 .add(player.clone())
                 .expect("failed to add player resource")
         });
+        let target_world = state
+            .add(self.world.clone())
+            .expect("failed to add world resource");
 
         Self::Wit {
             player,
+            target_world,
             block: to_wasm_block_name(self.block),
             block_pos: to_wasm_block_position(self.block_position),
             exp: self.exp,
@@ -141,6 +145,7 @@ impl ToFromWasmEvent for BlockBreakEvent {
     fn from_wasm_event(data: Self::Wit, state: &mut PluginHostState) -> Self {
         Self {
             player: data.player.map(|player| consume_player(state, &player)),
+            world: consume_world(state, &data.target_world),
             block: from_wasm_block_name(&data.block),
             block_position: from_wasm_block_position(data.block_pos),
             exp: data.exp,
@@ -244,9 +249,13 @@ impl ToFromWasmEvent for BlockPlaceEvent {
         let player = state
             .add(self.player.clone())
             .expect("failed to add player resource");
+        let target_world = state
+            .add(self.world.clone())
+            .expect("failed to add world resource");
 
         Self::Wit {
             player,
+            target_world,
             block_placed: to_wasm_block_name(self.block_placed),
             block_placed_against: to_wasm_block_name(self.block_placed_against),
             block_pos: to_wasm_block_position(self.block_position),
@@ -258,6 +267,7 @@ impl ToFromWasmEvent for BlockPlaceEvent {
     fn from_wasm_event(data: Self::Wit, state: &mut PluginHostState) -> Self {
         Self {
             player: consume_player(state, &data.player),
+            world: consume_world(state, &data.target_world),
             block_placed: from_wasm_block_name(&data.block_placed),
             block_placed_against: from_wasm_block_name(&data.block_placed_against),
             block_position: from_wasm_block_position(data.block_pos),
@@ -1307,5 +1317,57 @@ impl ToFromWasmEvent for VaultDisplayItemEvent {
 
     fn from_wasm_event(_data: Self::Wit, _state: &mut PluginHostState) -> Self {
         panic!("Cannot construct VaultDisplayItemEvent from WASM");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use pumpkin_config::world::LevelConfig;
+    use pumpkin_core::{block::registry::default_registry, world::World};
+    use pumpkin_data::{Block, dimension::Dimension};
+    use pumpkin_util::{math::position::BlockPos, world_seed::Seed};
+    use pumpkin_world::{level::Level, world_info::LevelData};
+    use std::sync::{Arc, Weak};
+
+    fn test_world(folder: &tempfile::TempDir) -> Arc<World> {
+        let dimension = Dimension::OVERWORLD.clone();
+        Arc::new(World::load(
+            Level::from_root_folder(
+                &LevelConfig::default(),
+                folder.path().to_path_buf(),
+                0,
+                dimension.clone(),
+            ),
+            Arc::new(arc_swap::ArcSwap::from_pointee(LevelData::default(Seed(0)))),
+            dimension,
+            default_registry(),
+            Weak::new(),
+        ))
+    }
+
+    #[tokio::test]
+    async fn block_break_event_round_trips_world_without_a_player() {
+        let folder = tempfile::tempdir().expect("temp world dir");
+        let world = test_world(&folder);
+        let event = BlockBreakEvent::new(
+            None,
+            &Block::STONE,
+            BlockPos::new(0, 64, 0),
+            0,
+            true,
+            world.clone(),
+        );
+
+        let mut state = PluginHostState::new();
+        let wit = event.to_wasm_event(&mut state);
+        let round_trip = BlockBreakEvent::from_wasm_event(wit, &mut state);
+
+        assert!(Arc::ptr_eq(&round_trip.world, &world));
+        assert!(round_trip.player.is_none());
+        assert_eq!(round_trip.block, &Block::STONE);
+        assert_eq!(round_trip.block_position, BlockPos::new(0, 64, 0));
+        assert!(round_trip.drop);
+        assert!(!round_trip.cancelled);
     }
 }

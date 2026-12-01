@@ -1,6 +1,7 @@
 use std::sync::Arc;
 
 use crate::entity::player::Player;
+use crate::world::World;
 use pumpkin_data::Block;
 use pumpkin_macros::{Event, cancellable};
 use pumpkin_util::math::position::BlockPos;
@@ -9,14 +10,17 @@ use super::PlayerEvent;
 
 /// Event that is triggered when a player interacts with a block or air.
 ///
-/// This event includes information about the player, the action performed,
-/// the item in the player's hand, the block interacted with, and the position clicked (if any).
+/// This event includes information about the player, the world the interaction happened in,
+/// the action performed, the block interacted with, and the position clicked (if any).
 /// It can be cancelled to prevent the default interaction behavior.
 #[cancellable]
 #[derive(Event, Clone)]
 pub struct PlayerInteractEvent {
     /// The player who performed the interaction.
     pub player: Arc<Player>,
+
+    /// The world the interaction happened in.
+    pub world: Arc<World>,
 
     /// The type of action the player performed.
     pub action: InteractAction,
@@ -37,6 +41,7 @@ impl PlayerInteractEvent {
     /// - `action`: The type of interaction performed.
     /// - `block`: The block that was interacted with.
     /// - `clicked_pos`: The optional position of the block that was clicked.
+    /// - `world`: The world the interaction happened in.
     ///
     /// # Returns
     ///
@@ -46,9 +51,11 @@ impl PlayerInteractEvent {
         action: InteractAction,
         block: &'static Block,
         clicked_pos: Option<BlockPos>,
+        world: Arc<World>,
     ) -> Self {
         Self {
             player: Arc::clone(player),
+            world,
             action,
             block,
             clicked_pos,

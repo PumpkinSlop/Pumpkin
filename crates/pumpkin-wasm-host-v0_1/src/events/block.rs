@@ -122,14 +122,38 @@ impl ToFromWasmEvent for BlockBreakEvent {
 
     fn from_wasm_event(event: Event, state: &mut PluginHostState) -> Self {
         match event {
-            Event::BlockBreakEvent(data) => Self {
-                player: data.player.map(|player| consume_player(state, &player)),
-                block: from_wasm_block_name(&data.block),
-                block_position: from_wasm_block_position(data.block_pos),
-                exp: data.exp,
-                drop: data.should_drop,
-                cancelled: data.cancelled,
-            },
+            Event::BlockBreakEvent(data) => {
+                let player = data.player.map(|player| consume_player(state, &player));
+                let world = player.as_ref().map(|player| player.world());
+                let Some(world) = world else {
+                    panic!(
+                        "v0.1 BlockBreakEvent without a player cannot reconstruct the world; use apply_wasm_event"
+                    );
+                };
+                Self {
+                    player,
+                    world,
+                    block: from_wasm_block_name(&data.block),
+                    block_position: from_wasm_block_position(data.block_pos),
+                    exp: data.exp,
+                    drop: data.should_drop,
+                    cancelled: data.cancelled,
+                }
+            }
+            _ => panic!("unexpected event type"),
+        }
+    }
+
+    fn apply_wasm_event(&mut self, event: Event, state: &mut PluginHostState) {
+        match event {
+            Event::BlockBreakEvent(data) => {
+                self.player = data.player.map(|player| consume_player(state, &player));
+                self.block = from_wasm_block_name(&data.block);
+                self.block_position = from_wasm_block_position(data.block_pos);
+                self.exp = data.exp;
+                self.drop = data.should_drop;
+                self.cancelled = data.cancelled;
+            }
             _ => panic!("unexpected event type"),
         }
     }
@@ -243,14 +267,18 @@ impl ToFromWasmEvent for BlockPlaceEvent {
 
     fn from_wasm_event(event: Event, state: &mut PluginHostState) -> Self {
         match event {
-            Event::BlockPlaceEvent(data) => Self {
-                player: consume_player(state, &data.player),
-                block_placed: from_wasm_block_name(&data.block_placed),
-                block_placed_against: from_wasm_block_name(&data.block_placed_against),
-                block_position: from_wasm_block_position(data.block_pos),
-                can_build: data.can_build,
-                cancelled: data.cancelled,
-            },
+            Event::BlockPlaceEvent(data) => {
+                let player = consume_player(state, &data.player);
+                Self {
+                    world: player.world(),
+                    player,
+                    block_placed: from_wasm_block_name(&data.block_placed),
+                    block_placed_against: from_wasm_block_name(&data.block_placed_against),
+                    block_position: from_wasm_block_position(data.block_pos),
+                    can_build: data.can_build,
+                    cancelled: data.cancelled,
+                }
+            }
             _ => panic!("unexpected event type"),
         }
     }

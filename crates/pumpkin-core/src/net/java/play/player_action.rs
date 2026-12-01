@@ -39,6 +39,7 @@ impl JavaClient {
                             InteractAction::LeftClickBlock,
                             block,
                             Some(position),
+                            world.clone(),
                         );
                         interact_event = server_arc
                             .plugin_manager

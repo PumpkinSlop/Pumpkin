@@ -189,6 +189,7 @@ interface event {
 
     record player-interact-event {
         player: player,
+        target-world: %world,
         action: interact-action,
         clicked-pos: option<block-pos>,
         block: string,
@@ -248,6 +249,7 @@ interface event {
 
     record block-break-event {
         player: option<player>,
+        target-world: %world,
         block: string,
         block-pos: block-pos,
         exp: u32,
@@ -283,6 +285,7 @@ interface event {
 
     record block-place-event {
         player: player,
+        target-world: %world,
         block-placed: string,
         block-placed-against: string,
         block-pos: block-pos,

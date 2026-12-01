@@ -47,15 +47,24 @@ impl JavaClient {
             pumpkin_world::clip::ClipFluid::None,
         ));
 
+        let world = player.world();
         let event = if hit.is_miss {
-            PlayerInteractEvent::new(player, InteractAction::RightClickAir, &Block::AIR, None)
+            PlayerInteractEvent::new(
+                player,
+                InteractAction::RightClickAir,
+                &Block::AIR,
+                None,
+                world,
+            )
         } else {
             let hit_pos = hit.block_pos;
+            let block = world.get_block(&hit_pos);
             PlayerInteractEvent::new(
                 player,
                 InteractAction::RightClickBlock,
-                player.world().get_block(&hit_pos),
+                block,
                 Some(hit_pos),
+                world,
             )
         };
         let (item_for_use, stack_for_use) = (item_in_hand.item, item_in_hand.clone());

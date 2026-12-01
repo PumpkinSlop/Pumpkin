@@ -4,18 +4,22 @@ use pumpkin_util::math::position::BlockPos;
 use std::sync::Arc;
 
 use crate::entity::player::Player;
+use crate::world::World;
 
 use super::BlockEvent;
 
 /// An event that occurs when a block is broken.
 ///
-/// This event contains information about the player breaking the block, the block itself,
-/// the experience gained, and whether the block should drop items.
+/// This event contains information about the player breaking the block, the world the block is in,
+/// the block itself, the experience gained, and whether the block should drop items.
 #[cancellable]
 #[derive(Event, Clone)]
 pub struct BlockBreakEvent {
     /// The player who is breaking the block, if applicable.
     pub player: Option<Arc<Player>>,
+
+    /// The world the block is being broken in.
+    pub world: Arc<World>,
 
     /// The block that is being broken.
     pub block: &'static Block,
@@ -39,6 +43,7 @@ impl BlockBreakEvent {
     /// - `block_position`: The position of the block that is being broken.
     /// - `exp`: The amount of experience gained from breaking the block.
     /// - `drop`: A boolean indicating whether the block should drop items.
+    /// - `world`: The world the block is being broken in.
     ///
     /// # Returns
     /// A new instance of `BlockBreakEvent`.
@@ -49,9 +54,11 @@ impl BlockBreakEvent {
         block_position: BlockPos,
         exp: u32,
         drop: bool,
+        world: Arc<World>,
     ) -> Self {
         Self {
             player,
+            world,
             block,
             block_position,
             exp,
