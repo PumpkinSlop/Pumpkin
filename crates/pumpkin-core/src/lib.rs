@@ -369,6 +369,21 @@ impl PumpkinServer {
             });
         }
 
+        let plugin_pack_bind = server.advanced_config.resource_pack.plugin.bind.clone();
+        if !plugin_pack_bind.is_empty() {
+            match plugin_pack_bind.parse::<std::net::SocketAddr>() {
+                Ok(addr) => {
+                    let stop = server.stop_token.clone();
+                    server.spawn_task(async move {
+                        crate::plugin::resource_pack::serve_plugin_resource_packs(addr, stop).await;
+                    });
+                }
+                Err(err) => {
+                    error!("Invalid resource_pack.plugin.bind '{plugin_pack_bind}': {err}");
+                }
+            }
+        }
+
         if let Some(listener) = &tcp_listener {
             // In the event the user puts 0 for their port, this will allow us to know what port it is running on
             let addr = listener.local_addr().unwrap_or_else(|_| {

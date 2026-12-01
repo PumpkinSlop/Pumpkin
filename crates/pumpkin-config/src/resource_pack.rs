@@ -9,6 +9,19 @@ pub struct ResourcePackConfig {
     pub java: JavaResourcePackConfig,
     /// Bedrock Edition client resource pack configuration.
     pub bedrock: BedrockResourcePackConfig,
+    /// HTTP serving for plugin-built Java resource packs.
+    pub plugin: PluginResourcePackConfig,
+}
+
+/// Built-in HTTP server and public URL for plugin-built resource packs.
+#[derive(Clone, Deserialize, Serialize, Default)]
+#[serde(default)]
+pub struct PluginResourcePackConfig {
+    /// Bind address for the pack HTTP listener, e.g. `"0.0.0.0:8081"`. Empty disables serving.
+    pub bind: String,
+    /// Public URL prefix advertised to clients, e.g. `"http://play.example.com:8081"`.
+    /// If empty, `http://{bind}` is used when `bind` is set.
+    pub public_url: String,
 }
 
 /// Java-specific resource pack configuration (Single URL/Hash)

@@ -41,6 +41,7 @@ pub mod mob;
 pub mod permission;
 pub mod player;
 pub mod recipe;
+pub mod resource_pack;
 pub mod scheduler;
 pub mod scoreboard;
 pub mod server;
@@ -257,6 +258,9 @@ mod resource_with {
     }
     impl FromResource for plugin::recipe::RecipeManager {
         type Internal = Arc<RecipeManager>;
+    }
+    impl FromResource for plugin::resource_pack::PackBuilder {
+        type Internal = std::collections::BTreeMap<String, Vec<u8>>;
     }
     impl FromResource for plugin::enchantments::EnchantmentManager {
         type Internal = Arc<pumpkin_core::server::enchantment::EnchantmentManager>;
