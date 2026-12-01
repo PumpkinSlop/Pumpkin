@@ -10,14 +10,16 @@ license.workspace = true
 doctest = false
 
 [features]
-# Plugins built against the v0.2 API. Off until the v0.2 ABI is finished; without it a v0.2
-# plugin is rejected at load time and the v0.2 host stays out of the server binary.
+# PumpkinSlop fork: v0.2 is the default ABI. v0.1 stays in-tree behind `v0_1` so upstream
+# merges stay small. See FORK.md.
+default = ["v0_2"]
+v0_1 = ["dep:pumpkin-wasm-host-v0_1"]
 v0_2 = ["dep:pumpkin-wasm-host-v0_2"]
 
 [dependencies]
 pumpkin-core.workspace = true
 pumpkin-wasm-host-common.workspace = true
-pumpkin-wasm-host-v0_1.workspace = true
+pumpkin-wasm-host-v0_1 = { workspace = true, optional = true }
 pumpkin-wasm-host-v0_2 = { workspace = true, optional = true }
 pumpkin-plugin-runtime.workspace = true
 tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync", "time"] }
