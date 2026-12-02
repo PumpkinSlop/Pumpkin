@@ -255,6 +255,8 @@ event_kinds! {
         LightningStrikeEvent => LightningStrike, get_lightning_strike, set_lightning_strike;
     }
     by_ref {
+        PlayerConfigureEvent => PlayerConfigure, get_player_configure, set_player_configure;
+        ConfigCustomPayloadEvent => ConfigCustomPayload, get_config_custom_payload, set_config_custom_payload;
         JavaConnectionPacketReceivedEvent => JavaConnectionPacketReceived, get_java_connection_packet_received, set_java_connection_packet_received;
         JavaConnectionPacketSentEvent => JavaConnectionPacketSent, get_java_connection_packet_sent, set_java_connection_packet_sent;
         BedrockConnectionPacketReceivedEvent => BedrockConnectionPacketReceived, get_bedrock_connection_packet_received, set_bedrock_connection_packet_received;

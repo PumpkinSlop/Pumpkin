@@ -16,6 +16,7 @@ use crate::{
             AsyncPlayerChatEvent as AsyncPlayerChatEventData,
             AsyncPlayerPreLoginEvent as AsyncPlayerPreLoginEventData,
             BedrockFormResponseEvent as BedrockFormResponseEventData,
+            ConfigCustomPayloadEvent as ConfigCustomPayloadEventData,
             InteractAction as WasmInteractAction, InventoryClickEvent as InventoryClickEventData,
             InventoryCloseEvent as InventoryCloseEventData,
             PlayerAdvancementDoneEvent as PlayerAdvancementDoneEventData,
@@ -32,6 +33,7 @@ use crate::{
             PlayerChannelEvent as PlayerChannelEventData, PlayerChatEvent as PlayerChatEventData,
             PlayerCommandPreprocessEvent as PlayerCommandPreprocessEventData,
             PlayerCommandSendEvent as PlayerCommandSendEventData,
+            PlayerConfigureEvent as PlayerConfigureEventData,
             PlayerCustomPayloadEvent as PlayerCustomPayloadEventData,
             PlayerDropItemEvent as PlayerDropItemEventData,
             PlayerEditBookEvent as PlayerEditBookEventData,
@@ -99,6 +101,7 @@ use pumpkin_core::plugin::player::{
     async_player_pre_login::AsyncPlayerPreLoginEvent,
     bedrock_form_response::BedrockFormResponseEvent,
     changed_main_hand::PlayerChangedMainHandEvent,
+    config_custom_payload::ConfigCustomPayloadEvent,
     egg_throw::PlayerEggThrowEvent,
     exp_change::PlayerExpChangeEvent,
     fish::{PlayerFishEvent, PlayerFishState},
@@ -115,6 +118,7 @@ use pumpkin_core::plugin::player::{
     player_chat::PlayerChatEvent,
     player_command_preprocess::PlayerCommandPreprocessEvent,
     player_command_send::PlayerCommandSendEvent,
+    player_configure::PlayerConfigureEvent,
     player_custom_payload::PlayerCustomPayloadEvent,
     player_edit_book::PlayerEditBookEvent,
     player_elytra_boost::PlayerElytraBoostEvent,
@@ -388,6 +392,46 @@ impl ToFromWasmEvent for PlayerLoginEvent {
             player: consume_player(state, &data.player),
             kick_message: consume_text_component(state, &data.kick_message),
             cancelled: data.cancelled,
+        }
+    }
+}
+
+impl ToFromWasmEvent for PlayerConfigureEvent {
+    type Wit = PlayerConfigureEventData;
+
+    fn to_wasm_event(&self, _state: &mut PluginHostState) -> Self::Wit {
+        Self::Wit {
+            player_uuid: WitUuid::to_wit(&self.player_uuid),
+            player_name: self.player_name.clone(),
+            protocol_version: self.protocol_version,
+        }
+    }
+
+    fn from_wasm_event(data: Self::Wit, _state: &mut PluginHostState) -> Self {
+        Self {
+            player_uuid: WitUuid::from_wit(&data.player_uuid),
+            player_name: data.player_name,
+            protocol_version: data.protocol_version,
+        }
+    }
+}
+
+impl ToFromWasmEvent for ConfigCustomPayloadEvent {
+    type Wit = ConfigCustomPayloadEventData;
+
+    fn to_wasm_event(&self, _state: &mut PluginHostState) -> Self::Wit {
+        Self::Wit {
+            player_uuid: WitUuid::to_wit(&self.player_uuid),
+            channel: self.channel.clone(),
+            data: self.data.to_vec(),
+        }
+    }
+
+    fn from_wasm_event(data: Self::Wit, _state: &mut PluginHostState) -> Self {
+        Self {
+            player_uuid: WitUuid::from_wit(&data.player_uuid),
+            channel: data.channel,
+            data: Bytes::from(data.data),
         }
     }
 }
