@@ -1,0 +1,25 @@
+interface item-registry {
+    /// One plugin-allocated item, networked as `vanilla-base` with `item-model`.
+    record plugin-item {
+        /// Namespaced item id, e.g. `jos:silicon`.
+        name: string,
+        /// Vanilla item a client without the companion sees.
+        vanilla-base: string,
+        /// Network item id of `vanilla-base`.
+        vanilla-base-id: u16,
+        /// `minecraft:item_model` applied when a stack of this item is created.
+        item-model: string,
+    }
+
+    /// Registers `name` as a plugin item cloned from `vanilla-base`.
+    /// `item-model` defaults to `name` when omitted.
+    /// Re-registering the same name, base, and model returns the original entry.
+    register-item: func(
+        name: string,
+        vanilla-base: string,
+        item-model: option<string>,
+    ) -> result<plugin-item, string>;
+
+    /// Looks up a plugin item by namespaced name.
+    get-by-name: func(name: string) -> option<plugin-item>;
+}

@@ -38,6 +38,8 @@ world plugin {
     import block-registry;
     /// Provides plugin-defined block-entity types.
     import plugin-block-entity;
+    /// Provides plugin items cloned from a vanilla base with an item-model.
+    import item-registry;
     /// Provides world information and block manipulation.
     import %world;
     /// Provides entity types and manipulation.

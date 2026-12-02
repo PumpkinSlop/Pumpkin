@@ -28,6 +28,8 @@ pub mod block_entity;
 /// Plugin block states above the vanilla range, with vanilla client fallbacks.
 pub mod block_registry;
 pub mod cache;
+/// Plugin items cloned from a vanilla base, networked with `item_model`.
+pub mod item_registry;
 pub mod loader;
 /// Constants for plugin permissions.
 ///
