@@ -6208,12 +6208,21 @@ impl World {
         .ok_or_else(|| "unknown block state id".to_string())?;
         let fallback = BlockStateId::new(fallback_id)
             .ok_or_else(|| "plugin fallback is not a vanilla state".to_string())?;
-        let replaced = self.set_block_state(position, fallback, flags);
+        if !self.is_in_build_limit(*position) {
+            return Ok(Block::AIR.default_state.id);
+        }
+        // Write the palette first, then the overlay, then notify. `set_block_state`
+        // clears the overlay before it sends, so companion clients would otherwise
+        // see the vanilla fallback until a later resync.
+        let replaced = self
+            .write_block_state_if(position, fallback, |_| true)
+            .unwrap_or(Block::AIR.default_state.id);
         let (chunk_coordinate, _) = position.chunk_and_chunk_relative_position();
         self.level.read_chunk_sync(&chunk_coordinate, |chunk| {
             chunk.set_plugin_state(*position, state_id);
             chunk.mark_dirty(true);
         });
+        self.on_block_state_set(position, replaced, fallback, flags);
         Ok(replaced)
     }
 
