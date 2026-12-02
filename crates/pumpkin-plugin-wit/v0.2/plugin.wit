@@ -42,6 +42,8 @@ world plugin {
     import item-registry;
     /// Holds Finish Configuration so plugins can send registry sync.
     import config-phase;
+    /// Pumpkin Flux energy storage and transfer.
+    import energy;
     /// Provides world information and block manipulation.
     import %world;
     /// Provides entity types and manipulation.

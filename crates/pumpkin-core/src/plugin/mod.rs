@@ -30,6 +30,8 @@ pub mod block_registry;
 pub mod cache;
 /// Holds Finish Configuration so plugins can send registry sync.
 pub mod config_phase;
+/// Pumpkin Flux energy storage keyed by plugin block-entity position.
+pub mod energy;
 /// Plugin items cloned from a vanilla base, networked with `item_model`.
 pub mod item_registry;
 pub mod loader;
