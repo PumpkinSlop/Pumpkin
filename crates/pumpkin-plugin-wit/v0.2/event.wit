@@ -58,6 +58,21 @@ interface event {
         cancelled: bool
     }
 
+    /// Fired after registries and tags, before Finish Configuration.
+    /// Call `config-phase.hold` to delay the finish packet.
+    record player-configure-event {
+        player-uuid: uuid,
+        player-name: string,
+        protocol-version: s32
+    }
+
+    /// A config-phase custom payload from the connecting Java client.
+    record config-custom-payload-event {
+        player-uuid: uuid,
+        channel: string,
+        data: list<u8>
+    }
+
     record player-chat-event {
         player: player,
         message: string,
@@ -1992,6 +2007,8 @@ interface event {
         player-leave,
         player-transfer,
         player-login,
+        player-configure,
+        config-custom-payload,
         player-chat,
         player-command-send,
         player-permission-check,
@@ -2282,6 +2299,12 @@ interface event {
 
         get-player-login: func() -> result<player-login-event>;
         set-player-login: func(data: player-login-event) -> result;
+
+        get-player-configure: func() -> result<player-configure-event>;
+        set-player-configure: func(data: player-configure-event) -> result;
+
+        get-config-custom-payload: func() -> result<config-custom-payload-event>;
+        set-config-custom-payload: func(data: config-custom-payload-event) -> result;
 
         get-player-chat: func() -> result<player-chat-event>;
         set-player-chat: func(data: player-chat-event) -> result;

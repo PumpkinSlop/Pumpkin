@@ -20,6 +20,6 @@ impl PendingConnection {
             }
         }
         self.send_packet_now(&CUpdateTags::new(&tags)).await;
-        self.send_packet_now(&CFinishConfig).await;
+        self.begin_plugin_config_phase().await;
     }
 }

@@ -21,6 +21,7 @@ pub mod block_registry;
 pub mod boss_bar;
 pub mod commands;
 pub mod common;
+pub mod config_phase;
 pub mod context;
 pub mod datapack;
 pub mod display;

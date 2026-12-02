@@ -1,0 +1,17 @@
+interface config-phase {
+    use uuid.{uuid};
+
+    /// Delay Finish Configuration for this connecting Java player.
+    /// Each `hold` needs a matching `complete`.
+    hold: func(player-uuid: uuid) -> result<_, string>;
+
+    /// Release one `hold`. Finish Configuration is sent when the last hold is released.
+    complete: func(player-uuid: uuid) -> result<_, string>;
+
+    /// Send a config-phase custom payload to the connecting Java client.
+    send-custom-payload: func(
+        player-uuid: uuid,
+        channel: string,
+        data: list<u8>,
+    ) -> result<_, string>;
+}

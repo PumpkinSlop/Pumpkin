@@ -156,6 +156,16 @@ impl pumpkin::plugin::event::HostEvent for PluginHostState {
         set_player_login
     );
     impl_event_getter_setter!(
+        pumpkin_core::plugin::events::player::PlayerConfigureEvent,
+        get_player_configure,
+        set_player_configure
+    );
+    impl_event_getter_setter!(
+        pumpkin_core::plugin::events::player::ConfigCustomPayloadEvent,
+        get_config_custom_payload,
+        set_config_custom_payload
+    );
+    impl_event_getter_setter!(
         pumpkin_core::plugin::events::player::PlayerChatEvent,
         get_player_chat,
         set_player_chat

@@ -12,7 +12,7 @@ use pumpkin_protocol::{
     ClientPacket, ConnectionState, PacketDecodeError, RawPacket, ServerPacket,
     codec::var_int::VarInt,
     java::{
-        client::config::CConfigDisconnect,
+        client::config::{CConfigDisconnect, CFinishConfig, CPluginMessage},
         client::login::CLoginDisconnect,
         client::play::CPlayDisconnect,
         packet_decoder::TCPNetworkDecoder,
@@ -30,9 +30,11 @@ use pumpkin_util::{Hand, text::TextComponent, version::JavaMinecraftVersion};
 use tokio::{
     io::{BufReader, BufWriter},
     net::TcpStream,
+    sync::Notify,
 };
 use tokio_util::sync::CancellationToken;
 use tracing::{debug, error, warn};
+use uuid::Uuid;
 
 use crate::{
     entity::player::ChatMode,
@@ -40,7 +42,11 @@ use crate::{
         EncryptionError, GameProfile, PacketHandlerResult, PacketRateLimiter, PlayerConfig,
         can_not_join,
     },
-    plugin::server::packet::{JavaConnectionPacketReceivedEvent, JavaConnectionPacketSentEvent},
+    plugin::{
+        config_phase::{self, ConfigOutgoing},
+        player::{ConfigCustomPayloadEvent, PlayerConfigureEvent},
+        server::packet::{JavaConnectionPacketReceivedEvent, JavaConnectionPacketSentEvent},
+    },
     server::Server,
 };
 
@@ -82,6 +88,10 @@ pub struct PendingConnection {
     pub login_success_sent: bool,
     /// For the connection packet events.
     server: Weak<Server>,
+    /// Player uuid while Finish Configuration is held by plugins.
+    config_player_uuid: Option<Uuid>,
+    config_outgoing_rx: Option<tokio::sync::mpsc::UnboundedReceiver<ConfigOutgoing>>,
+    config_notify: Option<Arc<Notify>>,
 }
 
 impl PendingConnection {
@@ -133,10 +143,16 @@ impl PendingConnection {
             vine_challenge: None,
             velocity_message_id: None,
             server,
+            config_player_uuid: None,
+            config_outgoing_rx: None,
+            config_notify: None,
         }
     }
 
     pub fn close(&self) {
+        if let Some(uuid) = self.config_player_uuid {
+            config_phase::close_session(uuid);
+        }
         self.close_token.cancel();
     }
 
@@ -180,32 +196,56 @@ impl PendingConnection {
     }
 
     pub async fn get_packet(&mut self) -> Option<RawPacket> {
-        let close_token = self.close_token.clone();
-        let packet_result = tokio::select! {
-            () = close_token.cancelled() => {
-                debug!("Canceling pending connection packet processing");
-                return None;
-            },
-            () = tokio::time::sleep(HANDSHAKE_IDLE_TIMEOUT) => {
-                debug!(
-                    "Client {} sent nothing for {}s before finishing login, dropping it",
-                    self.id,
-                    HANDSHAKE_IDLE_TIMEOUT.as_secs()
-                );
-                return None;
-            },
-            res = self.network_reader.get_raw_packet() => res,
-        };
-
-        match packet_result {
-            Ok(packet) => Some(packet),
-            Err(err) => {
-                if !matches!(err, PacketDecodeError::ConnectionClosed) {
-                    debug!("Failed to decode packet from client {}: {}", self.id, err);
-                    let text = format!("Error while reading incoming packet {err}");
-                    self.kick(TextComponent::text(text)).await;
+        loop {
+            let notify = self.config_notify.clone();
+            let notified = notify.as_ref().map(|notify| notify.notified());
+            self.flush_config_outgoing().await;
+            let close_token = self.close_token.clone();
+            let packet_result = if let Some(notified) = notified {
+                tokio::select! {
+                    () = close_token.cancelled() => {
+                        debug!("Canceling pending connection packet processing");
+                        return None;
+                    },
+                    () = tokio::time::sleep(HANDSHAKE_IDLE_TIMEOUT) => {
+                        debug!(
+                            "Client {} sent nothing for {}s before finishing login, dropping it",
+                            self.id,
+                            HANDSHAKE_IDLE_TIMEOUT.as_secs()
+                        );
+                        return None;
+                    },
+                    () = notified => continue,
+                    res = self.network_reader.get_raw_packet() => res,
                 }
-                None
+            } else {
+                tokio::select! {
+                    () = close_token.cancelled() => {
+                        debug!("Canceling pending connection packet processing");
+                        return None;
+                    },
+                    () = tokio::time::sleep(HANDSHAKE_IDLE_TIMEOUT) => {
+                        debug!(
+                            "Client {} sent nothing for {}s before finishing login, dropping it",
+                            self.id,
+                            HANDSHAKE_IDLE_TIMEOUT.as_secs()
+                        );
+                        return None;
+                    },
+                    res = self.network_reader.get_raw_packet() => res,
+                }
+            };
+
+            match packet_result {
+                Ok(packet) => return Some(packet),
+                Err(err) => {
+                    if !matches!(err, PacketDecodeError::ConnectionClosed) {
+                        debug!("Failed to decode packet from client {}: {}", self.id, err);
+                        let text = format!("Error while reading incoming packet {err}");
+                        self.kick(TextComponent::text(text)).await;
+                    }
+                    return None;
+                }
             }
         }
     }
@@ -248,6 +288,59 @@ impl PendingConnection {
             warn!("Failed to flush packet for client {}: {}", self.id, err);
             self.close();
         }
+    }
+
+    /// Lets plugins hold Finish Configuration and send registry-sync payloads.
+    pub async fn begin_plugin_config_phase(&mut self) {
+        let Some(profile) = self.gameprofile.clone() else {
+            self.send_packet_now(&CFinishConfig).await;
+            return;
+        };
+        let Some(server) = self.server.upgrade() else {
+            self.send_packet_now(&CFinishConfig).await;
+            return;
+        };
+        if !server.plugin_manager.has_handlers::<PlayerConfigureEvent>() {
+            self.send_packet_now(&CFinishConfig).await;
+            return;
+        }
+
+        let (rx, notify) = config_phase::open_session(profile.id);
+        self.config_player_uuid = Some(profile.id);
+        self.config_outgoing_rx = Some(rx);
+        self.config_notify = Some(notify);
+
+        let event = PlayerConfigureEvent::new(
+            profile.id,
+            profile.name,
+            self.version.load().protocol_version(),
+        );
+        let _event = server.plugin_manager.fire(&server, event).await;
+        self.flush_config_outgoing().await;
+    }
+
+    async fn flush_config_outgoing(&mut self) {
+        let Some(uuid) = self.config_player_uuid else {
+            return;
+        };
+        let mut payloads = Vec::new();
+        if let Some(rx) = self.config_outgoing_rx.as_mut() {
+            while let Ok(outgoing) = rx.try_recv() {
+                payloads.push(outgoing);
+            }
+        }
+        for outgoing in payloads {
+            self.send_packet_now(&CPluginMessage::new(&outgoing.channel, &outgoing.data))
+                .await;
+        }
+        if config_phase::is_held(uuid) {
+            return;
+        }
+        self.send_packet_now(&CFinishConfig).await;
+        config_phase::close_session(uuid);
+        self.config_player_uuid = None;
+        self.config_outgoing_rx = None;
+        self.config_notify = None;
     }
 
     fn frame_raw_packet(packet_id: i32, payload: &[u8]) -> Option<Bytes> {
@@ -602,7 +695,7 @@ impl PendingConnection {
                 Ok(None)
             }
             id if id == SPluginMessage::to_id(version) => {
-                self.handle_plugin_message(SPluginMessage::read(&mut payload, &version)?)
+                self.handle_plugin_message(server, SPluginMessage::read(&mut payload, &version)?)
                     .await;
                 Ok(None)
             }
@@ -683,7 +776,11 @@ impl PendingConnection {
         }
     }
 
-    pub async fn handle_plugin_message(&mut self, plugin_message: SPluginMessage<'_>) {
+    pub async fn handle_plugin_message(
+        &mut self,
+        server: &Arc<Server>,
+        plugin_message: SPluginMessage<'_>,
+    ) {
         debug!("Handling plugin message");
         if plugin_message.channel.starts_with(BRAND_CHANNEL_PREFIX) {
             debug!("Got a client brand");
@@ -692,7 +789,23 @@ impl PendingConnection {
                 Ok(brand) => self.brand = Some(brand.to_string()),
                 Err(e) => self.kick(TextComponent::text(e.to_string())).await,
             }
+            return;
         }
+        let Some(profile) = self.gameprofile.as_ref() else {
+            return;
+        };
+        if !server
+            .plugin_manager
+            .has_handlers::<ConfigCustomPayloadEvent>()
+        {
+            return;
+        }
+        let event = ConfigCustomPayloadEvent::new(
+            profile.id,
+            plugin_message.channel.to_string(),
+            Bytes::copy_from_slice(plugin_message.data),
+        );
+        let _event = server.plugin_manager.fire(server, event).await;
     }
 
     pub async fn handle_resource_pack_response(

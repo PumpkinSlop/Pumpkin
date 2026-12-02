@@ -60,6 +60,14 @@ impl CleanupEvent for wit_event::PlayerLoginEvent {
     }
 }
 
+impl CleanupEvent for wit_event::PlayerConfigureEvent {
+    fn cleanup_event(&self, _state: &mut PluginHostState) {}
+}
+
+impl CleanupEvent for wit_event::ConfigCustomPayloadEvent {
+    fn cleanup_event(&self, _state: &mut PluginHostState) {}
+}
+
 impl CleanupEvent for wit_event::PlayerChatEvent {
     fn cleanup_event(&self, state: &mut PluginHostState) {
         cleanup_player(state, &self.player);

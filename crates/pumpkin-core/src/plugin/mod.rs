@@ -28,6 +28,8 @@ pub mod block_entity;
 /// Plugin block states above the vanilla range, with vanilla client fallbacks.
 pub mod block_registry;
 pub mod cache;
+/// Holds Finish Configuration so plugins can send registry sync.
+pub mod config_phase;
 /// Plugin items cloned from a vanilla base, networked with `item_model`.
 pub mod item_registry;
 pub mod loader;
@@ -71,7 +73,7 @@ pub type BoxFuture<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;
 
 /// Bump this whenever the public plugin API or any event layout changes in a way
 /// that makes old binary plugins incompatible.
-pub const PLUGIN_API_VERSION: u32 = 11;
+pub const PLUGIN_API_VERSION: u32 = 12;
 
 const PLUGIN_DIR: &str = "./plugins";
 

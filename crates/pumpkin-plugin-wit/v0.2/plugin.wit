@@ -40,6 +40,8 @@ world plugin {
     import plugin-block-entity;
     /// Provides plugin items cloned from a vanilla base with an item-model.
     import item-registry;
+    /// Holds Finish Configuration so plugins can send registry sync.
+    import config-phase;
     /// Provides world information and block manipulation.
     import %world;
     /// Provides entity types and manipulation.
