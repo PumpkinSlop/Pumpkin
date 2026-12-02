@@ -49,6 +49,7 @@ mod pardon;
 mod pardonip;
 mod particle;
 mod perf;
+mod pf;
 mod place;
 mod playsound;
 mod plugin;
@@ -160,6 +161,7 @@ pub fn default_dispatcher(
     fill::register(&mut dispatcher, registry);
     clear::register(&mut dispatcher, registry);
     pumpkin::register(&mut dispatcher, registry);
+    pf::register(&mut dispatcher, registry);
     me::register(&mut dispatcher, registry);
     msg::register(&mut dispatcher, registry);
     tps::register(&mut dispatcher, registry);
