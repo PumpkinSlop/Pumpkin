@@ -1,0 +1,44 @@
+interface energy {
+    use common.{block-pos};
+    use %world.{%world};
+
+    /// Pumpkin Flux (PF). Refined Storage 2 FE maps 1:1.
+    type pf = s64;
+
+    record storage {
+        stored: pf,
+        capacity: pf,
+        max-insert: pf,
+        max-extract: pf,
+    }
+
+    /// Create or replace energy storage at a plugin block entity.
+    /// Requires a plugin block entity at `pos`. Replacing keeps stored PF, clamped to the new capacity.
+    set-storage: func(
+        target-world: %world,
+        pos: block-pos,
+        capacity: pf,
+        max-insert: pf,
+        max-extract: pf,
+    ) -> result<storage, string>;
+
+    /// Energy storage at `pos`, if any.
+    get-storage: func(target-world: %world, pos: block-pos) -> option<storage>;
+
+    /// Insert up to `amount` PF. Returns accepted amount.
+    insert: func(target-world: %world, pos: block-pos, amount: pf) -> result<pf, string>;
+
+    /// Extract up to `amount` PF. Returns extracted amount.
+    extract: func(target-world: %world, pos: block-pos, amount: pf) -> result<pf, string>;
+
+    /// Move PF from `from` to `to`. Returns moved amount. Leftover extract is refunded.
+    transfer: func(
+        target-world: %world,
+        %from: block-pos,
+        to: block-pos,
+        amount: pf,
+    ) -> result<pf, string>;
+
+    /// Drop energy storage at `pos`.
+    remove: func(target-world: %world, pos: block-pos);
+}

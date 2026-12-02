@@ -84,7 +84,7 @@ pub use wit::pumpkin::plugin::{
     command as command_wit, common, config_phase,
     context::{self, MarketplaceMetadata},
     damage_types as damage_types_wit, data_components, datapack as datapack_wit,
-    display as display_wit, enchantments as enchantments_wit, entity,
+    display as display_wit, enchantments as enchantments_wit, energy, entity,
     entity_statuses as entity_statuses_wit,
     entity_types::EntityType,
     event as events_wit, game_events as game_events_wit, gui, i18n, inventory as inventory_wit,

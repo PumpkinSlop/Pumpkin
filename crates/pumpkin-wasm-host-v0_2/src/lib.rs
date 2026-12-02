@@ -26,6 +26,7 @@ pub mod context;
 pub mod datapack;
 pub mod display;
 pub mod enchantment;
+pub mod energy;
 pub mod entity;
 pub mod events;
 pub mod forms;
