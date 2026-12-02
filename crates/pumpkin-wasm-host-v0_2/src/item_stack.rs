@@ -272,13 +272,16 @@ impl HostItemStack for PluginHostState {
         registry_key: String,
         count: u8,
     ) -> wasmtime::Result<Resource<ItemStackHandle>> {
-        let item = pumpkin_data::item::Item::from_registry_key(
-            registry_key
-                .strip_prefix("minecraft:")
-                .unwrap_or(&registry_key),
-        )
-        .unwrap_or(&pumpkin_data::item::Item::AIR);
-        let stack = pumpkin_data::item_stack::ItemStack::new(count, item);
+        let item = pumpkin_core::plugin::item_registry::resolve_item(&registry_key)
+            .unwrap_or(&pumpkin_data::item::Item::AIR);
+        let mut stack = pumpkin_data::item_stack::ItemStack::new(count, item);
+        if let Some(model) =
+            pumpkin_core::plugin::item_registry::plugin_item_model(item.registry_key)
+        {
+            stack.set_data_component(pumpkin_data::data_component_impl::ItemModelImpl {
+                id: model.into(),
+            });
+        }
         self.add(Arc::new(Mutex::new(stack)))
     }
 
