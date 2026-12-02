@@ -7,6 +7,7 @@ const MAX_NAME_LEN: usize = 128;
 const MAX_ITEMS: usize = 4096;
 
 /// One plugin-allocated item, networked as its vanilla base.
+/// Vanilla clients see `vanilla-base`; the companion keys off `item-model`.
 #[derive(Clone, Debug)]
 pub struct PluginItem {
     pub name: String,
