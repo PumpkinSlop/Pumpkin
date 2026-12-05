@@ -6,6 +6,7 @@ pub mod dynamic_registry_loader;
 pub mod dynamic_registry_manager;
 pub mod function_loader;
 pub mod item_modifier_loader;
+pub mod item_tag_loader;
 pub mod loot_table_loader;
 pub mod predicate_loader;
 pub mod recipe_loader;
@@ -272,6 +273,7 @@ impl DatapackManager {
             info!("Loaded {function_count} function(s)");
         }
         let mut all_function_tags: HashMap<String, Vec<String>> = HashMap::new();
+        let mut all_item_tags: HashMap<String, Vec<String>> = HashMap::new();
         let mut all_test_instances: TestInstanceRegistry = HashMap::new();
         let mut all_context_int_providers: ContextProviderRegistry = HashMap::new();
         let mut all_context_float_providers: ContextProviderRegistry = HashMap::new();
@@ -319,6 +321,7 @@ impl DatapackManager {
             recipes: &mut all_recipes,
             functions: &mut all_functions,
             function_tags: &mut all_function_tags,
+            item_tags: &mut all_item_tags,
             test_instances: &mut all_test_instances,
             damage_types: &mut all_damage_type_defs,
             context_int_providers: &mut all_context_int_providers,
@@ -357,6 +360,10 @@ impl DatapackManager {
             .function_tags
             .write()
             .unwrap_or_else(std::sync::PoisonError::into_inner) = all_function_tags;
+        pumpkin_data::dynamic_tag::replace_datapack_tags(
+            pumpkin_data::tag::RegistryKey::Item,
+            all_item_tags,
+        );
         *self
             .test_instances
             .write()
@@ -1883,6 +1890,7 @@ struct PackContentAccumulators<'a> {
     recipes: &'a mut Vec<DynamicRecipe>,
     functions: &'a mut HashMap<String, Vec<String>>,
     function_tags: &'a mut HashMap<String, Vec<String>>,
+    item_tags: &'a mut HashMap<String, Vec<String>>,
     test_instances: &'a mut TestInstanceRegistry,
     damage_types: &'a mut HashMap<String, DamageTypeDefinition>,
     context_int_providers: &'a mut ContextProviderRegistry,
@@ -2093,6 +2101,7 @@ fn load_pack_contents(
                     acc.function_tags,
                 );
                 counts.tags += tag_loader::load_tags_from_dir(&namespace, &tags_dir, acc.tags);
+                item_tag_loader::load_item_tags_from_dir(&namespace, &tags_dir, acc.item_tags);
             }
             // Load game test instances
             let test_instance_dir = ns_path.join("test_instance");
@@ -3397,6 +3406,7 @@ mod tests {
             item_modifiers: &mut item_modifiers,
             slot_sources: &mut slot_sources,
             tags: &mut tags,
+            item_tags: &mut std::collections::HashMap::new(),
         };
         let mut loaded = Vec::new();
         let enabled = ["file/b".to_owned(), "file/a".to_owned()];
@@ -3459,6 +3469,7 @@ mod tests {
             item_modifiers: &mut item_modifiers,
             slot_sources: &mut slot_sources,
             tags: &mut tags,
+            item_tags: &mut std::collections::HashMap::new(),
         };
 
         let counts = super::load_pack_contents(&datapack_path, &mut acc);
@@ -3544,6 +3555,7 @@ mod tests {
                 item_modifiers: &mut item_modifiers,
                 slot_sources: &mut slot_sources,
                 tags: &mut tags,
+                item_tags: &mut std::collections::HashMap::new(),
             };
 
             let counts = super::load_pack_contents(&pack_path, &mut acc);

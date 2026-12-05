@@ -1032,6 +1032,7 @@ mod tests {
     }
 
     #[test]
+    #[allow(deprecated)] // runtime keys: `translate_java!` needs a compile-time key
     fn missing_key_is_not_prefixed_with_minecraft() {
         let message = TextComponent::translate("item.slopmissing.thing", []);
         assert_eq!(message.clone().get_text(), "item.slopmissing.thing");
@@ -1039,6 +1040,7 @@ mod tests {
     }
 
     #[test]
+    #[allow(deprecated)] // runtime keys: `translate_java!` needs a compile-time key
     fn plugin_namespace_translations_resolve_vanilla_style_keys() {
         add_translation_file(
             "slopplugin",
