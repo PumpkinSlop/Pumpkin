@@ -120,14 +120,38 @@ pub fn get_translation(key: &str, locale: Locale) -> String {
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let key = key.to_lowercase();
-    translations[locale as usize].get(&key).map_or_else(
-        || {
-            translations[Locale::EnUs as usize]
-                .get(&key)
-                .map_or(key, Clone::clone)
-        },
-        Clone::clone,
-    )
+    let lookup = |key: &str| {
+        translations[locale as usize]
+            .get(key)
+            .or_else(|| translations[Locale::EnUs as usize].get(key))
+            .cloned()
+    };
+    if let Some(text) = lookup(&key) {
+        return text;
+    }
+    // Text components carry bare vanilla-style keys (`item.jos.cable`); the flatteners look them
+    // up as `minecraft:<key>`. Plugin keys are stored under their own namespace by
+    // `add_translation_file("jos", ...)`, so retry with the namespace that vanilla-style keys
+    // embed as their second segment (`<kind>.<namespace>.<path>`).
+    if let Some(bare) = key.strip_prefix("minecraft:") {
+        if let Some(namespace) = plugin_namespace_of(bare)
+            && let Some(text) = lookup(&format!("{namespace}:{bare}"))
+        {
+            return text;
+        }
+        // Vanilla shows the untranslated key itself, never a `minecraft:` prefixed form.
+        return bare.to_string();
+    }
+    key
+}
+
+/// `item.jos.cable` -> `jos`. `None` for vanilla (`minecraft`) or keys without a namespace segment.
+fn plugin_namespace_of(bare_key: &str) -> Option<&str> {
+    let mut parts = bare_key.splitn(3, '.');
+    let _kind = parts.next()?;
+    let namespace = parts.next()?;
+    parts.next()?;
+    (!namespace.is_empty() && namespace != "minecraft").then_some(namespace)
 }
 
 /// What a `%` in a translation string introduces.
@@ -1005,5 +1029,24 @@ mod tests {
             get_translation_text("entered (%.2f)", Locale::EnUs, vec![arg("x")]),
             "entered (%.2f)"
         );
+    }
+
+    #[test]
+    fn missing_key_is_not_prefixed_with_minecraft() {
+        let message = TextComponent::translate("item.slopmissing.thing", []);
+        assert_eq!(message.clone().get_text(), "item.slopmissing.thing");
+        assert_eq!(message.to_pretty_console(), "item.slopmissing.thing");
+    }
+
+    #[test]
+    fn plugin_namespace_translations_resolve_vanilla_style_keys() {
+        add_translation_file(
+            "slopplugin",
+            r#"{"item.slopplugin.cable": "Cable"}"#,
+            Locale::EnUs,
+        );
+        let message = TextComponent::translate("item.slopplugin.cable", []);
+        assert_eq!(message.clone().get_text(), "Cable");
+        assert_eq!(message.to_pretty_console(), "Cable");
     }
 }
