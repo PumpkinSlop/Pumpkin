@@ -37,6 +37,8 @@ use crate::{
         LeavesDecayEvent as LeavesDecayEventData, MoistureChangeEvent as MoistureChangeEventData,
         NotePlayEvent as NotePlayEventData,
         PluginBlockEntityTickEvent as PluginBlockEntityTickEventData,
+        PluginBlockNeighborUpdateEvent as PluginBlockNeighborUpdateEventData,
+        PluginBlockScheduledTickEvent as PluginBlockScheduledTickEventData,
         SculkBloomEvent as SculkBloomEventData, SignChangeEvent as SignChangeEventData,
         SpongeAbsorbEvent as SpongeAbsorbEventData, TntPrimeEvent as TntPrimeEventData,
         VaultDisplayItemEvent as VaultDisplayItemEventData,
@@ -83,6 +85,7 @@ use pumpkin_core::plugin::block::{
     moisture_change::MoistureChangeEvent,
     note_play::NotePlayEvent,
     plugin_block_entity_tick::PluginBlockEntityTickEvent,
+    plugin_block_update::{PluginBlockNeighborUpdateEvent, PluginBlockScheduledTickEvent},
     sculk_bloom::SculkBloomEvent,
     sign_change::SignChangeEvent,
     sponge_absorb::SpongeAbsorbEvent,
@@ -1314,6 +1317,58 @@ impl ToFromWasmEvent for PluginBlockEntityTickEvent {
             world: consume_world(state, &data.target_world),
             position: from_wasm_block_position(data.position),
             type_name: data.type_name,
+        }
+    }
+}
+
+impl ToFromWasmEvent for PluginBlockNeighborUpdateEvent {
+    type Wit = PluginBlockNeighborUpdateEventData;
+
+    fn to_wasm_event(&self, state: &mut PluginHostState) -> Self::Wit {
+        let target_world = state
+            .add(self.world.clone())
+            .expect("failed to add world resource");
+        Self::Wit {
+            target_world,
+            position: to_wasm_block_position(self.position),
+            block_key: self.block_key.clone(),
+            state_id: self.state_id,
+            source_block_key: self.source_block_key.clone(),
+        }
+    }
+
+    fn from_wasm_event(data: Self::Wit, state: &mut PluginHostState) -> Self {
+        Self {
+            world: consume_world(state, &data.target_world),
+            position: from_wasm_block_position(data.position),
+            block_key: data.block_key,
+            state_id: data.state_id,
+            source_block_key: data.source_block_key,
+        }
+    }
+}
+
+impl ToFromWasmEvent for PluginBlockScheduledTickEvent {
+    type Wit = PluginBlockScheduledTickEventData;
+
+    fn to_wasm_event(&self, state: &mut PluginHostState) -> Self::Wit {
+        let target_world = state
+            .add(self.world.clone())
+            .expect("failed to add world resource");
+        Self::Wit {
+            target_world,
+            position: to_wasm_block_position(self.position),
+            block_key: self.block_key.clone(),
+            state_id: self.state_id,
+        }
+    }
+
+    fn from_wasm_event(data: Self::Wit, state: &mut PluginHostState) -> Self {
+        Self {
+            world: consume_world(state, &data.target_world),
+            position: from_wasm_block_position(data.position),
+            block_key: data.block_key,
+            state_id: data.state_id,
         }
     }
 }

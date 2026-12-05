@@ -948,6 +948,10 @@ interface %world {
         /// see the registered fallback (note_block or chorus_plant).
         set-block-state: async func(pos: block-pos, state: u16, update-flags: block-flags);
 
+        /// Schedules a block tick at `pos` after `delay` game ticks (1..=255) for the block there now.
+        /// For `block-content` blocks it fires `plugin-block-scheduled-tick`.
+        schedule-block-tick: func(pos: block-pos, delay: u8);
+
         /// Breaks the block at the specified position, playing break particles/sounds and optionally dropping its loot.
         break-block: async func(pos: block-pos, drop-items: bool, update-flags: block-flags) -> bool;
 

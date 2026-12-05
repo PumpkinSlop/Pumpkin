@@ -1,5 +1,11 @@
-use crate::block::{BlockBehaviour, GetStateForNeighborUpdateArgs, OnPlaceArgs};
+use crate::block::{
+    BlockBehaviour, GetStateForNeighborUpdateArgs, OnNeighborUpdateArgs, OnPlaceArgs,
+    OnScheduledTickArgs,
+};
 use crate::entity::EntityBase;
+use crate::plugin::api::events::block::{
+    PluginBlockNeighborUpdateEvent, PluginBlockScheduledTickEvent,
+};
 use pumpkin_data::block_registry::PlacementContext;
 use pumpkin_data::{Block, BlockStateId, FacingExt, HorizontalFacingExt};
 
@@ -53,5 +59,50 @@ impl BlockBehaviour for DynamicBlock {
             args.block,
             info.update_connection(index, args.direction, neighbour),
         )
+    }
+
+    fn on_neighbor_update(&self, args: OnNeighborUpdateArgs<'_>) {
+        let Some(server) = args.world.server.upgrade() else {
+            return;
+        };
+        if !server
+            .plugin_manager
+            .has_handlers::<PluginBlockNeighborUpdateEvent>()
+        {
+            return;
+        }
+        let state_id = args.world.get_block_state_id(args.position).as_u16();
+        server.plugin_manager.fire_blocking(
+            &server,
+            PluginBlockNeighborUpdateEvent {
+                world: args.world.clone(),
+                position: *args.position,
+                block_key: args.block.resource_location().into_owned(),
+                state_id,
+                source_block_key: args.source_block.resource_location().into_owned(),
+            },
+        );
+    }
+
+    fn on_scheduled_tick(&self, args: OnScheduledTickArgs<'_>) {
+        let Some(server) = args.world.server.upgrade() else {
+            return;
+        };
+        if !server
+            .plugin_manager
+            .has_handlers::<PluginBlockScheduledTickEvent>()
+        {
+            return;
+        }
+        let state_id = args.world.get_block_state_id(args.position).as_u16();
+        server.plugin_manager.fire_blocking(
+            &server,
+            PluginBlockScheduledTickEvent {
+                world: args.world.clone(),
+                position: *args.position,
+                block_key: args.block.resource_location().into_owned(),
+                state_id,
+            },
+        );
     }
 }

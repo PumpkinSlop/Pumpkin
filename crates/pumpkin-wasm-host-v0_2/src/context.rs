@@ -63,6 +63,7 @@ fn event_type_to_name(event_type: EventType) -> &'static str {
             moisture_change::MoistureChangeEvent,
             note_play::NotePlayEvent,
             plugin_block_entity_tick::PluginBlockEntityTickEvent,
+            plugin_block_update::{PluginBlockNeighborUpdateEvent, PluginBlockScheduledTickEvent},
             sculk_bloom::SculkBloomEvent,
             sign_change::SignChangeEvent,
             sponge_absorb::SpongeAbsorbEvent,
@@ -348,6 +349,8 @@ fn event_type_to_name(event_type: EventType) -> &'static str {
         EventType::TntPrime => TNTPrimeEvent::get_name_static(),
         EventType::VaultDisplayItem => VaultDisplayItemEvent::get_name_static(),
         EventType::PluginBlockEntityTick => PluginBlockEntityTickEvent::get_name_static(),
+        EventType::PluginBlockNeighborUpdate => PluginBlockNeighborUpdateEvent::get_name_static(),
+        EventType::PluginBlockScheduledTick => PluginBlockScheduledTickEvent::get_name_static(),
 
         // Dialog
         EventType::DialogClear => DialogClearEvent::get_name_static(),
