@@ -243,7 +243,7 @@ pub fn capture_structure_template_from_world(
                     continue;
                 }
 
-                let block_name = format!("minecraft:{}", block.name);
+                let block_name = block.resource_location().into_owned();
                 let props = block
                     .properties(state.id)
                     .map(|p| p.to_props())
