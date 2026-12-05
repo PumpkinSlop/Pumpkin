@@ -64,7 +64,8 @@ impl HostPackBuilderWithStore<PluginHostState> for HasSelf<PluginHostState> {
         accessor: &Accessor<PluginHostState, Self>,
         res: Resource<WitPackBuilder>,
     ) -> wasmtime::Result<Result<WitBuiltPack, String>> {
-        let assets = accessor.get_res(&res)?;
+        let mut assets = accessor.get_res(&res)?;
+        pumpkin_core::plugin::slot_pack::add_slot_blockstates(&mut assets);
         let config = accessor.with(|mut host| -> wasmtime::Result<_> {
             Ok(host
                 .get()

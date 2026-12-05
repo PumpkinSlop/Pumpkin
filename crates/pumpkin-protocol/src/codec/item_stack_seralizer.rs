@@ -20,31 +20,36 @@ pub struct ItemStackSerializer<'a>(pub Cow<'a, ItemStack>);
 /// a longer patch, and the item stack writers refuse to emit one.
 const MAX_COMPONENTS: i32 = 256;
 
-fn item_component_counts(stack: &ItemStack) -> Result<(VarInt, VarInt), WritingError> {
-    let mut to_add: usize = 0;
-    let mut to_remove: usize = 0;
-
-    for (_, data) in &stack.patch {
-        if data.is_none() {
-            to_remove += 1;
-        } else {
-            to_add += 1;
+/// Components written for `stack`: (added, removed).
+///
+/// Plugin (dynamic) items are placeholder items on the companion client with no default
+/// components, so their prototype components are sent as part of the patch.
+#[expect(clippy::type_complexity)]
+fn wire_components(
+    stack: &ItemStack,
+) -> Result<(Vec<(DataComponent, &dyn DataComponentImpl)>, Vec<DataComponent>), WritingError> {
+    let mut added: Vec<(DataComponent, &dyn DataComponentImpl)> = Vec::new();
+    let mut removed = Vec::new();
+    if stack.item.is_dynamic() {
+        for (id, data) in stack.item.components {
+            if !stack.patch.iter().any(|(patched, _)| patched == id) {
+                added.push((*id, *data));
+            }
         }
     }
-
-    let to_add = i32::try_from(to_add)
-        .map_err(|_| WritingError::Message("Item stack patch is too large".into()))?;
-    let to_remove = i32::try_from(to_remove)
-        .map_err(|_| WritingError::Message("Item stack patch is too large".into()))?;
-
-    let total = to_add.saturating_add(to_remove);
-    if total > MAX_COMPONENTS {
+    for (id, data) in &stack.patch {
+        match data {
+            Some(data) => added.push((*id, data.as_ref())),
+            None => removed.push(*id),
+        }
+    }
+    let total = added.len().saturating_add(removed.len());
+    if total > MAX_COMPONENTS as usize {
         return Err(WritingError::Message(format!(
             "Item stack patch names {total} components, more than the {MAX_COMPONENTS} a reader accepts"
         )));
     }
-
-    Ok((VarInt(to_add), VarInt(to_remove)))
+    Ok((added, removed))
 }
 
 fn serialize_item_stack_with_id(
@@ -57,23 +62,19 @@ fn serialize_item_stack_with_id(
         if stack.is_empty() {
             write.put_var_int(&VarInt(0))
         } else {
-            let (to_add, to_remove) = item_component_counts(stack)?;
+            let (added, removed) = wire_components(stack)?;
             write.put_var_int(&VarInt::from(stack.item_count))?;
             write.put_var_int(&VarInt::from(item_id))?;
-            write.put_var_int(&to_add)?;
-            write.put_var_int(&to_remove)?;
+            write.put_var_int(&VarInt(added.len() as i32))?;
+            write.put_var_int(&VarInt(removed.len() as i32))?;
 
-            for (id, data) in &stack.patch {
-                if let Some(data) = data {
-                    write.put_var_int(&VarInt(i32::from(id.to_id())))?;
-                    serialize(*id, data.as_ref(), write)?;
-                }
+            for (id, data) in added {
+                write.put_var_int(&VarInt(i32::from(id.to_id())))?;
+                serialize(id, data, write)?;
             }
 
-            for (id, data) in &stack.patch {
-                if data.is_none() {
-                    write.put_var_int(&VarInt(i32::from(id.to_id())))?;
-                }
+            for id in removed {
+                write.put_var_int(&VarInt(i32::from(id.to_id())))?;
             }
 
             Ok(())
@@ -122,26 +123,22 @@ fn serialize_length_prefixed_item_stack_with_id(
         if stack.is_empty() {
             write.put_var_int(&VarInt(0))
         } else {
-            let (to_add, to_remove) = item_component_counts(stack)?;
+            let (added, removed) = wire_components(stack)?;
             write.put_var_int(&VarInt::from(stack.item_count))?;
             write.put_var_int(&VarInt::from(item_id))?;
-            write.put_var_int(&to_add)?;
-            write.put_var_int(&to_remove)?;
+            write.put_var_int(&VarInt(added.len() as i32))?;
+            write.put_var_int(&VarInt(removed.len() as i32))?;
 
-            for (id, data) in &stack.patch {
-                if let Some(data) = data {
-                    write.put_var_int(&VarInt(i32::from(id.to_id())))?;
-                    let mut comp_buf = Vec::new();
-                    serialize(*id, data.as_ref(), &mut comp_buf)?;
-                    write.put_var_int(&VarInt::from(comp_buf.len() as i32))?;
-                    write.write_slice(&comp_buf)?;
-                }
+            for (id, data) in added {
+                write.put_var_int(&VarInt(i32::from(id.to_id())))?;
+                let mut comp_buf = Vec::new();
+                serialize(id, data, &mut comp_buf)?;
+                write.put_var_int(&VarInt::from(comp_buf.len() as i32))?;
+                write.write_slice(&comp_buf)?;
             }
 
-            for (id, data) in &stack.patch {
-                if data.is_none() {
-                    write.put_var_int(&VarInt(i32::from(id.to_id())))?;
-                }
+            for id in removed {
+                write.put_var_int(&VarInt(i32::from(id.to_id())))?;
             }
 
             Ok(())
@@ -643,23 +640,19 @@ impl ItemStackSerializer<'_> {
                 "Can't write empty item stack template".into(),
             ));
         }
-        let (to_add, to_remove) = item_component_counts(self.0.as_ref())?;
+        let (added, removed) = wire_components(self.0.as_ref())?;
         write.put_var_int(&VarInt::from(self.0.item.id))?;
         write.put_var_int(&VarInt::from(self.0.item_count))?;
-        write.put_var_int(&to_add)?;
-        write.put_var_int(&to_remove)?;
+        write.put_var_int(&VarInt(added.len() as i32))?;
+        write.put_var_int(&VarInt(removed.len() as i32))?;
 
-        for (id, data) in &self.0.patch {
-            if let Some(data) = data {
-                write.put_var_int(&VarInt(i32::from(id.to_id())))?;
-                serialize(*id, data.as_ref(), write)?;
-            }
+        for (id, data) in added {
+            write.put_var_int(&VarInt(i32::from(id.to_id())))?;
+            serialize(id, data, write)?;
         }
 
-        for (id, data) in &self.0.patch {
-            if data.is_none() {
-                write.put_var_int(&VarInt(i32::from(id.to_id())))?;
-            }
+        for id in removed {
+            write.put_var_int(&VarInt(i32::from(id.to_id())))?;
         }
 
         Ok(())
