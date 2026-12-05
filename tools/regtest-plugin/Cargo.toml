@@ -1,0 +1,14 @@
+[package]
+name = "regtest"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pumpkin-plugin-api = { package = "pumpkin-plugin-api-v0_2", path = "../../crates/pumpkin-plugin-api-v0_2" }
+tracing = "0.1"
+
+[workspace]
