@@ -86,7 +86,8 @@ pub enum PropertyKind {
 }
 
 impl PropertyKind {
-    fn values(&self) -> Vec<String> {
+    #[must_use]
+    pub fn values(&self) -> Vec<String> {
         match self {
             Self::Bool => vec!["true".to_string(), "false".to_string()],
             Self::Int { min, max } => (*min..=*max).map(|value| value.to_string()).collect(),
