@@ -140,14 +140,13 @@ impl IdTable {
             std::fs::create_dir_all(parent)?;
         }
         let temporary = path.with_extension("dat_tmp");
-        {
-            let file = File::create(&temporary)?;
-            write_gzip_compound_tag(self.to_nbt(), file).map_err(io::Error::other)?;
-        }
+        let file = File::create(&temporary)?;
+        write_gzip_compound_tag(self.to_nbt(), file).map_err(io::Error::other)?;
         std::fs::rename(&temporary, path)
     }
 
     /// Reserves every entry in id order. Returns the errors (a key that is already registered).
+    #[must_use]
     pub fn reserve(&self) -> Vec<String> {
         let mut errors = Vec::new();
         for (name, states) in &self.blocks {
