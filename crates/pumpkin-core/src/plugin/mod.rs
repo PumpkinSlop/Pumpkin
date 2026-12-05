@@ -44,6 +44,7 @@ pub mod registry_ids;
 mod reloading;
 /// Plugin-built Java resource packs, zipped and served by SHA-1.
 pub mod resource_pack;
+pub mod slot_pack;
 mod unload;
 
 use unload::{UnloadGuard, release_library};

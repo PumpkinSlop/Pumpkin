@@ -5,6 +5,7 @@ use pumpkin_plugin_api::host::block_content::{
     ConnectTarget, PropertyKind,
 };
 use pumpkin_plugin_api::host::item_content::{self, ItemDefinition};
+use pumpkin_plugin_api::resource_pack;
 use pumpkin_plugin_api::{Context, Plugin, PluginMetadata, Result, register_plugin};
 
 struct RegTest;
@@ -104,8 +105,36 @@ impl Plugin for RegTest {
                 entry.key, entry.id, entry.base_state_id, entry.state_count, entry.item_id
             );
         }
+        build_pack().await?;
         Ok(())
     }
+}
+
+const PACK: &[(&str, &str)] = &[
+    ("pack.mcmeta", r#"{"pack":{"pack_format":80,"description":"regtest"}}"#),
+    ("assets/regtest/blockstates/lamp.json", r#"{"variants":{"":{"model":"minecraft:block/redstone_lamp_on"}}}"#),
+    ("assets/regtest/blockstates/cable.json", r#"{"multipart":[
+        {"apply":{"model":"minecraft:block/iron_bars_post"}},
+        {"when":{"north":"true"},"apply":{"model":"minecraft:block/iron_bars_side"}},
+        {"when":{"east":"true"},"apply":{"model":"minecraft:block/iron_bars_side","y":90}},
+        {"when":{"south":"true"},"apply":{"model":"minecraft:block/iron_bars_side","y":180}},
+        {"when":{"west":"true"},"apply":{"model":"minecraft:block/iron_bars_side","y":270}}]}"#),
+];
+
+async fn build_pack() -> Result<()> {
+    let builder = resource_pack::create_builder();
+    for (path, data) in PACK {
+        builder.add_asset(path, data.as_bytes()).map_err(|e| format!("pack {path}: {e}"))?;
+    }
+    let built = builder.build().await.map_err(|e| format!("pack build: {e}"))?;
+    let slots: Vec<&str> = built
+        .assets
+        .iter()
+        .filter(|a| a.path.starts_with("assets/pumpkinslop/"))
+        .map(|a| a.path.as_str())
+        .collect();
+    tracing::info!("REGTEST pack {} url={} assets={} slot_files={}", built.sha1, built.url, built.assets.len(), slots.len());
+    Ok(())
 }
 
 register_plugin!(RegTest);
