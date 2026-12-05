@@ -1892,6 +1892,34 @@ impl Block {
     /// The block tags for the client tag sync (generated plus runtime). `None` when there are no
     /// runtime block tags, so the generated tables can be sent as they are.
     #[must_use]
+    /// Block ids a Java companion client knows `id` by: itself for a vanilla block, one slot block
+    /// per state for a runtime block (the client pool has one single-state block per slot, so slot
+    /// block id = vanilla block count + (state id - vanilla state count)).
+    #[must_use]
+    pub fn java_block_ids(id: u16) -> Vec<u16> {
+        if id < BlockId::BLOCK_COUNT {
+            return vec![id];
+        }
+        let block = Self::from_dynamic_id(BlockId::from_dynamic_raw(id));
+        let first = block.states[0].id.as_u16() - BlockStateId::STATE_COUNT;
+        (0..block.states.len() as u16)
+            .map(|index| BlockId::BLOCK_COUNT + first + index)
+            .collect()
+    }
+
+    /// [`Self::network_tags`] with runtime block ids expanded by [`Self::java_block_ids`].
+    #[must_use]
+    pub fn java_network_tags() -> Option<Vec<(String, Vec<u16>)>> {
+        Self::network_tags().map(|tags| {
+            tags.into_iter()
+                .map(|(name, ids)| {
+                    let ids = ids.into_iter().flat_map(Self::java_block_ids).collect();
+                    (name, ids)
+                })
+                .collect()
+        })
+    }
+
     pub fn network_tags() -> Option<Vec<(String, Vec<u16>)>> {
         crate::dynamic_tag::merged_tags(RegistryKey::Block, |key| {
             Self::from_name(key).map(|block| block.id.as_u16())
@@ -2882,5 +2910,16 @@ mod tests {
             .unwrap();
         assert_eq!(moved.id, old.id);
         assert_eq!(moved.states.len(), 4);
+    }
+
+    #[test]
+    fn java_block_ids_expand_runtime_blocks_per_state() {
+        assert_eq!(Block::java_block_ids(5), vec![5]);
+        let block = Block::register_dynamic(connecting_block("test_java_ids:cable")).unwrap();
+        let ids = Block::java_block_ids(block.id.as_u16());
+        assert_eq!(ids.len(), 64);
+        let first = block.states[0].id.as_u16() - BlockStateId::STATE_COUNT;
+        assert_eq!(ids[0], BlockId::BLOCK_COUNT + first);
+        assert_eq!(ids[63], BlockId::BLOCK_COUNT + first + 63);
     }
 }
