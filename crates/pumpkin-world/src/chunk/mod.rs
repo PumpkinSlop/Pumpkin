@@ -17,6 +17,7 @@ use thiserror::Error;
 
 pub mod format;
 pub mod io;
+pub mod legacy_plugin;
 pub mod palette;
 
 // TODO

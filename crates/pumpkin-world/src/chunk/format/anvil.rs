@@ -819,6 +819,8 @@ pub trait SingleChunkDataSerializer: Send + Sync + Sized + Dirtiable + 'static {
         self.to_bytes()
     }
     fn position(&self) -> (i32, i32);
+    /// Runs once after a chunk is read from disk (legacy data migration).
+    fn after_load(&self) {}
 }
 
 #[cfg(test)]
