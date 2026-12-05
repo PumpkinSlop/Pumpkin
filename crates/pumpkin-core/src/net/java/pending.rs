@@ -92,6 +92,12 @@ pub struct PendingConnection {
     config_player_uuid: Option<Uuid>,
     config_outgoing_rx: Option<tokio::sync::mpsc::UnboundedReceiver<ConfigOutgoing>>,
     config_notify: Option<Arc<Notify>>,
+    /// Companion v2 binding in progress (`companion.rs`).
+    companion_gate: Option<super::companion::CompanionGate>,
+    /// Kick the client when the gate is still open at this time.
+    companion_deadline: Option<tokio::time::Instant>,
+    /// The binding finished (or was not needed).
+    companion_done: bool,
 }
 
 impl PendingConnection {
@@ -146,6 +152,9 @@ impl PendingConnection {
             config_player_uuid: None,
             config_outgoing_rx: None,
             config_notify: None,
+            companion_gate: None,
+            companion_deadline: None,
+            companion_done: false,
         }
     }
 
@@ -197,6 +206,17 @@ impl PendingConnection {
 
     pub async fn get_packet(&mut self) -> Option<RawPacket> {
         loop {
+            if self
+                .companion_deadline
+                .is_some_and(|deadline| tokio::time::Instant::now() >= deadline)
+            {
+                self.kick(TextComponent::text(super::companion::no_companion_message()))
+                    .await;
+                return None;
+            }
+            let companion_deadline = self
+                .companion_deadline
+                .unwrap_or_else(|| tokio::time::Instant::now() + HANDSHAKE_IDLE_TIMEOUT * 2);
             let notify = self.config_notify.clone();
             let notified = notify.as_ref().map(|notify| notify.notified());
             self.flush_config_outgoing().await;
@@ -216,6 +236,7 @@ impl PendingConnection {
                         return None;
                     },
                     () = notified => continue,
+                    () = tokio::time::sleep_until(companion_deadline) => continue,
                     res = self.network_reader.get_raw_packet() => res,
                 }
             } else {
@@ -232,6 +253,7 @@ impl PendingConnection {
                         );
                         return None;
                     },
+                    () = tokio::time::sleep_until(companion_deadline) => continue,
                     res = self.network_reader.get_raw_packet() => res,
                 }
             };
@@ -292,6 +314,24 @@ impl PendingConnection {
 
     /// Lets plugins hold Finish Configuration and send registry-sync payloads.
     pub async fn begin_plugin_config_phase(&mut self) {
+        // Plugin blocks/items need the companion: bind them before anything else.
+        if !self.companion_done {
+            let requirements = super::companion::Requirements::current();
+            if requirements.needs_companion() {
+                self.send_packet_now(&CPluginMessage::new(
+                    super::companion::S2C_CHANNEL,
+                    &requirements.encode(),
+                ))
+                .await;
+                self.companion_gate = Some(super::companion::CompanionGate::AwaitInfo);
+                self.companion_deadline = Some(
+                    tokio::time::Instant::now()
+                        + std::time::Duration::from_secs(super::companion::ANSWER_TIMEOUT_SECS),
+                );
+                return;
+            }
+            self.companion_done = true;
+        }
         let Some(profile) = self.gameprofile.clone() else {
             self.send_packet_now(&CFinishConfig).await;
             return;
@@ -788,6 +828,38 @@ impl PendingConnection {
             match brand_slice.get_str_bounded_borrowed(256) {
                 Ok(brand) => self.brand = Some(brand.to_string()),
                 Err(e) => self.kick(TextComponent::text(e.to_string())).await,
+            }
+            return;
+        }
+        if plugin_message.channel == super::companion::C2S_CHANNEL
+            && let Some(gate) = self.companion_gate.clone()
+        {
+            use super::companion::{CompanionGate, GateStep, Requirements, advance};
+            match advance(&gate, plugin_message.data, &Requirements::current()) {
+                GateStep::SendBinding(packets, hash) => {
+                    for packet in packets {
+                        self.send_packet_now(&CPluginMessage::new(
+                            super::companion::S2C_CHANNEL,
+                            &packet,
+                        ))
+                        .await;
+                    }
+                    self.companion_gate = Some(CompanionGate::AwaitAck(hash));
+                    self.companion_deadline = Some(
+                        tokio::time::Instant::now()
+                            + std::time::Duration::from_secs(
+                                super::companion::ANSWER_TIMEOUT_SECS * 3,
+                            ),
+                    );
+                }
+                GateStep::Done => {
+                    self.companion_gate = None;
+                    self.companion_deadline = None;
+                    self.companion_done = true;
+                    self.begin_plugin_config_phase().await;
+                }
+                GateStep::Kick(reason) => self.kick(TextComponent::text(reason)).await,
+                GateStep::Ignore => {}
             }
             return;
         }

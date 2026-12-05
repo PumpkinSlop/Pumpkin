@@ -51,7 +51,7 @@ impl ClientPacket for CUpdateTags<'_> {
 
             // Tags that custom blocks joined, with the ids of the custom blocks.
             if registry_key == RegistryKey::Block
-                && let Some(tags) = pumpkin_data::Block::network_tags()
+                && let Some(tags) = pumpkin_data::Block::java_network_tags()
             {
                 p.write_var_int(&VarInt(tags.len() as i32))?;
                 for (name, ids) in &tags {
