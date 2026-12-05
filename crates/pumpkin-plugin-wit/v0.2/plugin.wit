@@ -36,6 +36,12 @@ world plugin {
     import resource-pack;
     /// Provides plugin block state ids above the vanilla range.
     import block-registry;
+    /// Registers real custom blocks (ids after the vanilla range, kept across restarts).
+    import block-content;
+    /// Placement rules for custom blocks.
+    import block-placement;
+    /// Registers real custom items (ids after the vanilla range, kept across restarts).
+    import item-content;
     /// Provides plugin-defined block-entity types.
     import plugin-block-entity;
     /// Provides plugin items cloned from a vanilla base with an item-model.

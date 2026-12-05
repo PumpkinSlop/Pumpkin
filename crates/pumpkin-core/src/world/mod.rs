@@ -6202,6 +6202,10 @@ impl World {
         if let Some(vanilla) = BlockStateId::new(state_id) {
             return Ok(self.set_block_state(position, vanilla, flags));
         }
+        // Blocks registered through `block-content` are real states (no overlay).
+        if let Some(dynamic) = BlockStateId::from_raw(state_id) {
+            return Ok(self.set_block_state(position, dynamic, flags));
+        }
         let fallback_id = crate::plugin::block_registry::with_plugin_blocks(|registry| {
             registry.get_by_id(state_id).map(|entry| entry.fallback_id)
         })

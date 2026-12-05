@@ -690,6 +690,33 @@ fn sound_type_index(name: &str) -> u8 {
         .unwrap_or(0)
 }
 
+/// Where a reservation goes when its block comes back with another state count.
+fn missing_key(key: &str) -> String {
+    format!("pumpkinslop:missing/{}", key.replacen(':', "/", 1))
+}
+
+/// A stone-like stand-in for a block of the stable id table that no plugin registered.
+fn reserved_registration(key: &str) -> BlockRegistration {
+    BlockRegistration {
+        key: key.to_string(),
+        properties: Vec::new(),
+        default_state: Vec::new(),
+        hardness: 1.5,
+        blast_resistance: 6.0,
+        requires_correct_tool: false,
+        sound_type: "stone".to_string(),
+        luminance: 0,
+        can_occlude: true,
+        replaceable: false,
+        map_color: 0,
+        collision_shape: ShapeDefinition::FullCube,
+        selection_shape: ShapeDefinition::FullCube,
+        connect_rules: Vec::new(),
+        drops: BlockDrops::Nothing,
+        tags: Vec::new(),
+    }
+}
+
 fn leak_str(text: &str) -> &'static str {
     Box::leak(text.to_string().into_boxed_str())
 }
@@ -1268,6 +1295,8 @@ pub struct DynamicBlockRegistry {
     item_blocks: HashMap<u16, usize>,
     /// Collision shapes that are not in `COLLISION_SHAPES`, by `shape index - COLLISION_SHAPES.len()`.
     shapes: Vec<BoundingBox>,
+    /// Blocks holding ids from the stable id table that no plugin registered (yet), by index.
+    reserved: Vec<bool>,
 }
 
 impl DynamicBlockRegistry {
@@ -1282,7 +1311,44 @@ impl DynamicBlockRegistry {
             state_owners: Vec::new(),
             item_blocks: HashMap::new(),
             shapes: Vec::new(),
+            reserved: Vec::new(),
         }
+    }
+
+    /// Keeps the ids of `key` (a block from the stable id table) for a later [`Self::register`]
+    /// with the same state count. Reservations are made in id order before plugins load; one that
+    /// nobody claims stays a plain stone-like block with `state_count` states, so the world keeps
+    /// its ids and re-adding the plugin restores the blocks.
+    pub fn reserve(
+        &mut self,
+        key: &str,
+        state_count: u16,
+    ) -> Result<&'static Block, BlockRegistrationError> {
+        if self.by_key.contains_key(key) {
+            return Err(BlockRegistrationError::Duplicate(key.to_string()));
+        }
+        let block = self.insert(reserved_registration(key), Some(state_count.max(1)), None)?;
+        if let Some(last) = self.reserved.last_mut() {
+            *last = true;
+        }
+        Ok(block)
+    }
+
+    /// Whether `key` still only holds a reservation.
+    #[must_use]
+    pub fn is_reserved(&self, key: &str) -> bool {
+        self.by_key
+            .get(key)
+            .is_some_and(|&index| self.reserved[index])
+    }
+
+    /// `(key, state count)` of every block in id order, for the stable id table.
+    #[must_use]
+    pub fn id_table(&self) -> Vec<(String, u16)> {
+        self.blocks
+            .iter()
+            .map(|block| (block.name.to_string(), block.states.len() as u16))
+            .collect()
     }
 
     pub fn freeze(&mut self) {
@@ -1361,6 +1427,9 @@ impl DynamicBlockRegistry {
         let registration = normalize(registration)?;
 
         if let Some(&index) = self.by_key.get(registration.key.as_str()) {
+            if self.reserved[index] && !self.frozen {
+                return self.claim(index, registration);
+            }
             return if self.infos[index].registration == registration {
                 Ok(self.blocks[index])
             } else {
@@ -1370,6 +1439,64 @@ impl DynamicBlockRegistry {
         if self.frozen {
             return Err(BlockRegistrationError::Frozen);
         }
+        self.insert(registration, None, None)
+    }
+
+    /// Replaces the reservation at `index` with `registration` when the state count matches. A
+    /// different state count moves the reservation to `pumpkinslop:missing/<namespace>/<path>`
+    /// (the old states keep their ids) and adds the block anew.
+    fn claim(
+        &mut self,
+        index: usize,
+        registration: BlockRegistration,
+    ) -> Result<&'static Block, BlockRegistrationError> {
+        let old = self.blocks[index];
+        let probe =
+            DynamicBlockInfo::build(old.id, registration.clone(), old.states[0].id.as_u16());
+        if usize::from(probe.state_count) == old.states.len() {
+            return self.insert(registration, None, Some(index));
+        }
+        tracing::warn!(
+            "Block {} now has {} states instead of {}; its old states become {}",
+            registration.key,
+            probe.state_count,
+            old.states.len(),
+            missing_key(&registration.key)
+        );
+        let moved: &'static str = leak_str(&missing_key(&registration.key));
+        self.by_key.remove(old.name);
+        let renamed: &'static Block = Box::leak(Box::new(Block {
+            name: moved,
+            ..old.clone()
+        }));
+        self.blocks[index] = renamed;
+        self.by_key.insert(moved, index);
+        self.insert(registration, None, None)
+    }
+
+    /// Builds and stores a block. `replace` puts it in place of the reservation at that index
+    /// (same ids); otherwise it is appended. `state_count` overrides the count of a reservation.
+    fn insert(
+        &mut self,
+        registration: BlockRegistration,
+        state_count: Option<u16>,
+        replace: Option<usize>,
+    ) -> Result<&'static Block, BlockRegistrationError> {
+        if let Some(index) = replace {
+            let old = self.blocks[index];
+            let base = old.states[0].id.as_u16();
+            let key: &'static str = old.name;
+            let info = DynamicBlockInfo::build(old.id, registration, base);
+            let (block, info) = self.build_block(key, info)?;
+            self.blocks[index] = block;
+            self.infos[index] = info;
+            let first = usize::from(base) - usize::from(BlockStateId::STATE_COUNT);
+            for (offset, state) in block.states.iter().enumerate() {
+                self.states[first + offset] = state;
+            }
+            self.reserved[index] = false;
+            return Ok(block);
+        }
 
         let index = self.blocks.len();
         let block_id = usize::from(BlockId::BLOCK_COUNT) + index;
@@ -1378,7 +1505,10 @@ impl DynamicBlockRegistry {
         let base = u16::try_from(base_state_id).map_err(|_| BlockRegistrationError::Full)?;
 
         let key: &'static str = leak_str(&registration.key);
-        let info = DynamicBlockInfo::build(BlockId::from_dynamic_raw(id), registration, base);
+        let mut info = DynamicBlockInfo::build(BlockId::from_dynamic_raw(id), registration, base);
+        if let Some(count) = state_count {
+            info.state_count = count;
+        }
         // The last state id has to fit as well: all states of all blocks share the 16 bit ids.
         if base_state_id + usize::from(info.state_count) > STATE_ID_SPACE {
             return Err(BlockRegistrationError::OutOfStateIds(
@@ -1388,6 +1518,27 @@ impl DynamicBlockRegistry {
             ));
         }
 
+        let (block, info) = self.build_block(key, info)?;
+        let states = block.states;
+
+        self.blocks.push(block);
+        self.infos.push(info);
+        self.reserved.push(false);
+        self.by_key.insert(key, index);
+        for state in states {
+            self.states.push(state);
+            self.state_owners.push(index);
+        }
+        DYNAMIC_BLOCK_COUNT.store(self.blocks.len() as u32, Ordering::Release);
+        DYNAMIC_STATE_COUNT.store(self.states.len() as u32, Ordering::Release);
+        Ok(block)
+    }
+
+    fn build_block(
+        &mut self,
+        key: &'static str,
+        info: DynamicBlockInfo,
+    ) -> Result<(&'static Block, &'static DynamicBlockInfo), BlockRegistrationError> {
         let states = self.build_states(&info)?;
         let default_state: &'static BlockState = &states[usize::from(info.default_index)];
         let block: &'static Block = Box::leak(Box::new(Block {
@@ -1410,17 +1561,7 @@ impl DynamicBlockRegistry {
             property_slots: info.vanilla_property_slots(),
         }));
         let info: &'static DynamicBlockInfo = Box::leak(Box::new(info));
-
-        self.blocks.push(block);
-        self.infos.push(info);
-        self.by_key.insert(key, index);
-        for state in states {
-            self.states.push(state);
-            self.state_owners.push(index);
-        }
-        DYNAMIC_BLOCK_COUNT.store(self.blocks.len() as u32, Ordering::Release);
-        DYNAMIC_STATE_COUNT.store(self.states.len() as u32, Ordering::Release);
-        Ok(block)
+        Ok((block, info))
     }
 
     /// Makes `item_id` the item that places `block_key`. Repeating the same pair is fine, also once
@@ -1690,6 +1831,32 @@ impl Block {
     }
 
     /// Closes the global registry. Later registrations fail with [`BlockRegistrationError::Frozen`].
+    /// Reserves the ids of a block from the stable id table, see [`DynamicBlockRegistry::reserve`].
+    pub fn reserve_dynamic(
+        key: &str,
+        state_count: u16,
+    ) -> Result<&'static Self, BlockRegistrationError> {
+        write_registry().reserve(key, state_count)
+    }
+
+    /// `(key, state count)` of every runtime block in id order.
+    #[must_use]
+    pub fn dynamic_id_table() -> Vec<(String, u16)> {
+        read_registry().id_table()
+    }
+
+    /// Keys of reservations no plugin claimed.
+    #[must_use]
+    pub fn unclaimed_dynamic_reservations() -> Vec<String> {
+        let registry = read_registry();
+        registry
+            .blocks()
+            .iter()
+            .filter(|block| registry.is_reserved(block.name))
+            .map(|block| block.name.to_string())
+            .collect()
+    }
+
     pub fn freeze_dynamic_registry() {
         {
             let mut registry = write_registry();
@@ -2655,5 +2822,64 @@ mod tests {
         // A 0..=15 integer next to four three-valued enums.
         assert_numbered_like_vanilla(&Block::REDSTONE_WIRE, "test_vanilla:wire");
         assert_numbered_like_vanilla(&Block::OAK_FENCE, "test_vanilla:fence");
+    }
+
+    #[test]
+    fn reservations_keep_ids_for_the_same_block() {
+        let mut registry = DynamicBlockRegistry::new();
+        let gone = registry.reserve("test_reserve:gone", 3).unwrap();
+        let cable = registry.reserve("test_reserve:cable", 64).unwrap();
+        assert_eq!(gone.states.len(), 3);
+        assert!(registry.is_reserved("test_reserve:cable"));
+
+        // A new block registered first still lands after the reservations.
+        let fresh = registry
+            .register(registration("test_reserve:fresh"))
+            .unwrap();
+        assert!(fresh.id.as_u16() > cable.id.as_u16());
+
+        let claimed = registry
+            .register(connecting_block("test_reserve:cable"))
+            .unwrap();
+        assert_eq!(claimed.id, cable.id);
+        assert_eq!(claimed.states[0].id, cable.states[0].id);
+        assert_eq!(claimed.states.len(), 64);
+        assert!(!registry.is_reserved("test_reserve:cable"));
+        assert!(registry.get_info(claimed.id.as_u16()).is_some());
+        // Registering the same definition again is still fine.
+        assert_eq!(
+            registry
+                .register(connecting_block("test_reserve:cable"))
+                .unwrap()
+                .id,
+            cable.id
+        );
+
+        assert!(registry.is_reserved("test_reserve:gone"));
+        let table = registry.id_table();
+        assert_eq!(
+            table,
+            vec![
+                ("test_reserve:gone".to_string(), 3),
+                ("test_reserve:cable".to_string(), 64),
+                ("test_reserve:fresh".to_string(), 1),
+            ]
+        );
+    }
+
+    #[test]
+    fn a_reservation_with_another_state_count_moves_aside() {
+        let mut registry = DynamicBlockRegistry::new();
+        let old = registry.reserve("test_reserve:machine", 4).unwrap();
+        let new = registry
+            .register(registration("test_reserve:machine"))
+            .unwrap();
+        assert_ne!(new.id, old.id);
+        assert_eq!(new.states.len(), 1);
+        let moved = registry
+            .get_by_key("pumpkinslop:missing/test_reserve/machine")
+            .unwrap();
+        assert_eq!(moved.id, old.id);
+        assert_eq!(moved.states.len(), 4);
     }
 }

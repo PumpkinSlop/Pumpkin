@@ -494,6 +494,23 @@ interface event {
         type-name: string
     }
 
+    /// A neighbour of a `block-content` block changed (after its connect rules ran).
+    record plugin-block-neighbor-update-event {
+        target-world: %world,
+        position: block-pos,
+        block-key: string,
+        state-id: u16,
+        source-block-key: string
+    }
+
+    /// A tick scheduled with `world.schedule-block-tick` ran on a `block-content` block.
+    record plugin-block-scheduled-tick-event {
+        target-world: %world,
+        position: block-pos,
+        block-key: string,
+        state-id: u16
+    }
+
     record entity-damage-event {
         entity-id: s32,
         damage: f32,
@@ -2058,6 +2075,8 @@ interface event {
         chunk-save,
         chunk-send,
         plugin-block-entity-tick,
+        plugin-block-neighbor-update,
+        plugin-block-scheduled-tick,
         entity-damage,
         entity-death,
         player-death,
@@ -2452,6 +2471,10 @@ interface event {
 
         get-plugin-block-entity-tick: func() -> result<plugin-block-entity-tick-event>;
         set-plugin-block-entity-tick: func(data: plugin-block-entity-tick-event) -> result;
+        get-plugin-block-neighbor-update: func() -> result<plugin-block-neighbor-update-event>;
+        set-plugin-block-neighbor-update: func(data: plugin-block-neighbor-update-event) -> result;
+        get-plugin-block-scheduled-tick: func() -> result<plugin-block-scheduled-tick-event>;
+        set-plugin-block-scheduled-tick: func(data: plugin-block-scheduled-tick-event) -> result;
 
         get-entity-damage: func() -> result<entity-damage-event>;
         set-entity-damage: func(data: entity-damage-event) -> result;

@@ -1044,6 +1044,18 @@ impl CleanupEvent for wit_event::PluginBlockEntityTickEvent {
     }
 }
 
+impl CleanupEvent for wit_event::PluginBlockNeighborUpdateEvent {
+    fn cleanup_event(&self, state: &mut PluginHostState) {
+        cleanup_world(state, &self.target_world);
+    }
+}
+
+impl CleanupEvent for wit_event::PluginBlockScheduledTickEvent {
+    fn cleanup_event(&self, state: &mut PluginHostState) {
+        cleanup_world(state, &self.target_world);
+    }
+}
+
 impl CleanupEvent for wit_event::CreatureSpawnEvent {
     fn cleanup_event(&self, state: &mut PluginHostState) {
         cleanup_world(state, &self.target_world);

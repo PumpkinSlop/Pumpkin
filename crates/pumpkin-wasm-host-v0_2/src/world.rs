@@ -674,6 +674,24 @@ impl pumpkin::plugin::particles::Host for PluginHostState {}
 impl pumpkin::plugin::sounds::Host for PluginHostState {}
 
 impl pumpkin::plugin::world::HostWorld for PluginHostState {
+    fn schedule_block_tick(
+        &mut self,
+        world: Resource<World>,
+        pos: WitBlockPos,
+        delay: u8,
+    ) -> wasmtime::Result<()> {
+        let world = self.get(&world)?.clone();
+        let position = BlockPos::new(pos.x, pos.y, pos.z);
+        let block = world.get_block(&position);
+        world.schedule_block_tick(
+            block,
+            position,
+            delay.max(1),
+            pumpkin_world::tick::TickPriority::Normal,
+        );
+        Ok(())
+    }
+
     fn get_id(&mut self, world: Resource<World>) -> wasmtime::Result<String> {
         Ok(self.get(&world)?.get_world_name().to_string())
     }
