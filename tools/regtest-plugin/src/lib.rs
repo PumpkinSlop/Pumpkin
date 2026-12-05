@@ -1,7 +1,7 @@
 //! End-to-end test plugin for `block-content` / `item-content` and the stable id table.
 //! Registers in reverse order when `<data>/flip` exists, to prove ids come from the table.
 use pumpkin_plugin_api::host::block_content::{
-    self, BlockDefinition, BlockDrops, BlockProperty, BlockShape, ConnectDirection, ConnectRule,
+    self, BlockBox, PropertyValue, ShapePart, BlockDefinition, BlockDrops, BlockProperty, BlockShape, ConnectDirection, ConnectRule,
     ConnectTarget, PropertyKind,
 };
 use pumpkin_plugin_api::host::item_content::{self, ItemDefinition};
@@ -25,6 +25,7 @@ fn block(key: &str, properties: Vec<BlockProperty>, rules: Vec<ConnectRule>, lig
         map_color: 0,
         collision_shape: BlockShape::FullCube,
         selection_shape: BlockShape::FullCube,
+        shape_parts: vec![],
         connect_rules: rules,
         drops: BlockDrops::SelfItem,
         tags: vec!["minecraft:mineable/pickaxe".into()],
@@ -52,7 +53,25 @@ fn cable() -> BlockDefinition {
             target: ConnectTarget::SameBlock,
         })
         .collect();
-    block("regtest:cable", props, rules, 0)
+    let bx = |a: [f64; 6]| BlockBox { min_x: a[0], min_y: a[1], min_z: a[2], max_x: a[3], max_y: a[4], max_z: a[5] };
+    const L: f64 = 6.0 / 16.0;
+    const H: f64 = 10.0 / 16.0;
+    let arm = |name: &str, a: [f64; 6]| ShapePart {
+        when: vec![PropertyValue { name: name.into(), value: "true".into() }],
+        boxes: vec![bx(a)],
+    };
+    let mut def = block("regtest:cable", props, rules, 0);
+    def.collision_shape = BlockShape::Boxes(vec![bx([L, L, L, H, H, H])]);
+    def.selection_shape = def.collision_shape.clone();
+    def.shape_parts = vec![
+        arm("north", [L, L, 0.0, H, H, L]),
+        arm("south", [L, L, H, H, H, 1.0]),
+        arm("east", [H, L, L, 1.0, H, H]),
+        arm("west", [0.0, L, L, L, H, H]),
+        arm("up", [L, H, L, H, 1.0, H]),
+        arm("down", [L, 0.0, L, H, L, H]),
+    ];
+    def
 }
 
 impl Plugin for RegTest {

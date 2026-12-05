@@ -65,6 +65,13 @@ interface block-content {
         boxes(list<block-box>),
     }
 
+    /// Boxes added to both shapes of every state whose properties match all of `when`, like the
+    /// arms of a cable.
+    record shape-part {
+        when: list<property-value>,
+        boxes: list<block-box>,
+    }
+
     enum connect-direction {
         north,
         south,
@@ -134,6 +141,8 @@ interface block-content {
         collision-shape: block-shape,
         /// The shape of the selection outline and the one a ray hits.
         selection-shape: block-shape,
+        /// Per-state additions to both shapes, at most 64 parts.
+        shape-parts: list<shape-part>,
         /// Properties that follow the neighbours. At most one rule per property.
         connect-rules: list<connect-rule>,
         drops: block-drops,
