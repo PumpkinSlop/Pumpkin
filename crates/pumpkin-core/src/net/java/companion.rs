@@ -1,6 +1,6 @@
-//! PumpkinSlop companion protocol v2: configuration-phase binding of plugin blocks and items.
+//! `PumpkinSlop` companion protocol v2: configuration-phase binding of plugin blocks and items.
 //!
-//! With runtime (plugin) blocks or items registered, every Java client has to run the PumpkinSlop
+//! With runtime (plugin) blocks or items registered, every Java client has to run the `PumpkinSlop`
 //! Fabric companion: the server sends `Requirements`, the client answers `ClientInfo` (its slot
 //! pool), the server sends `BlockBinding` + `ItemBinding`, the client answers `BindAck`. Clients that
 //! do not answer in time (vanilla) or do not fit are disconnected during configuration. Wire format:
@@ -74,7 +74,7 @@ impl Writer {
 pub struct Reader<'a>(pub &'a [u8]);
 
 impl Reader<'_> {
-    fn take(&mut self, count: usize) -> Option<&[u8]> {
+    const fn take(&mut self, count: usize) -> Option<&[u8]> {
         if self.0.len() < count {
             return None;
         }
