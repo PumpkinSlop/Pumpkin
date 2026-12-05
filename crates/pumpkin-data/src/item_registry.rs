@@ -120,6 +120,8 @@ pub struct ItemRegistry {
     frozen: bool,
     items: Vec<&'static Item>,
     by_key: HashMap<&'static str, &'static Item>,
+    /// Items holding ids from the stable id table that no plugin registered (yet), by index.
+    reserved: Vec<bool>,
 }
 
 impl ItemRegistry {
@@ -129,7 +131,44 @@ impl ItemRegistry {
             frozen: false,
             items: Vec::new(),
             by_key: HashMap::new(),
+            reserved: Vec::new(),
         }
+    }
+
+    /// Keeps the id of `key` (an item from the stable id table) for a later [`Self::register`].
+    /// Made in id order before plugins load; an unclaimed one stays a plain item with that key.
+    pub fn reserve(&mut self, key: &str) -> Result<&'static Item, ItemRegistrationError> {
+        if self.by_key.contains_key(key) {
+            return Err(ItemRegistrationError::Duplicate(key.to_string()));
+        }
+        let item = self.register(ItemRegistration {
+            key: key.to_string(),
+            components: Vec::new(),
+            max_stack_size: None,
+        })?;
+        if let Some(last) = self.reserved.last_mut() {
+            *last = true;
+        }
+        Ok(item)
+    }
+
+    /// Whether `key` still only holds a reservation.
+    #[must_use]
+    pub fn is_reserved(&self, key: &str) -> bool {
+        self.by_key.get(key).is_some_and(|item| {
+            usize::from(item.id)
+                .checked_sub(usize::from(*VANILLA_COUNT))
+                .is_some_and(|index| self.reserved[index])
+        })
+    }
+
+    /// Keys of every runtime item in id order, for the stable id table.
+    #[must_use]
+    pub fn id_table(&self) -> Vec<String> {
+        self.items
+            .iter()
+            .map(|item| item.registry_key.to_string())
+            .collect()
     }
 
     pub fn freeze(&mut self) {
@@ -156,7 +195,15 @@ impl ItemRegistry {
         let components =
             with_default_components(&key, namespace, path, components, max_stack_size)?;
 
-        if let Some(existing) = self.by_key.get(key.as_str()) {
+        if let Some(&existing) = self.by_key.get(key.as_str()) {
+            let index = usize::from(existing.id) - usize::from(*VANILLA_COUNT);
+            if self.reserved[index] && !self.frozen {
+                let item = leak_item(existing.id, existing.registry_key, components);
+                self.items[index] = item;
+                self.by_key.insert(existing.registry_key, item);
+                self.reserved[index] = false;
+                return Ok(item);
+            }
             return if same_components(existing.components, &components) {
                 Ok(existing)
             } else {
@@ -171,18 +218,10 @@ impl ItemRegistry {
             return Err(ItemRegistrationError::Full);
         }
 
-        let leaked_components: Vec<(DataComponent, &'static dyn DataComponentImpl)> = components
-            .into_iter()
-            .map(|(id, component)| (id, &*Box::leak(component)))
-            .collect();
         let registry_key: &'static str = Box::leak(key.into_boxed_str());
-        let item: &'static Item = Box::leak(Box::new(Item {
-            id: id as u16,
-            registry_key,
-            components: Box::leak(leaked_components.into_boxed_slice()),
-            crafting_remainder: None,
-        }));
+        let item = leak_item(id as u16, registry_key, components);
         self.items.push(item);
+        self.reserved.push(false);
         self.by_key.insert(registry_key, item);
         Ok(item)
     }
@@ -209,6 +248,23 @@ impl Default for ItemRegistry {
     fn default() -> Self {
         Self::new()
     }
+}
+
+fn leak_item(
+    id: u16,
+    registry_key: &'static str,
+    components: Vec<(DataComponent, Box<dyn DataComponentImpl>)>,
+) -> &'static Item {
+    let leaked_components: Vec<(DataComponent, &'static dyn DataComponentImpl)> = components
+        .into_iter()
+        .map(|(id, component)| (id, &*Box::leak(component)))
+        .collect();
+    Box::leak(Box::new(Item {
+        id,
+        registry_key,
+        components: Box::leak(leaked_components.into_boxed_slice()),
+        crafting_remainder: None,
+    }))
 }
 
 fn same_components(
@@ -355,6 +411,28 @@ impl Item {
         registration: ItemRegistration,
     ) -> Result<&'static Self, ItemRegistrationError> {
         write_registry().register(registration)
+    }
+
+    /// Reserves the id of an item from the stable id table, see [`ItemRegistry::reserve`].
+    pub fn reserve_dynamic(key: &str) -> Result<&'static Self, ItemRegistrationError> {
+        write_registry().reserve(key)
+    }
+
+    /// Keys of every runtime item in id order.
+    #[must_use]
+    pub fn dynamic_id_table() -> Vec<String> {
+        read_registry().id_table()
+    }
+
+    /// Keys of reservations no plugin claimed.
+    #[must_use]
+    pub fn unclaimed_dynamic_reservations() -> Vec<String> {
+        let registry = read_registry();
+        registry
+            .id_table()
+            .into_iter()
+            .filter(|key| registry.is_reserved(key))
+            .collect()
     }
 
     /// Closes the global registry. Later registrations fail with [`ItemRegistrationError::Frozen`].
