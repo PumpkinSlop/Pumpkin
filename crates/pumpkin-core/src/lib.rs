@@ -502,6 +502,9 @@ impl PumpkinServer {
     }
 
     pub async fn init_plugins(&self) -> std::time::Duration {
+        // Before any plugin registers content: keep the ids plugin blocks had last time.
+        crate::plugin::registry_ids::reserve_for_world(&self.server.basic_config.get_world_path());
+
         if !self.server.advanced_config.plugins.enabled {
             info!("Plugin system is disabled in configuration.");
             return std::time::Duration::ZERO;
@@ -565,6 +568,7 @@ impl PumpkinServer {
         // Close registration before players can connect.
         pumpkin_data::item::Item::freeze_dynamic_registry();
         pumpkin_data::Block::freeze_dynamic_registry();
+        crate::plugin::registry_ids::save_for_world(&self.server.basic_config.get_world_path());
 
         self.server.start_telemetry();
         self.server.start_update_checker();

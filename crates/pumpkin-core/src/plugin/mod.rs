@@ -40,6 +40,7 @@ pub mod loader;
 /// Plugins can request these permissions in their metadata to access specific
 /// host features.
 pub mod permissions;
+pub mod registry_ids;
 mod reloading;
 /// Plugin-built Java resource packs, zipped and served by SHA-1.
 pub mod resource_pack;
