@@ -433,6 +433,7 @@ mod tests {
     /// pumpkin-world scan_legacy_plugin_blocks -- --ignored --nocapture`.
     #[test]
     #[ignore = "needs PUMP_SCAN_DIR"]
+    #[expect(clippy::print_stdout, reason = "offline report tool")]
     fn scan_legacy_plugin_blocks() {
         use crate::chunk::ChunkData;
         use crate::chunk::format::anvil::SingleChunkDataSerializer;
