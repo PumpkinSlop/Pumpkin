@@ -161,7 +161,10 @@ impl<R: RegionFile, D: SingleChunkDataSerializer> RegionEntry<R, D> {
                         })
                         .and_then(|nbt| D::from_bytes(&nbt, pos));
                     match loaded {
-                        Ok(chunk) => LoadedData::Loaded(Arc::new(chunk)),
+                        Ok(chunk) => {
+                            chunk.after_load();
+                            LoadedData::Loaded(Arc::new(chunk))
+                        }
                         Err(err) => LoadedData::Error((pos, err)),
                     }
                 })
@@ -455,7 +458,10 @@ where
                                         Ordering::Relaxed,
                                     );
                                     match D::from_bytes(&nbt, pos) {
-                                        Ok(chunk) => LoadedData::Loaded(Arc::new(chunk)),
+                                        Ok(chunk) => {
+                                            chunk.after_load();
+                                            LoadedData::Loaded(Arc::new(chunk))
+                                        }
                                         Err(err) => LoadedData::Error((pos, err)),
                                     }
                                 }

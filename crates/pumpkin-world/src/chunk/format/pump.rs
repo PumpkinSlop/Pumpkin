@@ -427,6 +427,97 @@ mod tests {
         }
     }
 
+    /// Offline scan for the legacy plugin-block overlay. Block states above the vanilla range read
+    /// as air here (no plugin registry), so `JOSNAMES` counts raw `jos:` strings per chunk (block
+    /// entity ids and plugin item stacks) instead: `PUMP_SCAN_DIR=<region dir> cargo test -p
+    /// pumpkin-world scan_legacy_plugin_blocks -- --ignored --nocapture`.
+    #[test]
+    #[ignore = "needs PUMP_SCAN_DIR"]
+    #[expect(clippy::print_stdout, reason = "offline report tool")]
+    fn scan_legacy_plugin_blocks() {
+        use crate::chunk::ChunkData;
+        use crate::chunk::format::anvil::SingleChunkDataSerializer;
+        use pumpkin_data::Block;
+        let Ok(dir) = std::env::var("PUMP_SCAN_DIR") else {
+            return;
+        };
+        let (mut chunks, mut overlay, mut jos_be, mut stand_in_be, mut with_overlay) =
+            (0, 0, 0, 0, 0);
+        let mut by_id = std::collections::BTreeMap::new();
+        for entry in std::fs::read_dir(&dir).unwrap().flatten() {
+            let name = entry.file_name().to_string_lossy().to_string();
+            let parts: Vec<&str> = name.split('.').collect();
+            if parts.len() != 4 || parts[3] != "pump" {
+                continue;
+            }
+            let (rx, rz): (i32, i32) = (parts[1].parse().unwrap(), parts[2].parse().unwrap());
+            let file = PumpFile::open(&entry.path(), Vector2::new(rx, rz)).unwrap();
+            for index in 0..CHUNK_COUNT {
+                let Ok(Some(raw)) = file.read_chunk(index) else {
+                    continue;
+                };
+                let bytes = PumpFile::decode_chunk(raw).unwrap();
+                let pos =
+                    Vector2::new(rx * 32 + (index % 32) as i32, rz * 32 + (index / 32) as i32);
+                let Ok(chunk) = ChunkData::from_bytes(&bytes, pos) else {
+                    continue;
+                };
+                chunks += 1;
+                // Palette entries naming plugin blocks resolve to air without the registry, so
+                // count the raw names (block entity ids also match).
+                let jos_names = bytes.windows(4).filter(|w| *w == b"jos:").count();
+                if jos_names > 0 {
+                    println!("JOSNAMES chunk {},{} occurrences={jos_names}", pos.x, pos.y);
+                }
+                let states = chunk.plugin_states.lock().unwrap();
+                if !states.is_empty() {
+                    with_overlay += 1;
+                }
+                for (p, id) in states.iter() {
+                    println!("OVERLAY {:?} legacy={id}", p.0);
+                    overlay += 1;
+                    *by_id.entry(*id).or_insert(0) += 1;
+                }
+                for (p, nbt) in chunk.pending_block_entities.lock().unwrap().iter() {
+                    if nbt
+                        .get_string("id")
+                        .is_some_and(|id| id.starts_with("jos:"))
+                    {
+                        jos_be += 1;
+                        let st = chunk.section.get_block_absolute_y(
+                            (p.0.x - pos.x * 16) as usize,
+                            p.0.y,
+                            (p.0.z - pos.y * 16) as usize,
+                        );
+                        println!(
+                            "BE {:?} {} state={:?} block={:?}",
+                            p.0,
+                            nbt.get_string("id").unwrap_or_default(),
+                            st,
+                            st.map(|st| Block::from_state_id(st).name)
+                        );
+                        println!(
+                            "JOSDATA {:?} {}",
+                            p.0,
+                            nbt.get_string("JosData").unwrap_or_default()
+                        );
+                        if st.is_some_and(|st| {
+                            Block::NOTE_BLOCK.states.iter().any(|s| s.id == st)
+                                || Block::CHORUS_PLANT.states.iter().any(|s| s.id == st)
+                        }) && !states.contains_key(p)
+                        {
+                            stand_in_be += 1;
+                        }
+                    }
+                }
+            }
+        }
+        println!(
+            "SCAN chunks={chunks} chunks_with_overlay={with_overlay} overlay_entries={overlay} \
+             jos_block_entities={jos_be} orphan_stand_ins={stand_in_be} by_legacy_id={by_id:?}"
+        );
+    }
+
     #[test]
     fn pump_file_roundtrip() {
         let temp_dir = TempDir::new().unwrap();

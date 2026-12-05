@@ -116,6 +116,10 @@ fn plugin_states_to_nbt(
 }
 
 impl SingleChunkDataSerializer for ChunkData {
+    fn after_load(&self) {
+        self.migrate_legacy_plugin_blocks();
+    }
+
     #[inline]
     fn from_bytes(bytes: &Bytes, pos: Vector2<i32>) -> Result<Self, ChunkReadingError> {
         Self::internal_from_bytes(bytes, pos).map_err(ChunkReadingError::ParsingError)
