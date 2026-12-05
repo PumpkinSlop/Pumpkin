@@ -328,10 +328,29 @@ pub struct BlockRegistration {
     pub map_color: u8,
     pub collision_shape: ShapeDefinition,
     pub selection_shape: ShapeDefinition,
+    /// Boxes added to both shapes of the states that match, like cable arms.
+    pub shape_parts: Vec<ShapePart>,
     pub connect_rules: Vec<ConnectRule>,
     pub drops: BlockDrops,
     /// Block tags the block joins, `namespace:path`.
     pub tags: Vec<String>,
+}
+
+/// Boxes that join the collision and selection shapes of every state whose properties match all
+/// of `when`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ShapePart {
+    pub when: Vec<(String, String)>,
+    pub boxes: Vec<[f64; 6]>,
+}
+
+impl ShapePart {
+    #[must_use]
+    pub fn matches(&self, props: &[(&str, &str)]) -> bool {
+        self.when
+            .iter()
+            .all(|(name, value)| props.iter().any(|(n, v)| n == name && v == value))
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -499,6 +518,9 @@ fn normalize(mut reg: BlockRegistration) -> Result<BlockRegistration, BlockRegis
     }
     check_shape(&reg.collision_shape)?;
     check_shape(&reg.selection_shape)?;
+    for part in &reg.shape_parts {
+        check_shape(&ShapeDefinition::Boxes(part.boxes.clone()))?;
+    }
 
     if reg.properties.len() > MAX_PROPERTIES {
         return Err(invalid(format!("more than {MAX_PROPERTIES} properties")));
@@ -712,6 +734,7 @@ fn reserved_registration(key: &str) -> BlockRegistration {
         map_color: 0,
         collision_shape: ShapeDefinition::FullCube,
         selection_shape: ShapeDefinition::FullCube,
+        shape_parts: Vec::new(),
         connect_rules: Vec::new(),
         drops: BlockDrops::Nothing,
         tags: Vec::new(),
@@ -1400,6 +1423,34 @@ impl DynamicBlockRegistry {
         let outline_shapes = self.shape_indices(&reg.selection_shape)?;
         let sound_type = sound_type_index(&reg.sound_type);
 
+        let mut part_shapes: Vec<(&'static [u16], &'static [u16])> = Vec::new();
+        for index in 0..info.state_count {
+            let props = info.to_props(index);
+            let extra: Vec<[f64; 6]> = reg
+                .shape_parts
+                .iter()
+                .filter(|part| part.matches(&props))
+                .flat_map(|part| part.boxes.iter().copied())
+                .collect();
+            if extra.is_empty() || reg.shape_parts.is_empty() {
+                part_shapes.push((collision_shapes, outline_shapes));
+                continue;
+            }
+            let mut extra_indices = Vec::new();
+            for b in &extra {
+                extra_indices.push(self.shape_index(&BoundingBox {
+                    min: Vector3::new(b[0], b[1], b[2]),
+                    max: Vector3::new(b[3], b[4], b[5]),
+                })?);
+            }
+            let join = |base: &'static [u16]| -> &'static [u16] {
+                let mut all = base.to_vec();
+                all.extend(extra_indices.iter().copied().filter(|i| !base.contains(i)));
+                Box::leak(all.into_boxed_slice())
+            };
+            part_shapes.push((join(collision_shapes), join(outline_shapes)));
+        }
+
         let states: Vec<BlockState> = (0..info.state_count)
             .map(|index| BlockState {
                 id: BlockStateId::from_dynamic_raw(info.base_state_id + index),
@@ -1409,8 +1460,8 @@ impl DynamicBlockRegistry {
                 luminance: reg.luminance,
                 piston_behavior: PistonBehavior::Normal,
                 hardness: reg.hardness,
-                collision_shapes,
-                outline_shapes,
+                collision_shapes: part_shapes[usize::from(index)].0,
+                outline_shapes: part_shapes[usize::from(index)].1,
                 opacity,
                 block_entity_type: u16::MAX,
                 sound_type,
@@ -1737,6 +1788,12 @@ pub(crate) fn total_state_count() -> u32 {
 }
 
 /// Collision shape by index into `COLLISION_SHAPES`, or into the shapes of registered blocks.
+/// The box behind a collision-shape table index (vanilla or runtime).
+#[must_use]
+pub fn collision_shape_box(index: u16) -> BoundingBox {
+    collision_shape(index)
+}
+
 pub(crate) fn collision_shape(index: u16) -> BoundingBox {
     if let Some(shape) = COLLISION_SHAPES.get(usize::from(index)) {
         return *shape;
@@ -2027,6 +2084,7 @@ mod tests {
             map_color: 0,
             collision_shape: ShapeDefinition::FullCube,
             selection_shape: ShapeDefinition::FullCube,
+        shape_parts: Vec::new(),
             connect_rules: Vec::new(),
             drops: BlockDrops::SelfItem,
             tags: Vec::new(),

@@ -88,6 +88,18 @@ fn from_wit_definition(definition: WitBlockDefinition) -> BlockRegistration {
         map_color: definition.map_color,
         collision_shape: from_wit_shape(definition.collision_shape),
         selection_shape: from_wit_shape(definition.selection_shape),
+        shape_parts: definition
+            .shape_parts
+            .into_iter()
+            .map(|part| pumpkin_data::block_registry::ShapePart {
+                when: part.when.into_iter().map(|p| (p.name, p.value)).collect(),
+                boxes: part
+                    .boxes
+                    .into_iter()
+                    .map(|b| [b.min_x, b.min_y, b.min_z, b.max_x, b.max_y, b.max_z])
+                    .collect(),
+            })
+            .collect(),
         connect_rules: definition
             .connect_rules
             .into_iter()

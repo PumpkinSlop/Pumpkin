@@ -275,6 +275,19 @@ pub fn version_less(a: &str, b: &str) -> bool {
     parse(a) < parse(b)
 }
 
+/// A state's shape from its collision-shape table indices.
+fn state_shape(indices: &[u16]) -> ShapeDefinition {
+    ShapeDefinition::Boxes(
+        indices
+            .iter()
+            .map(|&i| {
+                let b = pumpkin_data::block_registry::collision_shape_box(i);
+                [b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z]
+            })
+            .collect(),
+    )
+}
+
 fn shape_boxes(shape: &ShapeDefinition) -> Vec<[f64; 6]> {
     match shape {
         ShapeDefinition::Empty => Vec::new(),
@@ -333,7 +346,7 @@ impl Binding {
             blocks.bool(reg.can_occlude);
             blocks.var_int(shape_index(&reg.collision_shape));
             blocks.var_int(shape_index(&reg.selection_shape));
-            blocks.var_int(i32::from(state.sound_type));
+            blocks.string(&reg.sound_type);
             blocks.f32(block.slipperiness);
             blocks.f32(block.velocity_multiplier);
             blocks.f32(block.jump_velocity_multiplier);
@@ -342,6 +355,16 @@ impl Binding {
             // Render layer hint: 0 solid, 1 cutout (shapes that do not fill the block).
             blocks.u8(u8::from(!reg.can_occlude));
             blocks.bool(false);
+            // Per-state shapes (collision, outline) when shape parts make them differ, else empty.
+            if reg.shape_parts.is_empty() {
+                blocks.len(0);
+            } else {
+                blocks.len(block.states.len());
+                for state in block.states {
+                    blocks.var_int(shape_index(&state_shape(state.collision_shapes)));
+                    blocks.var_int(shape_index(&state_shape(state.outline_shapes)));
+                }
+            }
         }
         let mut body = Writer::default();
         body.len(shapes.len());

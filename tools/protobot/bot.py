@@ -83,12 +83,16 @@ while True:
                 name, first, cnt = x.st(), x.vi(), x.vi()
                 props = x.lst(lambda p: (p.st(), p.lst(R.st)))
                 x.vi(); x.f(); x.f(); x.u8(); x.u8(); x.u8(); x.u8()
-                coll, outl, snd = x.vi(), x.vi(), x.vi()
+                coll, outl, snd = x.vi(), x.vi(), x.st()
                 x.f(); x.f(); x.f(); x.u8(); x.u8(); x.u8(); miss = x.u8()
-                return name, first, cnt, [p[0] for p in props], coll, outl, miss
+                ss = [(x.vi(), x.vi()) for _ in range(x.vi())]
+                return name, first, cnt, [p[0] for p in props], coll, outl, snd, miss, ss
             blocks = b.lst(blk)
             print("  BlockBinding hash", h.hex()[:16], "shapes", len(shapes))
-            for bl in blocks: print("   ", bl, "-> block id", 1286 + bl[1] - 35723)
+            for bl in blocks:
+                print("   ", bl[:8], "-> block id", 1286 + bl[1] - 35723)
+                if bl[8]:
+                    print("      state shapes: s0", shapes[bl[8][0][0]], "| s63", shapes[bl[8][-1][0]], "| distinct", len(set(bl[8])))
             payload("pumpkinslop:c2s", vi(17) + bytes([1]) + vi(len(h)) + h + st(""))
         elif kind == 18:
             items = b.lst(lambda x: (x.vi(), x.st(), x.i32(), x.lst(lambda c: (c.vi(), c.by()))))
