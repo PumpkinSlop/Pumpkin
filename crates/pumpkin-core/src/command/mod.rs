@@ -426,3 +426,28 @@ const fn command_block_y_rot(facing: Facing) -> f32 {
 pub use context::command_context::CommandContext;
 pub use node::dispatcher::CommandDispatcher;
 pub use node::{Command, CommandExecutor, CommandExecutorResult};
+
+/// `[Item name]` for command feedback.
+///
+/// Vanilla items get the usual `show_item` hover. Plugin items do not: their ids are unknown to clients (vanilla clients
+/// and the companion's placeholder pool alike), and a `show_item` hover with an
+/// unknown id makes the client fail to decode the chat packet and disconnect.
+#[must_use]
+pub fn item_label(
+    item: &pumpkin_data::item::Item,
+    count: i32,
+) -> pumpkin_util::text::TextComponent {
+    use pumpkin_util::text::TextComponent;
+    let label = TextComponent::text("[")
+        .add_child(item.translated_name())
+        .add_child(TextComponent::text("]"));
+    if item.is_dynamic() {
+        label
+    } else {
+        label.hover_event(pumpkin_util::text::hover::HoverEvent::ShowItem {
+            id: item.registry_key.to_string().into(),
+            count: Some(count),
+            components: None,
+        })
+    }
+}

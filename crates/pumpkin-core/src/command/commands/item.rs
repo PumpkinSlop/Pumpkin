@@ -7,7 +7,6 @@ use pumpkin_protocol::java::client::play::CSetContainerSlot;
 use pumpkin_util::PermissionLvl;
 use pumpkin_util::permission::{Permission, PermissionDefault, PermissionRegistry};
 use pumpkin_util::text::TextComponent;
-use pumpkin_util::text::hover::HoverEvent;
 
 use crate::command::argument_builder::{
     ArgumentBuilder, RequiredArgumentBuilder, argument, command, literal,
@@ -80,7 +79,6 @@ impl CommandExecutor for BlockReplaceExecutor {
         item_stack.item_count = count as u8;
         inventory.set_stack(slot, item_stack);
 
-        let item_name = item.registry_key;
         let msg = TextComponent::translate_cross(
             translation::java::COMMANDS_ITEM_BLOCK_SET_SUCCESS,
             translation::java::COMMANDS_ITEM_BLOCK_SET_SUCCESS,
@@ -88,14 +86,7 @@ impl CommandExecutor for BlockReplaceExecutor {
                 TextComponent::text(pos.0.x.to_string()),
                 TextComponent::text(pos.0.y.to_string()),
                 TextComponent::text(pos.0.z.to_string()),
-                TextComponent::text("[")
-                    .add_child(item.translated_name())
-                    .add_child(TextComponent::text("]"))
-                    .hover_event(HoverEvent::ShowItem {
-                        id: item_name.to_string().into(),
-                        count: Some(count),
-                        components: None,
-                    }),
+                crate::command::item_label(item, count),
             ],
         );
         context.source.send_feedback(msg, true);
@@ -230,21 +221,13 @@ impl CommandExecutor for EntityReplaceExecutor {
                 .create_without_context(TextComponent::text(mojang_slot.to_string())));
         }
 
-        let item_name = item.registry_key;
         let msg = if targets.len() == 1 {
             TextComponent::translate_cross(
                 translation::java::COMMANDS_ITEM_ENTITY_SET_SUCCESS_SINGLE,
                 translation::java::COMMANDS_ITEM_ENTITY_SET_SUCCESS_SINGLE,
                 [
                     targets[0].as_ref().get_display_name(),
-                    TextComponent::text("[")
-                        .add_child(item.translated_name())
-                        .add_child(TextComponent::text("]"))
-                        .hover_event(HoverEvent::ShowItem {
-                            id: item_name.to_string().into(),
-                            count: Some(count),
-                            components: None,
-                        }),
+                    crate::command::item_label(item, count),
                 ],
             )
         } else {
@@ -253,14 +236,7 @@ impl CommandExecutor for EntityReplaceExecutor {
                 translation::java::COMMANDS_ITEM_ENTITY_SET_SUCCESS_MULTIPLE,
                 [
                     TextComponent::text(modified_count.to_string()),
-                    TextComponent::text("[")
-                        .add_child(item.translated_name())
-                        .add_child(TextComponent::text("]"))
-                        .hover_event(HoverEvent::ShowItem {
-                            id: item_name.to_string().into(),
-                            count: Some(count),
-                            components: None,
-                        }),
+                    crate::command::item_label(item, count),
                 ],
             )
         };
