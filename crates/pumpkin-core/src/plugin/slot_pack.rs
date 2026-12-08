@@ -66,7 +66,10 @@ pub fn state_blockstate(source: &Value, props: &[(&str, &str)]) -> Option<Value>
     let parts = source.get("multipart").and_then(Value::as_array)?;
     let applied: Vec<Value> = parts
         .iter()
-        .filter(|part| part.get("when").is_none_or(|when| condition_matches(when, props)))
+        .filter(|part| {
+            part.get("when")
+                .is_none_or(|when| condition_matches(when, props))
+        })
         .filter_map(|part| part.get("apply").map(|apply| json!({ "apply": apply })))
         .collect();
     Some(json!({ "multipart": applied }))
@@ -118,7 +121,10 @@ mod tests {
             "lit=true": { "model": "t:block/on" }
         }});
         let out = state_blockstate(&source, &[("lit", "true")]).unwrap();
-        assert_eq!(out, json!({ "variants": { "": { "model": "t:block/on" } } }));
+        assert_eq!(
+            out,
+            json!({ "variants": { "": { "model": "t:block/on" } } })
+        );
         let empty = json!({ "variants": { "": { "model": "t:block/x" } } });
         assert_eq!(
             state_blockstate(&empty, &[]).unwrap(),
@@ -136,7 +142,12 @@ mod tests {
         ]});
         let out = state_blockstate(
             &source,
-            &[("north", "true"), ("east", "false"), ("up", "false"), ("down", "true")],
+            &[
+                ("north", "true"),
+                ("east", "false"),
+                ("up", "false"),
+                ("down", "true"),
+            ],
         )
         .unwrap();
         assert_eq!(
@@ -151,8 +162,17 @@ mod tests {
 
     #[test]
     fn condition_alternatives_and_bools() {
-        assert!(condition_matches(&json!({ "facing": "north|south" }), &[("facing", "south")]));
-        assert!(!condition_matches(&json!({ "facing": "north|south" }), &[("facing", "east")]));
-        assert!(condition_matches(&json!({ "lit": true }), &[("lit", "true")]));
+        assert!(condition_matches(
+            &json!({ "facing": "north|south" }),
+            &[("facing", "south")]
+        ));
+        assert!(!condition_matches(
+            &json!({ "facing": "north|south" }),
+            &[("facing", "east")]
+        ));
+        assert!(condition_matches(
+            &json!({ "lit": true }),
+            &[("lit", "true")]
+        ));
     }
 }

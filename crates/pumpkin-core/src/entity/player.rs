@@ -3312,7 +3312,18 @@ impl Player {
 
             match self.client.as_ref() {
                 ClientPlatform::Java(client) => {
-                    if let Err(e) = client.handle_play_packet(&player_arc, &server_arc, &packet) {
+                    let started = std::time::Instant::now();
+                    let result = client.handle_play_packet(&player_arc, &server_arc, &packet);
+                    let took = started.elapsed();
+                    if took >= std::time::Duration::from_millis(500) {
+                        warn!(
+                            "Slow play packet id {} from {}: {} ms",
+                            packet.id,
+                            self.gameprofile.name,
+                            took.as_millis()
+                        );
+                    }
+                    if let Err(e) = result {
                         if e.is_kick() {
                             if let Some(kick_reason) = e.client_kick_reason() {
                                 client.try_kick(&TextComponent::text(kick_reason));
