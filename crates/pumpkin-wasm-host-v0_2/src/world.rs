@@ -1432,6 +1432,11 @@ impl pumpkin::plugin::world::HostWorld for PluginHostState {
             // there would no longer reach the block.
             world_ref.close_container_screens_at(&internal_pos);
             world_ref.add_block_entity(block_entity);
+            // Also keep the NBT in the chunk. A live block entity only reaches the chunk when
+            // the world flushes it, which is skipped when the chunk system unloads the chunk
+            // on its own (no players) or when the world shuts down after that. A plugin that
+            // calls this on every change would otherwise lose its state on restart.
+            world_ref.add_block_entity_nbt(internal_pos, &nbt);
             // Like vanilla `BlockEntity.setChanged`, so comparators see the change.
             world_ref.update_neighbour_for_output_signal(
                 &internal_pos,
