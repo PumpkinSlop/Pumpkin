@@ -2319,12 +2319,21 @@ impl PluginManager {
         };
 
         let mut result = None;
+        let started = std::time::Instant::now();
         Self::block_on_dispatch(
             server,
             pin!(async {
                 result = Some(Self::dispatch_event(server, event, handlers).await);
             }),
         );
+        let took = started.elapsed();
+        if took >= std::time::Duration::from_millis(500) {
+            warn!(
+                "Slow blocking plugin event {}: {} ms (the world tick waited on it)",
+                E::get_name_static(),
+                took.as_millis()
+            );
+        }
         result.expect("blocking dispatch returned the event")
     }
 

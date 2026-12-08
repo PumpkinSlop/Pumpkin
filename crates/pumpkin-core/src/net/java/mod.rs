@@ -167,6 +167,40 @@ pub struct JavaClient {
     suspend_flushing: Arc<AtomicBool>,
 }
 
+/// A stalled server (or client) leaves packets queued in the socket. Reading them back at
+/// once is not spam, so the packet rate limit pauses briefly after a read gap.
+const READ_GAP: std::time::Duration = std::time::Duration::from_secs(5);
+const GAP_GRACE: std::time::Duration = std::time::Duration::from_secs(3);
+
+struct ReadGap {
+    last_read: Instant,
+    grace_until: Option<Instant>,
+}
+
+impl ReadGap {
+    fn new() -> Self {
+        Self {
+            last_read: Instant::now(),
+            grace_until: None,
+        }
+    }
+
+    /// Records a read; returns true while the post-gap grace window is open.
+    fn on_read(&mut self, now: Instant, id: impl std::fmt::Display, name: &str) -> bool {
+        let gap = now.duration_since(self.last_read);
+        self.last_read = now;
+        if gap > READ_GAP {
+            warn!(
+                "Client {id} ({name}) sent nothing for {:.1}s; pausing the packet rate limit for {}s",
+                gap.as_secs_f64(),
+                GAP_GRACE.as_secs()
+            );
+            self.grace_until = Some(now + GAP_GRACE);
+        }
+        self.grace_until.is_some_and(|until| now < until)
+    }
+}
+
 impl JavaClient {
     #[must_use]
     pub fn from_pending(
@@ -276,6 +310,8 @@ impl JavaClient {
         // Skip the immediate first tick so we don't send a keep-alive the exact millisecond they join
         keep_alive_interval.tick().await;
 
+        let mut gap = ReadGap::new();
+
         loop {
             tokio::select! {
                 // KEEP-ALIVE TIMER
@@ -328,9 +364,10 @@ impl JavaClient {
                     let Some(packet) = packet_opt else {
                         break;
                     };
-                    self.last_packet_time.store(Instant::now());
-
-                    if !self.packet_limiter.check_packet() {
+                    let now = Instant::now();
+                    self.last_packet_time.store(now);
+                    let in_grace = gap.on_read(now, self.id, &self.gameprofile.name);
+                    if !in_grace && !self.packet_limiter.check_packet() {
                         warn!(
                             "Client {} ({}) exceeded packet rate limit (rate: {}/s)",
                             self.id,
