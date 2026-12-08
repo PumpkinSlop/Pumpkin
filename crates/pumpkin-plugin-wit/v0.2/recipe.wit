@@ -73,8 +73,20 @@ interface recipe {
         campfire,
     }
 
-    /// Common interface for registering recipes.
+    /// The result of matching a crafting grid against the recipes.
+    record crafting-match {
+        /// The crafted output stack.
+        output: item-stack,
+        /// Per-slot leftover stacks (e.g. buckets from cake), same order as the grid; none when a slot leaves nothing.
+        remainders: list<option<item-stack>>,
+    }
+
+    /// Common interface for registering and matching recipes.
     resource recipe-manager {
+        /// Matches a crafting grid (row-major, `width * height` entries, none for empty slots)
+        /// against vanilla, datapack and plugin crafting recipes. Returns none if nothing matches.
+        match-crafting: async func(width: u32, height: u32, grid: list<option<item-stack>>) -> option<crafting-match>;
+
         /// Registers a shaped crafting recipe.
         register-shaped: async func(id: string, recipe: shaped-recipe);
         

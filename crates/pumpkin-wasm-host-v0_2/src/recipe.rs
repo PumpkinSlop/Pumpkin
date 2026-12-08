@@ -2,8 +2,9 @@ use super::AccessorExt;
 use crate::pumpkin::plugin::recipe::HostRecipeManagerWithStore;
 
 use crate::pumpkin::plugin::recipe::{
-    CookingRecipe as WitCookingRecipe, CookingType as WitCookingType, Host as RecipeHost,
-    HostRecipeManager, Ingredient as WitIngredient, RecipeCategory as WitRecipeCategory,
+    CookingRecipe as WitCookingRecipe, CookingType as WitCookingType,
+    CraftingMatch as WitCraftingMatch, Host as RecipeHost, HostRecipeManager,
+    Ingredient as WitIngredient, RecipeCategory as WitRecipeCategory,
     RecipeManager as WitRecipeManager, ShapedRecipe as WitShapedRecipe,
     ShapelessRecipe as WitShapelessRecipe,
 };
@@ -24,6 +25,62 @@ impl HostRecipeManager for PluginHostState {
 }
 
 impl HostRecipeManagerWithStore<PluginHostState> for HasSelf<PluginHostState> {
+    async fn match_crafting(
+        accessor: &Accessor<PluginHostState, Self>,
+        _res: Resource<WitRecipeManager>,
+        width: u32,
+        height: u32,
+        grid: Vec<Option<Resource<crate::pumpkin::plugin::item_stack::ItemStack>>>,
+    ) -> wasmtime::Result<Option<WitCraftingMatch>> {
+        use pumpkin_data::item_stack::ItemStack as PumpkinStack;
+        use pumpkin_inventory::{
+            crafting::{
+                crafting_inventory::CraftingInventory,
+                crafting_screen_handler::match_crafting_recipe,
+            },
+            inventory::Inventory,
+        };
+        let (width, height) = (width.min(3) as u8, height.min(3) as u8);
+        if width == 0 || height == 0 {
+            return Ok(None);
+        }
+        let inventory = CraftingInventory::new(width, height);
+        for (slot, entry) in grid.into_iter().enumerate() {
+            let Some(res) = entry else { continue };
+            let stack = accessor.take_res(res)?;
+            let stack = stack.lock().await.clone();
+            if slot < inventory.size() {
+                inventory.set_stack(slot, stack);
+            }
+        }
+        let server = accessor.server()?;
+        let Some(result) = match_crafting_recipe(&inventory, Some(&*server.recipe_manager)) else {
+            return Ok(None);
+        };
+        let output = result.to_item_stack();
+        if output.is_empty() {
+            return Ok(None);
+        }
+        let mut remainders: Vec<Option<Resource<crate::pumpkin::plugin::item_stack::ItemStack>>> =
+            Vec::with_capacity(inventory.size());
+        for slot in 0..inventory.size() {
+            let ingredient = inventory.get_stack(slot);
+            let rem: Option<PumpkinStack> = if ingredient.is_empty() {
+                None
+            } else {
+                result.remaining_item_for_slot(slot, &ingredient)
+            };
+            remainders.push(match rem {
+                Some(r) if !r.is_empty() => {
+                    Some(accessor.add_res(std::sync::Arc::new(tokio::sync::Mutex::new(r)))?)
+                }
+                _ => None,
+            });
+        }
+        let output = accessor.add_res(std::sync::Arc::new(tokio::sync::Mutex::new(output)))?;
+        Ok(Some(WitCraftingMatch { output, remainders }))
+    }
+
     async fn register_shaped(
         accessor: &Accessor<PluginHostState, Self>,
         _res: Resource<WitRecipeManager>,
