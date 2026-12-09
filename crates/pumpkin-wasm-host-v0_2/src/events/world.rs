@@ -91,6 +91,7 @@ impl ToFromWasmEvent for ChunkLoad {
             custom_data: std::sync::Mutex::new(pumpkin_nbt::compound::NbtCompound::new()),
             preserved_tags: std::sync::Mutex::new(pumpkin_nbt::compound::NbtCompound::new()),
             plugin_states: std::sync::Mutex::new(std::collections::HashMap::default()),
+            structure_spawn_bounds: std::sync::OnceLock::new(),
         };
         Self {
             world,
@@ -141,6 +142,7 @@ impl ToFromWasmEvent for ChunkSave {
             custom_data: std::sync::Mutex::new(pumpkin_nbt::compound::NbtCompound::new()),
             preserved_tags: std::sync::Mutex::new(pumpkin_nbt::compound::NbtCompound::new()),
             plugin_states: std::sync::Mutex::new(std::collections::HashMap::default()),
+            structure_spawn_bounds: std::sync::OnceLock::new(),
         };
         Self {
             world,
@@ -186,6 +188,7 @@ impl ToFromWasmEvent for ChunkSend {
             custom_data: std::sync::Mutex::new(pumpkin_nbt::compound::NbtCompound::new()),
             preserved_tags: std::sync::Mutex::new(pumpkin_nbt::compound::NbtCompound::new()),
             plugin_states: std::sync::Mutex::new(std::collections::HashMap::default()),
+            structure_spawn_bounds: std::sync::OnceLock::new(),
         };
         Self {
             world,
