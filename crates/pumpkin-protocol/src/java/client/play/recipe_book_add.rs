@@ -511,7 +511,10 @@ impl ClientPacket for CRecipeBookAdd<'_> {
         let dynamic_count = self
             .dynamic_recipes
             .iter()
-            .filter(|r| matches!(r, DynamicRecipe::Crafting(_) | DynamicRecipe::Cooking(_)))
+            .filter(|r| {
+                matches!(r, DynamicRecipe::Crafting(_) | DynamicRecipe::Cooking(_))
+                    && !r.references_plugin_items()
+            })
             .count();
         let total = crafting_count + RECIPES_COOKING.len() + dynamic_count;
 
@@ -605,6 +608,11 @@ impl ClientPacket for CRecipeBookAdd<'_> {
 
         // Write dynamic recipes
         for recipe in self.dynamic_recipes {
+            // Plugin-item recipes still take a display id so later ids stay stable.
+            if recipe.references_plugin_items() {
+                display_id += 1;
+                continue;
+            }
             match recipe {
                 DynamicRecipe::Crafting(crafting) => {
                     let (group, flags) = match crafting {

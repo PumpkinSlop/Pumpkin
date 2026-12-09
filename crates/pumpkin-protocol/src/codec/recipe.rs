@@ -14,15 +14,34 @@ impl OwnedRecipeIngredient {
     #[must_use]
     pub fn match_item(&self, item: &Item) -> bool {
         match self {
-            Self::Simple(id) => {
-                let name = format!("minecraft:{}", item.registry_key);
-                name == *id
-            }
+            Self::Simple(id) => same_item_key(id, item),
             Self::Tagged(tag) => item.is_tagged_with(tag).unwrap_or(false),
-            Self::OneOf(ids) => {
-                let name = format!("minecraft:{}", item.registry_key);
-                ids.contains(&name)
-            }
+            Self::OneOf(ids) => ids.iter().any(|id| same_item_key(id, item)),
+        }
+    }
+}
+
+/// `id` names `item`. Vanilla ids may omit `minecraft:`; plugin items keep their own
+/// namespace in `registry_key` (e.g. `jos:silicon`).
+fn same_item_key(id: &str, item: &Item) -> bool {
+    id.strip_prefix("minecraft:").unwrap_or(id) == item.registry_key
+}
+
+/// Whether `id` is an item key outside the vanilla registry (a plugin item).
+#[must_use]
+pub fn is_plugin_item_key(id: &str) -> bool {
+    let key = id.strip_prefix("minecraft:").unwrap_or(id);
+    key.contains(':')
+}
+
+impl OwnedRecipeIngredient {
+    /// Whether this ingredient names a plugin item (tags are treated as vanilla).
+    #[must_use]
+    pub fn references_plugin_item(&self) -> bool {
+        match self {
+            Self::Simple(id) => is_plugin_item_key(id),
+            Self::Tagged(_) => false,
+            Self::OneOf(ids) => ids.iter().any(|id| is_plugin_item_key(id)),
         }
     }
 }
@@ -127,6 +146,36 @@ pub enum DynamicRecipe {
 }
 
 impl DynamicRecipe {
+    /// Whether the recipe's result or a crafting/cooking ingredient is a plugin item.
+    /// Such recipes are matched by crafting tables and furnaces but kept out of the
+    /// vanilla recipe book, whose displays only carry vanilla item ids safely.
+    #[must_use]
+    pub fn references_plugin_items(&self) -> bool {
+        match self {
+            Self::Crafting(OwnedCraftingRecipe::Shaped { key, result, .. }) => {
+                is_plugin_item_key(&result.item_id)
+                    || key.iter().any(|(_, i)| i.references_plugin_item())
+            }
+            Self::Crafting(OwnedCraftingRecipe::Shapeless {
+                ingredients,
+                result,
+                ..
+            }) => {
+                is_plugin_item_key(&result.item_id)
+                    || ingredients
+                        .iter()
+                        .any(OwnedRecipeIngredient::references_plugin_item)
+            }
+            Self::Cooking(
+                OwnedCookingRecipeType::Blasting(r)
+                | OwnedCookingRecipeType::Smelting(r)
+                | OwnedCookingRecipeType::Smoking(r)
+                | OwnedCookingRecipeType::CampfireCooking(r),
+            ) => is_plugin_item_key(&r.result.item_id) || r.ingredient.references_plugin_item(),
+            _ => false,
+        }
+    }
+
     #[must_use]
     pub fn recipe_id(&self) -> Option<&str> {
         match self {
@@ -146,5 +195,37 @@ impl DynamicRecipe {
             Self::SmithingTrim(r) => Some(&r.recipe_id),
             Self::SpecialCrafting(r) => Some(&r.recipe_id),
         }
+    }
+}
+
+#[cfg(test)]
+mod plugin_recipe_tests {
+    use super::*;
+
+    #[test]
+    fn plugin_item_keys_are_detected() {
+        assert!(is_plugin_item_key("jos:silicon"));
+        assert!(!is_plugin_item_key("minecraft:quartz"));
+        assert!(!is_plugin_item_key("quartz"));
+        let smelt = DynamicRecipe::Cooking(OwnedCookingRecipeType::Smelting(OwnedCookingRecipe {
+            recipe_id: "jos:silicon".into(),
+            category: RecipeCategoryTypes::Misc,
+            group: None,
+            ingredient: OwnedRecipeIngredient::Simple("minecraft:quartz".into()),
+            cooking_time: 200,
+            experience: 0.5,
+            result: OwnedRecipeResult {
+                item_id: "jos:silicon".into(),
+                count: 1,
+            },
+        }));
+        assert!(smelt.references_plugin_items());
+    }
+
+    #[test]
+    fn vanilla_ingredient_matches_with_or_without_namespace() {
+        assert!(OwnedRecipeIngredient::Simple("minecraft:quartz".into()).match_item(&Item::QUARTZ));
+        assert!(OwnedRecipeIngredient::Simple("quartz".into()).match_item(&Item::QUARTZ));
+        assert!(!OwnedRecipeIngredient::Simple("jos:quartz".into()).match_item(&Item::QUARTZ));
     }
 }

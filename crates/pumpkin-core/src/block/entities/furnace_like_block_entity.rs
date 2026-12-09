@@ -1,4 +1,85 @@
 use pumpkin_data::{BlockId, item_stack::ItemStack, recipes::CookingRecipe};
+use pumpkin_data::recipes::{CookingRecipeKind, RecipeIngredientTypes, RecipeResultStruct};
+use pumpkin_protocol::codec::recipe::{
+    DynamicRecipe, OwnedCookingRecipe, OwnedCookingRecipeType, OwnedRecipeIngredient,
+};
+
+/// Cooking recipe for `input` at a furnace-like station: vanilla recipes first, then dynamic
+/// (datapack / plugin) recipes from the server recipe manager. Dynamic matches are converted
+/// once into leaked `'static` recipes (the set is small and fixed after startup).
+#[must_use]
+pub fn cooking_recipe_for(
+    world: &crate::world::World,
+    input: &ItemStack,
+    kind: CookingRecipeKind,
+) -> Option<&'static CookingRecipe> {
+    if input.is_empty() {
+        return None;
+    }
+    if let Some(r) = pumpkin_data::recipes::get_cooking_recipe_with_ingredient(input.item, kind.clone()) {
+        return Some(r);
+    }
+    let server = world.server.upgrade()?;
+    server
+        .recipe_manager
+        .get_dynamic_recipes_internal()
+        .iter()
+        .find_map(|recipe| {
+            let DynamicRecipe::Cooking(cooking) = recipe else {
+                return None;
+            };
+            let owned = match (cooking, &kind) {
+                (OwnedCookingRecipeType::Smelting(r), CookingRecipeKind::Smelting)
+                | (OwnedCookingRecipeType::Blasting(r), CookingRecipeKind::Blasting)
+                | (OwnedCookingRecipeType::Smoking(r), CookingRecipeKind::Smoking)
+                | (OwnedCookingRecipeType::CampfireCooking(r), CookingRecipeKind::CampfireCooking) => r,
+                _ => return None,
+            };
+            owned
+                .ingredient
+                .match_item(input.item)
+                .then(|| leak_cooking_recipe(owned))
+        })
+}
+
+fn leak_str(s: &str) -> &'static str {
+    Box::leak(s.to_owned().into_boxed_str())
+}
+
+fn leak_cooking_recipe(owned: &OwnedCookingRecipe) -> &'static CookingRecipe {
+    static CACHE: std::sync::LazyLock<
+        std::sync::Mutex<std::collections::HashMap<String, &'static CookingRecipe>>,
+    > = std::sync::LazyLock::new(Default::default);
+    let mut cache = CACHE
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    if let Some(r) = cache.get(&owned.recipe_id) {
+        return r;
+    }
+    let ingredient = match &owned.ingredient {
+        OwnedRecipeIngredient::Simple(id) => RecipeIngredientTypes::Simple(leak_str(id)),
+        OwnedRecipeIngredient::Tagged(tag) => RecipeIngredientTypes::Tagged(leak_str(tag)),
+        OwnedRecipeIngredient::OneOf(ids) => {
+            let list: Vec<&'static str> = ids.iter().map(|i| leak_str(i)).collect();
+            RecipeIngredientTypes::OneOf(Box::leak(list.into_boxed_slice()))
+        }
+    };
+    let recipe: &'static CookingRecipe = Box::leak(Box::new(CookingRecipe {
+        recipe_id: leak_str(&owned.recipe_id),
+        category: owned.category.clone(),
+        group: owned.group.as_deref().map(leak_str),
+        ingredient,
+        cookingtime: owned.cooking_time,
+        experience: owned.experience,
+        result: RecipeResultStruct {
+            id: leak_str(&owned.result.item_id),
+            count: owned.result.count,
+            components: &[],
+        },
+    }));
+    cache.insert(owned.recipe_id.clone(), recipe);
+    recipe
+}
 
 use crate::block::entities::{BlockEntity, PropertyDelegate};
 pub use pumpkin_inventory::ExperienceContainer;
@@ -457,8 +538,9 @@ macro_rules! impl_block_entity_for_cooking {
 
                 let is_top_items_empty = top_item.is_empty();
 
-                let furnace_recipe = pumpkin_data::recipes::get_cooking_recipe_with_ingredient(
-                    top_item.item,
+                let furnace_recipe = $crate::block::entities::furnace_like_block_entity::cooking_recipe_for(
+                    world,
+                    &top_item,
                     $recipe_kind,
                 );
 
