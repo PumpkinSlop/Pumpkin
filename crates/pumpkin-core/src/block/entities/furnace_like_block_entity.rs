@@ -1,5 +1,5 @@
-use pumpkin_data::{BlockId, item_stack::ItemStack, recipes::CookingRecipe};
 use pumpkin_data::recipes::{CookingRecipeKind, RecipeIngredientTypes, RecipeResultStruct};
+use pumpkin_data::{BlockId, item_stack::ItemStack, recipes::CookingRecipe};
 use pumpkin_protocol::codec::recipe::{
     DynamicRecipe, OwnedCookingRecipe, OwnedCookingRecipeType, OwnedRecipeIngredient,
 };
@@ -16,7 +16,9 @@ pub fn cooking_recipe_for(
     if input.is_empty() {
         return None;
     }
-    if let Some(r) = pumpkin_data::recipes::get_cooking_recipe_with_ingredient(input.item, kind.clone()) {
+    if let Some(r) =
+        pumpkin_data::recipes::get_cooking_recipe_with_ingredient(input.item, kind.clone())
+    {
         return Some(r);
     }
     let server = world.server.upgrade()?;
@@ -32,7 +34,10 @@ pub fn cooking_recipe_for(
                 (OwnedCookingRecipeType::Smelting(r), CookingRecipeKind::Smelting)
                 | (OwnedCookingRecipeType::Blasting(r), CookingRecipeKind::Blasting)
                 | (OwnedCookingRecipeType::Smoking(r), CookingRecipeKind::Smoking)
-                | (OwnedCookingRecipeType::CampfireCooking(r), CookingRecipeKind::CampfireCooking) => r,
+                | (
+                    OwnedCookingRecipeType::CampfireCooking(r),
+                    CookingRecipeKind::CampfireCooking,
+                ) => r,
                 _ => return None,
             };
             owned
@@ -40,6 +45,16 @@ pub fn cooking_recipe_for(
                 .match_item(input.item)
                 .then(|| leak_cooking_recipe(owned))
         })
+}
+
+/// Cook time to start a smelt with: the recipe's own when it has one (this also covers dynamic
+/// recipes, which `on_stack_set` cannot see), otherwise whatever is already set.
+#[must_use]
+pub const fn total_time_for(current: u16, recipe: Option<&CookingRecipe>) -> u16 {
+    match recipe {
+        Some(r) => r.cookingtime as u16,
+        None => current,
+    }
 }
 
 fn leak_str(s: &str) -> &'static str {
@@ -613,6 +628,12 @@ macro_rules! impl_block_entity_for_cooking {
                     if self.is_burning() && can_accept_output {
                         let mut start_cancelled = false;
                         if self.get_cooking_time_spent() == 0 {
+                            // `on_stack_set` only knows the built-in recipes, so a plugin recipe
+                            // leaves the total at 0 and the progress never completes.
+                            self.set_cooking_total_time($crate::block::entities::furnace_like_block_entity::total_time_for(
+                                self.get_cooking_total_time(),
+                                furnace_recipe,
+                            ));
                             if let Some(server) = world.server.upgrade() {
                                 let mut start_event = $crate::plugin::api::events::inventory::furnace_start_smelt::FurnaceStartSmeltEvent::new(
                                     self.position,
@@ -940,5 +961,64 @@ mod tests {
         assert_eq!(nbt.get_short("BurnDuration"), Some(200));
         assert_eq!(nbt.get_short("StoredXPInt"), Some(5));
         assert_eq!(nbt.get_bool("isMovable"), Some(true));
+    }
+}
+
+#[cfg(test)]
+mod dynamic_cooking_tests {
+    use super::*;
+    use pumpkin_data::recipes::RecipeCategoryTypes;
+
+    fn owned(
+        id: &str,
+        ingredient: OwnedRecipeIngredient,
+        out: &str,
+        time: i32,
+    ) -> OwnedCookingRecipe {
+        OwnedCookingRecipe {
+            recipe_id: id.to_string(),
+            category: RecipeCategoryTypes::Misc,
+            group: None,
+            ingredient,
+            cooking_time: time,
+            experience: 0.5,
+            result: pumpkin_protocol::codec::recipe::OwnedRecipeResult {
+                item_id: out.to_string(),
+                count: 1,
+            },
+        }
+    }
+
+    #[test]
+    fn plugin_recipe_keeps_its_cook_time_and_result() {
+        let r = leak_cooking_recipe(&owned(
+            "jos:silicon_test",
+            OwnedRecipeIngredient::Simple("minecraft:quartz".into()),
+            "jos:silicon",
+            200,
+        ));
+        assert_eq!(r.result.id, "jos:silicon");
+        assert_eq!(r.cookingtime, 200);
+        // Same id again returns the cached recipe.
+        let again = leak_cooking_recipe(&owned(
+            "jos:silicon_test",
+            OwnedRecipeIngredient::Simple("x".into()),
+            "y",
+            1,
+        ));
+        assert!(std::ptr::eq(r, again));
+    }
+
+    #[test]
+    fn total_time_comes_from_the_recipe_not_the_stale_value() {
+        let r = leak_cooking_recipe(&owned(
+            "jos:silicon_test2",
+            OwnedRecipeIngredient::Simple("minecraft:quartz".into()),
+            "jos:silicon",
+            200,
+        ));
+        // `on_stack_set` leaves 0 for a plugin recipe: the tick must not keep it.
+        assert_eq!(total_time_for(0, Some(r)), 200);
+        assert_eq!(total_time_for(123, None), 123);
     }
 }
