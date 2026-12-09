@@ -100,3 +100,47 @@ interval_secs = 600
     assert_eq!(unchanged, source);
     Ok(())
 }
+
+#[test]
+fn plugin_resource_pack_and_plugin_overrides_parse() -> Result<(), Box<dyn std::error::Error>> {
+    let source = r#"
+[resource_pack.java]
+enabled = false
+
+[resource_pack.plugin]
+bind = "0.0.0.0:8081"
+public_url = "http://203.0.113.7:8081"
+
+[plugins]
+enabled = true
+allowed_permissions = ["fs.read.data", "fs.write.data"]
+
+[plugins.overrides."jos"]
+enabled = true
+allowed_permissions = ["registry.blocks", "registry.items", "fs.read.data", "fs.write.data"]
+"#;
+    let dir = std::env::temp_dir().join(format!("pumpkin-config-{}", uuid::Uuid::new_v4()));
+    fs::create_dir(&dir)?;
+    fs::write(dir.join("pumpkin.toml"), source)?;
+    let config = PumpkinConfig::load(&dir);
+    let saved = fs::read_to_string(dir.join("pumpkin.toml"))?;
+    fs::remove_dir_all(&dir)?;
+
+    let plugin = &config.advanced.resource_pack.plugin;
+    assert_eq!(plugin.bind, "0.0.0.0:8081");
+    assert_eq!(plugin.public_url, "http://203.0.113.7:8081");
+    let jos = config
+        .advanced
+        .plugins
+        .overrides
+        .get("jos")
+        .ok_or("jos override missing")?;
+    assert!(
+        jos.allowed_permissions
+            .iter()
+            .any(|p| p == "registry.blocks")
+    );
+    let reloaded: PumpkinConfig = toml::from_str(&saved)?;
+    assert_eq!(reloaded.advanced.resource_pack.plugin.bind, "0.0.0.0:8081");
+    Ok(())
+}
