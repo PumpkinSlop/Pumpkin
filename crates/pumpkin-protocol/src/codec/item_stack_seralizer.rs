@@ -27,7 +27,13 @@ const MAX_COMPONENTS: i32 = 256;
 #[expect(clippy::type_complexity)]
 fn wire_components(
     stack: &ItemStack,
-) -> Result<(Vec<(DataComponent, &dyn DataComponentImpl)>, Vec<DataComponent>), WritingError> {
+) -> Result<
+    (
+        Vec<(DataComponent, &dyn DataComponentImpl)>,
+        Vec<DataComponent>,
+    ),
+    WritingError,
+> {
     let mut added: Vec<(DataComponent, &dyn DataComponentImpl)> = Vec::new();
     let mut removed = Vec::new();
     if stack.item.is_dynamic() {
