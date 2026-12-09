@@ -74,6 +74,8 @@ pub const REGISTRY_ITEMS: &str = "registry.items";
 ///
 /// Custom blocks take block and block state ids that connected clients have to know about.
 pub const REGISTRY_BLOCKS: &str = "registry.blocks";
+/// Allows the plugin to initiate a server shutdown.
+pub const SERVER_SHUTDOWN: &str = "server.shutdown";
 
 #[must_use]
 pub fn get_permission_description(permission: &str) -> Option<&'static str> {
@@ -114,6 +116,7 @@ pub fn get_permission_description(permission: &str) -> Option<&'static str> {
         SYS_INFO_OS => Some("Allows the plugin to read OS information."),
         REGISTRY_ITEMS => Some("Allows the plugin to register custom items and item tags."),
         REGISTRY_BLOCKS => Some("Allows the plugin to register custom blocks and block tags."),
+        SERVER_SHUTDOWN => Some("Allows the plugin to initiate a server shutdown."),
         p if p.starts_with(SYS_ENV_PREFIX) => {
             Some("Allows the plugin to read specific environment variables.")
         }

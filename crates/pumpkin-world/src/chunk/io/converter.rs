@@ -499,6 +499,7 @@ mod tests {
             custom_data: Mutex::new(NbtCompound::default()),
             preserved_tags: Mutex::new(NbtCompound::default()),
             plugin_states: Mutex::new(FxHashMap::default()),
+            structure_spawn_bounds: std::sync::OnceLock::new(),
         };
         chunk.set_custom_data("test_ns", "flag", NbtTag::Int(99));
         let overlay_pos = pumpkin_util::math::position::BlockPos::new(

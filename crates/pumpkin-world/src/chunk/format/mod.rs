@@ -608,6 +608,7 @@ impl ChunkData {
             plugin_states: std::sync::Mutex::new(plugin_states_from_nbt(
                 root_tag.get_list("PumpkinPluginBlocks"),
             )),
+            structure_spawn_bounds: std::sync::OnceLock::new(),
         })
     }
 
@@ -1349,6 +1350,7 @@ impl ChunkData {
             custom_data: std::sync::Mutex::new(custom_data),
             preserved_tags: std::sync::Mutex::new(preserved_tags),
             plugin_states: std::sync::Mutex::new(plugin_states),
+            structure_spawn_bounds: std::sync::OnceLock::new(),
         })
     }
 
