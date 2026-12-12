@@ -142,7 +142,8 @@ mod tests {
             pumpkin_util::math::position::BlockPos::new(0, 64, 0),
             40_000,
         );
-        let packet = CChunkData::new(&chunk, &test_biomes(&chunk));
+        let biomes = test_biomes(&chunk);
+        let packet = CChunkData::new(&chunk, &biomes);
         let version = JavaMinecraftVersion::V_26_3;
         let mut vanilla = Vec::new();
         let mut companion = Vec::new();

@@ -4,14 +4,16 @@ use pumpkin_protocol::codec::recipe::{
     DynamicRecipe, OwnedCookingRecipe, OwnedCookingRecipeType, OwnedRecipeIngredient,
 };
 
-/// Cooking recipe for `input` at a furnace-like station: vanilla recipes first, then dynamic
-/// (datapack / plugin) recipes from the server recipe manager. Dynamic matches are converted
-/// once into leaked `'static` recipes (the set is small and fixed after startup).
+/// Cooking recipe for `input` at a furnace-like station.
+///
+/// Vanilla recipes come first, then dynamic (datapack / plugin) recipes from the server recipe
+/// manager. Dynamic matches are converted once into leaked `'static` recipes (the set is small
+/// and fixed after startup).
 #[must_use]
 pub fn cooking_recipe_for(
     world: &crate::world::World,
     input: &ItemStack,
-    kind: CookingRecipeKind,
+    kind: &CookingRecipeKind,
 ) -> Option<&'static CookingRecipe> {
     if input.is_empty() {
         return None;
@@ -30,15 +32,15 @@ pub fn cooking_recipe_for(
             let DynamicRecipe::Cooking(cooking) = recipe else {
                 return None;
             };
-            let owned = match (cooking, &kind) {
-                (OwnedCookingRecipeType::Smelting(r), CookingRecipeKind::Smelting)
-                | (OwnedCookingRecipeType::Blasting(r), CookingRecipeKind::Blasting)
-                | (OwnedCookingRecipeType::Smoking(r), CookingRecipeKind::Smoking)
-                | (
-                    OwnedCookingRecipeType::CampfireCooking(r),
-                    CookingRecipeKind::CampfireCooking,
-                ) => r,
-                _ => return None,
+            let ((OwnedCookingRecipeType::Smelting(owned), CookingRecipeKind::Smelting)
+            | (OwnedCookingRecipeType::Blasting(owned), CookingRecipeKind::Blasting)
+            | (OwnedCookingRecipeType::Smoking(owned), CookingRecipeKind::Smoking)
+            | (
+                OwnedCookingRecipeType::CampfireCooking(owned),
+                CookingRecipeKind::CampfireCooking,
+            )) = (cooking, kind)
+            else {
+                return None;
             };
             owned
                 .ingredient
@@ -576,7 +578,7 @@ macro_rules! impl_block_entity_for_cooking {
                 let furnace_recipe = $crate::block::entities::furnace_like_block_entity::cooking_recipe_for(
                     world,
                     &top_item,
-                    $recipe_kind,
+                    &$recipe_kind,
                 );
 
                 let can_accept_output = self
