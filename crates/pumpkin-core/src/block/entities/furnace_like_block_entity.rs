@@ -4,14 +4,16 @@ use pumpkin_protocol::codec::recipe::{
     DynamicRecipe, OwnedCookingRecipe, OwnedCookingRecipeType, OwnedRecipeIngredient,
 };
 
-/// Cooking recipe for `input` at a furnace-like station: vanilla recipes first, then dynamic
-/// (datapack / plugin) recipes from the server recipe manager. Dynamic matches are converted
-/// once into leaked `'static` recipes (the set is small and fixed after startup).
+/// Cooking recipe for `input` at a furnace-like station.
+///
+/// Vanilla recipes come first, then dynamic (datapack / plugin) recipes from the server recipe
+/// manager. Dynamic matches are converted once into leaked `'static` recipes (the set is small
+/// and fixed after startup).
 #[must_use]
 pub fn cooking_recipe_for(
     world: &crate::world::World,
     input: &ItemStack,
-    kind: CookingRecipeKind,
+    kind: &CookingRecipeKind,
 ) -> Option<&'static CookingRecipe> {
     if input.is_empty() {
         return None;
@@ -30,15 +32,15 @@ pub fn cooking_recipe_for(
             let DynamicRecipe::Cooking(cooking) = recipe else {
                 return None;
             };
-            let owned = match (cooking, &kind) {
-                (OwnedCookingRecipeType::Smelting(r), CookingRecipeKind::Smelting)
-                | (OwnedCookingRecipeType::Blasting(r), CookingRecipeKind::Blasting)
-                | (OwnedCookingRecipeType::Smoking(r), CookingRecipeKind::Smoking)
-                | (
-                    OwnedCookingRecipeType::CampfireCooking(r),
-                    CookingRecipeKind::CampfireCooking,
-                ) => r,
-                _ => return None,
+            let ((OwnedCookingRecipeType::Smelting(owned), CookingRecipeKind::Smelting)
+            | (OwnedCookingRecipeType::Blasting(owned), CookingRecipeKind::Blasting)
+            | (OwnedCookingRecipeType::Smoking(owned), CookingRecipeKind::Smoking)
+            | (
+                OwnedCookingRecipeType::CampfireCooking(owned),
+                CookingRecipeKind::CampfireCooking,
+            )) = (cooking, kind)
+            else {
+                return None;
             };
             owned
                 .ingredient
@@ -533,6 +535,26 @@ macro_rules! impl_inventory_for_cooking {
 #[macro_export]
 macro_rules! impl_block_entity_for_cooking {
     ($struct_name:ty,$recipe_kind:expr) => {
+        impl $struct_name {
+            fn cooking_timers(&self) -> [(&'static str, i16); 4] {
+                [
+                    ("cooking_total_time", self.get_cooking_total_time() as i16),
+                    ("cooking_time_spent", self.get_cooking_time_spent() as i16),
+                    ("lit_total_time", self.get_lit_total_time() as i16),
+                    ("lit_time_remaining", self.get_lit_time_remaining() as i16),
+                ]
+            }
+
+            pub(crate) fn cooking_timers_changed(
+                &self,
+                saved: &pumpkin_nbt::compound::NbtCompound,
+            ) -> bool {
+                self.cooking_timers()
+                    .into_iter()
+                    .any(|(name, value)| saved.get_short(name).unwrap_or(0) != value)
+            }
+        }
+
         impl $crate::block::entities::BlockEntity for $struct_name {
             #[expect(clippy::too_many_lines)]
             fn tick(
@@ -556,7 +578,7 @@ macro_rules! impl_block_entity_for_cooking {
                 let furnace_recipe = $crate::block::entities::furnace_like_block_entity::cooking_recipe_for(
                     world,
                     &top_item,
-                    $recipe_kind,
+                    &$recipe_kind,
                 );
 
                 let can_accept_output = self
@@ -774,10 +796,9 @@ macro_rules! impl_block_entity_for_cooking {
             }
 
             fn write_nbt(&self, nbt: &mut pumpkin_nbt::compound::NbtCompound) {
-                nbt.put_short("cooking_total_time", self.get_cooking_total_time() as i16);
-                nbt.put_short("cooking_time_spent", self.get_cooking_time_spent() as i16);
-                nbt.put_short("lit_total_time", self.get_lit_total_time() as i16);
-                nbt.put_short("lit_time_remaining", self.get_lit_time_remaining() as i16);
+                for (name, value) in self.cooking_timers() {
+                    nbt.put_short(name, value);
+                }
 
                 // Save RecipesUsed in vanilla format (map of recipe ID -> craft count)
                 {
@@ -853,12 +874,15 @@ macro_rules! impl_block_entity_for_cooking {
                 self.dirty.load(Ordering::Relaxed)
             }
 
+            fn clear_dirty(&self) {
+                self.dirty.store(false, Ordering::Relaxed);
+            }
+
             fn chunk_data_nbt(&self) -> Option<pumpkin_nbt::compound::NbtCompound> {
                 let mut nbt = pumpkin_nbt::compound::NbtCompound::new();
-                nbt.put_short("cooking_total_time", self.get_cooking_total_time() as i16);
-                nbt.put_short("cooking_time_spent", self.get_cooking_time_spent() as i16);
-                nbt.put_short("lit_total_time", self.get_lit_total_time() as i16);
-                nbt.put_short("lit_time_remaining", self.get_lit_time_remaining() as i16);
+                for (name, value) in self.cooking_timers() {
+                    nbt.put_short(name, value);
+                }
 
                 if let Ok(recipes) = self.recipes_used.lock() {
                     if !recipes.is_empty() {

@@ -2084,7 +2084,7 @@ mod tests {
             map_color: 0,
             collision_shape: ShapeDefinition::FullCube,
             selection_shape: ShapeDefinition::FullCube,
-        shape_parts: Vec::new(),
+            shape_parts: Vec::new(),
             connect_rules: Vec::new(),
             drops: BlockDrops::SelfItem,
             tags: Vec::new(),

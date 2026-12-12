@@ -46,6 +46,8 @@ impl JavaClient {
                 block,
                 Some(position),
                 world.clone(),
+                Some(face),
+                hand,
             );
 
             send_cancellable_blocking! {{
@@ -91,6 +93,8 @@ impl JavaClient {
             block,
             Some(position),
             world.clone(),
+            Some(face),
+            hand,
         );
 
         send_cancellable_blocking! {{

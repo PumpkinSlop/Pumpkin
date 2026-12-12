@@ -43,6 +43,8 @@ impl JavaClient {
                 &Block::AIR,
                 None,
                 player.world(),
+                None,
+                hand,
             );
             send_cancellable_blocking! {{
                 &server;

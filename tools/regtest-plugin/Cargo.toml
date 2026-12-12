@@ -8,7 +8,7 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-pumpkin-plugin-api = { package = "pumpkin-plugin-api-v0_2", path = "../../crates/pumpkin-plugin-api-v0_2" }
+pumpkin-plugin-api = { path = "../../crates/pumpkin-plugin-api" }
 tracing = "0.1"
 
 [workspace]

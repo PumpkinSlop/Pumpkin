@@ -1,6 +1,7 @@
 use bytes::Bytes;
+use dashmap::DashMap;
 use rayon::prelude::*;
-use rustc_hash::{FxHashMap, FxHashSet};
+use rustc_hash::{FxBuildHasher, FxHashMap, FxHashSet};
 use std::collections::VecDeque;
 use std::num::NonZero;
 use std::sync::{Arc, Weak};
@@ -14,6 +15,7 @@ use pumpkin_protocol::ser::NetworkWriteExt;
 use pumpkin_protocol::{ClientPacket, MultiVersionJavaPacket};
 use pumpkin_util::math::vector2::Vector2;
 use pumpkin_util::version::JavaMinecraftVersion;
+use pumpkin_world::biome::cached_chunk_resolver::CachedChunkBiomeResolver;
 use pumpkin_world::chunk::ChunkData;
 use pumpkin_world::cylindrical_chunk_iterator::Cylindrical;
 use pumpkin_world::level::{Level, SyncChunk};
@@ -82,6 +84,8 @@ impl ChunkSendOutcome {
 
 pub struct PreparedBatch {
     pub chunks: Vec<PreparedChunk>,
+    pub loaded_chunks: Arc<DashMap<Vector2<i32>, SyncChunk, FxBuildHasher>>,
+    pub biome_zoom_seed: i64,
     pub epoch_snapshot: u32,
     /// Client protocol, only for batch flow -> chunks are always encoded as `CURRENT_MC_VERSION`.
     pub target_version: JavaMinecraftVersion,
@@ -467,6 +471,8 @@ impl ChunkSender {
 
         Some(PreparedBatch {
             chunks: candidates,
+            loaded_chunks: level.loaded_chunks.clone(),
+            biome_zoom_seed: level.biome_zoom_seed(),
             epoch_snapshot: epoch,
             target_version: version,
         })
@@ -497,7 +503,13 @@ impl ChunkSender {
                 {
                     return None;
                 }
-                if CChunkData(chunk)
+                let biomes = CachedChunkBiomeResolver::new(
+                    chunk,
+                    &batch.loaded_chunks,
+                    batch.biome_zoom_seed,
+                )
+                .fill_sections();
+                if CChunkData::new(chunk, &biomes)
                     .write_packet_data(&mut chunk_buf, &CURRENT_MC_VERSION)
                     .is_err()
                 {
@@ -545,7 +557,13 @@ impl ChunkSender {
                 {
                     return None;
                 }
-                if CChunkData(chunk)
+                let biomes = CachedChunkBiomeResolver::new(
+                    chunk,
+                    &batch.loaded_chunks,
+                    batch.biome_zoom_seed,
+                )
+                .fill_sections();
+                if CChunkData::new(chunk, &biomes)
                     .write_packet_data(&mut chunk_buf, &CURRENT_MC_VERSION)
                     .is_err()
                 {
@@ -578,7 +596,13 @@ impl ChunkSender {
                 {
                     return None;
                 }
-                if CChunkData(chunk)
+                let biomes = CachedChunkBiomeResolver::new(
+                    chunk,
+                    &batch.loaded_chunks,
+                    batch.biome_zoom_seed,
+                )
+                .fill_sections();
+                if CChunkData::new(chunk, &biomes)
                     .write_packet_data_with_plugin_ids(&mut chunk_buf, &CURRENT_MC_VERSION)
                     .is_err()
                 {
@@ -750,6 +774,8 @@ mod tests {
             }],
             epoch_snapshot: 7,
             target_version: JavaMinecraftVersion::V_1_20_2,
+            loaded_chunks: Arc::default(),
+            biome_zoom_seed: 0,
         };
         let mut sender = ChunkSender::new();
         sender.enqueue_chunk(position);
@@ -781,6 +807,8 @@ mod tests {
             }],
             epoch_snapshot: 7,
             target_version: JavaMinecraftVersion::V_1_20_2,
+            loaded_chunks: Arc::default(),
+            biome_zoom_seed: 0,
         };
         let mut sender = ChunkSender::new();
         sender.enqueue_chunk(position);
@@ -802,6 +830,8 @@ mod tests {
             }],
             epoch_snapshot: 0,
             target_version: JavaMinecraftVersion::V_1_20_2,
+            loaded_chunks: Arc::default(),
+            biome_zoom_seed: 0,
         };
         let mut first = ChunkSender::new();
         let mut second = ChunkSender::new();
@@ -1120,6 +1150,8 @@ mod tests {
             }],
             epoch_snapshot,
             target_version: JavaMinecraftVersion::V_1_20_2,
+            loaded_chunks: Arc::default(),
+            biome_zoom_seed: 0,
         }
     }
 }
