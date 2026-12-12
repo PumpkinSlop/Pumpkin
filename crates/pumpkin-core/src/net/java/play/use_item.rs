@@ -55,6 +55,8 @@ impl JavaClient {
                 &Block::AIR,
                 None,
                 world,
+                None,
+                hand,
             )
         } else {
             let hit_pos = hit.block_pos;
@@ -65,6 +67,8 @@ impl JavaClient {
                 block,
                 Some(hit_pos),
                 world,
+                Some(hit.direction),
+                hand,
             )
         };
         let (item_for_use, stack_for_use) = (item_in_hand.item, item_in_hand.clone());

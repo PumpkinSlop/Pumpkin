@@ -36,10 +36,7 @@ tempfile.workspace = true
 libc.workspace = true
 
 [features]
-# PumpkinSlop fork: v0.2 plugins load on a default server build. See FORK.md.
-default = ["plugin-v0_2"]
 console-subscriber = ["dep:console-subscriber"]
-plugin-v0_2 = ["pumpkin-wasm-host/v0_2"]
 
 [lints]
 workspace = true

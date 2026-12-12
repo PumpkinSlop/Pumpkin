@@ -7,6 +7,7 @@ pub type Tag = (&'static [&'static str], &'static [u16], &'static str);
 pub enum RegistryKey {
     BannerPattern,
     Block,
+    BlockSoundSet,
     DamageType,
     Dialog,
     Enchantment,
@@ -30,6 +31,7 @@ impl RegistryKey {
     pub const ALL: &[Self] = &[
         Self::BannerPattern,
         Self::Block,
+        Self::BlockSoundSet,
         Self::DamageType,
         Self::Dialog,
         Self::Enchantment,
@@ -52,6 +54,7 @@ impl RegistryKey {
     pub const NETWORK_KEYS: &[Self] = &[
         Self::BannerPattern,
         Self::Block,
+        Self::BlockSoundSet,
         Self::DamageType,
         Self::Dialog,
         Self::Enchantment,
@@ -86,6 +89,7 @@ impl RegistryKey {
         match s {
             "banner_pattern" => Some(Self::BannerPattern),
             "block" => Some(Self::Block),
+            "block_sound_set" => Some(Self::BlockSoundSet),
             "damage_type" => Some(Self::DamageType),
             "dialog" => Some(Self::Dialog),
             "enchantment" => Some(Self::Enchantment),
@@ -112,6 +116,7 @@ impl RegistryKey {
         match self {
             Self::BannerPattern => "banner_pattern",
             Self::Block => "block",
+            Self::BlockSoundSet => "block_sound_set",
             Self::DamageType => "damage_type",
             Self::Dialog => "dialog",
             Self::Enchantment => "enchantment",
@@ -206,8 +211,8 @@ static BANNERPATTERN_TAGS: phf::Map<&'static str, &'static Tag> = phf::phf_map! 
 #[allow(non_snake_case)]
 pub mod Block {
     use super::Tag;
-    pub const C_BARRELS: Tag = (&["barrel"], &[929u16], "c:barrels");
-    pub const C_BARRELS_WOODEN: Tag = (&["barrel"], &[929u16], "c:barrels/wooden");
+    pub const C_BARRELS: Tag = (&["barrel"], &[939u16], "c:barrels");
+    pub const C_BARRELS_WOODEN: Tag = (&["barrel"], &[939u16], "c:barrels/wooden");
     pub const C_BARS: Tag = (
         &[
             "iron_bars",
@@ -221,7 +226,7 @@ pub mod Block {
             "waxed_oxidized_copper_bars",
         ],
         &[
-            391u16, 392u16, 393u16, 394u16, 395u16, 396u16, 397u16, 398u16, 399u16,
+            395u16, 396u16, 397u16, 398u16, 399u16, 400u16, 401u16, 402u16, 403u16,
         ],
         "c:bars",
     );
@@ -237,20 +242,20 @@ pub mod Block {
             "waxed_oxidized_copper_bars",
         ],
         &[
-            392u16, 393u16, 394u16, 395u16, 396u16, 397u16, 398u16, 399u16,
+            396u16, 397u16, 398u16, 399u16, 400u16, 401u16, 402u16, 403u16,
         ],
         "c:bars/copper",
     );
-    pub const C_BARS_IRON: Tag = (&["iron_bars"], &[391u16], "c:bars/iron");
+    pub const C_BARS_IRON: Tag = (&["iron_bars"], &[395u16], "c:bars/iron");
     pub const C_BOOKSHELVES: Tag = (&["bookshelf"], &[221u16], "c:bookshelves");
-    pub const C_BUDDING_BLOCKS: Tag = (&["budding_amethyst"], &[1069u16], "c:budding_blocks");
+    pub const C_BUDDING_BLOCKS: Tag = (&["budding_amethyst"], &[1080u16], "c:budding_blocks");
     pub const C_BUDS: Tag = (
         &[
             "small_amethyst_bud",
             "medium_amethyst_bud",
             "large_amethyst_bud",
         ],
-        &[1073u16, 1072u16, 1071u16],
+        &[1084u16, 1083u16, 1082u16],
         "c:buds",
     );
     pub const C_CHAINS: Tag = (
@@ -266,7 +271,7 @@ pub mod Block {
             "waxed_oxidized_copper_chain",
         ],
         &[
-            400u16, 401u16, 402u16, 403u16, 404u16, 405u16, 406u16, 407u16, 408u16,
+            404u16, 405u16, 406u16, 407u16, 408u16, 409u16, 410u16, 411u16, 412u16,
         ],
         "c:chains",
     );
@@ -285,19 +290,19 @@ pub mod Block {
             "waxed_oxidized_copper_chest",
         ],
         &[
-            245u16, 523u16, 451u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16,
-            1205u16,
+            245u16, 527u16, 455u16, 1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16,
+            1229u16,
         ],
         "c:chests",
     );
-    pub const C_CHESTS_ENDER: Tag = (&["ender_chest"], &[451u16], "c:chests/ender");
-    pub const C_CHESTS_TRAPPED: Tag = (&["trapped_chest"], &[523u16], "c:chests/trapped");
+    pub const C_CHESTS_ENDER: Tag = (&["ender_chest"], &[455u16], "c:chests/ender");
+    pub const C_CHESTS_TRAPPED: Tag = (&["trapped_chest"], &[527u16], "c:chests/trapped");
     pub const C_CHESTS_WOODEN: Tag = (
         &["chest", "trapped_chest"],
-        &[245u16, 523u16],
+        &[245u16, 527u16],
         "c:chests/wooden",
     );
-    pub const C_CLUSTERS: Tag = (&["amethyst_cluster"], &[1070u16], "c:clusters");
+    pub const C_CLUSTERS: Tag = (&["amethyst_cluster"], &[1081u16], "c:clusters");
     pub const C_COBBLESTONES: Tag = (
         &[
             "cobblestone",
@@ -305,17 +310,17 @@ pub mod Block {
             "infested_cobblestone",
             "cobbled_deepslate",
         ],
-        &[12u16, 236u16, 383u16, 1242u16],
+        &[12u16, 236u16, 387u16, 1267u16],
         "c:cobblestones",
     );
     pub const C_COBBLESTONES_DEEPSLATE: Tag = (
         &["cobbled_deepslate"],
-        &[1242u16],
+        &[1267u16],
         "c:cobblestones/deepslate",
     );
     pub const C_COBBLESTONES_INFESTED: Tag = (
         &["infested_cobblestone"],
-        &[383u16],
+        &[387u16],
         "c:cobblestones/infested",
     );
     pub const C_COBBLESTONES_MOSSY: Tag =
@@ -341,8 +346,8 @@ pub mod Block {
             "black_concrete",
         ],
         &[
-            768u16, 769u16, 770u16, 771u16, 772u16, 773u16, 774u16, 775u16, 776u16, 777u16, 778u16,
-            779u16, 780u16, 781u16, 782u16, 783u16,
+            778u16, 779u16, 780u16, 781u16, 782u16, 783u16, 784u16, 785u16, 786u16, 787u16, 788u16,
+            789u16, 790u16, 791u16, 792u16, 793u16,
         ],
         "c:concretes",
     );
@@ -451,16 +456,16 @@ pub mod Block {
             "black_shulker_box",
         ],
         &[
-            1034u16, 110u16, 409u16, 735u16, 608u16, 119u16, 120u16, 121u16, 122u16, 123u16,
+            1044u16, 110u16, 413u16, 745u16, 612u16, 119u16, 120u16, 121u16, 122u16, 123u16,
             124u16, 125u16, 126u16, 127u16, 128u16, 129u16, 130u16, 131u16, 132u16, 133u16, 134u16,
             151u16, 152u16, 153u16, 154u16, 155u16, 156u16, 157u16, 158u16, 159u16, 160u16, 161u16,
-            162u16, 163u16, 164u16, 165u16, 166u16, 592u16, 593u16, 594u16, 595u16, 596u16, 597u16,
-            598u16, 599u16, 600u16, 601u16, 602u16, 603u16, 604u16, 605u16, 606u16, 607u16, 183u16,
+            162u16, 163u16, 164u16, 165u16, 166u16, 596u16, 597u16, 598u16, 599u16, 600u16, 601u16,
+            602u16, 603u16, 604u16, 605u16, 606u16, 607u16, 608u16, 609u16, 610u16, 611u16, 183u16,
             184u16, 185u16, 186u16, 187u16, 188u16, 189u16, 190u16, 191u16, 192u16, 193u16, 194u16,
             195u16, 196u16, 197u16, 198u16, 167u16, 168u16, 169u16, 170u16, 171u16, 172u16, 173u16,
-            174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16, 181u16, 182u16, 736u16, 737u16,
-            738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16, 745u16, 746u16, 747u16, 748u16,
-            749u16, 750u16, 751u16,
+            174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16, 181u16, 182u16, 746u16, 747u16,
+            748u16, 749u16, 750u16, 751u16, 752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16,
+            759u16, 760u16, 761u16,
         ],
         "c:dyeable",
     );
@@ -570,16 +575,16 @@ pub mod Block {
             "black_shulker_box",
         ],
         &[
-            1034u16, 110u16, 409u16, 735u16, 608u16, 119u16, 120u16, 121u16, 122u16, 123u16,
+            1044u16, 110u16, 413u16, 745u16, 612u16, 119u16, 120u16, 121u16, 122u16, 123u16,
             124u16, 125u16, 126u16, 127u16, 128u16, 129u16, 130u16, 131u16, 132u16, 133u16, 134u16,
             151u16, 152u16, 153u16, 154u16, 155u16, 156u16, 157u16, 158u16, 159u16, 160u16, 161u16,
-            162u16, 163u16, 164u16, 165u16, 166u16, 592u16, 593u16, 594u16, 595u16, 596u16, 597u16,
-            598u16, 599u16, 600u16, 601u16, 602u16, 603u16, 604u16, 605u16, 606u16, 607u16, 183u16,
+            162u16, 163u16, 164u16, 165u16, 166u16, 596u16, 597u16, 598u16, 599u16, 600u16, 601u16,
+            602u16, 603u16, 604u16, 605u16, 606u16, 607u16, 608u16, 609u16, 610u16, 611u16, 183u16,
             184u16, 185u16, 186u16, 187u16, 188u16, 189u16, 190u16, 191u16, 192u16, 193u16, 194u16,
             195u16, 196u16, 197u16, 198u16, 167u16, 168u16, 169u16, 170u16, 171u16, 172u16, 173u16,
-            174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16, 181u16, 182u16, 736u16, 737u16,
-            738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16, 745u16, 746u16, 747u16, 748u16,
-            749u16, 750u16, 751u16,
+            174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16, 181u16, 182u16, 746u16, 747u16,
+            748u16, 749u16, 750u16, 751u16, 752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16,
+            759u16, 760u16, 761u16,
         ],
         "c:dyeable/simple",
     );
@@ -685,19 +690,19 @@ pub mod Block {
         &[
             119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16, 126u16, 127u16, 128u16, 129u16,
             130u16, 131u16, 132u16, 133u16, 134u16, 151u16, 152u16, 153u16, 154u16, 155u16, 156u16,
-            157u16, 158u16, 159u16, 160u16, 161u16, 162u16, 163u16, 164u16, 165u16, 166u16, 592u16,
-            593u16, 594u16, 595u16, 596u16, 597u16, 598u16, 599u16, 600u16, 601u16, 602u16, 603u16,
-            604u16, 605u16, 606u16, 607u16, 183u16, 184u16, 185u16, 186u16, 187u16, 188u16, 189u16,
+            157u16, 158u16, 159u16, 160u16, 161u16, 162u16, 163u16, 164u16, 165u16, 166u16, 596u16,
+            597u16, 598u16, 599u16, 600u16, 601u16, 602u16, 603u16, 604u16, 605u16, 606u16, 607u16,
+            608u16, 609u16, 610u16, 611u16, 183u16, 184u16, 185u16, 186u16, 187u16, 188u16, 189u16,
             190u16, 191u16, 192u16, 193u16, 194u16, 195u16, 196u16, 197u16, 198u16, 167u16, 168u16,
             169u16, 170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16,
-            180u16, 181u16, 182u16, 736u16, 737u16, 738u16, 739u16, 740u16, 741u16, 742u16, 743u16,
-            744u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16,
+            180u16, 181u16, 182u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 752u16, 753u16,
+            754u16, 755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16,
         ],
         "c:dyeable/simple/redyeable",
     );
     pub const C_DYEABLE_SIMPLE_UNDYED: Tag = (
         &["candle", "glass", "glass_pane", "shulker_box", "terracotta"],
-        &[1034u16, 110u16, 409u16, 735u16, 608u16],
+        &[1044u16, 110u16, 413u16, 745u16, 612u16],
         "c:dyeable/simple/undyed",
     );
     pub const C_DYED: Tag = (
@@ -976,33 +981,33 @@ pub mod Block {
             "black_wall_banner",
         ],
         &[
-            617u16, 119u16, 1035u16, 592u16, 768u16, 800u16, 784u16, 816u16, 752u16, 736u16,
-            349u16, 553u16, 537u16, 151u16, 183u16, 167u16, 633u16, 618u16, 120u16, 1036u16,
-            593u16, 769u16, 801u16, 785u16, 817u16, 753u16, 737u16, 350u16, 554u16, 538u16, 152u16,
-            184u16, 168u16, 634u16, 619u16, 121u16, 1037u16, 594u16, 770u16, 802u16, 786u16,
-            818u16, 754u16, 738u16, 351u16, 555u16, 539u16, 153u16, 185u16, 169u16, 635u16, 620u16,
-            122u16, 1038u16, 595u16, 771u16, 803u16, 787u16, 819u16, 755u16, 739u16, 352u16,
-            556u16, 540u16, 154u16, 186u16, 170u16, 636u16, 621u16, 123u16, 1039u16, 596u16,
-            772u16, 804u16, 788u16, 820u16, 756u16, 740u16, 353u16, 557u16, 541u16, 155u16, 187u16,
-            171u16, 637u16, 622u16, 124u16, 1040u16, 597u16, 773u16, 805u16, 789u16, 821u16,
-            757u16, 741u16, 354u16, 558u16, 542u16, 156u16, 188u16, 172u16, 638u16, 623u16, 125u16,
-            1041u16, 598u16, 774u16, 806u16, 790u16, 822u16, 758u16, 742u16, 355u16, 559u16,
-            543u16, 157u16, 189u16, 173u16, 639u16, 624u16, 126u16, 1042u16, 599u16, 775u16,
-            807u16, 791u16, 823u16, 759u16, 743u16, 356u16, 560u16, 544u16, 158u16, 190u16, 174u16,
-            640u16, 625u16, 127u16, 1043u16, 600u16, 776u16, 808u16, 792u16, 824u16, 760u16,
-            744u16, 357u16, 561u16, 545u16, 159u16, 191u16, 175u16, 641u16, 626u16, 128u16,
-            1044u16, 601u16, 777u16, 809u16, 793u16, 825u16, 761u16, 745u16, 358u16, 562u16,
-            546u16, 160u16, 192u16, 176u16, 642u16, 627u16, 129u16, 1045u16, 602u16, 778u16,
-            810u16, 794u16, 826u16, 762u16, 746u16, 359u16, 563u16, 547u16, 161u16, 193u16, 177u16,
-            643u16, 628u16, 130u16, 1046u16, 603u16, 779u16, 811u16, 795u16, 827u16, 763u16,
-            747u16, 360u16, 564u16, 548u16, 162u16, 194u16, 178u16, 644u16, 629u16, 131u16,
-            1047u16, 604u16, 780u16, 812u16, 796u16, 828u16, 764u16, 748u16, 361u16, 565u16,
-            549u16, 163u16, 195u16, 179u16, 645u16, 630u16, 132u16, 1048u16, 605u16, 781u16,
-            813u16, 797u16, 829u16, 765u16, 749u16, 362u16, 566u16, 550u16, 164u16, 196u16, 180u16,
-            646u16, 631u16, 133u16, 1049u16, 606u16, 782u16, 814u16, 798u16, 830u16, 766u16,
-            750u16, 363u16, 567u16, 551u16, 165u16, 197u16, 181u16, 647u16, 632u16, 134u16,
-            1050u16, 607u16, 783u16, 815u16, 799u16, 831u16, 767u16, 751u16, 364u16, 568u16,
-            552u16, 166u16, 198u16, 182u16, 648u16,
+            626u16, 119u16, 1045u16, 596u16, 778u16, 810u16, 794u16, 826u16, 762u16, 746u16,
+            353u16, 557u16, 541u16, 151u16, 183u16, 167u16, 642u16, 627u16, 120u16, 1046u16,
+            597u16, 779u16, 811u16, 795u16, 827u16, 763u16, 747u16, 354u16, 558u16, 542u16, 152u16,
+            184u16, 168u16, 643u16, 628u16, 121u16, 1047u16, 598u16, 780u16, 812u16, 796u16,
+            828u16, 764u16, 748u16, 355u16, 559u16, 543u16, 153u16, 185u16, 169u16, 644u16, 629u16,
+            122u16, 1048u16, 599u16, 781u16, 813u16, 797u16, 829u16, 765u16, 749u16, 356u16,
+            560u16, 544u16, 154u16, 186u16, 170u16, 645u16, 630u16, 123u16, 1049u16, 600u16,
+            782u16, 814u16, 798u16, 830u16, 766u16, 750u16, 357u16, 561u16, 545u16, 155u16, 187u16,
+            171u16, 646u16, 631u16, 124u16, 1050u16, 601u16, 783u16, 815u16, 799u16, 831u16,
+            767u16, 751u16, 358u16, 562u16, 546u16, 156u16, 188u16, 172u16, 647u16, 632u16, 125u16,
+            1051u16, 602u16, 784u16, 816u16, 800u16, 832u16, 768u16, 752u16, 359u16, 563u16,
+            547u16, 157u16, 189u16, 173u16, 648u16, 633u16, 126u16, 1052u16, 603u16, 785u16,
+            817u16, 801u16, 833u16, 769u16, 753u16, 360u16, 564u16, 548u16, 158u16, 190u16, 174u16,
+            649u16, 634u16, 127u16, 1053u16, 604u16, 786u16, 818u16, 802u16, 834u16, 770u16,
+            754u16, 361u16, 565u16, 549u16, 159u16, 191u16, 175u16, 650u16, 635u16, 128u16,
+            1054u16, 605u16, 787u16, 819u16, 803u16, 835u16, 771u16, 755u16, 362u16, 566u16,
+            550u16, 160u16, 192u16, 176u16, 651u16, 636u16, 129u16, 1055u16, 606u16, 788u16,
+            820u16, 804u16, 836u16, 772u16, 756u16, 363u16, 567u16, 551u16, 161u16, 193u16, 177u16,
+            652u16, 637u16, 130u16, 1056u16, 607u16, 789u16, 821u16, 805u16, 837u16, 773u16,
+            757u16, 364u16, 568u16, 552u16, 162u16, 194u16, 178u16, 653u16, 638u16, 131u16,
+            1057u16, 608u16, 790u16, 822u16, 806u16, 838u16, 774u16, 758u16, 365u16, 569u16,
+            553u16, 163u16, 195u16, 179u16, 654u16, 639u16, 132u16, 1058u16, 609u16, 791u16,
+            823u16, 807u16, 839u16, 775u16, 759u16, 366u16, 570u16, 554u16, 164u16, 196u16, 180u16,
+            655u16, 640u16, 133u16, 1059u16, 610u16, 792u16, 824u16, 808u16, 840u16, 776u16,
+            760u16, 367u16, 571u16, 555u16, 165u16, 197u16, 181u16, 656u16, 641u16, 134u16,
+            1060u16, 611u16, 793u16, 825u16, 809u16, 841u16, 777u16, 761u16, 368u16, 572u16,
+            556u16, 166u16, 198u16, 182u16, 657u16,
         ],
         "c:dyed",
     );
@@ -1027,8 +1032,8 @@ pub mod Block {
             "black_wall_banner",
         ],
         &[
-            632u16, 134u16, 1050u16, 607u16, 783u16, 815u16, 799u16, 831u16, 767u16, 751u16,
-            364u16, 568u16, 552u16, 166u16, 198u16, 182u16, 648u16,
+            641u16, 134u16, 1060u16, 611u16, 793u16, 825u16, 809u16, 841u16, 777u16, 761u16,
+            368u16, 572u16, 556u16, 166u16, 198u16, 182u16, 657u16,
         ],
         "c:dyed/black",
     );
@@ -1053,8 +1058,8 @@ pub mod Block {
             "blue_wall_banner",
         ],
         &[
-            628u16, 130u16, 1046u16, 603u16, 779u16, 811u16, 795u16, 827u16, 763u16, 747u16,
-            360u16, 564u16, 548u16, 162u16, 194u16, 178u16, 644u16,
+            637u16, 130u16, 1056u16, 607u16, 789u16, 821u16, 805u16, 837u16, 773u16, 757u16,
+            364u16, 568u16, 552u16, 162u16, 194u16, 178u16, 653u16,
         ],
         "c:dyed/blue",
     );
@@ -1079,8 +1084,8 @@ pub mod Block {
             "brown_wall_banner",
         ],
         &[
-            629u16, 131u16, 1047u16, 604u16, 780u16, 812u16, 796u16, 828u16, 764u16, 748u16,
-            361u16, 565u16, 549u16, 163u16, 195u16, 179u16, 645u16,
+            638u16, 131u16, 1057u16, 608u16, 790u16, 822u16, 806u16, 838u16, 774u16, 758u16,
+            365u16, 569u16, 553u16, 163u16, 195u16, 179u16, 654u16,
         ],
         "c:dyed/brown",
     );
@@ -1105,8 +1110,8 @@ pub mod Block {
             "cyan_wall_banner",
         ],
         &[
-            626u16, 128u16, 1044u16, 601u16, 777u16, 809u16, 793u16, 825u16, 761u16, 745u16,
-            358u16, 562u16, 546u16, 160u16, 192u16, 176u16, 642u16,
+            635u16, 128u16, 1054u16, 605u16, 787u16, 819u16, 803u16, 835u16, 771u16, 755u16,
+            362u16, 566u16, 550u16, 160u16, 192u16, 176u16, 651u16,
         ],
         "c:dyed/cyan",
     );
@@ -1131,8 +1136,8 @@ pub mod Block {
             "gray_wall_banner",
         ],
         &[
-            624u16, 126u16, 1042u16, 599u16, 775u16, 807u16, 791u16, 823u16, 759u16, 743u16,
-            356u16, 560u16, 544u16, 158u16, 190u16, 174u16, 640u16,
+            633u16, 126u16, 1052u16, 603u16, 785u16, 817u16, 801u16, 833u16, 769u16, 753u16,
+            360u16, 564u16, 548u16, 158u16, 190u16, 174u16, 649u16,
         ],
         "c:dyed/gray",
     );
@@ -1157,8 +1162,8 @@ pub mod Block {
             "green_wall_banner",
         ],
         &[
-            630u16, 132u16, 1048u16, 605u16, 781u16, 813u16, 797u16, 829u16, 765u16, 749u16,
-            362u16, 566u16, 550u16, 164u16, 196u16, 180u16, 646u16,
+            639u16, 132u16, 1058u16, 609u16, 791u16, 823u16, 807u16, 839u16, 775u16, 759u16,
+            366u16, 570u16, 554u16, 164u16, 196u16, 180u16, 655u16,
         ],
         "c:dyed/green",
     );
@@ -1183,8 +1188,8 @@ pub mod Block {
             "light_blue_wall_banner",
         ],
         &[
-            620u16, 122u16, 1038u16, 595u16, 771u16, 803u16, 787u16, 819u16, 755u16, 739u16,
-            352u16, 556u16, 540u16, 154u16, 186u16, 170u16, 636u16,
+            629u16, 122u16, 1048u16, 599u16, 781u16, 813u16, 797u16, 829u16, 765u16, 749u16,
+            356u16, 560u16, 544u16, 154u16, 186u16, 170u16, 645u16,
         ],
         "c:dyed/light_blue",
     );
@@ -1209,8 +1214,8 @@ pub mod Block {
             "light_gray_wall_banner",
         ],
         &[
-            625u16, 127u16, 1043u16, 600u16, 776u16, 808u16, 792u16, 824u16, 760u16, 744u16,
-            357u16, 561u16, 545u16, 159u16, 191u16, 175u16, 641u16,
+            634u16, 127u16, 1053u16, 604u16, 786u16, 818u16, 802u16, 834u16, 770u16, 754u16,
+            361u16, 565u16, 549u16, 159u16, 191u16, 175u16, 650u16,
         ],
         "c:dyed/light_gray",
     );
@@ -1235,8 +1240,8 @@ pub mod Block {
             "lime_wall_banner",
         ],
         &[
-            622u16, 124u16, 1040u16, 597u16, 773u16, 805u16, 789u16, 821u16, 757u16, 741u16,
-            354u16, 558u16, 542u16, 156u16, 188u16, 172u16, 638u16,
+            631u16, 124u16, 1050u16, 601u16, 783u16, 815u16, 799u16, 831u16, 767u16, 751u16,
+            358u16, 562u16, 546u16, 156u16, 188u16, 172u16, 647u16,
         ],
         "c:dyed/lime",
     );
@@ -1261,8 +1266,8 @@ pub mod Block {
             "magenta_wall_banner",
         ],
         &[
-            619u16, 121u16, 1037u16, 594u16, 770u16, 802u16, 786u16, 818u16, 754u16, 738u16,
-            351u16, 555u16, 539u16, 153u16, 185u16, 169u16, 635u16,
+            628u16, 121u16, 1047u16, 598u16, 780u16, 812u16, 796u16, 828u16, 764u16, 748u16,
+            355u16, 559u16, 543u16, 153u16, 185u16, 169u16, 644u16,
         ],
         "c:dyed/magenta",
     );
@@ -1287,8 +1292,8 @@ pub mod Block {
             "orange_wall_banner",
         ],
         &[
-            618u16, 120u16, 1036u16, 593u16, 769u16, 801u16, 785u16, 817u16, 753u16, 737u16,
-            350u16, 554u16, 538u16, 152u16, 184u16, 168u16, 634u16,
+            627u16, 120u16, 1046u16, 597u16, 779u16, 811u16, 795u16, 827u16, 763u16, 747u16,
+            354u16, 558u16, 542u16, 152u16, 184u16, 168u16, 643u16,
         ],
         "c:dyed/orange",
     );
@@ -1313,8 +1318,8 @@ pub mod Block {
             "pink_wall_banner",
         ],
         &[
-            623u16, 125u16, 1041u16, 598u16, 774u16, 806u16, 790u16, 822u16, 758u16, 742u16,
-            355u16, 559u16, 543u16, 157u16, 189u16, 173u16, 639u16,
+            632u16, 125u16, 1051u16, 602u16, 784u16, 816u16, 800u16, 832u16, 768u16, 752u16,
+            359u16, 563u16, 547u16, 157u16, 189u16, 173u16, 648u16,
         ],
         "c:dyed/pink",
     );
@@ -1339,8 +1344,8 @@ pub mod Block {
             "purple_wall_banner",
         ],
         &[
-            627u16, 129u16, 1045u16, 602u16, 778u16, 810u16, 794u16, 826u16, 762u16, 746u16,
-            359u16, 563u16, 547u16, 161u16, 193u16, 177u16, 643u16,
+            636u16, 129u16, 1055u16, 606u16, 788u16, 820u16, 804u16, 836u16, 772u16, 756u16,
+            363u16, 567u16, 551u16, 161u16, 193u16, 177u16, 652u16,
         ],
         "c:dyed/purple",
     );
@@ -1365,8 +1370,8 @@ pub mod Block {
             "red_wall_banner",
         ],
         &[
-            631u16, 133u16, 1049u16, 606u16, 782u16, 814u16, 798u16, 830u16, 766u16, 750u16,
-            363u16, 567u16, 551u16, 165u16, 197u16, 181u16, 647u16,
+            640u16, 133u16, 1059u16, 610u16, 792u16, 824u16, 808u16, 840u16, 776u16, 760u16,
+            367u16, 571u16, 555u16, 165u16, 197u16, 181u16, 656u16,
         ],
         "c:dyed/red",
     );
@@ -1391,8 +1396,8 @@ pub mod Block {
             "white_wall_banner",
         ],
         &[
-            617u16, 119u16, 1035u16, 592u16, 768u16, 800u16, 784u16, 816u16, 752u16, 736u16,
-            349u16, 553u16, 537u16, 151u16, 183u16, 167u16, 633u16,
+            626u16, 119u16, 1045u16, 596u16, 778u16, 810u16, 794u16, 826u16, 762u16, 746u16,
+            353u16, 557u16, 541u16, 151u16, 183u16, 167u16, 642u16,
         ],
         "c:dyed/white",
     );
@@ -1417,12 +1422,12 @@ pub mod Block {
             "yellow_wall_banner",
         ],
         &[
-            621u16, 123u16, 1039u16, 596u16, 772u16, 804u16, 788u16, 820u16, 756u16, 740u16,
-            353u16, 557u16, 541u16, 155u16, 187u16, 171u16, 637u16,
+            630u16, 123u16, 1049u16, 600u16, 782u16, 814u16, 798u16, 830u16, 766u16, 750u16,
+            357u16, 561u16, 545u16, 155u16, 187u16, 171u16, 646u16,
         ],
         "c:dyed/yellow",
     );
-    pub const C_END_STONES: Tag = (&["end_stone"], &[443u16], "c:end_stones");
+    pub const C_END_STONES: Tag = (&["end_stone"], &[447u16], "c:end_stones");
     pub const C_FENCE_GATES: Tag = (
         &[
             "oak_fence_gate",
@@ -1439,8 +1444,8 @@ pub mod Block {
             "pale_oak_fence_gate",
         ],
         &[
-            419u16, 682u16, 683u16, 684u16, 685u16, 687u16, 983u16, 984u16, 689u16, 691u16, 686u16,
-            688u16,
+            423u16, 691u16, 692u16, 693u16, 694u16, 696u16, 993u16, 994u16, 698u16, 700u16, 695u16,
+            697u16,
         ],
         "c:fence_gates",
     );
@@ -1460,8 +1465,8 @@ pub mod Block {
             "pale_oak_fence_gate",
         ],
         &[
-            419u16, 682u16, 683u16, 684u16, 685u16, 687u16, 983u16, 984u16, 689u16, 691u16, 686u16,
-            688u16,
+            423u16, 691u16, 692u16, 693u16, 694u16, 696u16, 993u16, 994u16, 698u16, 700u16, 695u16,
+            697u16,
         ],
         "c:fence_gates/wooden",
     );
@@ -1482,13 +1487,13 @@ pub mod Block {
             "nether_brick_fence",
         ],
         &[
-            333u16, 692u16, 693u16, 694u16, 695u16, 697u16, 979u16, 980u16, 699u16, 701u16, 696u16,
-            698u16, 432u16,
+            337u16, 701u16, 702u16, 703u16, 704u16, 706u16, 989u16, 990u16, 708u16, 710u16, 705u16,
+            707u16, 436u16,
         ],
         "c:fences",
     );
     pub const C_FENCES_NETHER_BRICK: Tag =
-        (&["nether_brick_fence"], &[432u16], "c:fences/nether_brick");
+        (&["nether_brick_fence"], &[436u16], "c:fences/nether_brick");
     pub const C_FENCES_WOODEN: Tag = (
         &[
             "oak_fence",
@@ -1505,8 +1510,8 @@ pub mod Block {
             "pale_oak_fence",
         ],
         &[
-            333u16, 692u16, 693u16, 694u16, 695u16, 697u16, 979u16, 980u16, 699u16, 701u16, 696u16,
-            698u16,
+            337u16, 701u16, 702u16, 703u16, 704u16, 706u16, 989u16, 990u16, 708u16, 710u16, 705u16,
+            707u16,
         ],
         "c:fences/wooden",
     );
@@ -1544,9 +1549,9 @@ pub mod Block {
             "pitcher_plant",
         ],
         &[
-            99u16, 107u16, 1229u16, 34u16, 1231u16, 1232u16, 714u16, 1227u16, 329u16, 200u16,
+            99u16, 107u16, 1254u16, 34u16, 1256u16, 1257u16, 723u16, 1252u16, 333u16, 200u16,
             203u16, 204u16, 205u16, 206u16, 207u16, 208u16, 209u16, 210u16, 211u16, 212u16, 214u16,
-            213u16, 202u16, 1281u16, 1282u16, 611u16, 612u16, 614u16, 613u16, 722u16,
+            213u16, 202u16, 1306u16, 1307u16, 620u16, 621u16, 623u16, 622u16, 731u16,
         ],
         "c:flowers",
     );
@@ -1571,13 +1576,13 @@ pub mod Block {
         ],
         &[
             200u16, 203u16, 204u16, 205u16, 206u16, 207u16, 208u16, 209u16, 210u16, 211u16, 212u16,
-            214u16, 213u16, 202u16, 1281u16, 1282u16,
+            214u16, 213u16, 202u16, 1306u16, 1307u16,
         ],
         "c:flowers/small",
     );
     pub const C_FLOWERS_TALL: Tag = (
         &["sunflower", "lilac", "peony", "rose_bush", "pitcher_plant"],
-        &[611u16, 612u16, 614u16, 613u16, 722u16],
+        &[620u16, 621u16, 623u16, 622u16, 731u16],
         "c:flowers/tall",
     );
     pub const C_FROGLIGHTS: Tag = (
@@ -1586,7 +1591,7 @@ pub mod Block {
             "pearlescent_froglight",
             "verdant_froglight",
         ],
-        &[1268u16, 1270u16, 1269u16],
+        &[1293u16, 1295u16, 1294u16],
         "c:froglights",
     );
     pub const C_GLASS_BLOCKS: Tag = (
@@ -1611,8 +1616,8 @@ pub mod Block {
             "tinted_glass",
         ],
         &[
-            110u16, 349u16, 350u16, 351u16, 352u16, 353u16, 354u16, 355u16, 356u16, 357u16, 358u16,
-            359u16, 360u16, 361u16, 362u16, 363u16, 364u16, 1116u16,
+            110u16, 353u16, 354u16, 355u16, 356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16,
+            363u16, 364u16, 365u16, 366u16, 367u16, 368u16, 1139u16,
         ],
         "c:glass_blocks",
     );
@@ -1637,13 +1642,13 @@ pub mod Block {
             "black_stained_glass",
         ],
         &[
-            110u16, 349u16, 350u16, 351u16, 352u16, 353u16, 354u16, 355u16, 356u16, 357u16, 358u16,
-            359u16, 360u16, 361u16, 362u16, 363u16, 364u16,
+            110u16, 353u16, 354u16, 355u16, 356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16,
+            363u16, 364u16, 365u16, 366u16, 367u16, 368u16,
         ],
         "c:glass_blocks/cheap",
     );
     pub const C_GLASS_BLOCKS_COLORLESS: Tag = (&["glass"], &[110u16], "c:glass_blocks/colorless");
-    pub const C_GLASS_BLOCKS_TINTED: Tag = (&["tinted_glass"], &[1116u16], "c:glass_blocks/tinted");
+    pub const C_GLASS_BLOCKS_TINTED: Tag = (&["tinted_glass"], &[1139u16], "c:glass_blocks/tinted");
     pub const C_GLASS_PANES: Tag = (
         &[
             "white_stained_glass_pane",
@@ -1665,13 +1670,13 @@ pub mod Block {
             "glass_pane",
         ],
         &[
-            553u16, 554u16, 555u16, 556u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16, 563u16,
-            564u16, 565u16, 566u16, 567u16, 568u16, 409u16,
+            557u16, 558u16, 559u16, 560u16, 561u16, 562u16, 563u16, 564u16, 565u16, 566u16, 567u16,
+            568u16, 569u16, 570u16, 571u16, 572u16, 413u16,
         ],
         "c:glass_panes",
     );
     pub const C_GLASS_PANES_COLORLESS: Tag =
-        (&["glass_pane"], &[409u16], "c:glass_panes/colorless");
+        (&["glass_pane"], &[413u16], "c:glass_panes/colorless");
     pub const C_GLAZED_TERRACOTTAS: Tag = (
         &[
             "white_glazed_terracotta",
@@ -1692,8 +1697,8 @@ pub mod Block {
             "black_glazed_terracotta",
         ],
         &[
-            752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 762u16,
-            763u16, 764u16, 765u16, 766u16, 767u16,
+            762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16,
+            773u16, 774u16, 775u16, 776u16, 777u16,
         ],
         "c:glazed_terracottas",
     );
@@ -1716,14 +1721,14 @@ pub mod Block {
             "warped_stem",
         ],
         &[
-            55u16, 63u16, 53u16, 56u16, 57u16, 54u16, 59u16, 51u16, 58u16, 52u16, 60u16, 961u16,
-            952u16,
+            55u16, 63u16, 53u16, 56u16, 57u16, 54u16, 59u16, 51u16, 58u16, 52u16, 60u16, 971u16,
+            962u16,
         ],
         "c:natural_logs",
     );
     pub const C_NATURAL_LOGS_NETHER: Tag = (
         &["crimson_stem", "warped_stem"],
-        &[961u16, 952u16],
+        &[971u16, 962u16],
         "c:natural_logs/nether",
     );
     pub const C_NATURAL_LOGS_OVERWORLD: Tag = (
@@ -1761,23 +1766,23 @@ pub mod Block {
             "warped_hyphae",
         ],
         &[
-            79u16, 77u16, 80u16, 81u16, 78u16, 82u16, 75u16, 20u16, 76u16, 83u16, 963u16, 954u16,
+            79u16, 77u16, 80u16, 81u16, 78u16, 82u16, 75u16, 20u16, 76u16, 83u16, 973u16, 964u16,
         ],
         "c:natural_woods",
     );
-    pub const C_NETHERRACKS: Tag = (&["netherrack"], &[334u16], "c:netherracks");
+    pub const C_NETHERRACKS: Tag = (&["netherrack"], &[338u16], "c:netherracks");
     pub const C_OBSIDIANS: Tag = (
         &["obsidian", "crying_obsidian"],
-        &[237u16, 1007u16],
+        &[237u16, 1017u16],
         "c:obsidians",
     );
-    pub const C_OBSIDIANS_CRYING: Tag = (&["crying_obsidian"], &[1007u16], "c:obsidians/crying");
+    pub const C_OBSIDIANS_CRYING: Tag = (&["crying_obsidian"], &[1017u16], "c:obsidians/crying");
     pub const C_OBSIDIANS_NORMAL: Tag = (&["obsidian"], &[237u16], "c:obsidians/normal");
     pub const C_ORE_BEARING_GROUND_DEEPSLATE: Tag =
-        (&["deepslate"], &[1241u16], "c:ore_bearing_ground/deepslate");
+        (&["deepslate"], &[1266u16], "c:ore_bearing_ground/deepslate");
     pub const C_ORE_BEARING_GROUND_NETHERRACK: Tag = (
         &["netherrack"],
-        &[334u16],
+        &[338u16],
         "c:ore_bearing_ground/netherrack",
     );
     pub const C_ORE_BEARING_GROUND_STONE: Tag = (&["stone"], &[1u16], "c:ore_bearing_ground/stone");
@@ -1790,7 +1795,7 @@ pub mod Block {
             "lapis_ore",
             "redstone_ore",
         ],
-        &[1132u16, 1133u16, 112u16, 321u16, 111u16, 320u16],
+        &[1156u16, 1157u16, 112u16, 321u16, 111u16, 320u16],
         "c:ore_rates/dense",
     );
     pub const C_ORE_RATES_SINGULAR: Tag = (
@@ -1809,8 +1814,8 @@ pub mod Block {
             "nether_quartz_ore",
         ],
         &[
-            1006u16, 48u16, 49u16, 248u16, 450u16, 45u16, 47u16, 247u16, 449u16, 44u16, 46u16,
-            529u16,
+            1016u16, 48u16, 49u16, 248u16, 454u16, 45u16, 47u16, 247u16, 453u16, 44u16, 46u16,
+            533u16,
         ],
         "c:ore_rates/singular",
     );
@@ -1838,8 +1843,8 @@ pub mod Block {
             "nether_quartz_ore",
         ],
         &[
-            48u16, 49u16, 1132u16, 1133u16, 247u16, 248u16, 449u16, 450u16, 44u16, 50u16, 45u16,
-            46u16, 47u16, 111u16, 112u16, 1006u16, 320u16, 321u16, 529u16,
+            48u16, 49u16, 1156u16, 1157u16, 247u16, 248u16, 453u16, 454u16, 44u16, 50u16, 45u16,
+            46u16, 47u16, 111u16, 112u16, 1016u16, 320u16, 321u16, 533u16,
         ],
         "c:ores",
     );
@@ -1850,7 +1855,7 @@ pub mod Block {
     );
     pub const C_ORES_COPPER: Tag = (
         &["copper_ore", "deepslate_copper_ore"],
-        &[1132u16, 1133u16],
+        &[1156u16, 1157u16],
         "c:ores/copper",
     );
     pub const C_ORES_DIAMOND: Tag = (
@@ -1860,7 +1865,7 @@ pub mod Block {
     );
     pub const C_ORES_EMERALD: Tag = (
         &["emerald_ore", "deepslate_emerald_ore"],
-        &[449u16, 450u16],
+        &[453u16, 454u16],
         "c:ores/emerald",
     );
     pub const C_ORES_GOLD: Tag = (
@@ -1879,8 +1884,8 @@ pub mod Block {
         "c:ores/lapis",
     );
     pub const C_ORES_NETHERITE_SCRAP: Tag =
-        (&["ancient_debris"], &[1006u16], "c:ores/netherite_scrap");
-    pub const C_ORES_QUARTZ: Tag = (&["nether_quartz_ore"], &[529u16], "c:ores/quartz");
+        (&["ancient_debris"], &[1016u16], "c:ores/netherite_scrap");
+    pub const C_ORES_QUARTZ: Tag = (&["nether_quartz_ore"], &[533u16], "c:ores/quartz");
     pub const C_ORES_REDSTONE: Tag = (
         &["redstone_ore", "deepslate_redstone_ore"],
         &[320u16, 321u16],
@@ -1897,12 +1902,12 @@ pub mod Block {
             "deepslate_lapis_ore",
             "deepslate_redstone_ore",
         ],
-        &[49u16, 1133u16, 248u16, 450u16, 45u16, 47u16, 112u16, 321u16],
+        &[49u16, 1157u16, 248u16, 454u16, 45u16, 47u16, 112u16, 321u16],
         "c:ores_in_ground/deepslate",
     );
     pub const C_ORES_IN_GROUND_NETHERRACK: Tag = (
         &["nether_gold_ore", "nether_quartz_ore"],
-        &[50u16, 529u16],
+        &[50u16, 533u16],
         "c:ores_in_ground/netherrack",
     );
     pub const C_ORES_IN_GROUND_STONE: Tag = (
@@ -1916,7 +1921,7 @@ pub mod Block {
             "lapis_ore",
             "redstone_ore",
         ],
-        &[48u16, 1132u16, 247u16, 449u16, 44u16, 46u16, 111u16, 320u16],
+        &[48u16, 1156u16, 247u16, 453u16, 44u16, 46u16, 111u16, 320u16],
         "c:ores_in_ground/stone",
     );
     pub const C_PLAYER_WORKSTATIONS_CRAFTING_TABLES: Tag = (
@@ -1928,13 +1933,13 @@ pub mod Block {
         (&["furnace"], &[253u16], "c:player_workstations/furnaces");
     pub const C_PUMPKINS: Tag = (
         &["pumpkin", "carved_pumpkin", "jack_o_lantern"],
-        &[410u16, 345u16, 346u16],
+        &[414u16, 349u16, 350u16],
         "c:pumpkins",
     );
-    pub const C_PUMPKINS_CARVED: Tag = (&["carved_pumpkin"], &[345u16], "c:pumpkins/carved");
+    pub const C_PUMPKINS_CARVED: Tag = (&["carved_pumpkin"], &[349u16], "c:pumpkins/carved");
     pub const C_PUMPKINS_JACK_O_LANTERNS: Tag =
-        (&["jack_o_lantern"], &[346u16], "c:pumpkins/jack_o_lanterns");
-    pub const C_PUMPKINS_NORMAL: Tag = (&["pumpkin"], &[410u16], "c:pumpkins/normal");
+        (&["jack_o_lantern"], &[350u16], "c:pumpkins/jack_o_lanterns");
+    pub const C_PUMPKINS_NORMAL: Tag = (&["pumpkin"], &[414u16], "c:pumpkins/normal");
     pub const C_RELOCATION_NOT_SUPPORTED: Tag = (&[], &[], "c:relocation_not_supported");
     pub const C_ROPES: Tag = (&[], &[], "c:ropes");
     pub const C_SANDS: Tag = (&["sand", "red_sand"], &[39u16, 41u16], "c:sands");
@@ -1952,7 +1957,7 @@ pub mod Block {
             "chiseled_red_sandstone",
         ],
         &[
-            115u16, 117u16, 679u16, 116u16, 649u16, 651u16, 681u16, 650u16,
+            115u16, 117u16, 688u16, 116u16, 658u16, 660u16, 690u16, 659u16,
         ],
         "c:sandstone/blocks",
     );
@@ -1963,7 +1968,7 @@ pub mod Block {
             "smooth_red_sandstone",
             "chiseled_red_sandstone",
         ],
-        &[649u16, 651u16, 681u16, 650u16],
+        &[658u16, 660u16, 690u16, 659u16],
         "c:sandstone/red_blocks",
     );
     pub const C_SANDSTONE_RED_SLABS: Tag = (
@@ -1972,12 +1977,12 @@ pub mod Block {
             "cut_red_sandstone_slab",
             "smooth_red_sandstone_slab",
         ],
-        &[675u16, 676u16, 902u16],
+        &[684u16, 685u16, 912u16],
         "c:sandstone/red_slabs",
     );
     pub const C_SANDSTONE_RED_STAIRS: Tag = (
         &["red_sandstone_stairs", "smooth_red_sandstone_stairs"],
-        &[652u16, 888u16],
+        &[661u16, 898u16],
         "c:sandstone/red_stairs",
     );
     pub const C_SANDSTONE_SLABS: Tag = (
@@ -1989,7 +1994,7 @@ pub mod Block {
             "cut_red_sandstone_slab",
             "smooth_red_sandstone_slab",
         ],
-        &[666u16, 667u16, 907u16, 675u16, 676u16, 902u16],
+        &[675u16, 676u16, 917u16, 684u16, 685u16, 912u16],
         "c:sandstone/slabs",
     );
     pub const C_SANDSTONE_STAIRS: Tag = (
@@ -1999,7 +2004,7 @@ pub mod Block {
             "red_sandstone_stairs",
             "smooth_red_sandstone_stairs",
         ],
-        &[448u16, 894u16, 652u16, 888u16],
+        &[452u16, 904u16, 661u16, 898u16],
         "c:sandstone/stairs",
     );
     pub const C_SANDSTONE_UNCOLORED_BLOCKS: Tag = (
@@ -2009,7 +2014,7 @@ pub mod Block {
             "smooth_sandstone",
             "chiseled_sandstone",
         ],
-        &[115u16, 117u16, 679u16, 116u16],
+        &[115u16, 117u16, 688u16, 116u16],
         "c:sandstone/uncolored_blocks",
     );
     pub const C_SANDSTONE_UNCOLORED_SLABS: Tag = (
@@ -2018,12 +2023,12 @@ pub mod Block {
             "cut_sandstone_slab",
             "smooth_sandstone_slab",
         ],
-        &[666u16, 667u16, 907u16],
+        &[675u16, 676u16, 917u16],
         "c:sandstone/uncolored_slabs",
     );
     pub const C_SANDSTONE_UNCOLORED_STAIRS: Tag = (
         &["sandstone_stairs", "smooth_sandstone_stairs"],
-        &[448u16, 894u16],
+        &[452u16, 904u16],
         "c:sandstone/uncolored_stairs",
     );
     pub const C_SKULLS: Tag = (
@@ -2044,8 +2049,8 @@ pub mod Block {
             "dragon_wall_head",
         ],
         &[
-            506u16, 507u16, 508u16, 509u16, 512u16, 513u16, 510u16, 511u16, 514u16, 515u16, 518u16,
-            519u16, 516u16, 517u16,
+            510u16, 511u16, 512u16, 513u16, 516u16, 517u16, 514u16, 515u16, 518u16, 519u16, 522u16,
+            523u16, 520u16, 521u16,
         ],
         "c:skulls",
     );
@@ -2058,7 +2063,7 @@ pub mod Block {
             "tuff",
             "deepslate",
         ],
-        &[1u16, 6u16, 4u16, 2u16, 1074u16, 1241u16],
+        &[1u16, 6u16, 4u16, 2u16, 1085u16, 1266u16],
         "c:stones",
     );
     pub const C_STORAGE_BLOCKS: Tag = (
@@ -2082,47 +2087,47 @@ pub mod Block {
             "hay_block",
         ],
         &[
-            732u16, 609u16, 1124u16, 249u16, 834u16, 454u16, 217u16, 218u16, 113u16, 1005u16,
-            1264u16, 1265u16, 1263u16, 528u16, 425u16, 577u16, 591u16,
+            742u16, 613u16, 1148u16, 249u16, 844u16, 458u16, 217u16, 218u16, 113u16, 1015u16,
+            1289u16, 1290u16, 1288u16, 532u16, 429u16, 581u16, 595u16,
         ],
         "c:storage_blocks",
     );
     pub const C_STORAGE_BLOCKS_BONE_MEAL: Tag =
-        (&["bone_block"], &[732u16], "c:storage_blocks/bone_meal");
-    pub const C_STORAGE_BLOCKS_COAL: Tag = (&["coal_block"], &[609u16], "c:storage_blocks/coal");
+        (&["bone_block"], &[742u16], "c:storage_blocks/bone_meal");
+    pub const C_STORAGE_BLOCKS_COAL: Tag = (&["coal_block"], &[613u16], "c:storage_blocks/coal");
     pub const C_STORAGE_BLOCKS_COPPER: Tag =
-        (&["copper_block"], &[1124u16], "c:storage_blocks/copper");
+        (&["copper_block"], &[1148u16], "c:storage_blocks/copper");
     pub const C_STORAGE_BLOCKS_DIAMOND: Tag =
         (&["diamond_block"], &[249u16], "c:storage_blocks/diamond");
     pub const C_STORAGE_BLOCKS_DRIED_KELP: Tag = (
         &["dried_kelp_block"],
-        &[834u16],
+        &[844u16],
         "c:storage_blocks/dried_kelp",
     );
     pub const C_STORAGE_BLOCKS_EMERALD: Tag =
-        (&["emerald_block"], &[454u16], "c:storage_blocks/emerald");
+        (&["emerald_block"], &[458u16], "c:storage_blocks/emerald");
     pub const C_STORAGE_BLOCKS_GOLD: Tag = (&["gold_block"], &[217u16], "c:storage_blocks/gold");
     pub const C_STORAGE_BLOCKS_IRON: Tag = (&["iron_block"], &[218u16], "c:storage_blocks/iron");
     pub const C_STORAGE_BLOCKS_LAPIS: Tag = (&["lapis_block"], &[113u16], "c:storage_blocks/lapis");
     pub const C_STORAGE_BLOCKS_NETHERITE: Tag = (
         &["netherite_block"],
-        &[1005u16],
+        &[1015u16],
         "c:storage_blocks/netherite",
     );
     pub const C_STORAGE_BLOCKS_RAW_COPPER: Tag = (
         &["raw_copper_block"],
-        &[1264u16],
+        &[1289u16],
         "c:storage_blocks/raw_copper",
     );
     pub const C_STORAGE_BLOCKS_RAW_GOLD: Tag =
-        (&["raw_gold_block"], &[1265u16], "c:storage_blocks/raw_gold");
+        (&["raw_gold_block"], &[1290u16], "c:storage_blocks/raw_gold");
     pub const C_STORAGE_BLOCKS_RAW_IRON: Tag =
-        (&["raw_iron_block"], &[1263u16], "c:storage_blocks/raw_iron");
+        (&["raw_iron_block"], &[1288u16], "c:storage_blocks/raw_iron");
     pub const C_STORAGE_BLOCKS_REDSTONE: Tag =
-        (&["redstone_block"], &[528u16], "c:storage_blocks/redstone");
-    pub const C_STORAGE_BLOCKS_RESIN: Tag = (&["resin_block"], &[425u16], "c:storage_blocks/resin");
-    pub const C_STORAGE_BLOCKS_SLIME: Tag = (&["slime_block"], &[577u16], "c:storage_blocks/slime");
-    pub const C_STORAGE_BLOCKS_WHEAT: Tag = (&["hay_block"], &[591u16], "c:storage_blocks/wheat");
+        (&["redstone_block"], &[532u16], "c:storage_blocks/redstone");
+    pub const C_STORAGE_BLOCKS_RESIN: Tag = (&["resin_block"], &[429u16], "c:storage_blocks/resin");
+    pub const C_STORAGE_BLOCKS_SLIME: Tag = (&["slime_block"], &[581u16], "c:storage_blocks/slime");
+    pub const C_STORAGE_BLOCKS_WHEAT: Tag = (&["hay_block"], &[595u16], "c:storage_blocks/wheat");
     pub const C_STRIPPED_LOGS: Tag = (
         &[
             "stripped_acacia_log",
@@ -2140,8 +2145,8 @@ pub mod Block {
             "stripped_warped_stem",
         ],
         &[
-            67u16, 74u16, 65u16, 68u16, 69u16, 66u16, 72u16, 71u16, 70u16, 64u16, 73u16, 962u16,
-            953u16,
+            67u16, 74u16, 65u16, 68u16, 69u16, 66u16, 72u16, 71u16, 70u16, 64u16, 73u16, 972u16,
+            963u16,
         ],
         "c:stripped_logs",
     );
@@ -2161,7 +2166,7 @@ pub mod Block {
             "stripped_warped_hyphae",
         ],
         &[
-            88u16, 86u16, 89u16, 90u16, 87u16, 92u16, 84u16, 91u16, 85u16, 93u16, 964u16, 955u16,
+            88u16, 86u16, 89u16, 90u16, 87u16, 92u16, 84u16, 91u16, 85u16, 93u16, 974u16, 965u16,
         ],
         "c:stripped_woods",
     );
@@ -2185,8 +2190,8 @@ pub mod Block {
             "powder_snow_cauldron",
         ],
         &[
-            929u16, 931u16, 436u16, 932u16, 437u16, 999u16, 933u16, 934u16, 935u16, 928u16, 936u16,
-            930u16, 937u16, 439u16, 438u16, 440u16,
+            939u16, 941u16, 440u16, 942u16, 441u16, 1009u16, 943u16, 944u16, 945u16, 938u16,
+            946u16, 940u16, 947u16, 443u16, 442u16, 444u16,
         ],
         "c:villager_job_sites",
     );
@@ -2202,7 +2207,7 @@ pub mod Block {
     );
     pub const MINECRAFT_AIR: Tag = (
         &["air", "void_air", "cave_air"],
-        &[0u16, 884u16, 885u16],
+        &[0u16, 894u16, 895u16],
         "minecraft:air",
     );
     pub const MINECRAFT_ALL_HANGING_SIGNS: Tag = (
@@ -2297,11 +2302,11 @@ pub mod Block {
             "poplar_wall_hanging_sign",
         ],
         &[
-            254u16, 255u16, 256u16, 257u16, 259u16, 260u16, 261u16, 991u16, 992u16, 262u16, 263u16,
-            264u16, 258u16, 269u16, 270u16, 271u16, 272u16, 274u16, 275u16, 276u16, 993u16, 994u16,
-            277u16, 279u16, 273u16, 278u16, 280u16, 281u16, 282u16, 283u16, 284u16, 285u16, 286u16,
-            287u16, 288u16, 289u16, 290u16, 291u16, 292u16, 293u16, 294u16, 295u16, 296u16, 297u16,
-            298u16, 299u16, 300u16, 303u16, 304u16, 301u16, 305u16, 302u16,
+            254u16, 255u16, 256u16, 257u16, 259u16, 260u16, 261u16, 1001u16, 1002u16, 262u16,
+            263u16, 264u16, 258u16, 269u16, 270u16, 271u16, 272u16, 274u16, 275u16, 276u16,
+            1003u16, 1004u16, 277u16, 279u16, 273u16, 278u16, 280u16, 281u16, 282u16, 283u16,
+            284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16, 291u16, 292u16, 293u16, 294u16,
+            295u16, 296u16, 297u16, 298u16, 299u16, 300u16, 303u16, 304u16, 301u16, 305u16, 302u16,
         ],
         "minecraft:all_signs",
     );
@@ -2321,8 +2326,8 @@ pub mod Block {
             "gray_wool",
         ],
         &[
-            1241u16, 1254u16, 1250u16, 1256u16, 1252u16, 1255u16, 1253u16, 1257u16, 1242u16,
-            1259u16, 1260u16, 158u16,
+            1266u16, 1279u16, 1275u16, 1281u16, 1277u16, 1280u16, 1278u16, 1282u16, 1267u16,
+            1284u16, 1285u16, 158u16,
         ],
         "minecraft:ancient_city_replaceable",
     );
@@ -2330,7 +2335,7 @@ pub mod Block {
         (&["grass_block"], &[8u16], "minecraft:animals_spawnable_on");
     pub const MINECRAFT_ANVIL: Tag = (
         &["anvil", "chipped_anvil", "damaged_anvil"],
-        &[520u16, 521u16, 522u16],
+        &[524u16, 525u16, 526u16],
         "minecraft:anvil",
     );
     pub const MINECRAFT_ARMADILLO_SPAWNABLE_ON: Tag = (
@@ -2347,12 +2352,12 @@ pub mod Block {
             "coarse_dirt",
         ],
         &[
-            8u16, 608u16, 537u16, 541u16, 538u16, 551u16, 549u16, 545u16, 41u16, 10u16,
+            8u16, 612u16, 541u16, 545u16, 542u16, 555u16, 553u16, 549u16, 41u16, 10u16,
         ],
         "minecraft:armadillo_spawnable_on",
     );
     pub const MINECRAFT_AXOLOTLS_SPAWNABLE_ON: Tag =
-        (&["clay"], &[330u16], "minecraft:axolotls_spawnable_on");
+        (&["clay"], &[334u16], "minecraft:axolotls_spawnable_on");
     pub const MINECRAFT_AZALEA_GROWS_ON: Tag = (
         &[
             "dirt",
@@ -2389,9 +2394,9 @@ pub mod Block {
             "powder_snow",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 39u16,
-            41u16, 40u16, 608u16, 537u16, 538u16, 539u16, 540u16, 541u16, 542u16, 543u16, 544u16,
-            545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 327u16, 1117u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 39u16,
+            41u16, 40u16, 612u16, 541u16, 542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16,
+            549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 556u16, 327u16, 1140u16,
         ],
         "minecraft:azalea_grows_on",
     );
@@ -2438,10 +2443,10 @@ pub mod Block {
             "powder_snow",
         ],
         &[
-            1u16, 2u16, 4u16, 6u16, 1074u16, 1241u16, 9u16, 10u16, 1239u16, 1240u16, 62u16,
-            1234u16, 1278u16, 8u16, 11u16, 423u16, 608u16, 537u16, 538u16, 539u16, 540u16, 541u16,
-            542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16,
-            41u16, 330u16, 42u16, 39u16, 327u16, 1117u16,
+            1u16, 2u16, 4u16, 6u16, 1085u16, 1266u16, 9u16, 10u16, 1264u16, 1265u16, 62u16,
+            1259u16, 1303u16, 8u16, 11u16, 427u16, 612u16, 541u16, 542u16, 543u16, 544u16, 545u16,
+            546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 556u16,
+            41u16, 334u16, 42u16, 39u16, 327u16, 1140u16,
         ],
         "minecraft:azalea_root_replaceable",
     );
@@ -2455,7 +2460,7 @@ pub mod Block {
             "brown_terracotta",
             "light_gray_terracotta",
         ],
-        &[608u16, 537u16, 541u16, 538u16, 551u16, 549u16, 545u16],
+        &[612u16, 541u16, 545u16, 542u16, 555u16, 553u16, 549u16],
         "minecraft:badlands_terracotta",
     );
     pub const MINECRAFT_BAMBOO_BLOCKS: Tag = (
@@ -2499,9 +2504,9 @@ pub mod Block {
             "black_wall_banner",
         ],
         &[
-            617u16, 618u16, 619u16, 620u16, 621u16, 622u16, 623u16, 624u16, 625u16, 626u16, 627u16,
-            628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16, 637u16, 638u16,
-            639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16, 646u16, 647u16, 648u16,
+            626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16,
+            637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16, 646u16, 647u16,
+            648u16, 649u16, 650u16, 651u16, 652u16, 653u16, 654u16, 655u16, 656u16, 657u16,
         ],
         "minecraft:banners",
     );
@@ -2518,13 +2523,13 @@ pub mod Block {
             "waxed_oxidized_copper_bars",
         ],
         &[
-            391u16, 392u16, 393u16, 394u16, 395u16, 396u16, 397u16, 398u16, 399u16,
+            395u16, 396u16, 397u16, 398u16, 399u16, 400u16, 401u16, 402u16, 403u16,
         ],
         "minecraft:bars",
     );
     pub const MINECRAFT_BASE_STONE_NETHER: Tag = (
         &["netherrack", "basalt", "blackstone"],
-        &[334u16, 337u16, 1014u16],
+        &[338u16, 341u16, 1024u16],
         "minecraft:base_stone_nether",
     );
     pub const MINECRAFT_BASE_STONE_OVERWORLD: Tag = (
@@ -2536,7 +2541,7 @@ pub mod Block {
             "tuff",
             "deepslate",
         ],
-        &[1u16, 2u16, 4u16, 6u16, 1074u16, 1241u16],
+        &[1u16, 2u16, 4u16, 6u16, 1085u16, 1266u16],
         "minecraft:base_stone_overworld",
     );
     pub const MINECRAFT_BATS_SPAWNABLE_ON: Tag = (
@@ -2548,7 +2553,7 @@ pub mod Block {
             "tuff",
             "deepslate",
         ],
-        &[1u16, 2u16, 4u16, 6u16, 1074u16, 1241u16],
+        &[1u16, 2u16, 4u16, 6u16, 1085u16, 1266u16],
         "minecraft:bats_spawnable_on",
     );
     pub const MINECRAFT_BEACON_BASE_BLOCKS: Tag = (
@@ -2559,7 +2564,7 @@ pub mod Block {
             "gold_block",
             "iron_block",
         ],
-        &[1005u16, 454u16, 249u16, 217u16, 218u16],
+        &[1015u16, 458u16, 249u16, 217u16, 218u16],
         "minecraft:beacon_base_blocks",
     );
     pub const MINECRAFT_BEDS: Tag = (
@@ -2620,9 +2625,9 @@ pub mod Block {
             "cactus_flower",
         ],
         &[
-            200u16, 1281u16, 203u16, 204u16, 205u16, 206u16, 207u16, 208u16, 209u16, 210u16,
-            211u16, 212u16, 214u16, 213u16, 202u16, 611u16, 612u16, 614u16, 613u16, 722u16, 107u16,
-            1229u16, 34u16, 99u16, 1231u16, 1232u16, 714u16, 1227u16, 329u16,
+            200u16, 1306u16, 203u16, 204u16, 205u16, 206u16, 207u16, 208u16, 209u16, 210u16,
+            211u16, 212u16, 214u16, 213u16, 202u16, 620u16, 621u16, 623u16, 622u16, 731u16, 107u16,
+            1254u16, 34u16, 99u16, 1256u16, 1257u16, 723u16, 1252u16, 333u16,
         ],
         "minecraft:bee_attractive",
     );
@@ -2641,14 +2646,14 @@ pub mod Block {
             "cave_vines_plant",
         ],
         &[
-            723u16, 493u16, 494u16, 251u16, 415u16, 414u16, 720u16, 721u16, 951u16, 1225u16,
-            1226u16,
+            732u16, 497u16, 498u16, 251u16, 419u16, 418u16, 729u16, 730u16, 961u16, 1250u16,
+            1251u16,
         ],
         "minecraft:bee_growables",
     );
     pub const MINECRAFT_BEEHIVES: Tag = (
         &["bee_nest", "beehive"],
-        &[1001u16, 1002u16],
+        &[1011u16, 1012u16],
         "minecraft:beehives",
     );
     pub const MINECRAFT_BENEATH_BAMBOO_PODZOL_REPLACEABLE: Tag = (
@@ -2665,7 +2670,7 @@ pub mod Block {
             "mycelium",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16,
         ],
         "minecraft:beneath_bamboo_podzol_replaceable",
     );
@@ -2683,7 +2688,7 @@ pub mod Block {
             "mycelium",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16,
         ],
         "minecraft:beneath_tree_podzol_replaceable",
     );
@@ -3020,6 +3025,11 @@ pub mod Block {
             "sulfur_wall",
             "polished_sulfur_wall",
             "sulfur_brick_wall",
+            "packed_ice_brick_wall",
+            "snow_brick_wall",
+            "calcite_wall",
+            "polished_calcite_wall",
+            "polished_calcite_brick_wall",
             "tube_coral_block",
             "brain_coral_block",
             "bubble_coral_block",
@@ -3166,6 +3176,11 @@ pub mod Block {
             "sulfur_stairs",
             "polished_sulfur_stairs",
             "sulfur_brick_stairs",
+            "packed_ice_brick_stairs",
+            "snow_brick_stairs",
+            "calcite_stairs",
+            "polished_calcite_stairs",
+            "polished_calcite_brick_stairs",
             "white_wool_stairs",
             "orange_wool_stairs",
             "magenta_wool_stairs",
@@ -3243,6 +3258,9 @@ pub mod Block {
             "blackstone_slab",
             "polished_blackstone_slab",
             "polished_blackstone_brick_slab",
+            "calcite_slab",
+            "polished_calcite_slab",
+            "polished_calcite_brick_slab",
             "cut_copper_slab",
             "exposed_cut_copper_slab",
             "weathered_cut_copper_slab",
@@ -3267,6 +3285,8 @@ pub mod Block {
             "sulfur_slab",
             "polished_sulfur_slab",
             "sulfur_brick_slab",
+            "packed_ice_brick_slab",
+            "snow_brick_slab",
             "white_wool_slab",
             "orange_wool_slab",
             "magenta_wool_slab",
@@ -3361,6 +3381,7 @@ pub mod Block {
             "redstone_ore",
             "deepslate_redstone_ore",
             "nether_quartz_ore",
+            "icicle",
             "pointed_dripstone",
             "sulfur_spike",
             "grass_block",
@@ -3374,7 +3395,10 @@ pub mod Block {
             "suspicious_sand",
             "ice",
             "packed_ice",
+            "packed_ice_bricks",
+            "chiseled_packed_ice",
             "blue_ice",
+            "brittle_ice",
             "frosted_ice",
             "stone_bricks",
             "mossy_stone_bricks",
@@ -3521,6 +3545,7 @@ pub mod Block {
             "farmland",
             "furnace",
             "snow_block",
+            "snow_bricks",
             "cactus",
             "clay",
             "jukebox",
@@ -3653,6 +3678,9 @@ pub mod Block {
             "cinnabar_bricks",
             "chiseled_cinnabar",
             "calcite",
+            "calcite_pillar",
+            "polished_calcite",
+            "polished_calcite_bricks",
             "tinted_glass",
             "sculk_sensor",
             "calibrated_sculk_sensor",
@@ -3682,6 +3710,7 @@ pub mod Block {
             "decorated_pot",
             "crafter",
             "trial_spawner",
+            "chiseled_soulshale",
             "vault",
             "pale_moss_block",
             "straw_bed",
@@ -3703,99 +3732,102 @@ pub mod Block {
         &[
             280u16, 281u16, 282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16,
             291u16, 292u16, 293u16, 294u16, 295u16, 296u16, 297u16, 298u16, 299u16, 300u16, 303u16,
-            304u16, 301u16, 305u16, 302u16, 400u16, 401u16, 402u16, 403u16, 404u16, 405u16, 406u16,
-            407u16, 408u16, 617u16, 618u16, 619u16, 620u16, 621u16, 622u16, 623u16, 624u16, 625u16,
-            626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16,
-            637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16, 646u16, 647u16,
-            648u16, 735u16, 736u16, 737u16, 738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16,
-            745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 939u16, 940u16, 941u16, 942u16,
-            943u16, 944u16, 945u16, 946u16, 947u16, 948u16, 1051u16, 1052u16, 1053u16, 1054u16,
-            1055u16, 1056u16, 1057u16, 1058u16, 1059u16, 1060u16, 1061u16, 1062u16, 1063u16,
-            1064u16, 1065u16, 1066u16, 1067u16, 1214u16, 1215u16, 1216u16, 1217u16, 1218u16,
-            1219u16, 1220u16, 1221u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
+            304u16, 301u16, 305u16, 302u16, 404u16, 405u16, 406u16, 407u16, 408u16, 409u16, 410u16,
+            411u16, 412u16, 626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16,
+            635u16, 636u16, 637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16,
+            646u16, 647u16, 648u16, 649u16, 650u16, 651u16, 652u16, 653u16, 654u16, 655u16, 656u16,
+            657u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 752u16, 753u16, 754u16,
+            755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 949u16, 950u16, 951u16, 952u16,
+            953u16, 954u16, 955u16, 956u16, 957u16, 958u16, 1061u16, 1062u16, 1063u16, 1064u16,
+            1065u16, 1066u16, 1067u16, 1068u16, 1069u16, 1070u16, 1071u16, 1072u16, 1073u16,
+            1074u16, 1075u16, 1076u16, 1077u16, 1238u16, 1239u16, 1240u16, 1241u16, 1242u16,
+            1243u16, 1244u16, 1245u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
             126u16, 127u16, 128u16, 129u16, 130u16, 131u16, 132u16, 133u16, 134u16, 151u16, 152u16,
             153u16, 154u16, 155u16, 156u16, 157u16, 158u16, 159u16, 160u16, 161u16, 162u16, 163u16,
-            164u16, 165u16, 166u16, 391u16, 392u16, 393u16, 394u16, 395u16, 396u16, 397u16, 398u16,
-            399u16, 437u16, 438u16, 439u16, 440u16, 608u16, 537u16, 538u16, 539u16, 540u16, 541u16,
-            542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16,
-            752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 762u16,
-            763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16, 773u16,
-            774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16, 816u16,
-            817u16, 818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 826u16, 827u16,
-            828u16, 829u16, 830u16, 831u16, 1124u16, 1125u16, 1126u16, 1127u16, 1128u16, 1129u16,
-            1130u16, 1131u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16,
-            1205u16, 524u16, 525u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
-            977u16, 978u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1028u16, 333u16, 695u16,
-            697u16, 698u16, 692u16, 693u16, 694u16, 979u16, 980u16, 699u16, 701u16, 696u16, 700u16,
-            432u16, 685u16, 683u16, 687u16, 688u16, 684u16, 419u16, 682u16, 983u16, 984u16, 689u16,
-            691u16, 686u16, 690u16, 460u16, 461u16, 914u16, 915u16, 916u16, 917u16, 918u16, 919u16,
-            921u16, 922u16, 923u16, 924u16, 925u16, 926u16, 1016u16, 1024u16, 1030u16, 1245u16,
-            1249u16, 1253u16, 1257u16, 920u16, 1077u16, 1081u16, 1086u16, 429u16, 1105u16, 1109u16,
-            1113u16, 1092u16, 1096u16, 1100u16, 843u16, 844u16, 845u16, 846u16, 847u16, 13u16,
-            14u16, 15u16, 16u16, 17u16, 19u16, 21u16, 973u16, 974u16, 22u16, 24u16, 18u16, 23u16,
-            57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16, 51u16, 75u16, 71u16, 84u16,
-            55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16, 54u16, 78u16, 66u16, 87u16,
-            52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16, 56u16, 80u16, 68u16, 89u16,
-            60u16, 83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16, 952u16, 953u16, 954u16,
-            955u16, 63u16, 74u16, 223u16, 224u16, 225u16, 226u16, 227u16, 228u16, 229u16, 230u16,
-            231u16, 232u16, 234u16, 235u16, 233u16, 244u16, 455u16, 456u16, 457u16, 569u16, 571u16,
-            572u16, 985u16, 986u16, 573u16, 575u16, 570u16, 574u16, 268u16, 448u16, 420u16, 421u16,
-            433u16, 534u16, 652u16, 584u16, 585u16, 586u16, 718u16, 892u16, 893u16, 894u16, 888u16,
-            895u16, 891u16, 889u16, 896u16, 887u16, 900u16, 890u16, 897u16, 899u16, 898u16,
-            1015u16, 1026u16, 1023u16, 1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16,
-            1156u16, 1157u16, 1243u16, 1247u16, 1255u16, 1251u16, 422u16, 576u16, 1076u16, 1080u16,
-            1085u16, 427u16, 1104u16, 1108u16, 1112u16, 1091u16, 1095u16, 1099u16, 167u16, 168u16,
-            169u16, 170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16,
-            180u16, 181u16, 182u16, 784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16,
-            792u16, 793u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 653u16, 654u16, 655u16,
-            656u16, 657u16, 659u16, 660u16, 975u16, 976u16, 661u16, 663u16, 658u16, 662u16, 665u16,
-            678u16, 671u16, 666u16, 669u16, 670u16, 673u16, 674u16, 675u16, 587u16, 588u16, 589u16,
-            716u16, 906u16, 668u16, 667u16, 907u16, 676u16, 902u16, 908u16, 905u16, 903u16, 909u16,
-            901u16, 913u16, 904u16, 910u16, 912u16, 911u16, 1017u16, 1027u16, 1022u16, 1158u16,
-            1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1244u16, 1248u16,
-            1256u16, 1252u16, 672u16, 664u16, 1075u16, 1079u16, 1084u16, 428u16, 1103u16, 1107u16,
-            1111u16, 1090u16, 1094u16, 1098u16, 183u16, 184u16, 185u16, 186u16, 187u16, 188u16,
-            189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16, 196u16, 197u16, 198u16, 800u16,
-            801u16, 802u16, 803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 810u16, 811u16,
-            812u16, 813u16, 814u16, 815u16, 265u16, 702u16, 703u16, 704u16, 705u16, 707u16, 708u16,
-            989u16, 990u16, 709u16, 711u16, 706u16, 710u16, 1166u16, 1167u16, 1168u16, 1169u16,
-            1170u16, 1171u16, 1172u16, 1173u16, 308u16, 369u16, 367u16, 371u16, 372u16, 368u16,
-            365u16, 366u16, 981u16, 982u16, 373u16, 375u16, 370u16, 374u16, 580u16, 1174u16,
-            1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1132u16, 1133u16, 44u16,
-            50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16, 449u16, 450u16, 111u16,
-            112u16, 320u16, 321u16, 529u16, 1223u16, 1224u16, 8u16, 11u16, 423u16, 9u16, 10u16,
-            1239u16, 39u16, 41u16, 40u16, 326u16, 610u16, 879u16, 728u16, 376u16, 377u16, 378u16,
-            379u16, 520u16, 521u16, 522u16, 349u16, 350u16, 351u16, 352u16, 353u16, 354u16, 355u16,
-            356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16, 364u16, 553u16, 554u16,
-            555u16, 556u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16, 563u16, 564u16, 565u16,
-            566u16, 567u16, 568u16, 1134u16, 1135u16, 1136u16, 1137u16, 1138u16, 1139u16, 1140u16,
-            1141u16, 1142u16, 1143u16, 1144u16, 1145u16, 1146u16, 1147u16, 1148u16, 1149u16,
-            1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16, 1190u16,
-            1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 868u16, 869u16, 870u16,
-            871u16, 872u16, 199u16, 150u16, 347u16, 835u16, 837u16, 838u16, 839u16, 840u16, 841u16,
-            842u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16, 859u16, 860u16, 861u16, 862u16,
-            880u16, 882u16, 938u16, 1070u16, 1071u16, 1072u16, 1073u16, 1121u16, 1u16, 2u16, 3u16,
-            4u16, 5u16, 6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16,
-            109u16, 110u16, 113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16,
-            218u16, 219u16, 220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16,
-            250u16, 252u16, 253u16, 327u16, 328u16, 330u16, 332u16, 334u16, 335u16, 336u16, 337u16,
-            338u16, 343u16, 345u16, 346u16, 380u16, 381u16, 382u16, 383u16, 384u16, 385u16, 386u16,
-            387u16, 388u16, 389u16, 390u16, 409u16, 410u16, 411u16, 425u16, 426u16, 430u16, 431u16,
-            435u16, 436u16, 442u16, 443u16, 444u16, 445u16, 451u16, 454u16, 458u16, 459u16, 523u16,
-            527u16, 528u16, 530u16, 531u16, 532u16, 533u16, 536u16, 577u16, 578u16, 581u16, 582u16,
-            583u16, 590u16, 591u16, 609u16, 649u16, 650u16, 651u16, 677u16, 679u16, 680u16, 681u16,
-            715u16, 717u16, 719u16, 724u16, 726u16, 727u16, 729u16, 730u16, 731u16, 732u16, 734u16,
-            834u16, 836u16, 928u16, 929u16, 930u16, 931u16, 932u16, 933u16, 934u16, 935u16, 936u16,
-            937u16, 949u16, 950u16, 956u16, 958u16, 965u16, 967u16, 995u16, 996u16, 997u16, 998u16,
-            999u16, 1000u16, 1001u16, 1002u16, 1003u16, 1004u16, 1005u16, 1006u16, 1007u16,
-            1008u16, 1013u16, 1014u16, 1018u16, 1019u16, 1020u16, 1021u16, 1025u16, 1031u16,
-            1032u16, 1033u16, 1068u16, 1069u16, 1074u16, 1078u16, 1082u16, 1083u16, 1087u16,
-            1088u16, 1089u16, 1093u16, 1097u16, 1101u16, 1102u16, 1106u16, 1110u16, 1114u16,
-            1115u16, 1116u16, 1118u16, 1119u16, 1120u16, 1122u16, 1123u16, 1222u16, 1234u16,
-            1240u16, 1241u16, 1242u16, 1246u16, 1250u16, 1254u16, 1258u16, 1259u16, 1260u16,
-            1261u16, 1262u16, 1263u16, 1264u16, 1265u16, 1268u16, 1269u16, 1270u16, 1272u16,
-            1273u16, 1274u16, 1275u16, 1276u16, 1278u16, 135u16, 97u16, 94u16, 95u16, 101u16,
-            100u16, 98u16, 96u16, 106u16, 107u16, 102u16, 99u16, 103u16, 104u16, 105u16,
+            164u16, 165u16, 166u16, 395u16, 396u16, 397u16, 398u16, 399u16, 400u16, 401u16, 402u16,
+            403u16, 441u16, 442u16, 443u16, 444u16, 612u16, 541u16, 542u16, 543u16, 544u16, 545u16,
+            546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 556u16,
+            762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16,
+            773u16, 774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16,
+            784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16, 792u16, 793u16, 826u16,
+            827u16, 828u16, 829u16, 830u16, 831u16, 832u16, 833u16, 834u16, 835u16, 836u16, 837u16,
+            838u16, 839u16, 840u16, 841u16, 1148u16, 1149u16, 1150u16, 1151u16, 1152u16, 1153u16,
+            1154u16, 1155u16, 1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16,
+            1229u16, 528u16, 529u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
+            987u16, 988u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1038u16, 337u16, 704u16,
+            706u16, 707u16, 701u16, 702u16, 703u16, 989u16, 990u16, 708u16, 710u16, 705u16, 709u16,
+            436u16, 694u16, 692u16, 696u16, 697u16, 693u16, 423u16, 691u16, 993u16, 994u16, 698u16,
+            700u16, 695u16, 699u16, 464u16, 465u16, 924u16, 925u16, 926u16, 927u16, 928u16, 929u16,
+            931u16, 932u16, 933u16, 934u16, 935u16, 936u16, 1026u16, 1034u16, 1040u16, 1270u16,
+            1274u16, 1278u16, 1282u16, 930u16, 1088u16, 1092u16, 1097u16, 433u16, 1116u16, 1120u16,
+            1124u16, 1103u16, 1107u16, 1111u16, 618u16, 331u16, 1130u16, 1134u16, 1138u16, 853u16,
+            854u16, 855u16, 856u16, 857u16, 13u16, 14u16, 15u16, 16u16, 17u16, 19u16, 21u16,
+            983u16, 984u16, 22u16, 24u16, 18u16, 23u16, 57u16, 81u16, 69u16, 90u16, 58u16, 20u16,
+            70u16, 91u16, 51u16, 75u16, 71u16, 84u16, 55u16, 79u16, 67u16, 88u16, 53u16, 77u16,
+            65u16, 86u16, 54u16, 78u16, 66u16, 87u16, 52u16, 76u16, 64u16, 85u16, 59u16, 82u16,
+            72u16, 92u16, 56u16, 80u16, 68u16, 89u16, 60u16, 83u16, 73u16, 93u16, 971u16, 972u16,
+            973u16, 974u16, 962u16, 963u16, 964u16, 965u16, 63u16, 74u16, 223u16, 224u16, 225u16,
+            226u16, 227u16, 228u16, 229u16, 230u16, 231u16, 232u16, 234u16, 235u16, 233u16, 244u16,
+            459u16, 460u16, 461u16, 573u16, 575u16, 576u16, 995u16, 996u16, 577u16, 579u16, 574u16,
+            578u16, 268u16, 452u16, 424u16, 425u16, 437u16, 538u16, 661u16, 588u16, 589u16, 590u16,
+            727u16, 902u16, 903u16, 904u16, 898u16, 905u16, 901u16, 899u16, 906u16, 897u16, 910u16,
+            900u16, 907u16, 909u16, 908u16, 1025u16, 1036u16, 1033u16, 1174u16, 1175u16, 1176u16,
+            1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1268u16, 1272u16, 1280u16, 1276u16,
+            426u16, 580u16, 1087u16, 1091u16, 1096u16, 431u16, 1115u16, 1119u16, 1123u16, 1102u16,
+            1106u16, 1110u16, 617u16, 330u16, 1129u16, 1133u16, 1137u16, 167u16, 168u16, 169u16,
+            170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16,
+            181u16, 182u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 800u16, 801u16, 802u16,
+            803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 662u16, 663u16, 664u16, 665u16,
+            666u16, 668u16, 669u16, 985u16, 986u16, 670u16, 672u16, 667u16, 671u16, 674u16, 687u16,
+            680u16, 675u16, 678u16, 679u16, 682u16, 683u16, 684u16, 591u16, 592u16, 593u16, 725u16,
+            916u16, 677u16, 676u16, 917u16, 685u16, 912u16, 918u16, 915u16, 913u16, 919u16, 911u16,
+            923u16, 914u16, 920u16, 922u16, 921u16, 1027u16, 1037u16, 1032u16, 1128u16, 1132u16,
+            1136u16, 1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16,
+            1269u16, 1273u16, 1281u16, 1277u16, 681u16, 673u16, 1086u16, 1090u16, 1095u16, 432u16,
+            1114u16, 1118u16, 1122u16, 1101u16, 1105u16, 1109u16, 616u16, 329u16, 183u16, 184u16,
+            185u16, 186u16, 187u16, 188u16, 189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16,
+            196u16, 197u16, 198u16, 810u16, 811u16, 812u16, 813u16, 814u16, 815u16, 816u16, 817u16,
+            818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 265u16, 711u16, 712u16,
+            713u16, 714u16, 716u16, 717u16, 999u16, 1000u16, 718u16, 720u16, 715u16, 719u16,
+            1190u16, 1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 308u16, 373u16,
+            371u16, 375u16, 376u16, 372u16, 369u16, 370u16, 991u16, 992u16, 377u16, 379u16, 374u16,
+            378u16, 584u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16,
+            1156u16, 1157u16, 44u16, 50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16,
+            453u16, 454u16, 111u16, 112u16, 320u16, 321u16, 533u16, 1247u16, 1248u16, 1249u16,
+            8u16, 11u16, 427u16, 9u16, 10u16, 1264u16, 39u16, 41u16, 40u16, 326u16, 614u16, 615u16,
+            619u16, 889u16, 738u16, 737u16, 380u16, 381u16, 382u16, 383u16, 524u16, 525u16, 526u16,
+            353u16, 354u16, 355u16, 356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16,
+            364u16, 365u16, 366u16, 367u16, 368u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16,
+            563u16, 564u16, 565u16, 566u16, 567u16, 568u16, 569u16, 570u16, 571u16, 572u16,
+            1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1166u16,
+            1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16, 1206u16, 1207u16,
+            1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 1214u16, 1215u16, 1216u16,
+            1217u16, 1218u16, 1219u16, 1220u16, 1221u16, 878u16, 879u16, 880u16, 881u16, 882u16,
+            199u16, 150u16, 351u16, 845u16, 847u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16,
+            859u16, 860u16, 861u16, 862u16, 868u16, 869u16, 870u16, 871u16, 872u16, 890u16, 892u16,
+            948u16, 1081u16, 1082u16, 1083u16, 1084u16, 1144u16, 1u16, 2u16, 3u16, 4u16, 5u16,
+            6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16, 109u16, 110u16,
+            113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16, 218u16, 219u16,
+            220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16, 250u16, 252u16,
+            253u16, 327u16, 328u16, 332u16, 334u16, 336u16, 338u16, 339u16, 340u16, 341u16, 342u16,
+            347u16, 349u16, 350u16, 384u16, 385u16, 386u16, 387u16, 388u16, 389u16, 390u16, 391u16,
+            392u16, 393u16, 394u16, 413u16, 414u16, 415u16, 429u16, 430u16, 434u16, 435u16, 439u16,
+            440u16, 446u16, 447u16, 448u16, 449u16, 455u16, 458u16, 462u16, 463u16, 527u16, 531u16,
+            532u16, 534u16, 535u16, 536u16, 537u16, 540u16, 581u16, 582u16, 585u16, 586u16, 587u16,
+            594u16, 595u16, 613u16, 658u16, 659u16, 660u16, 686u16, 688u16, 689u16, 690u16, 724u16,
+            726u16, 728u16, 733u16, 735u16, 736u16, 739u16, 740u16, 741u16, 742u16, 744u16, 844u16,
+            846u16, 938u16, 939u16, 940u16, 941u16, 942u16, 943u16, 944u16, 945u16, 946u16, 947u16,
+            959u16, 960u16, 966u16, 968u16, 975u16, 977u16, 1005u16, 1006u16, 1007u16, 1008u16,
+            1009u16, 1010u16, 1011u16, 1012u16, 1013u16, 1014u16, 1015u16, 1016u16, 1017u16,
+            1018u16, 1023u16, 1024u16, 1028u16, 1029u16, 1030u16, 1031u16, 1035u16, 1041u16,
+            1042u16, 1043u16, 1078u16, 1080u16, 1085u16, 1089u16, 1093u16, 1094u16, 1098u16,
+            1099u16, 1100u16, 1104u16, 1108u16, 1112u16, 1113u16, 1117u16, 1121u16, 1125u16,
+            1126u16, 1127u16, 1131u16, 1135u16, 1139u16, 1141u16, 1142u16, 1143u16, 1145u16,
+            1146u16, 1246u16, 1259u16, 1265u16, 1266u16, 1267u16, 1271u16, 1275u16, 1279u16,
+            1283u16, 1284u16, 1285u16, 1286u16, 1287u16, 1288u16, 1289u16, 1290u16, 1293u16,
+            1294u16, 1295u16, 1297u16, 1298u16, 1299u16, 1300u16, 1147u16, 1301u16, 1303u16,
+            135u16, 97u16, 94u16, 95u16, 101u16, 100u16, 98u16, 96u16, 106u16, 107u16, 102u16,
+            99u16, 103u16, 104u16, 105u16,
         ],
         "minecraft:blocks_dolphin_jump",
     );
@@ -4122,6 +4154,11 @@ pub mod Block {
             "sulfur_wall",
             "polished_sulfur_wall",
             "sulfur_brick_wall",
+            "packed_ice_brick_wall",
+            "snow_brick_wall",
+            "calcite_wall",
+            "polished_calcite_wall",
+            "polished_calcite_brick_wall",
             "tube_coral_block",
             "brain_coral_block",
             "bubble_coral_block",
@@ -4268,6 +4305,11 @@ pub mod Block {
             "sulfur_stairs",
             "polished_sulfur_stairs",
             "sulfur_brick_stairs",
+            "packed_ice_brick_stairs",
+            "snow_brick_stairs",
+            "calcite_stairs",
+            "polished_calcite_stairs",
+            "polished_calcite_brick_stairs",
             "white_wool_stairs",
             "orange_wool_stairs",
             "magenta_wool_stairs",
@@ -4345,6 +4387,9 @@ pub mod Block {
             "blackstone_slab",
             "polished_blackstone_slab",
             "polished_blackstone_brick_slab",
+            "calcite_slab",
+            "polished_calcite_slab",
+            "polished_calcite_brick_slab",
             "cut_copper_slab",
             "exposed_cut_copper_slab",
             "weathered_cut_copper_slab",
@@ -4369,6 +4414,8 @@ pub mod Block {
             "sulfur_slab",
             "polished_sulfur_slab",
             "sulfur_brick_slab",
+            "packed_ice_brick_slab",
+            "snow_brick_slab",
             "white_wool_slab",
             "orange_wool_slab",
             "magenta_wool_slab",
@@ -4463,6 +4510,7 @@ pub mod Block {
             "redstone_ore",
             "deepslate_redstone_ore",
             "nether_quartz_ore",
+            "icicle",
             "pointed_dripstone",
             "sulfur_spike",
             "grass_block",
@@ -4476,7 +4524,10 @@ pub mod Block {
             "suspicious_sand",
             "ice",
             "packed_ice",
+            "packed_ice_bricks",
+            "chiseled_packed_ice",
             "blue_ice",
+            "brittle_ice",
             "frosted_ice",
             "stone_bricks",
             "mossy_stone_bricks",
@@ -4623,6 +4674,7 @@ pub mod Block {
             "farmland",
             "furnace",
             "snow_block",
+            "snow_bricks",
             "cactus",
             "clay",
             "jukebox",
@@ -4755,6 +4807,9 @@ pub mod Block {
             "cinnabar_bricks",
             "chiseled_cinnabar",
             "calcite",
+            "calcite_pillar",
+            "polished_calcite",
+            "polished_calcite_bricks",
             "tinted_glass",
             "sculk_sensor",
             "calibrated_sculk_sensor",
@@ -4784,6 +4839,7 @@ pub mod Block {
             "decorated_pot",
             "crafter",
             "trial_spawner",
+            "chiseled_soulshale",
             "vault",
             "pale_moss_block",
             "straw_bed",
@@ -4831,102 +4887,104 @@ pub mod Block {
         &[
             280u16, 281u16, 282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16,
             291u16, 292u16, 293u16, 294u16, 295u16, 296u16, 297u16, 298u16, 299u16, 300u16, 303u16,
-            304u16, 301u16, 305u16, 302u16, 400u16, 401u16, 402u16, 403u16, 404u16, 405u16, 406u16,
-            407u16, 408u16, 617u16, 618u16, 619u16, 620u16, 621u16, 622u16, 623u16, 624u16, 625u16,
-            626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16,
-            637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16, 646u16, 647u16,
-            648u16, 735u16, 736u16, 737u16, 738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16,
-            745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 939u16, 940u16, 941u16, 942u16,
-            943u16, 944u16, 945u16, 946u16, 947u16, 948u16, 1051u16, 1052u16, 1053u16, 1054u16,
-            1055u16, 1056u16, 1057u16, 1058u16, 1059u16, 1060u16, 1061u16, 1062u16, 1063u16,
-            1064u16, 1065u16, 1066u16, 1067u16, 1214u16, 1215u16, 1216u16, 1217u16, 1218u16,
-            1219u16, 1220u16, 1221u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
+            304u16, 301u16, 305u16, 302u16, 404u16, 405u16, 406u16, 407u16, 408u16, 409u16, 410u16,
+            411u16, 412u16, 626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16,
+            635u16, 636u16, 637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16,
+            646u16, 647u16, 648u16, 649u16, 650u16, 651u16, 652u16, 653u16, 654u16, 655u16, 656u16,
+            657u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 752u16, 753u16, 754u16,
+            755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 949u16, 950u16, 951u16, 952u16,
+            953u16, 954u16, 955u16, 956u16, 957u16, 958u16, 1061u16, 1062u16, 1063u16, 1064u16,
+            1065u16, 1066u16, 1067u16, 1068u16, 1069u16, 1070u16, 1071u16, 1072u16, 1073u16,
+            1074u16, 1075u16, 1076u16, 1077u16, 1238u16, 1239u16, 1240u16, 1241u16, 1242u16,
+            1243u16, 1244u16, 1245u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
             126u16, 127u16, 128u16, 129u16, 130u16, 131u16, 132u16, 133u16, 134u16, 151u16, 152u16,
             153u16, 154u16, 155u16, 156u16, 157u16, 158u16, 159u16, 160u16, 161u16, 162u16, 163u16,
-            164u16, 165u16, 166u16, 391u16, 392u16, 393u16, 394u16, 395u16, 396u16, 397u16, 398u16,
-            399u16, 437u16, 438u16, 439u16, 440u16, 608u16, 537u16, 538u16, 539u16, 540u16, 541u16,
-            542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16,
-            752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 762u16,
-            763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16, 773u16,
-            774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16, 816u16,
-            817u16, 818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 826u16, 827u16,
-            828u16, 829u16, 830u16, 831u16, 1124u16, 1125u16, 1126u16, 1127u16, 1128u16, 1129u16,
-            1130u16, 1131u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16,
-            1205u16, 524u16, 525u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
-            977u16, 978u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1028u16, 333u16, 695u16,
-            697u16, 698u16, 692u16, 693u16, 694u16, 979u16, 980u16, 699u16, 701u16, 696u16, 700u16,
-            432u16, 685u16, 683u16, 687u16, 688u16, 684u16, 419u16, 682u16, 983u16, 984u16, 689u16,
-            691u16, 686u16, 690u16, 460u16, 461u16, 914u16, 915u16, 916u16, 917u16, 918u16, 919u16,
-            921u16, 922u16, 923u16, 924u16, 925u16, 926u16, 1016u16, 1024u16, 1030u16, 1245u16,
-            1249u16, 1253u16, 1257u16, 920u16, 1077u16, 1081u16, 1086u16, 429u16, 1105u16, 1109u16,
-            1113u16, 1092u16, 1096u16, 1100u16, 843u16, 844u16, 845u16, 846u16, 847u16, 13u16,
-            14u16, 15u16, 16u16, 17u16, 19u16, 21u16, 973u16, 974u16, 22u16, 24u16, 18u16, 23u16,
-            57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16, 51u16, 75u16, 71u16, 84u16,
-            55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16, 54u16, 78u16, 66u16, 87u16,
-            52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16, 56u16, 80u16, 68u16, 89u16,
-            60u16, 83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16, 952u16, 953u16, 954u16,
-            955u16, 63u16, 74u16, 223u16, 224u16, 225u16, 226u16, 227u16, 228u16, 229u16, 230u16,
-            231u16, 232u16, 234u16, 235u16, 233u16, 244u16, 455u16, 456u16, 457u16, 569u16, 571u16,
-            572u16, 985u16, 986u16, 573u16, 575u16, 570u16, 574u16, 268u16, 448u16, 420u16, 421u16,
-            433u16, 534u16, 652u16, 584u16, 585u16, 586u16, 718u16, 892u16, 893u16, 894u16, 888u16,
-            895u16, 891u16, 889u16, 896u16, 887u16, 900u16, 890u16, 897u16, 899u16, 898u16,
-            1015u16, 1026u16, 1023u16, 1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16,
-            1156u16, 1157u16, 1243u16, 1247u16, 1255u16, 1251u16, 422u16, 576u16, 1076u16, 1080u16,
-            1085u16, 427u16, 1104u16, 1108u16, 1112u16, 1091u16, 1095u16, 1099u16, 167u16, 168u16,
-            169u16, 170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16,
-            180u16, 181u16, 182u16, 784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16,
-            792u16, 793u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 653u16, 654u16, 655u16,
-            656u16, 657u16, 659u16, 660u16, 975u16, 976u16, 661u16, 663u16, 658u16, 662u16, 665u16,
-            678u16, 671u16, 666u16, 669u16, 670u16, 673u16, 674u16, 675u16, 587u16, 588u16, 589u16,
-            716u16, 906u16, 668u16, 667u16, 907u16, 676u16, 902u16, 908u16, 905u16, 903u16, 909u16,
-            901u16, 913u16, 904u16, 910u16, 912u16, 911u16, 1017u16, 1027u16, 1022u16, 1158u16,
-            1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1244u16, 1248u16,
-            1256u16, 1252u16, 672u16, 664u16, 1075u16, 1079u16, 1084u16, 428u16, 1103u16, 1107u16,
-            1111u16, 1090u16, 1094u16, 1098u16, 183u16, 184u16, 185u16, 186u16, 187u16, 188u16,
-            189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16, 196u16, 197u16, 198u16, 800u16,
-            801u16, 802u16, 803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 810u16, 811u16,
-            812u16, 813u16, 814u16, 815u16, 265u16, 702u16, 703u16, 704u16, 705u16, 707u16, 708u16,
-            989u16, 990u16, 709u16, 711u16, 706u16, 710u16, 1166u16, 1167u16, 1168u16, 1169u16,
-            1170u16, 1171u16, 1172u16, 1173u16, 308u16, 369u16, 367u16, 371u16, 372u16, 368u16,
-            365u16, 366u16, 981u16, 982u16, 373u16, 375u16, 370u16, 374u16, 580u16, 1174u16,
-            1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1132u16, 1133u16, 44u16,
-            50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16, 449u16, 450u16, 111u16,
-            112u16, 320u16, 321u16, 529u16, 1223u16, 1224u16, 8u16, 11u16, 423u16, 9u16, 10u16,
-            1239u16, 39u16, 41u16, 40u16, 326u16, 610u16, 879u16, 728u16, 376u16, 377u16, 378u16,
-            379u16, 520u16, 521u16, 522u16, 349u16, 350u16, 351u16, 352u16, 353u16, 354u16, 355u16,
-            356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16, 364u16, 553u16, 554u16,
-            555u16, 556u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16, 563u16, 564u16, 565u16,
-            566u16, 567u16, 568u16, 1134u16, 1135u16, 1136u16, 1137u16, 1138u16, 1139u16, 1140u16,
-            1141u16, 1142u16, 1143u16, 1144u16, 1145u16, 1146u16, 1147u16, 1148u16, 1149u16,
-            1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16, 1190u16,
-            1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 868u16, 869u16, 870u16,
-            871u16, 872u16, 199u16, 150u16, 347u16, 835u16, 837u16, 838u16, 839u16, 840u16, 841u16,
-            842u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16, 859u16, 860u16, 861u16, 862u16,
-            880u16, 882u16, 938u16, 1070u16, 1071u16, 1072u16, 1073u16, 1121u16, 1u16, 2u16, 3u16,
-            4u16, 5u16, 6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16,
-            109u16, 110u16, 113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16,
-            218u16, 219u16, 220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16,
-            250u16, 252u16, 253u16, 327u16, 328u16, 330u16, 332u16, 334u16, 335u16, 336u16, 337u16,
-            338u16, 343u16, 345u16, 346u16, 380u16, 381u16, 382u16, 383u16, 384u16, 385u16, 386u16,
-            387u16, 388u16, 389u16, 390u16, 409u16, 410u16, 411u16, 425u16, 426u16, 430u16, 431u16,
-            435u16, 436u16, 442u16, 443u16, 444u16, 445u16, 451u16, 454u16, 458u16, 459u16, 523u16,
-            527u16, 528u16, 530u16, 531u16, 532u16, 533u16, 536u16, 577u16, 578u16, 581u16, 582u16,
-            583u16, 590u16, 591u16, 609u16, 649u16, 650u16, 651u16, 677u16, 679u16, 680u16, 681u16,
-            715u16, 717u16, 719u16, 724u16, 726u16, 727u16, 729u16, 730u16, 731u16, 732u16, 734u16,
-            834u16, 836u16, 928u16, 929u16, 930u16, 931u16, 932u16, 933u16, 934u16, 935u16, 936u16,
-            937u16, 949u16, 950u16, 956u16, 958u16, 965u16, 967u16, 995u16, 996u16, 997u16, 998u16,
-            999u16, 1000u16, 1001u16, 1002u16, 1003u16, 1004u16, 1005u16, 1006u16, 1007u16,
-            1008u16, 1013u16, 1014u16, 1018u16, 1019u16, 1020u16, 1021u16, 1025u16, 1031u16,
-            1032u16, 1033u16, 1068u16, 1069u16, 1074u16, 1078u16, 1082u16, 1083u16, 1087u16,
-            1088u16, 1089u16, 1093u16, 1097u16, 1101u16, 1102u16, 1106u16, 1110u16, 1114u16,
-            1115u16, 1116u16, 1118u16, 1119u16, 1120u16, 1122u16, 1123u16, 1222u16, 1234u16,
-            1240u16, 1241u16, 1242u16, 1246u16, 1250u16, 1254u16, 1258u16, 1259u16, 1260u16,
-            1261u16, 1262u16, 1263u16, 1264u16, 1265u16, 1268u16, 1269u16, 1270u16, 1272u16,
-            1273u16, 1274u16, 1275u16, 1276u16, 1278u16, 135u16, 97u16, 94u16, 95u16, 101u16,
-            100u16, 98u16, 96u16, 106u16, 107u16, 102u16, 99u16, 103u16, 104u16, 105u16, 254u16,
-            255u16, 256u16, 257u16, 259u16, 260u16, 261u16, 991u16, 992u16, 262u16, 263u16, 264u16,
-            258u16, 269u16, 270u16, 271u16, 272u16, 274u16, 275u16, 276u16, 993u16, 994u16, 277u16,
-            279u16, 273u16, 278u16,
+            164u16, 165u16, 166u16, 395u16, 396u16, 397u16, 398u16, 399u16, 400u16, 401u16, 402u16,
+            403u16, 441u16, 442u16, 443u16, 444u16, 612u16, 541u16, 542u16, 543u16, 544u16, 545u16,
+            546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 556u16,
+            762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16,
+            773u16, 774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16,
+            784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16, 792u16, 793u16, 826u16,
+            827u16, 828u16, 829u16, 830u16, 831u16, 832u16, 833u16, 834u16, 835u16, 836u16, 837u16,
+            838u16, 839u16, 840u16, 841u16, 1148u16, 1149u16, 1150u16, 1151u16, 1152u16, 1153u16,
+            1154u16, 1155u16, 1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16,
+            1229u16, 528u16, 529u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
+            987u16, 988u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1038u16, 337u16, 704u16,
+            706u16, 707u16, 701u16, 702u16, 703u16, 989u16, 990u16, 708u16, 710u16, 705u16, 709u16,
+            436u16, 694u16, 692u16, 696u16, 697u16, 693u16, 423u16, 691u16, 993u16, 994u16, 698u16,
+            700u16, 695u16, 699u16, 464u16, 465u16, 924u16, 925u16, 926u16, 927u16, 928u16, 929u16,
+            931u16, 932u16, 933u16, 934u16, 935u16, 936u16, 1026u16, 1034u16, 1040u16, 1270u16,
+            1274u16, 1278u16, 1282u16, 930u16, 1088u16, 1092u16, 1097u16, 433u16, 1116u16, 1120u16,
+            1124u16, 1103u16, 1107u16, 1111u16, 618u16, 331u16, 1130u16, 1134u16, 1138u16, 853u16,
+            854u16, 855u16, 856u16, 857u16, 13u16, 14u16, 15u16, 16u16, 17u16, 19u16, 21u16,
+            983u16, 984u16, 22u16, 24u16, 18u16, 23u16, 57u16, 81u16, 69u16, 90u16, 58u16, 20u16,
+            70u16, 91u16, 51u16, 75u16, 71u16, 84u16, 55u16, 79u16, 67u16, 88u16, 53u16, 77u16,
+            65u16, 86u16, 54u16, 78u16, 66u16, 87u16, 52u16, 76u16, 64u16, 85u16, 59u16, 82u16,
+            72u16, 92u16, 56u16, 80u16, 68u16, 89u16, 60u16, 83u16, 73u16, 93u16, 971u16, 972u16,
+            973u16, 974u16, 962u16, 963u16, 964u16, 965u16, 63u16, 74u16, 223u16, 224u16, 225u16,
+            226u16, 227u16, 228u16, 229u16, 230u16, 231u16, 232u16, 234u16, 235u16, 233u16, 244u16,
+            459u16, 460u16, 461u16, 573u16, 575u16, 576u16, 995u16, 996u16, 577u16, 579u16, 574u16,
+            578u16, 268u16, 452u16, 424u16, 425u16, 437u16, 538u16, 661u16, 588u16, 589u16, 590u16,
+            727u16, 902u16, 903u16, 904u16, 898u16, 905u16, 901u16, 899u16, 906u16, 897u16, 910u16,
+            900u16, 907u16, 909u16, 908u16, 1025u16, 1036u16, 1033u16, 1174u16, 1175u16, 1176u16,
+            1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1268u16, 1272u16, 1280u16, 1276u16,
+            426u16, 580u16, 1087u16, 1091u16, 1096u16, 431u16, 1115u16, 1119u16, 1123u16, 1102u16,
+            1106u16, 1110u16, 617u16, 330u16, 1129u16, 1133u16, 1137u16, 167u16, 168u16, 169u16,
+            170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16,
+            181u16, 182u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 800u16, 801u16, 802u16,
+            803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 662u16, 663u16, 664u16, 665u16,
+            666u16, 668u16, 669u16, 985u16, 986u16, 670u16, 672u16, 667u16, 671u16, 674u16, 687u16,
+            680u16, 675u16, 678u16, 679u16, 682u16, 683u16, 684u16, 591u16, 592u16, 593u16, 725u16,
+            916u16, 677u16, 676u16, 917u16, 685u16, 912u16, 918u16, 915u16, 913u16, 919u16, 911u16,
+            923u16, 914u16, 920u16, 922u16, 921u16, 1027u16, 1037u16, 1032u16, 1128u16, 1132u16,
+            1136u16, 1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16,
+            1269u16, 1273u16, 1281u16, 1277u16, 681u16, 673u16, 1086u16, 1090u16, 1095u16, 432u16,
+            1114u16, 1118u16, 1122u16, 1101u16, 1105u16, 1109u16, 616u16, 329u16, 183u16, 184u16,
+            185u16, 186u16, 187u16, 188u16, 189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16,
+            196u16, 197u16, 198u16, 810u16, 811u16, 812u16, 813u16, 814u16, 815u16, 816u16, 817u16,
+            818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 265u16, 711u16, 712u16,
+            713u16, 714u16, 716u16, 717u16, 999u16, 1000u16, 718u16, 720u16, 715u16, 719u16,
+            1190u16, 1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 308u16, 373u16,
+            371u16, 375u16, 376u16, 372u16, 369u16, 370u16, 991u16, 992u16, 377u16, 379u16, 374u16,
+            378u16, 584u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16,
+            1156u16, 1157u16, 44u16, 50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16,
+            453u16, 454u16, 111u16, 112u16, 320u16, 321u16, 533u16, 1247u16, 1248u16, 1249u16,
+            8u16, 11u16, 427u16, 9u16, 10u16, 1264u16, 39u16, 41u16, 40u16, 326u16, 614u16, 615u16,
+            619u16, 889u16, 738u16, 737u16, 380u16, 381u16, 382u16, 383u16, 524u16, 525u16, 526u16,
+            353u16, 354u16, 355u16, 356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16,
+            364u16, 365u16, 366u16, 367u16, 368u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16,
+            563u16, 564u16, 565u16, 566u16, 567u16, 568u16, 569u16, 570u16, 571u16, 572u16,
+            1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1166u16,
+            1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16, 1206u16, 1207u16,
+            1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 1214u16, 1215u16, 1216u16,
+            1217u16, 1218u16, 1219u16, 1220u16, 1221u16, 878u16, 879u16, 880u16, 881u16, 882u16,
+            199u16, 150u16, 351u16, 845u16, 847u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16,
+            859u16, 860u16, 861u16, 862u16, 868u16, 869u16, 870u16, 871u16, 872u16, 890u16, 892u16,
+            948u16, 1081u16, 1082u16, 1083u16, 1084u16, 1144u16, 1u16, 2u16, 3u16, 4u16, 5u16,
+            6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16, 109u16, 110u16,
+            113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16, 218u16, 219u16,
+            220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16, 250u16, 252u16,
+            253u16, 327u16, 328u16, 332u16, 334u16, 336u16, 338u16, 339u16, 340u16, 341u16, 342u16,
+            347u16, 349u16, 350u16, 384u16, 385u16, 386u16, 387u16, 388u16, 389u16, 390u16, 391u16,
+            392u16, 393u16, 394u16, 413u16, 414u16, 415u16, 429u16, 430u16, 434u16, 435u16, 439u16,
+            440u16, 446u16, 447u16, 448u16, 449u16, 455u16, 458u16, 462u16, 463u16, 527u16, 531u16,
+            532u16, 534u16, 535u16, 536u16, 537u16, 540u16, 581u16, 582u16, 585u16, 586u16, 587u16,
+            594u16, 595u16, 613u16, 658u16, 659u16, 660u16, 686u16, 688u16, 689u16, 690u16, 724u16,
+            726u16, 728u16, 733u16, 735u16, 736u16, 739u16, 740u16, 741u16, 742u16, 744u16, 844u16,
+            846u16, 938u16, 939u16, 940u16, 941u16, 942u16, 943u16, 944u16, 945u16, 946u16, 947u16,
+            959u16, 960u16, 966u16, 968u16, 975u16, 977u16, 1005u16, 1006u16, 1007u16, 1008u16,
+            1009u16, 1010u16, 1011u16, 1012u16, 1013u16, 1014u16, 1015u16, 1016u16, 1017u16,
+            1018u16, 1023u16, 1024u16, 1028u16, 1029u16, 1030u16, 1031u16, 1035u16, 1041u16,
+            1042u16, 1043u16, 1078u16, 1080u16, 1085u16, 1089u16, 1093u16, 1094u16, 1098u16,
+            1099u16, 1100u16, 1104u16, 1108u16, 1112u16, 1113u16, 1117u16, 1121u16, 1125u16,
+            1126u16, 1127u16, 1131u16, 1135u16, 1139u16, 1141u16, 1142u16, 1143u16, 1145u16,
+            1146u16, 1246u16, 1259u16, 1265u16, 1266u16, 1267u16, 1271u16, 1275u16, 1279u16,
+            1283u16, 1284u16, 1285u16, 1286u16, 1287u16, 1288u16, 1289u16, 1290u16, 1293u16,
+            1294u16, 1295u16, 1297u16, 1298u16, 1299u16, 1300u16, 1147u16, 1301u16, 1303u16,
+            135u16, 97u16, 94u16, 95u16, 101u16, 100u16, 98u16, 96u16, 106u16, 107u16, 102u16,
+            99u16, 103u16, 104u16, 105u16, 254u16, 255u16, 256u16, 257u16, 259u16, 260u16, 261u16,
+            1001u16, 1002u16, 262u16, 263u16, 264u16, 258u16, 269u16, 270u16, 271u16, 272u16,
+            274u16, 275u16, 276u16, 1003u16, 1004u16, 277u16, 279u16, 273u16, 278u16,
         ],
         "minecraft:blocks_fluid_flow",
     );
@@ -5253,6 +5311,11 @@ pub mod Block {
             "sulfur_wall",
             "polished_sulfur_wall",
             "sulfur_brick_wall",
+            "packed_ice_brick_wall",
+            "snow_brick_wall",
+            "calcite_wall",
+            "polished_calcite_wall",
+            "polished_calcite_brick_wall",
             "tube_coral_block",
             "brain_coral_block",
             "bubble_coral_block",
@@ -5399,6 +5462,11 @@ pub mod Block {
             "sulfur_stairs",
             "polished_sulfur_stairs",
             "sulfur_brick_stairs",
+            "packed_ice_brick_stairs",
+            "snow_brick_stairs",
+            "calcite_stairs",
+            "polished_calcite_stairs",
+            "polished_calcite_brick_stairs",
             "white_wool_stairs",
             "orange_wool_stairs",
             "magenta_wool_stairs",
@@ -5476,6 +5544,9 @@ pub mod Block {
             "blackstone_slab",
             "polished_blackstone_slab",
             "polished_blackstone_brick_slab",
+            "calcite_slab",
+            "polished_calcite_slab",
+            "polished_calcite_brick_slab",
             "cut_copper_slab",
             "exposed_cut_copper_slab",
             "weathered_cut_copper_slab",
@@ -5500,6 +5571,8 @@ pub mod Block {
             "sulfur_slab",
             "polished_sulfur_slab",
             "sulfur_brick_slab",
+            "packed_ice_brick_slab",
+            "snow_brick_slab",
             "white_wool_slab",
             "orange_wool_slab",
             "magenta_wool_slab",
@@ -5594,6 +5667,7 @@ pub mod Block {
             "redstone_ore",
             "deepslate_redstone_ore",
             "nether_quartz_ore",
+            "icicle",
             "pointed_dripstone",
             "sulfur_spike",
             "grass_block",
@@ -5607,7 +5681,10 @@ pub mod Block {
             "suspicious_sand",
             "ice",
             "packed_ice",
+            "packed_ice_bricks",
+            "chiseled_packed_ice",
             "blue_ice",
+            "brittle_ice",
             "frosted_ice",
             "stone_bricks",
             "mossy_stone_bricks",
@@ -5754,6 +5831,7 @@ pub mod Block {
             "farmland",
             "furnace",
             "snow_block",
+            "snow_bricks",
             "cactus",
             "clay",
             "jukebox",
@@ -5886,6 +5964,9 @@ pub mod Block {
             "cinnabar_bricks",
             "chiseled_cinnabar",
             "calcite",
+            "calcite_pillar",
+            "polished_calcite",
+            "polished_calcite_bricks",
             "tinted_glass",
             "sculk_sensor",
             "calibrated_sculk_sensor",
@@ -5915,6 +5996,7 @@ pub mod Block {
             "decorated_pot",
             "crafter",
             "trial_spawner",
+            "chiseled_soulshale",
             "vault",
             "pale_moss_block",
             "straw_bed",
@@ -5936,99 +6018,102 @@ pub mod Block {
         &[
             280u16, 281u16, 282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16,
             291u16, 292u16, 293u16, 294u16, 295u16, 296u16, 297u16, 298u16, 299u16, 300u16, 303u16,
-            304u16, 301u16, 305u16, 302u16, 400u16, 401u16, 402u16, 403u16, 404u16, 405u16, 406u16,
-            407u16, 408u16, 617u16, 618u16, 619u16, 620u16, 621u16, 622u16, 623u16, 624u16, 625u16,
-            626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16,
-            637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16, 646u16, 647u16,
-            648u16, 735u16, 736u16, 737u16, 738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16,
-            745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 939u16, 940u16, 941u16, 942u16,
-            943u16, 944u16, 945u16, 946u16, 947u16, 948u16, 1051u16, 1052u16, 1053u16, 1054u16,
-            1055u16, 1056u16, 1057u16, 1058u16, 1059u16, 1060u16, 1061u16, 1062u16, 1063u16,
-            1064u16, 1065u16, 1066u16, 1067u16, 1214u16, 1215u16, 1216u16, 1217u16, 1218u16,
-            1219u16, 1220u16, 1221u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
+            304u16, 301u16, 305u16, 302u16, 404u16, 405u16, 406u16, 407u16, 408u16, 409u16, 410u16,
+            411u16, 412u16, 626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16,
+            635u16, 636u16, 637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16,
+            646u16, 647u16, 648u16, 649u16, 650u16, 651u16, 652u16, 653u16, 654u16, 655u16, 656u16,
+            657u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 752u16, 753u16, 754u16,
+            755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 949u16, 950u16, 951u16, 952u16,
+            953u16, 954u16, 955u16, 956u16, 957u16, 958u16, 1061u16, 1062u16, 1063u16, 1064u16,
+            1065u16, 1066u16, 1067u16, 1068u16, 1069u16, 1070u16, 1071u16, 1072u16, 1073u16,
+            1074u16, 1075u16, 1076u16, 1077u16, 1238u16, 1239u16, 1240u16, 1241u16, 1242u16,
+            1243u16, 1244u16, 1245u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
             126u16, 127u16, 128u16, 129u16, 130u16, 131u16, 132u16, 133u16, 134u16, 151u16, 152u16,
             153u16, 154u16, 155u16, 156u16, 157u16, 158u16, 159u16, 160u16, 161u16, 162u16, 163u16,
-            164u16, 165u16, 166u16, 391u16, 392u16, 393u16, 394u16, 395u16, 396u16, 397u16, 398u16,
-            399u16, 437u16, 438u16, 439u16, 440u16, 608u16, 537u16, 538u16, 539u16, 540u16, 541u16,
-            542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16,
-            752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 762u16,
-            763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16, 773u16,
-            774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16, 816u16,
-            817u16, 818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 826u16, 827u16,
-            828u16, 829u16, 830u16, 831u16, 1124u16, 1125u16, 1126u16, 1127u16, 1128u16, 1129u16,
-            1130u16, 1131u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16,
-            1205u16, 524u16, 525u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
-            977u16, 978u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1028u16, 333u16, 695u16,
-            697u16, 698u16, 692u16, 693u16, 694u16, 979u16, 980u16, 699u16, 701u16, 696u16, 700u16,
-            432u16, 685u16, 683u16, 687u16, 688u16, 684u16, 419u16, 682u16, 983u16, 984u16, 689u16,
-            691u16, 686u16, 690u16, 460u16, 461u16, 914u16, 915u16, 916u16, 917u16, 918u16, 919u16,
-            921u16, 922u16, 923u16, 924u16, 925u16, 926u16, 1016u16, 1024u16, 1030u16, 1245u16,
-            1249u16, 1253u16, 1257u16, 920u16, 1077u16, 1081u16, 1086u16, 429u16, 1105u16, 1109u16,
-            1113u16, 1092u16, 1096u16, 1100u16, 843u16, 844u16, 845u16, 846u16, 847u16, 13u16,
-            14u16, 15u16, 16u16, 17u16, 19u16, 21u16, 973u16, 974u16, 22u16, 24u16, 18u16, 23u16,
-            57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16, 51u16, 75u16, 71u16, 84u16,
-            55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16, 54u16, 78u16, 66u16, 87u16,
-            52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16, 56u16, 80u16, 68u16, 89u16,
-            60u16, 83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16, 952u16, 953u16, 954u16,
-            955u16, 63u16, 74u16, 223u16, 224u16, 225u16, 226u16, 227u16, 228u16, 229u16, 230u16,
-            231u16, 232u16, 234u16, 235u16, 233u16, 244u16, 455u16, 456u16, 457u16, 569u16, 571u16,
-            572u16, 985u16, 986u16, 573u16, 575u16, 570u16, 574u16, 268u16, 448u16, 420u16, 421u16,
-            433u16, 534u16, 652u16, 584u16, 585u16, 586u16, 718u16, 892u16, 893u16, 894u16, 888u16,
-            895u16, 891u16, 889u16, 896u16, 887u16, 900u16, 890u16, 897u16, 899u16, 898u16,
-            1015u16, 1026u16, 1023u16, 1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16,
-            1156u16, 1157u16, 1243u16, 1247u16, 1255u16, 1251u16, 422u16, 576u16, 1076u16, 1080u16,
-            1085u16, 427u16, 1104u16, 1108u16, 1112u16, 1091u16, 1095u16, 1099u16, 167u16, 168u16,
-            169u16, 170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16,
-            180u16, 181u16, 182u16, 784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16,
-            792u16, 793u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 653u16, 654u16, 655u16,
-            656u16, 657u16, 659u16, 660u16, 975u16, 976u16, 661u16, 663u16, 658u16, 662u16, 665u16,
-            678u16, 671u16, 666u16, 669u16, 670u16, 673u16, 674u16, 675u16, 587u16, 588u16, 589u16,
-            716u16, 906u16, 668u16, 667u16, 907u16, 676u16, 902u16, 908u16, 905u16, 903u16, 909u16,
-            901u16, 913u16, 904u16, 910u16, 912u16, 911u16, 1017u16, 1027u16, 1022u16, 1158u16,
-            1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1244u16, 1248u16,
-            1256u16, 1252u16, 672u16, 664u16, 1075u16, 1079u16, 1084u16, 428u16, 1103u16, 1107u16,
-            1111u16, 1090u16, 1094u16, 1098u16, 183u16, 184u16, 185u16, 186u16, 187u16, 188u16,
-            189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16, 196u16, 197u16, 198u16, 800u16,
-            801u16, 802u16, 803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 810u16, 811u16,
-            812u16, 813u16, 814u16, 815u16, 265u16, 702u16, 703u16, 704u16, 705u16, 707u16, 708u16,
-            989u16, 990u16, 709u16, 711u16, 706u16, 710u16, 1166u16, 1167u16, 1168u16, 1169u16,
-            1170u16, 1171u16, 1172u16, 1173u16, 308u16, 369u16, 367u16, 371u16, 372u16, 368u16,
-            365u16, 366u16, 981u16, 982u16, 373u16, 375u16, 370u16, 374u16, 580u16, 1174u16,
-            1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1132u16, 1133u16, 44u16,
-            50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16, 449u16, 450u16, 111u16,
-            112u16, 320u16, 321u16, 529u16, 1223u16, 1224u16, 8u16, 11u16, 423u16, 9u16, 10u16,
-            1239u16, 39u16, 41u16, 40u16, 326u16, 610u16, 879u16, 728u16, 376u16, 377u16, 378u16,
-            379u16, 520u16, 521u16, 522u16, 349u16, 350u16, 351u16, 352u16, 353u16, 354u16, 355u16,
-            356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16, 364u16, 553u16, 554u16,
-            555u16, 556u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16, 563u16, 564u16, 565u16,
-            566u16, 567u16, 568u16, 1134u16, 1135u16, 1136u16, 1137u16, 1138u16, 1139u16, 1140u16,
-            1141u16, 1142u16, 1143u16, 1144u16, 1145u16, 1146u16, 1147u16, 1148u16, 1149u16,
-            1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16, 1190u16,
-            1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 868u16, 869u16, 870u16,
-            871u16, 872u16, 199u16, 150u16, 347u16, 835u16, 837u16, 838u16, 839u16, 840u16, 841u16,
-            842u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16, 859u16, 860u16, 861u16, 862u16,
-            880u16, 882u16, 938u16, 1070u16, 1071u16, 1072u16, 1073u16, 1121u16, 1u16, 2u16, 3u16,
-            4u16, 5u16, 6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16,
-            109u16, 110u16, 113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16,
-            218u16, 219u16, 220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16,
-            250u16, 252u16, 253u16, 327u16, 328u16, 330u16, 332u16, 334u16, 335u16, 336u16, 337u16,
-            338u16, 343u16, 345u16, 346u16, 380u16, 381u16, 382u16, 383u16, 384u16, 385u16, 386u16,
-            387u16, 388u16, 389u16, 390u16, 409u16, 410u16, 411u16, 425u16, 426u16, 430u16, 431u16,
-            435u16, 436u16, 442u16, 443u16, 444u16, 445u16, 451u16, 454u16, 458u16, 459u16, 523u16,
-            527u16, 528u16, 530u16, 531u16, 532u16, 533u16, 536u16, 577u16, 578u16, 581u16, 582u16,
-            583u16, 590u16, 591u16, 609u16, 649u16, 650u16, 651u16, 677u16, 679u16, 680u16, 681u16,
-            715u16, 717u16, 719u16, 724u16, 726u16, 727u16, 729u16, 730u16, 731u16, 732u16, 734u16,
-            834u16, 836u16, 928u16, 929u16, 930u16, 931u16, 932u16, 933u16, 934u16, 935u16, 936u16,
-            937u16, 949u16, 950u16, 956u16, 958u16, 965u16, 967u16, 995u16, 996u16, 997u16, 998u16,
-            999u16, 1000u16, 1001u16, 1002u16, 1003u16, 1004u16, 1005u16, 1006u16, 1007u16,
-            1008u16, 1013u16, 1014u16, 1018u16, 1019u16, 1020u16, 1021u16, 1025u16, 1031u16,
-            1032u16, 1033u16, 1068u16, 1069u16, 1074u16, 1078u16, 1082u16, 1083u16, 1087u16,
-            1088u16, 1089u16, 1093u16, 1097u16, 1101u16, 1102u16, 1106u16, 1110u16, 1114u16,
-            1115u16, 1116u16, 1118u16, 1119u16, 1120u16, 1122u16, 1123u16, 1222u16, 1234u16,
-            1240u16, 1241u16, 1242u16, 1246u16, 1250u16, 1254u16, 1258u16, 1259u16, 1260u16,
-            1261u16, 1262u16, 1263u16, 1264u16, 1265u16, 1268u16, 1269u16, 1270u16, 1272u16,
-            1273u16, 1274u16, 1275u16, 1276u16, 1278u16, 135u16, 97u16, 94u16, 95u16, 101u16,
-            100u16, 98u16, 96u16, 106u16, 107u16, 102u16, 99u16, 103u16, 104u16, 105u16,
+            164u16, 165u16, 166u16, 395u16, 396u16, 397u16, 398u16, 399u16, 400u16, 401u16, 402u16,
+            403u16, 441u16, 442u16, 443u16, 444u16, 612u16, 541u16, 542u16, 543u16, 544u16, 545u16,
+            546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 556u16,
+            762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16,
+            773u16, 774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16,
+            784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16, 792u16, 793u16, 826u16,
+            827u16, 828u16, 829u16, 830u16, 831u16, 832u16, 833u16, 834u16, 835u16, 836u16, 837u16,
+            838u16, 839u16, 840u16, 841u16, 1148u16, 1149u16, 1150u16, 1151u16, 1152u16, 1153u16,
+            1154u16, 1155u16, 1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16,
+            1229u16, 528u16, 529u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
+            987u16, 988u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1038u16, 337u16, 704u16,
+            706u16, 707u16, 701u16, 702u16, 703u16, 989u16, 990u16, 708u16, 710u16, 705u16, 709u16,
+            436u16, 694u16, 692u16, 696u16, 697u16, 693u16, 423u16, 691u16, 993u16, 994u16, 698u16,
+            700u16, 695u16, 699u16, 464u16, 465u16, 924u16, 925u16, 926u16, 927u16, 928u16, 929u16,
+            931u16, 932u16, 933u16, 934u16, 935u16, 936u16, 1026u16, 1034u16, 1040u16, 1270u16,
+            1274u16, 1278u16, 1282u16, 930u16, 1088u16, 1092u16, 1097u16, 433u16, 1116u16, 1120u16,
+            1124u16, 1103u16, 1107u16, 1111u16, 618u16, 331u16, 1130u16, 1134u16, 1138u16, 853u16,
+            854u16, 855u16, 856u16, 857u16, 13u16, 14u16, 15u16, 16u16, 17u16, 19u16, 21u16,
+            983u16, 984u16, 22u16, 24u16, 18u16, 23u16, 57u16, 81u16, 69u16, 90u16, 58u16, 20u16,
+            70u16, 91u16, 51u16, 75u16, 71u16, 84u16, 55u16, 79u16, 67u16, 88u16, 53u16, 77u16,
+            65u16, 86u16, 54u16, 78u16, 66u16, 87u16, 52u16, 76u16, 64u16, 85u16, 59u16, 82u16,
+            72u16, 92u16, 56u16, 80u16, 68u16, 89u16, 60u16, 83u16, 73u16, 93u16, 971u16, 972u16,
+            973u16, 974u16, 962u16, 963u16, 964u16, 965u16, 63u16, 74u16, 223u16, 224u16, 225u16,
+            226u16, 227u16, 228u16, 229u16, 230u16, 231u16, 232u16, 234u16, 235u16, 233u16, 244u16,
+            459u16, 460u16, 461u16, 573u16, 575u16, 576u16, 995u16, 996u16, 577u16, 579u16, 574u16,
+            578u16, 268u16, 452u16, 424u16, 425u16, 437u16, 538u16, 661u16, 588u16, 589u16, 590u16,
+            727u16, 902u16, 903u16, 904u16, 898u16, 905u16, 901u16, 899u16, 906u16, 897u16, 910u16,
+            900u16, 907u16, 909u16, 908u16, 1025u16, 1036u16, 1033u16, 1174u16, 1175u16, 1176u16,
+            1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1268u16, 1272u16, 1280u16, 1276u16,
+            426u16, 580u16, 1087u16, 1091u16, 1096u16, 431u16, 1115u16, 1119u16, 1123u16, 1102u16,
+            1106u16, 1110u16, 617u16, 330u16, 1129u16, 1133u16, 1137u16, 167u16, 168u16, 169u16,
+            170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16,
+            181u16, 182u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 800u16, 801u16, 802u16,
+            803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 662u16, 663u16, 664u16, 665u16,
+            666u16, 668u16, 669u16, 985u16, 986u16, 670u16, 672u16, 667u16, 671u16, 674u16, 687u16,
+            680u16, 675u16, 678u16, 679u16, 682u16, 683u16, 684u16, 591u16, 592u16, 593u16, 725u16,
+            916u16, 677u16, 676u16, 917u16, 685u16, 912u16, 918u16, 915u16, 913u16, 919u16, 911u16,
+            923u16, 914u16, 920u16, 922u16, 921u16, 1027u16, 1037u16, 1032u16, 1128u16, 1132u16,
+            1136u16, 1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16,
+            1269u16, 1273u16, 1281u16, 1277u16, 681u16, 673u16, 1086u16, 1090u16, 1095u16, 432u16,
+            1114u16, 1118u16, 1122u16, 1101u16, 1105u16, 1109u16, 616u16, 329u16, 183u16, 184u16,
+            185u16, 186u16, 187u16, 188u16, 189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16,
+            196u16, 197u16, 198u16, 810u16, 811u16, 812u16, 813u16, 814u16, 815u16, 816u16, 817u16,
+            818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 265u16, 711u16, 712u16,
+            713u16, 714u16, 716u16, 717u16, 999u16, 1000u16, 718u16, 720u16, 715u16, 719u16,
+            1190u16, 1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 308u16, 373u16,
+            371u16, 375u16, 376u16, 372u16, 369u16, 370u16, 991u16, 992u16, 377u16, 379u16, 374u16,
+            378u16, 584u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16,
+            1156u16, 1157u16, 44u16, 50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16,
+            453u16, 454u16, 111u16, 112u16, 320u16, 321u16, 533u16, 1247u16, 1248u16, 1249u16,
+            8u16, 11u16, 427u16, 9u16, 10u16, 1264u16, 39u16, 41u16, 40u16, 326u16, 614u16, 615u16,
+            619u16, 889u16, 738u16, 737u16, 380u16, 381u16, 382u16, 383u16, 524u16, 525u16, 526u16,
+            353u16, 354u16, 355u16, 356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16,
+            364u16, 365u16, 366u16, 367u16, 368u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16,
+            563u16, 564u16, 565u16, 566u16, 567u16, 568u16, 569u16, 570u16, 571u16, 572u16,
+            1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1166u16,
+            1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16, 1206u16, 1207u16,
+            1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 1214u16, 1215u16, 1216u16,
+            1217u16, 1218u16, 1219u16, 1220u16, 1221u16, 878u16, 879u16, 880u16, 881u16, 882u16,
+            199u16, 150u16, 351u16, 845u16, 847u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16,
+            859u16, 860u16, 861u16, 862u16, 868u16, 869u16, 870u16, 871u16, 872u16, 890u16, 892u16,
+            948u16, 1081u16, 1082u16, 1083u16, 1084u16, 1144u16, 1u16, 2u16, 3u16, 4u16, 5u16,
+            6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16, 109u16, 110u16,
+            113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16, 218u16, 219u16,
+            220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16, 250u16, 252u16,
+            253u16, 327u16, 328u16, 332u16, 334u16, 336u16, 338u16, 339u16, 340u16, 341u16, 342u16,
+            347u16, 349u16, 350u16, 384u16, 385u16, 386u16, 387u16, 388u16, 389u16, 390u16, 391u16,
+            392u16, 393u16, 394u16, 413u16, 414u16, 415u16, 429u16, 430u16, 434u16, 435u16, 439u16,
+            440u16, 446u16, 447u16, 448u16, 449u16, 455u16, 458u16, 462u16, 463u16, 527u16, 531u16,
+            532u16, 534u16, 535u16, 536u16, 537u16, 540u16, 581u16, 582u16, 585u16, 586u16, 587u16,
+            594u16, 595u16, 613u16, 658u16, 659u16, 660u16, 686u16, 688u16, 689u16, 690u16, 724u16,
+            726u16, 728u16, 733u16, 735u16, 736u16, 739u16, 740u16, 741u16, 742u16, 744u16, 844u16,
+            846u16, 938u16, 939u16, 940u16, 941u16, 942u16, 943u16, 944u16, 945u16, 946u16, 947u16,
+            959u16, 960u16, 966u16, 968u16, 975u16, 977u16, 1005u16, 1006u16, 1007u16, 1008u16,
+            1009u16, 1010u16, 1011u16, 1012u16, 1013u16, 1014u16, 1015u16, 1016u16, 1017u16,
+            1018u16, 1023u16, 1024u16, 1028u16, 1029u16, 1030u16, 1031u16, 1035u16, 1041u16,
+            1042u16, 1043u16, 1078u16, 1080u16, 1085u16, 1089u16, 1093u16, 1094u16, 1098u16,
+            1099u16, 1100u16, 1104u16, 1108u16, 1112u16, 1113u16, 1117u16, 1121u16, 1125u16,
+            1126u16, 1127u16, 1131u16, 1135u16, 1139u16, 1141u16, 1142u16, 1143u16, 1145u16,
+            1146u16, 1246u16, 1259u16, 1265u16, 1266u16, 1267u16, 1271u16, 1275u16, 1279u16,
+            1283u16, 1284u16, 1285u16, 1286u16, 1287u16, 1288u16, 1289u16, 1290u16, 1293u16,
+            1294u16, 1295u16, 1297u16, 1298u16, 1299u16, 1300u16, 1147u16, 1301u16, 1303u16,
+            135u16, 97u16, 94u16, 95u16, 101u16, 100u16, 98u16, 96u16, 106u16, 107u16, 102u16,
+            99u16, 103u16, 104u16, 105u16,
         ],
         "minecraft:blocks_lava_fire_spread",
     );
@@ -6355,6 +6440,11 @@ pub mod Block {
             "sulfur_wall",
             "polished_sulfur_wall",
             "sulfur_brick_wall",
+            "packed_ice_brick_wall",
+            "snow_brick_wall",
+            "calcite_wall",
+            "polished_calcite_wall",
+            "polished_calcite_brick_wall",
             "tube_coral_block",
             "brain_coral_block",
             "bubble_coral_block",
@@ -6501,6 +6591,11 @@ pub mod Block {
             "sulfur_stairs",
             "polished_sulfur_stairs",
             "sulfur_brick_stairs",
+            "packed_ice_brick_stairs",
+            "snow_brick_stairs",
+            "calcite_stairs",
+            "polished_calcite_stairs",
+            "polished_calcite_brick_stairs",
             "white_wool_stairs",
             "orange_wool_stairs",
             "magenta_wool_stairs",
@@ -6578,6 +6673,9 @@ pub mod Block {
             "blackstone_slab",
             "polished_blackstone_slab",
             "polished_blackstone_brick_slab",
+            "calcite_slab",
+            "polished_calcite_slab",
+            "polished_calcite_brick_slab",
             "cut_copper_slab",
             "exposed_cut_copper_slab",
             "weathered_cut_copper_slab",
@@ -6602,6 +6700,8 @@ pub mod Block {
             "sulfur_slab",
             "polished_sulfur_slab",
             "sulfur_brick_slab",
+            "packed_ice_brick_slab",
+            "snow_brick_slab",
             "white_wool_slab",
             "orange_wool_slab",
             "magenta_wool_slab",
@@ -6696,6 +6796,7 @@ pub mod Block {
             "redstone_ore",
             "deepslate_redstone_ore",
             "nether_quartz_ore",
+            "icicle",
             "pointed_dripstone",
             "sulfur_spike",
             "grass_block",
@@ -6709,7 +6810,10 @@ pub mod Block {
             "suspicious_sand",
             "ice",
             "packed_ice",
+            "packed_ice_bricks",
+            "chiseled_packed_ice",
             "blue_ice",
+            "brittle_ice",
             "frosted_ice",
             "stone_bricks",
             "mossy_stone_bricks",
@@ -6856,6 +6960,7 @@ pub mod Block {
             "farmland",
             "furnace",
             "snow_block",
+            "snow_bricks",
             "cactus",
             "clay",
             "jukebox",
@@ -6988,6 +7093,9 @@ pub mod Block {
             "cinnabar_bricks",
             "chiseled_cinnabar",
             "calcite",
+            "calcite_pillar",
+            "polished_calcite",
+            "polished_calcite_bricks",
             "tinted_glass",
             "sculk_sensor",
             "calibrated_sculk_sensor",
@@ -7017,6 +7125,7 @@ pub mod Block {
             "decorated_pot",
             "crafter",
             "trial_spawner",
+            "chiseled_soulshale",
             "vault",
             "pale_moss_block",
             "straw_bed",
@@ -7038,99 +7147,102 @@ pub mod Block {
         &[
             280u16, 281u16, 282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16,
             291u16, 292u16, 293u16, 294u16, 295u16, 296u16, 297u16, 298u16, 299u16, 300u16, 303u16,
-            304u16, 301u16, 305u16, 302u16, 400u16, 401u16, 402u16, 403u16, 404u16, 405u16, 406u16,
-            407u16, 408u16, 617u16, 618u16, 619u16, 620u16, 621u16, 622u16, 623u16, 624u16, 625u16,
-            626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16,
-            637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16, 646u16, 647u16,
-            648u16, 735u16, 736u16, 737u16, 738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16,
-            745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 939u16, 940u16, 941u16, 942u16,
-            943u16, 944u16, 945u16, 946u16, 947u16, 948u16, 1051u16, 1052u16, 1053u16, 1054u16,
-            1055u16, 1056u16, 1057u16, 1058u16, 1059u16, 1060u16, 1061u16, 1062u16, 1063u16,
-            1064u16, 1065u16, 1066u16, 1067u16, 1214u16, 1215u16, 1216u16, 1217u16, 1218u16,
-            1219u16, 1220u16, 1221u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
+            304u16, 301u16, 305u16, 302u16, 404u16, 405u16, 406u16, 407u16, 408u16, 409u16, 410u16,
+            411u16, 412u16, 626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16,
+            635u16, 636u16, 637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16,
+            646u16, 647u16, 648u16, 649u16, 650u16, 651u16, 652u16, 653u16, 654u16, 655u16, 656u16,
+            657u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 752u16, 753u16, 754u16,
+            755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 949u16, 950u16, 951u16, 952u16,
+            953u16, 954u16, 955u16, 956u16, 957u16, 958u16, 1061u16, 1062u16, 1063u16, 1064u16,
+            1065u16, 1066u16, 1067u16, 1068u16, 1069u16, 1070u16, 1071u16, 1072u16, 1073u16,
+            1074u16, 1075u16, 1076u16, 1077u16, 1238u16, 1239u16, 1240u16, 1241u16, 1242u16,
+            1243u16, 1244u16, 1245u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
             126u16, 127u16, 128u16, 129u16, 130u16, 131u16, 132u16, 133u16, 134u16, 151u16, 152u16,
             153u16, 154u16, 155u16, 156u16, 157u16, 158u16, 159u16, 160u16, 161u16, 162u16, 163u16,
-            164u16, 165u16, 166u16, 391u16, 392u16, 393u16, 394u16, 395u16, 396u16, 397u16, 398u16,
-            399u16, 437u16, 438u16, 439u16, 440u16, 608u16, 537u16, 538u16, 539u16, 540u16, 541u16,
-            542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16,
-            752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 762u16,
-            763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16, 773u16,
-            774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16, 816u16,
-            817u16, 818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 826u16, 827u16,
-            828u16, 829u16, 830u16, 831u16, 1124u16, 1125u16, 1126u16, 1127u16, 1128u16, 1129u16,
-            1130u16, 1131u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16,
-            1205u16, 524u16, 525u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
-            977u16, 978u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1028u16, 333u16, 695u16,
-            697u16, 698u16, 692u16, 693u16, 694u16, 979u16, 980u16, 699u16, 701u16, 696u16, 700u16,
-            432u16, 685u16, 683u16, 687u16, 688u16, 684u16, 419u16, 682u16, 983u16, 984u16, 689u16,
-            691u16, 686u16, 690u16, 460u16, 461u16, 914u16, 915u16, 916u16, 917u16, 918u16, 919u16,
-            921u16, 922u16, 923u16, 924u16, 925u16, 926u16, 1016u16, 1024u16, 1030u16, 1245u16,
-            1249u16, 1253u16, 1257u16, 920u16, 1077u16, 1081u16, 1086u16, 429u16, 1105u16, 1109u16,
-            1113u16, 1092u16, 1096u16, 1100u16, 843u16, 844u16, 845u16, 846u16, 847u16, 13u16,
-            14u16, 15u16, 16u16, 17u16, 19u16, 21u16, 973u16, 974u16, 22u16, 24u16, 18u16, 23u16,
-            57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16, 51u16, 75u16, 71u16, 84u16,
-            55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16, 54u16, 78u16, 66u16, 87u16,
-            52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16, 56u16, 80u16, 68u16, 89u16,
-            60u16, 83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16, 952u16, 953u16, 954u16,
-            955u16, 63u16, 74u16, 223u16, 224u16, 225u16, 226u16, 227u16, 228u16, 229u16, 230u16,
-            231u16, 232u16, 234u16, 235u16, 233u16, 244u16, 455u16, 456u16, 457u16, 569u16, 571u16,
-            572u16, 985u16, 986u16, 573u16, 575u16, 570u16, 574u16, 268u16, 448u16, 420u16, 421u16,
-            433u16, 534u16, 652u16, 584u16, 585u16, 586u16, 718u16, 892u16, 893u16, 894u16, 888u16,
-            895u16, 891u16, 889u16, 896u16, 887u16, 900u16, 890u16, 897u16, 899u16, 898u16,
-            1015u16, 1026u16, 1023u16, 1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16,
-            1156u16, 1157u16, 1243u16, 1247u16, 1255u16, 1251u16, 422u16, 576u16, 1076u16, 1080u16,
-            1085u16, 427u16, 1104u16, 1108u16, 1112u16, 1091u16, 1095u16, 1099u16, 167u16, 168u16,
-            169u16, 170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16,
-            180u16, 181u16, 182u16, 784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16,
-            792u16, 793u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 653u16, 654u16, 655u16,
-            656u16, 657u16, 659u16, 660u16, 975u16, 976u16, 661u16, 663u16, 658u16, 662u16, 665u16,
-            678u16, 671u16, 666u16, 669u16, 670u16, 673u16, 674u16, 675u16, 587u16, 588u16, 589u16,
-            716u16, 906u16, 668u16, 667u16, 907u16, 676u16, 902u16, 908u16, 905u16, 903u16, 909u16,
-            901u16, 913u16, 904u16, 910u16, 912u16, 911u16, 1017u16, 1027u16, 1022u16, 1158u16,
-            1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1244u16, 1248u16,
-            1256u16, 1252u16, 672u16, 664u16, 1075u16, 1079u16, 1084u16, 428u16, 1103u16, 1107u16,
-            1111u16, 1090u16, 1094u16, 1098u16, 183u16, 184u16, 185u16, 186u16, 187u16, 188u16,
-            189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16, 196u16, 197u16, 198u16, 800u16,
-            801u16, 802u16, 803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 810u16, 811u16,
-            812u16, 813u16, 814u16, 815u16, 265u16, 702u16, 703u16, 704u16, 705u16, 707u16, 708u16,
-            989u16, 990u16, 709u16, 711u16, 706u16, 710u16, 1166u16, 1167u16, 1168u16, 1169u16,
-            1170u16, 1171u16, 1172u16, 1173u16, 308u16, 369u16, 367u16, 371u16, 372u16, 368u16,
-            365u16, 366u16, 981u16, 982u16, 373u16, 375u16, 370u16, 374u16, 580u16, 1174u16,
-            1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1132u16, 1133u16, 44u16,
-            50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16, 449u16, 450u16, 111u16,
-            112u16, 320u16, 321u16, 529u16, 1223u16, 1224u16, 8u16, 11u16, 423u16, 9u16, 10u16,
-            1239u16, 39u16, 41u16, 40u16, 326u16, 610u16, 879u16, 728u16, 376u16, 377u16, 378u16,
-            379u16, 520u16, 521u16, 522u16, 349u16, 350u16, 351u16, 352u16, 353u16, 354u16, 355u16,
-            356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16, 364u16, 553u16, 554u16,
-            555u16, 556u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16, 563u16, 564u16, 565u16,
-            566u16, 567u16, 568u16, 1134u16, 1135u16, 1136u16, 1137u16, 1138u16, 1139u16, 1140u16,
-            1141u16, 1142u16, 1143u16, 1144u16, 1145u16, 1146u16, 1147u16, 1148u16, 1149u16,
-            1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16, 1190u16,
-            1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 868u16, 869u16, 870u16,
-            871u16, 872u16, 199u16, 150u16, 347u16, 835u16, 837u16, 838u16, 839u16, 840u16, 841u16,
-            842u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16, 859u16, 860u16, 861u16, 862u16,
-            880u16, 882u16, 938u16, 1070u16, 1071u16, 1072u16, 1073u16, 1121u16, 1u16, 2u16, 3u16,
-            4u16, 5u16, 6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16,
-            109u16, 110u16, 113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16,
-            218u16, 219u16, 220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16,
-            250u16, 252u16, 253u16, 327u16, 328u16, 330u16, 332u16, 334u16, 335u16, 336u16, 337u16,
-            338u16, 343u16, 345u16, 346u16, 380u16, 381u16, 382u16, 383u16, 384u16, 385u16, 386u16,
-            387u16, 388u16, 389u16, 390u16, 409u16, 410u16, 411u16, 425u16, 426u16, 430u16, 431u16,
-            435u16, 436u16, 442u16, 443u16, 444u16, 445u16, 451u16, 454u16, 458u16, 459u16, 523u16,
-            527u16, 528u16, 530u16, 531u16, 532u16, 533u16, 536u16, 577u16, 578u16, 581u16, 582u16,
-            583u16, 590u16, 591u16, 609u16, 649u16, 650u16, 651u16, 677u16, 679u16, 680u16, 681u16,
-            715u16, 717u16, 719u16, 724u16, 726u16, 727u16, 729u16, 730u16, 731u16, 732u16, 734u16,
-            834u16, 836u16, 928u16, 929u16, 930u16, 931u16, 932u16, 933u16, 934u16, 935u16, 936u16,
-            937u16, 949u16, 950u16, 956u16, 958u16, 965u16, 967u16, 995u16, 996u16, 997u16, 998u16,
-            999u16, 1000u16, 1001u16, 1002u16, 1003u16, 1004u16, 1005u16, 1006u16, 1007u16,
-            1008u16, 1013u16, 1014u16, 1018u16, 1019u16, 1020u16, 1021u16, 1025u16, 1031u16,
-            1032u16, 1033u16, 1068u16, 1069u16, 1074u16, 1078u16, 1082u16, 1083u16, 1087u16,
-            1088u16, 1089u16, 1093u16, 1097u16, 1101u16, 1102u16, 1106u16, 1110u16, 1114u16,
-            1115u16, 1116u16, 1118u16, 1119u16, 1120u16, 1122u16, 1123u16, 1222u16, 1234u16,
-            1240u16, 1241u16, 1242u16, 1246u16, 1250u16, 1254u16, 1258u16, 1259u16, 1260u16,
-            1261u16, 1262u16, 1263u16, 1264u16, 1265u16, 1268u16, 1269u16, 1270u16, 1272u16,
-            1273u16, 1274u16, 1275u16, 1276u16, 1278u16, 135u16, 97u16, 94u16, 95u16, 101u16,
-            100u16, 98u16, 96u16, 106u16, 107u16, 102u16, 99u16, 103u16, 104u16, 105u16,
+            164u16, 165u16, 166u16, 395u16, 396u16, 397u16, 398u16, 399u16, 400u16, 401u16, 402u16,
+            403u16, 441u16, 442u16, 443u16, 444u16, 612u16, 541u16, 542u16, 543u16, 544u16, 545u16,
+            546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 556u16,
+            762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16,
+            773u16, 774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16,
+            784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16, 792u16, 793u16, 826u16,
+            827u16, 828u16, 829u16, 830u16, 831u16, 832u16, 833u16, 834u16, 835u16, 836u16, 837u16,
+            838u16, 839u16, 840u16, 841u16, 1148u16, 1149u16, 1150u16, 1151u16, 1152u16, 1153u16,
+            1154u16, 1155u16, 1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16,
+            1229u16, 528u16, 529u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
+            987u16, 988u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1038u16, 337u16, 704u16,
+            706u16, 707u16, 701u16, 702u16, 703u16, 989u16, 990u16, 708u16, 710u16, 705u16, 709u16,
+            436u16, 694u16, 692u16, 696u16, 697u16, 693u16, 423u16, 691u16, 993u16, 994u16, 698u16,
+            700u16, 695u16, 699u16, 464u16, 465u16, 924u16, 925u16, 926u16, 927u16, 928u16, 929u16,
+            931u16, 932u16, 933u16, 934u16, 935u16, 936u16, 1026u16, 1034u16, 1040u16, 1270u16,
+            1274u16, 1278u16, 1282u16, 930u16, 1088u16, 1092u16, 1097u16, 433u16, 1116u16, 1120u16,
+            1124u16, 1103u16, 1107u16, 1111u16, 618u16, 331u16, 1130u16, 1134u16, 1138u16, 853u16,
+            854u16, 855u16, 856u16, 857u16, 13u16, 14u16, 15u16, 16u16, 17u16, 19u16, 21u16,
+            983u16, 984u16, 22u16, 24u16, 18u16, 23u16, 57u16, 81u16, 69u16, 90u16, 58u16, 20u16,
+            70u16, 91u16, 51u16, 75u16, 71u16, 84u16, 55u16, 79u16, 67u16, 88u16, 53u16, 77u16,
+            65u16, 86u16, 54u16, 78u16, 66u16, 87u16, 52u16, 76u16, 64u16, 85u16, 59u16, 82u16,
+            72u16, 92u16, 56u16, 80u16, 68u16, 89u16, 60u16, 83u16, 73u16, 93u16, 971u16, 972u16,
+            973u16, 974u16, 962u16, 963u16, 964u16, 965u16, 63u16, 74u16, 223u16, 224u16, 225u16,
+            226u16, 227u16, 228u16, 229u16, 230u16, 231u16, 232u16, 234u16, 235u16, 233u16, 244u16,
+            459u16, 460u16, 461u16, 573u16, 575u16, 576u16, 995u16, 996u16, 577u16, 579u16, 574u16,
+            578u16, 268u16, 452u16, 424u16, 425u16, 437u16, 538u16, 661u16, 588u16, 589u16, 590u16,
+            727u16, 902u16, 903u16, 904u16, 898u16, 905u16, 901u16, 899u16, 906u16, 897u16, 910u16,
+            900u16, 907u16, 909u16, 908u16, 1025u16, 1036u16, 1033u16, 1174u16, 1175u16, 1176u16,
+            1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1268u16, 1272u16, 1280u16, 1276u16,
+            426u16, 580u16, 1087u16, 1091u16, 1096u16, 431u16, 1115u16, 1119u16, 1123u16, 1102u16,
+            1106u16, 1110u16, 617u16, 330u16, 1129u16, 1133u16, 1137u16, 167u16, 168u16, 169u16,
+            170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16,
+            181u16, 182u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 800u16, 801u16, 802u16,
+            803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 662u16, 663u16, 664u16, 665u16,
+            666u16, 668u16, 669u16, 985u16, 986u16, 670u16, 672u16, 667u16, 671u16, 674u16, 687u16,
+            680u16, 675u16, 678u16, 679u16, 682u16, 683u16, 684u16, 591u16, 592u16, 593u16, 725u16,
+            916u16, 677u16, 676u16, 917u16, 685u16, 912u16, 918u16, 915u16, 913u16, 919u16, 911u16,
+            923u16, 914u16, 920u16, 922u16, 921u16, 1027u16, 1037u16, 1032u16, 1128u16, 1132u16,
+            1136u16, 1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16,
+            1269u16, 1273u16, 1281u16, 1277u16, 681u16, 673u16, 1086u16, 1090u16, 1095u16, 432u16,
+            1114u16, 1118u16, 1122u16, 1101u16, 1105u16, 1109u16, 616u16, 329u16, 183u16, 184u16,
+            185u16, 186u16, 187u16, 188u16, 189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16,
+            196u16, 197u16, 198u16, 810u16, 811u16, 812u16, 813u16, 814u16, 815u16, 816u16, 817u16,
+            818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 265u16, 711u16, 712u16,
+            713u16, 714u16, 716u16, 717u16, 999u16, 1000u16, 718u16, 720u16, 715u16, 719u16,
+            1190u16, 1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 308u16, 373u16,
+            371u16, 375u16, 376u16, 372u16, 369u16, 370u16, 991u16, 992u16, 377u16, 379u16, 374u16,
+            378u16, 584u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16,
+            1156u16, 1157u16, 44u16, 50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16,
+            453u16, 454u16, 111u16, 112u16, 320u16, 321u16, 533u16, 1247u16, 1248u16, 1249u16,
+            8u16, 11u16, 427u16, 9u16, 10u16, 1264u16, 39u16, 41u16, 40u16, 326u16, 614u16, 615u16,
+            619u16, 889u16, 738u16, 737u16, 380u16, 381u16, 382u16, 383u16, 524u16, 525u16, 526u16,
+            353u16, 354u16, 355u16, 356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16,
+            364u16, 365u16, 366u16, 367u16, 368u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16,
+            563u16, 564u16, 565u16, 566u16, 567u16, 568u16, 569u16, 570u16, 571u16, 572u16,
+            1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1166u16,
+            1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16, 1206u16, 1207u16,
+            1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 1214u16, 1215u16, 1216u16,
+            1217u16, 1218u16, 1219u16, 1220u16, 1221u16, 878u16, 879u16, 880u16, 881u16, 882u16,
+            199u16, 150u16, 351u16, 845u16, 847u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16,
+            859u16, 860u16, 861u16, 862u16, 868u16, 869u16, 870u16, 871u16, 872u16, 890u16, 892u16,
+            948u16, 1081u16, 1082u16, 1083u16, 1084u16, 1144u16, 1u16, 2u16, 3u16, 4u16, 5u16,
+            6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16, 109u16, 110u16,
+            113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16, 218u16, 219u16,
+            220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16, 250u16, 252u16,
+            253u16, 327u16, 328u16, 332u16, 334u16, 336u16, 338u16, 339u16, 340u16, 341u16, 342u16,
+            347u16, 349u16, 350u16, 384u16, 385u16, 386u16, 387u16, 388u16, 389u16, 390u16, 391u16,
+            392u16, 393u16, 394u16, 413u16, 414u16, 415u16, 429u16, 430u16, 434u16, 435u16, 439u16,
+            440u16, 446u16, 447u16, 448u16, 449u16, 455u16, 458u16, 462u16, 463u16, 527u16, 531u16,
+            532u16, 534u16, 535u16, 536u16, 537u16, 540u16, 581u16, 582u16, 585u16, 586u16, 587u16,
+            594u16, 595u16, 613u16, 658u16, 659u16, 660u16, 686u16, 688u16, 689u16, 690u16, 724u16,
+            726u16, 728u16, 733u16, 735u16, 736u16, 739u16, 740u16, 741u16, 742u16, 744u16, 844u16,
+            846u16, 938u16, 939u16, 940u16, 941u16, 942u16, 943u16, 944u16, 945u16, 946u16, 947u16,
+            959u16, 960u16, 966u16, 968u16, 975u16, 977u16, 1005u16, 1006u16, 1007u16, 1008u16,
+            1009u16, 1010u16, 1011u16, 1012u16, 1013u16, 1014u16, 1015u16, 1016u16, 1017u16,
+            1018u16, 1023u16, 1024u16, 1028u16, 1029u16, 1030u16, 1031u16, 1035u16, 1041u16,
+            1042u16, 1043u16, 1078u16, 1080u16, 1085u16, 1089u16, 1093u16, 1094u16, 1098u16,
+            1099u16, 1100u16, 1104u16, 1108u16, 1112u16, 1113u16, 1117u16, 1121u16, 1125u16,
+            1126u16, 1127u16, 1131u16, 1135u16, 1139u16, 1141u16, 1142u16, 1143u16, 1145u16,
+            1146u16, 1246u16, 1259u16, 1265u16, 1266u16, 1267u16, 1271u16, 1275u16, 1279u16,
+            1283u16, 1284u16, 1285u16, 1286u16, 1287u16, 1288u16, 1289u16, 1290u16, 1293u16,
+            1294u16, 1295u16, 1297u16, 1298u16, 1299u16, 1300u16, 1147u16, 1301u16, 1303u16,
+            135u16, 97u16, 94u16, 95u16, 101u16, 100u16, 98u16, 96u16, 106u16, 107u16, 102u16,
+            99u16, 103u16, 104u16, 105u16,
         ],
         "minecraft:blocks_motion",
     );
@@ -7457,6 +7569,11 @@ pub mod Block {
             "sulfur_wall",
             "polished_sulfur_wall",
             "sulfur_brick_wall",
+            "packed_ice_brick_wall",
+            "snow_brick_wall",
+            "calcite_wall",
+            "polished_calcite_wall",
+            "polished_calcite_brick_wall",
             "tube_coral_block",
             "brain_coral_block",
             "bubble_coral_block",
@@ -7603,6 +7720,11 @@ pub mod Block {
             "sulfur_stairs",
             "polished_sulfur_stairs",
             "sulfur_brick_stairs",
+            "packed_ice_brick_stairs",
+            "snow_brick_stairs",
+            "calcite_stairs",
+            "polished_calcite_stairs",
+            "polished_calcite_brick_stairs",
             "white_wool_stairs",
             "orange_wool_stairs",
             "magenta_wool_stairs",
@@ -7680,6 +7802,9 @@ pub mod Block {
             "blackstone_slab",
             "polished_blackstone_slab",
             "polished_blackstone_brick_slab",
+            "calcite_slab",
+            "polished_calcite_slab",
+            "polished_calcite_brick_slab",
             "cut_copper_slab",
             "exposed_cut_copper_slab",
             "weathered_cut_copper_slab",
@@ -7704,6 +7829,8 @@ pub mod Block {
             "sulfur_slab",
             "polished_sulfur_slab",
             "sulfur_brick_slab",
+            "packed_ice_brick_slab",
+            "snow_brick_slab",
             "white_wool_slab",
             "orange_wool_slab",
             "magenta_wool_slab",
@@ -7798,6 +7925,7 @@ pub mod Block {
             "redstone_ore",
             "deepslate_redstone_ore",
             "nether_quartz_ore",
+            "icicle",
             "pointed_dripstone",
             "sulfur_spike",
             "grass_block",
@@ -7811,7 +7939,10 @@ pub mod Block {
             "suspicious_sand",
             "ice",
             "packed_ice",
+            "packed_ice_bricks",
+            "chiseled_packed_ice",
             "blue_ice",
+            "brittle_ice",
             "frosted_ice",
             "stone_bricks",
             "mossy_stone_bricks",
@@ -7958,6 +8089,7 @@ pub mod Block {
             "farmland",
             "furnace",
             "snow_block",
+            "snow_bricks",
             "cactus",
             "clay",
             "jukebox",
@@ -8090,6 +8222,9 @@ pub mod Block {
             "cinnabar_bricks",
             "chiseled_cinnabar",
             "calcite",
+            "calcite_pillar",
+            "polished_calcite",
+            "polished_calcite_bricks",
             "tinted_glass",
             "sculk_sensor",
             "calibrated_sculk_sensor",
@@ -8119,6 +8254,7 @@ pub mod Block {
             "decorated_pot",
             "crafter",
             "trial_spawner",
+            "chiseled_soulshale",
             "vault",
             "pale_moss_block",
             "straw_bed",
@@ -8140,99 +8276,102 @@ pub mod Block {
         &[
             280u16, 281u16, 282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16,
             291u16, 292u16, 293u16, 294u16, 295u16, 296u16, 297u16, 298u16, 299u16, 300u16, 303u16,
-            304u16, 301u16, 305u16, 302u16, 400u16, 401u16, 402u16, 403u16, 404u16, 405u16, 406u16,
-            407u16, 408u16, 617u16, 618u16, 619u16, 620u16, 621u16, 622u16, 623u16, 624u16, 625u16,
-            626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16,
-            637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16, 646u16, 647u16,
-            648u16, 735u16, 736u16, 737u16, 738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16,
-            745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 939u16, 940u16, 941u16, 942u16,
-            943u16, 944u16, 945u16, 946u16, 947u16, 948u16, 1051u16, 1052u16, 1053u16, 1054u16,
-            1055u16, 1056u16, 1057u16, 1058u16, 1059u16, 1060u16, 1061u16, 1062u16, 1063u16,
-            1064u16, 1065u16, 1066u16, 1067u16, 1214u16, 1215u16, 1216u16, 1217u16, 1218u16,
-            1219u16, 1220u16, 1221u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
+            304u16, 301u16, 305u16, 302u16, 404u16, 405u16, 406u16, 407u16, 408u16, 409u16, 410u16,
+            411u16, 412u16, 626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16,
+            635u16, 636u16, 637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16,
+            646u16, 647u16, 648u16, 649u16, 650u16, 651u16, 652u16, 653u16, 654u16, 655u16, 656u16,
+            657u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 752u16, 753u16, 754u16,
+            755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 949u16, 950u16, 951u16, 952u16,
+            953u16, 954u16, 955u16, 956u16, 957u16, 958u16, 1061u16, 1062u16, 1063u16, 1064u16,
+            1065u16, 1066u16, 1067u16, 1068u16, 1069u16, 1070u16, 1071u16, 1072u16, 1073u16,
+            1074u16, 1075u16, 1076u16, 1077u16, 1238u16, 1239u16, 1240u16, 1241u16, 1242u16,
+            1243u16, 1244u16, 1245u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
             126u16, 127u16, 128u16, 129u16, 130u16, 131u16, 132u16, 133u16, 134u16, 151u16, 152u16,
             153u16, 154u16, 155u16, 156u16, 157u16, 158u16, 159u16, 160u16, 161u16, 162u16, 163u16,
-            164u16, 165u16, 166u16, 391u16, 392u16, 393u16, 394u16, 395u16, 396u16, 397u16, 398u16,
-            399u16, 437u16, 438u16, 439u16, 440u16, 608u16, 537u16, 538u16, 539u16, 540u16, 541u16,
-            542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16,
-            752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 762u16,
-            763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16, 773u16,
-            774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16, 816u16,
-            817u16, 818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 826u16, 827u16,
-            828u16, 829u16, 830u16, 831u16, 1124u16, 1125u16, 1126u16, 1127u16, 1128u16, 1129u16,
-            1130u16, 1131u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16,
-            1205u16, 524u16, 525u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
-            977u16, 978u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1028u16, 333u16, 695u16,
-            697u16, 698u16, 692u16, 693u16, 694u16, 979u16, 980u16, 699u16, 701u16, 696u16, 700u16,
-            432u16, 685u16, 683u16, 687u16, 688u16, 684u16, 419u16, 682u16, 983u16, 984u16, 689u16,
-            691u16, 686u16, 690u16, 460u16, 461u16, 914u16, 915u16, 916u16, 917u16, 918u16, 919u16,
-            921u16, 922u16, 923u16, 924u16, 925u16, 926u16, 1016u16, 1024u16, 1030u16, 1245u16,
-            1249u16, 1253u16, 1257u16, 920u16, 1077u16, 1081u16, 1086u16, 429u16, 1105u16, 1109u16,
-            1113u16, 1092u16, 1096u16, 1100u16, 843u16, 844u16, 845u16, 846u16, 847u16, 13u16,
-            14u16, 15u16, 16u16, 17u16, 19u16, 21u16, 973u16, 974u16, 22u16, 24u16, 18u16, 23u16,
-            57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16, 51u16, 75u16, 71u16, 84u16,
-            55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16, 54u16, 78u16, 66u16, 87u16,
-            52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16, 56u16, 80u16, 68u16, 89u16,
-            60u16, 83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16, 952u16, 953u16, 954u16,
-            955u16, 63u16, 74u16, 223u16, 224u16, 225u16, 226u16, 227u16, 228u16, 229u16, 230u16,
-            231u16, 232u16, 234u16, 235u16, 233u16, 244u16, 455u16, 456u16, 457u16, 569u16, 571u16,
-            572u16, 985u16, 986u16, 573u16, 575u16, 570u16, 574u16, 268u16, 448u16, 420u16, 421u16,
-            433u16, 534u16, 652u16, 584u16, 585u16, 586u16, 718u16, 892u16, 893u16, 894u16, 888u16,
-            895u16, 891u16, 889u16, 896u16, 887u16, 900u16, 890u16, 897u16, 899u16, 898u16,
-            1015u16, 1026u16, 1023u16, 1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16,
-            1156u16, 1157u16, 1243u16, 1247u16, 1255u16, 1251u16, 422u16, 576u16, 1076u16, 1080u16,
-            1085u16, 427u16, 1104u16, 1108u16, 1112u16, 1091u16, 1095u16, 1099u16, 167u16, 168u16,
-            169u16, 170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16,
-            180u16, 181u16, 182u16, 784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16,
-            792u16, 793u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 653u16, 654u16, 655u16,
-            656u16, 657u16, 659u16, 660u16, 975u16, 976u16, 661u16, 663u16, 658u16, 662u16, 665u16,
-            678u16, 671u16, 666u16, 669u16, 670u16, 673u16, 674u16, 675u16, 587u16, 588u16, 589u16,
-            716u16, 906u16, 668u16, 667u16, 907u16, 676u16, 902u16, 908u16, 905u16, 903u16, 909u16,
-            901u16, 913u16, 904u16, 910u16, 912u16, 911u16, 1017u16, 1027u16, 1022u16, 1158u16,
-            1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1244u16, 1248u16,
-            1256u16, 1252u16, 672u16, 664u16, 1075u16, 1079u16, 1084u16, 428u16, 1103u16, 1107u16,
-            1111u16, 1090u16, 1094u16, 1098u16, 183u16, 184u16, 185u16, 186u16, 187u16, 188u16,
-            189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16, 196u16, 197u16, 198u16, 800u16,
-            801u16, 802u16, 803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 810u16, 811u16,
-            812u16, 813u16, 814u16, 815u16, 265u16, 702u16, 703u16, 704u16, 705u16, 707u16, 708u16,
-            989u16, 990u16, 709u16, 711u16, 706u16, 710u16, 1166u16, 1167u16, 1168u16, 1169u16,
-            1170u16, 1171u16, 1172u16, 1173u16, 308u16, 369u16, 367u16, 371u16, 372u16, 368u16,
-            365u16, 366u16, 981u16, 982u16, 373u16, 375u16, 370u16, 374u16, 580u16, 1174u16,
-            1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1132u16, 1133u16, 44u16,
-            50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16, 449u16, 450u16, 111u16,
-            112u16, 320u16, 321u16, 529u16, 1223u16, 1224u16, 8u16, 11u16, 423u16, 9u16, 10u16,
-            1239u16, 39u16, 41u16, 40u16, 326u16, 610u16, 879u16, 728u16, 376u16, 377u16, 378u16,
-            379u16, 520u16, 521u16, 522u16, 349u16, 350u16, 351u16, 352u16, 353u16, 354u16, 355u16,
-            356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16, 364u16, 553u16, 554u16,
-            555u16, 556u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16, 563u16, 564u16, 565u16,
-            566u16, 567u16, 568u16, 1134u16, 1135u16, 1136u16, 1137u16, 1138u16, 1139u16, 1140u16,
-            1141u16, 1142u16, 1143u16, 1144u16, 1145u16, 1146u16, 1147u16, 1148u16, 1149u16,
-            1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16, 1190u16,
-            1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 868u16, 869u16, 870u16,
-            871u16, 872u16, 199u16, 150u16, 347u16, 835u16, 837u16, 838u16, 839u16, 840u16, 841u16,
-            842u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16, 859u16, 860u16, 861u16, 862u16,
-            880u16, 882u16, 938u16, 1070u16, 1071u16, 1072u16, 1073u16, 1121u16, 1u16, 2u16, 3u16,
-            4u16, 5u16, 6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16,
-            109u16, 110u16, 113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16,
-            218u16, 219u16, 220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16,
-            250u16, 252u16, 253u16, 327u16, 328u16, 330u16, 332u16, 334u16, 335u16, 336u16, 337u16,
-            338u16, 343u16, 345u16, 346u16, 380u16, 381u16, 382u16, 383u16, 384u16, 385u16, 386u16,
-            387u16, 388u16, 389u16, 390u16, 409u16, 410u16, 411u16, 425u16, 426u16, 430u16, 431u16,
-            435u16, 436u16, 442u16, 443u16, 444u16, 445u16, 451u16, 454u16, 458u16, 459u16, 523u16,
-            527u16, 528u16, 530u16, 531u16, 532u16, 533u16, 536u16, 577u16, 578u16, 581u16, 582u16,
-            583u16, 590u16, 591u16, 609u16, 649u16, 650u16, 651u16, 677u16, 679u16, 680u16, 681u16,
-            715u16, 717u16, 719u16, 724u16, 726u16, 727u16, 729u16, 730u16, 731u16, 732u16, 734u16,
-            834u16, 836u16, 928u16, 929u16, 930u16, 931u16, 932u16, 933u16, 934u16, 935u16, 936u16,
-            937u16, 949u16, 950u16, 956u16, 958u16, 965u16, 967u16, 995u16, 996u16, 997u16, 998u16,
-            999u16, 1000u16, 1001u16, 1002u16, 1003u16, 1004u16, 1005u16, 1006u16, 1007u16,
-            1008u16, 1013u16, 1014u16, 1018u16, 1019u16, 1020u16, 1021u16, 1025u16, 1031u16,
-            1032u16, 1033u16, 1068u16, 1069u16, 1074u16, 1078u16, 1082u16, 1083u16, 1087u16,
-            1088u16, 1089u16, 1093u16, 1097u16, 1101u16, 1102u16, 1106u16, 1110u16, 1114u16,
-            1115u16, 1116u16, 1118u16, 1119u16, 1120u16, 1122u16, 1123u16, 1222u16, 1234u16,
-            1240u16, 1241u16, 1242u16, 1246u16, 1250u16, 1254u16, 1258u16, 1259u16, 1260u16,
-            1261u16, 1262u16, 1263u16, 1264u16, 1265u16, 1268u16, 1269u16, 1270u16, 1272u16,
-            1273u16, 1274u16, 1275u16, 1276u16, 1278u16, 135u16, 97u16, 94u16, 95u16, 101u16,
-            100u16, 98u16, 96u16, 106u16, 107u16, 102u16, 99u16, 103u16, 104u16, 105u16,
+            164u16, 165u16, 166u16, 395u16, 396u16, 397u16, 398u16, 399u16, 400u16, 401u16, 402u16,
+            403u16, 441u16, 442u16, 443u16, 444u16, 612u16, 541u16, 542u16, 543u16, 544u16, 545u16,
+            546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 556u16,
+            762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16,
+            773u16, 774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16,
+            784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16, 792u16, 793u16, 826u16,
+            827u16, 828u16, 829u16, 830u16, 831u16, 832u16, 833u16, 834u16, 835u16, 836u16, 837u16,
+            838u16, 839u16, 840u16, 841u16, 1148u16, 1149u16, 1150u16, 1151u16, 1152u16, 1153u16,
+            1154u16, 1155u16, 1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16,
+            1229u16, 528u16, 529u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
+            987u16, 988u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1038u16, 337u16, 704u16,
+            706u16, 707u16, 701u16, 702u16, 703u16, 989u16, 990u16, 708u16, 710u16, 705u16, 709u16,
+            436u16, 694u16, 692u16, 696u16, 697u16, 693u16, 423u16, 691u16, 993u16, 994u16, 698u16,
+            700u16, 695u16, 699u16, 464u16, 465u16, 924u16, 925u16, 926u16, 927u16, 928u16, 929u16,
+            931u16, 932u16, 933u16, 934u16, 935u16, 936u16, 1026u16, 1034u16, 1040u16, 1270u16,
+            1274u16, 1278u16, 1282u16, 930u16, 1088u16, 1092u16, 1097u16, 433u16, 1116u16, 1120u16,
+            1124u16, 1103u16, 1107u16, 1111u16, 618u16, 331u16, 1130u16, 1134u16, 1138u16, 853u16,
+            854u16, 855u16, 856u16, 857u16, 13u16, 14u16, 15u16, 16u16, 17u16, 19u16, 21u16,
+            983u16, 984u16, 22u16, 24u16, 18u16, 23u16, 57u16, 81u16, 69u16, 90u16, 58u16, 20u16,
+            70u16, 91u16, 51u16, 75u16, 71u16, 84u16, 55u16, 79u16, 67u16, 88u16, 53u16, 77u16,
+            65u16, 86u16, 54u16, 78u16, 66u16, 87u16, 52u16, 76u16, 64u16, 85u16, 59u16, 82u16,
+            72u16, 92u16, 56u16, 80u16, 68u16, 89u16, 60u16, 83u16, 73u16, 93u16, 971u16, 972u16,
+            973u16, 974u16, 962u16, 963u16, 964u16, 965u16, 63u16, 74u16, 223u16, 224u16, 225u16,
+            226u16, 227u16, 228u16, 229u16, 230u16, 231u16, 232u16, 234u16, 235u16, 233u16, 244u16,
+            459u16, 460u16, 461u16, 573u16, 575u16, 576u16, 995u16, 996u16, 577u16, 579u16, 574u16,
+            578u16, 268u16, 452u16, 424u16, 425u16, 437u16, 538u16, 661u16, 588u16, 589u16, 590u16,
+            727u16, 902u16, 903u16, 904u16, 898u16, 905u16, 901u16, 899u16, 906u16, 897u16, 910u16,
+            900u16, 907u16, 909u16, 908u16, 1025u16, 1036u16, 1033u16, 1174u16, 1175u16, 1176u16,
+            1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1268u16, 1272u16, 1280u16, 1276u16,
+            426u16, 580u16, 1087u16, 1091u16, 1096u16, 431u16, 1115u16, 1119u16, 1123u16, 1102u16,
+            1106u16, 1110u16, 617u16, 330u16, 1129u16, 1133u16, 1137u16, 167u16, 168u16, 169u16,
+            170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16,
+            181u16, 182u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 800u16, 801u16, 802u16,
+            803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 662u16, 663u16, 664u16, 665u16,
+            666u16, 668u16, 669u16, 985u16, 986u16, 670u16, 672u16, 667u16, 671u16, 674u16, 687u16,
+            680u16, 675u16, 678u16, 679u16, 682u16, 683u16, 684u16, 591u16, 592u16, 593u16, 725u16,
+            916u16, 677u16, 676u16, 917u16, 685u16, 912u16, 918u16, 915u16, 913u16, 919u16, 911u16,
+            923u16, 914u16, 920u16, 922u16, 921u16, 1027u16, 1037u16, 1032u16, 1128u16, 1132u16,
+            1136u16, 1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16,
+            1269u16, 1273u16, 1281u16, 1277u16, 681u16, 673u16, 1086u16, 1090u16, 1095u16, 432u16,
+            1114u16, 1118u16, 1122u16, 1101u16, 1105u16, 1109u16, 616u16, 329u16, 183u16, 184u16,
+            185u16, 186u16, 187u16, 188u16, 189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16,
+            196u16, 197u16, 198u16, 810u16, 811u16, 812u16, 813u16, 814u16, 815u16, 816u16, 817u16,
+            818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 265u16, 711u16, 712u16,
+            713u16, 714u16, 716u16, 717u16, 999u16, 1000u16, 718u16, 720u16, 715u16, 719u16,
+            1190u16, 1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 308u16, 373u16,
+            371u16, 375u16, 376u16, 372u16, 369u16, 370u16, 991u16, 992u16, 377u16, 379u16, 374u16,
+            378u16, 584u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16,
+            1156u16, 1157u16, 44u16, 50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16,
+            453u16, 454u16, 111u16, 112u16, 320u16, 321u16, 533u16, 1247u16, 1248u16, 1249u16,
+            8u16, 11u16, 427u16, 9u16, 10u16, 1264u16, 39u16, 41u16, 40u16, 326u16, 614u16, 615u16,
+            619u16, 889u16, 738u16, 737u16, 380u16, 381u16, 382u16, 383u16, 524u16, 525u16, 526u16,
+            353u16, 354u16, 355u16, 356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16,
+            364u16, 365u16, 366u16, 367u16, 368u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16,
+            563u16, 564u16, 565u16, 566u16, 567u16, 568u16, 569u16, 570u16, 571u16, 572u16,
+            1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1166u16,
+            1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16, 1206u16, 1207u16,
+            1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 1214u16, 1215u16, 1216u16,
+            1217u16, 1218u16, 1219u16, 1220u16, 1221u16, 878u16, 879u16, 880u16, 881u16, 882u16,
+            199u16, 150u16, 351u16, 845u16, 847u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16,
+            859u16, 860u16, 861u16, 862u16, 868u16, 869u16, 870u16, 871u16, 872u16, 890u16, 892u16,
+            948u16, 1081u16, 1082u16, 1083u16, 1084u16, 1144u16, 1u16, 2u16, 3u16, 4u16, 5u16,
+            6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16, 109u16, 110u16,
+            113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16, 218u16, 219u16,
+            220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16, 250u16, 252u16,
+            253u16, 327u16, 328u16, 332u16, 334u16, 336u16, 338u16, 339u16, 340u16, 341u16, 342u16,
+            347u16, 349u16, 350u16, 384u16, 385u16, 386u16, 387u16, 388u16, 389u16, 390u16, 391u16,
+            392u16, 393u16, 394u16, 413u16, 414u16, 415u16, 429u16, 430u16, 434u16, 435u16, 439u16,
+            440u16, 446u16, 447u16, 448u16, 449u16, 455u16, 458u16, 462u16, 463u16, 527u16, 531u16,
+            532u16, 534u16, 535u16, 536u16, 537u16, 540u16, 581u16, 582u16, 585u16, 586u16, 587u16,
+            594u16, 595u16, 613u16, 658u16, 659u16, 660u16, 686u16, 688u16, 689u16, 690u16, 724u16,
+            726u16, 728u16, 733u16, 735u16, 736u16, 739u16, 740u16, 741u16, 742u16, 744u16, 844u16,
+            846u16, 938u16, 939u16, 940u16, 941u16, 942u16, 943u16, 944u16, 945u16, 946u16, 947u16,
+            959u16, 960u16, 966u16, 968u16, 975u16, 977u16, 1005u16, 1006u16, 1007u16, 1008u16,
+            1009u16, 1010u16, 1011u16, 1012u16, 1013u16, 1014u16, 1015u16, 1016u16, 1017u16,
+            1018u16, 1023u16, 1024u16, 1028u16, 1029u16, 1030u16, 1031u16, 1035u16, 1041u16,
+            1042u16, 1043u16, 1078u16, 1080u16, 1085u16, 1089u16, 1093u16, 1094u16, 1098u16,
+            1099u16, 1100u16, 1104u16, 1108u16, 1112u16, 1113u16, 1117u16, 1121u16, 1125u16,
+            1126u16, 1127u16, 1131u16, 1135u16, 1139u16, 1141u16, 1142u16, 1143u16, 1145u16,
+            1146u16, 1246u16, 1259u16, 1265u16, 1266u16, 1267u16, 1271u16, 1275u16, 1279u16,
+            1283u16, 1284u16, 1285u16, 1286u16, 1287u16, 1288u16, 1289u16, 1290u16, 1293u16,
+            1294u16, 1295u16, 1297u16, 1298u16, 1299u16, 1300u16, 1147u16, 1301u16, 1303u16,
+            135u16, 97u16, 94u16, 95u16, 101u16, 100u16, 98u16, 96u16, 106u16, 107u16, 102u16,
+            99u16, 103u16, 104u16, 105u16,
         ],
         "minecraft:blocks_motion_in_heightmap",
     );
@@ -8559,6 +8698,11 @@ pub mod Block {
             "sulfur_wall",
             "polished_sulfur_wall",
             "sulfur_brick_wall",
+            "packed_ice_brick_wall",
+            "snow_brick_wall",
+            "calcite_wall",
+            "polished_calcite_wall",
+            "polished_calcite_brick_wall",
             "tube_coral_block",
             "brain_coral_block",
             "bubble_coral_block",
@@ -8705,6 +8849,11 @@ pub mod Block {
             "sulfur_stairs",
             "polished_sulfur_stairs",
             "sulfur_brick_stairs",
+            "packed_ice_brick_stairs",
+            "snow_brick_stairs",
+            "calcite_stairs",
+            "polished_calcite_stairs",
+            "polished_calcite_brick_stairs",
             "white_wool_stairs",
             "orange_wool_stairs",
             "magenta_wool_stairs",
@@ -8782,6 +8931,9 @@ pub mod Block {
             "blackstone_slab",
             "polished_blackstone_slab",
             "polished_blackstone_brick_slab",
+            "calcite_slab",
+            "polished_calcite_slab",
+            "polished_calcite_brick_slab",
             "cut_copper_slab",
             "exposed_cut_copper_slab",
             "weathered_cut_copper_slab",
@@ -8806,6 +8958,8 @@ pub mod Block {
             "sulfur_slab",
             "polished_sulfur_slab",
             "sulfur_brick_slab",
+            "packed_ice_brick_slab",
+            "snow_brick_slab",
             "white_wool_slab",
             "orange_wool_slab",
             "magenta_wool_slab",
@@ -8900,6 +9054,7 @@ pub mod Block {
             "redstone_ore",
             "deepslate_redstone_ore",
             "nether_quartz_ore",
+            "icicle",
             "pointed_dripstone",
             "sulfur_spike",
             "grass_block",
@@ -8913,7 +9068,10 @@ pub mod Block {
             "suspicious_sand",
             "ice",
             "packed_ice",
+            "packed_ice_bricks",
+            "chiseled_packed_ice",
             "blue_ice",
+            "brittle_ice",
             "frosted_ice",
             "stone_bricks",
             "mossy_stone_bricks",
@@ -9060,6 +9218,7 @@ pub mod Block {
             "farmland",
             "furnace",
             "snow_block",
+            "snow_bricks",
             "cactus",
             "clay",
             "jukebox",
@@ -9192,6 +9351,9 @@ pub mod Block {
             "cinnabar_bricks",
             "chiseled_cinnabar",
             "calcite",
+            "calcite_pillar",
+            "polished_calcite",
+            "polished_calcite_bricks",
             "tinted_glass",
             "sculk_sensor",
             "calibrated_sculk_sensor",
@@ -9221,6 +9383,7 @@ pub mod Block {
             "decorated_pot",
             "crafter",
             "trial_spawner",
+            "chiseled_soulshale",
             "vault",
             "pale_moss_block",
             "straw_bed",
@@ -9228,98 +9391,101 @@ pub mod Block {
         &[
             280u16, 281u16, 282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16,
             291u16, 292u16, 293u16, 294u16, 295u16, 296u16, 297u16, 298u16, 299u16, 300u16, 303u16,
-            304u16, 301u16, 305u16, 302u16, 400u16, 401u16, 402u16, 403u16, 404u16, 405u16, 406u16,
-            407u16, 408u16, 617u16, 618u16, 619u16, 620u16, 621u16, 622u16, 623u16, 624u16, 625u16,
-            626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16,
-            637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16, 646u16, 647u16,
-            648u16, 735u16, 736u16, 737u16, 738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16,
-            745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 939u16, 940u16, 941u16, 942u16,
-            943u16, 944u16, 945u16, 946u16, 947u16, 948u16, 1051u16, 1052u16, 1053u16, 1054u16,
-            1055u16, 1056u16, 1057u16, 1058u16, 1059u16, 1060u16, 1061u16, 1062u16, 1063u16,
-            1064u16, 1065u16, 1066u16, 1067u16, 1214u16, 1215u16, 1216u16, 1217u16, 1218u16,
-            1219u16, 1220u16, 1221u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
+            304u16, 301u16, 305u16, 302u16, 404u16, 405u16, 406u16, 407u16, 408u16, 409u16, 410u16,
+            411u16, 412u16, 626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16,
+            635u16, 636u16, 637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16,
+            646u16, 647u16, 648u16, 649u16, 650u16, 651u16, 652u16, 653u16, 654u16, 655u16, 656u16,
+            657u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 752u16, 753u16, 754u16,
+            755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 949u16, 950u16, 951u16, 952u16,
+            953u16, 954u16, 955u16, 956u16, 957u16, 958u16, 1061u16, 1062u16, 1063u16, 1064u16,
+            1065u16, 1066u16, 1067u16, 1068u16, 1069u16, 1070u16, 1071u16, 1072u16, 1073u16,
+            1074u16, 1075u16, 1076u16, 1077u16, 1238u16, 1239u16, 1240u16, 1241u16, 1242u16,
+            1243u16, 1244u16, 1245u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
             126u16, 127u16, 128u16, 129u16, 130u16, 131u16, 132u16, 133u16, 134u16, 151u16, 152u16,
             153u16, 154u16, 155u16, 156u16, 157u16, 158u16, 159u16, 160u16, 161u16, 162u16, 163u16,
-            164u16, 165u16, 166u16, 391u16, 392u16, 393u16, 394u16, 395u16, 396u16, 397u16, 398u16,
-            399u16, 437u16, 438u16, 439u16, 440u16, 608u16, 537u16, 538u16, 539u16, 540u16, 541u16,
-            542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16,
-            752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 762u16,
-            763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16, 773u16,
-            774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16, 816u16,
-            817u16, 818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 826u16, 827u16,
-            828u16, 829u16, 830u16, 831u16, 1124u16, 1125u16, 1126u16, 1127u16, 1128u16, 1129u16,
-            1130u16, 1131u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16,
-            1205u16, 524u16, 525u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
-            977u16, 978u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1028u16, 333u16, 695u16,
-            697u16, 698u16, 692u16, 693u16, 694u16, 979u16, 980u16, 699u16, 701u16, 696u16, 700u16,
-            432u16, 685u16, 683u16, 687u16, 688u16, 684u16, 419u16, 682u16, 983u16, 984u16, 689u16,
-            691u16, 686u16, 690u16, 460u16, 461u16, 914u16, 915u16, 916u16, 917u16, 918u16, 919u16,
-            921u16, 922u16, 923u16, 924u16, 925u16, 926u16, 1016u16, 1024u16, 1030u16, 1245u16,
-            1249u16, 1253u16, 1257u16, 920u16, 1077u16, 1081u16, 1086u16, 429u16, 1105u16, 1109u16,
-            1113u16, 1092u16, 1096u16, 1100u16, 843u16, 844u16, 845u16, 846u16, 847u16, 13u16,
-            14u16, 15u16, 16u16, 17u16, 19u16, 21u16, 973u16, 974u16, 22u16, 24u16, 18u16, 23u16,
-            57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16, 51u16, 75u16, 71u16, 84u16,
-            55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16, 54u16, 78u16, 66u16, 87u16,
-            52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16, 56u16, 80u16, 68u16, 89u16,
-            60u16, 83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16, 952u16, 953u16, 954u16,
-            955u16, 63u16, 74u16, 223u16, 224u16, 225u16, 226u16, 227u16, 228u16, 229u16, 230u16,
-            231u16, 232u16, 234u16, 235u16, 233u16, 244u16, 455u16, 456u16, 457u16, 569u16, 571u16,
-            572u16, 985u16, 986u16, 573u16, 575u16, 570u16, 574u16, 268u16, 448u16, 420u16, 421u16,
-            433u16, 534u16, 652u16, 584u16, 585u16, 586u16, 718u16, 892u16, 893u16, 894u16, 888u16,
-            895u16, 891u16, 889u16, 896u16, 887u16, 900u16, 890u16, 897u16, 899u16, 898u16,
-            1015u16, 1026u16, 1023u16, 1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16,
-            1156u16, 1157u16, 1243u16, 1247u16, 1255u16, 1251u16, 422u16, 576u16, 1076u16, 1080u16,
-            1085u16, 427u16, 1104u16, 1108u16, 1112u16, 1091u16, 1095u16, 1099u16, 167u16, 168u16,
-            169u16, 170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16,
-            180u16, 181u16, 182u16, 784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16,
-            792u16, 793u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 653u16, 654u16, 655u16,
-            656u16, 657u16, 659u16, 660u16, 975u16, 976u16, 661u16, 663u16, 658u16, 662u16, 665u16,
-            678u16, 671u16, 666u16, 669u16, 670u16, 673u16, 674u16, 675u16, 587u16, 588u16, 589u16,
-            716u16, 906u16, 668u16, 667u16, 907u16, 676u16, 902u16, 908u16, 905u16, 903u16, 909u16,
-            901u16, 913u16, 904u16, 910u16, 912u16, 911u16, 1017u16, 1027u16, 1022u16, 1158u16,
-            1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1244u16, 1248u16,
-            1256u16, 1252u16, 672u16, 664u16, 1075u16, 1079u16, 1084u16, 428u16, 1103u16, 1107u16,
-            1111u16, 1090u16, 1094u16, 1098u16, 183u16, 184u16, 185u16, 186u16, 187u16, 188u16,
-            189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16, 196u16, 197u16, 198u16, 800u16,
-            801u16, 802u16, 803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 810u16, 811u16,
-            812u16, 813u16, 814u16, 815u16, 265u16, 702u16, 703u16, 704u16, 705u16, 707u16, 708u16,
-            989u16, 990u16, 709u16, 711u16, 706u16, 710u16, 1166u16, 1167u16, 1168u16, 1169u16,
-            1170u16, 1171u16, 1172u16, 1173u16, 308u16, 369u16, 367u16, 371u16, 372u16, 368u16,
-            365u16, 366u16, 981u16, 982u16, 373u16, 375u16, 370u16, 374u16, 580u16, 1174u16,
-            1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1132u16, 1133u16, 44u16,
-            50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16, 449u16, 450u16, 111u16,
-            112u16, 320u16, 321u16, 529u16, 1223u16, 1224u16, 8u16, 11u16, 423u16, 9u16, 10u16,
-            1239u16, 39u16, 41u16, 40u16, 326u16, 610u16, 879u16, 728u16, 376u16, 377u16, 378u16,
-            379u16, 520u16, 521u16, 522u16, 349u16, 350u16, 351u16, 352u16, 353u16, 354u16, 355u16,
-            356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16, 364u16, 553u16, 554u16,
-            555u16, 556u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16, 563u16, 564u16, 565u16,
-            566u16, 567u16, 568u16, 1134u16, 1135u16, 1136u16, 1137u16, 1138u16, 1139u16, 1140u16,
-            1141u16, 1142u16, 1143u16, 1144u16, 1145u16, 1146u16, 1147u16, 1148u16, 1149u16,
-            1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16, 1190u16,
-            1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 868u16, 869u16, 870u16,
-            871u16, 872u16, 199u16, 150u16, 347u16, 835u16, 837u16, 838u16, 839u16, 840u16, 841u16,
-            842u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16, 859u16, 860u16, 861u16, 862u16,
-            880u16, 882u16, 938u16, 1070u16, 1071u16, 1072u16, 1073u16, 1121u16, 1u16, 2u16, 3u16,
-            4u16, 5u16, 6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16,
-            109u16, 110u16, 113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16,
-            218u16, 219u16, 220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16,
-            250u16, 252u16, 253u16, 327u16, 328u16, 330u16, 332u16, 334u16, 335u16, 336u16, 337u16,
-            338u16, 343u16, 345u16, 346u16, 380u16, 381u16, 382u16, 383u16, 384u16, 385u16, 386u16,
-            387u16, 388u16, 389u16, 390u16, 409u16, 410u16, 411u16, 425u16, 426u16, 430u16, 431u16,
-            435u16, 436u16, 442u16, 443u16, 444u16, 445u16, 451u16, 454u16, 458u16, 459u16, 523u16,
-            527u16, 528u16, 530u16, 531u16, 532u16, 533u16, 536u16, 577u16, 578u16, 581u16, 582u16,
-            583u16, 590u16, 591u16, 609u16, 649u16, 650u16, 651u16, 677u16, 679u16, 680u16, 681u16,
-            715u16, 717u16, 719u16, 724u16, 726u16, 727u16, 729u16, 730u16, 731u16, 732u16, 734u16,
-            834u16, 836u16, 928u16, 929u16, 930u16, 931u16, 932u16, 933u16, 934u16, 935u16, 936u16,
-            937u16, 949u16, 950u16, 956u16, 958u16, 965u16, 967u16, 995u16, 996u16, 997u16, 998u16,
-            999u16, 1000u16, 1001u16, 1002u16, 1003u16, 1004u16, 1005u16, 1006u16, 1007u16,
-            1008u16, 1013u16, 1014u16, 1018u16, 1019u16, 1020u16, 1021u16, 1025u16, 1031u16,
-            1032u16, 1033u16, 1068u16, 1069u16, 1074u16, 1078u16, 1082u16, 1083u16, 1087u16,
-            1088u16, 1089u16, 1093u16, 1097u16, 1101u16, 1102u16, 1106u16, 1110u16, 1114u16,
-            1115u16, 1116u16, 1118u16, 1119u16, 1120u16, 1122u16, 1123u16, 1222u16, 1234u16,
-            1240u16, 1241u16, 1242u16, 1246u16, 1250u16, 1254u16, 1258u16, 1259u16, 1260u16,
-            1261u16, 1262u16, 1263u16, 1264u16, 1265u16, 1268u16, 1269u16, 1270u16, 1272u16,
-            1273u16, 1274u16, 1275u16, 1276u16, 1278u16, 135u16,
+            164u16, 165u16, 166u16, 395u16, 396u16, 397u16, 398u16, 399u16, 400u16, 401u16, 402u16,
+            403u16, 441u16, 442u16, 443u16, 444u16, 612u16, 541u16, 542u16, 543u16, 544u16, 545u16,
+            546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 556u16,
+            762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16,
+            773u16, 774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16,
+            784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16, 792u16, 793u16, 826u16,
+            827u16, 828u16, 829u16, 830u16, 831u16, 832u16, 833u16, 834u16, 835u16, 836u16, 837u16,
+            838u16, 839u16, 840u16, 841u16, 1148u16, 1149u16, 1150u16, 1151u16, 1152u16, 1153u16,
+            1154u16, 1155u16, 1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16,
+            1229u16, 528u16, 529u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
+            987u16, 988u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1038u16, 337u16, 704u16,
+            706u16, 707u16, 701u16, 702u16, 703u16, 989u16, 990u16, 708u16, 710u16, 705u16, 709u16,
+            436u16, 694u16, 692u16, 696u16, 697u16, 693u16, 423u16, 691u16, 993u16, 994u16, 698u16,
+            700u16, 695u16, 699u16, 464u16, 465u16, 924u16, 925u16, 926u16, 927u16, 928u16, 929u16,
+            931u16, 932u16, 933u16, 934u16, 935u16, 936u16, 1026u16, 1034u16, 1040u16, 1270u16,
+            1274u16, 1278u16, 1282u16, 930u16, 1088u16, 1092u16, 1097u16, 433u16, 1116u16, 1120u16,
+            1124u16, 1103u16, 1107u16, 1111u16, 618u16, 331u16, 1130u16, 1134u16, 1138u16, 853u16,
+            854u16, 855u16, 856u16, 857u16, 13u16, 14u16, 15u16, 16u16, 17u16, 19u16, 21u16,
+            983u16, 984u16, 22u16, 24u16, 18u16, 23u16, 57u16, 81u16, 69u16, 90u16, 58u16, 20u16,
+            70u16, 91u16, 51u16, 75u16, 71u16, 84u16, 55u16, 79u16, 67u16, 88u16, 53u16, 77u16,
+            65u16, 86u16, 54u16, 78u16, 66u16, 87u16, 52u16, 76u16, 64u16, 85u16, 59u16, 82u16,
+            72u16, 92u16, 56u16, 80u16, 68u16, 89u16, 60u16, 83u16, 73u16, 93u16, 971u16, 972u16,
+            973u16, 974u16, 962u16, 963u16, 964u16, 965u16, 63u16, 74u16, 223u16, 224u16, 225u16,
+            226u16, 227u16, 228u16, 229u16, 230u16, 231u16, 232u16, 234u16, 235u16, 233u16, 244u16,
+            459u16, 460u16, 461u16, 573u16, 575u16, 576u16, 995u16, 996u16, 577u16, 579u16, 574u16,
+            578u16, 268u16, 452u16, 424u16, 425u16, 437u16, 538u16, 661u16, 588u16, 589u16, 590u16,
+            727u16, 902u16, 903u16, 904u16, 898u16, 905u16, 901u16, 899u16, 906u16, 897u16, 910u16,
+            900u16, 907u16, 909u16, 908u16, 1025u16, 1036u16, 1033u16, 1174u16, 1175u16, 1176u16,
+            1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1268u16, 1272u16, 1280u16, 1276u16,
+            426u16, 580u16, 1087u16, 1091u16, 1096u16, 431u16, 1115u16, 1119u16, 1123u16, 1102u16,
+            1106u16, 1110u16, 617u16, 330u16, 1129u16, 1133u16, 1137u16, 167u16, 168u16, 169u16,
+            170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16,
+            181u16, 182u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 800u16, 801u16, 802u16,
+            803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 662u16, 663u16, 664u16, 665u16,
+            666u16, 668u16, 669u16, 985u16, 986u16, 670u16, 672u16, 667u16, 671u16, 674u16, 687u16,
+            680u16, 675u16, 678u16, 679u16, 682u16, 683u16, 684u16, 591u16, 592u16, 593u16, 725u16,
+            916u16, 677u16, 676u16, 917u16, 685u16, 912u16, 918u16, 915u16, 913u16, 919u16, 911u16,
+            923u16, 914u16, 920u16, 922u16, 921u16, 1027u16, 1037u16, 1032u16, 1128u16, 1132u16,
+            1136u16, 1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16,
+            1269u16, 1273u16, 1281u16, 1277u16, 681u16, 673u16, 1086u16, 1090u16, 1095u16, 432u16,
+            1114u16, 1118u16, 1122u16, 1101u16, 1105u16, 1109u16, 616u16, 329u16, 183u16, 184u16,
+            185u16, 186u16, 187u16, 188u16, 189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16,
+            196u16, 197u16, 198u16, 810u16, 811u16, 812u16, 813u16, 814u16, 815u16, 816u16, 817u16,
+            818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 265u16, 711u16, 712u16,
+            713u16, 714u16, 716u16, 717u16, 999u16, 1000u16, 718u16, 720u16, 715u16, 719u16,
+            1190u16, 1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 308u16, 373u16,
+            371u16, 375u16, 376u16, 372u16, 369u16, 370u16, 991u16, 992u16, 377u16, 379u16, 374u16,
+            378u16, 584u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16,
+            1156u16, 1157u16, 44u16, 50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16,
+            453u16, 454u16, 111u16, 112u16, 320u16, 321u16, 533u16, 1247u16, 1248u16, 1249u16,
+            8u16, 11u16, 427u16, 9u16, 10u16, 1264u16, 39u16, 41u16, 40u16, 326u16, 614u16, 615u16,
+            619u16, 889u16, 738u16, 737u16, 380u16, 381u16, 382u16, 383u16, 524u16, 525u16, 526u16,
+            353u16, 354u16, 355u16, 356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16,
+            364u16, 365u16, 366u16, 367u16, 368u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16,
+            563u16, 564u16, 565u16, 566u16, 567u16, 568u16, 569u16, 570u16, 571u16, 572u16,
+            1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1166u16,
+            1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16, 1206u16, 1207u16,
+            1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 1214u16, 1215u16, 1216u16,
+            1217u16, 1218u16, 1219u16, 1220u16, 1221u16, 878u16, 879u16, 880u16, 881u16, 882u16,
+            199u16, 150u16, 351u16, 845u16, 847u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16,
+            859u16, 860u16, 861u16, 862u16, 868u16, 869u16, 870u16, 871u16, 872u16, 890u16, 892u16,
+            948u16, 1081u16, 1082u16, 1083u16, 1084u16, 1144u16, 1u16, 2u16, 3u16, 4u16, 5u16,
+            6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16, 109u16, 110u16,
+            113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16, 218u16, 219u16,
+            220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16, 250u16, 252u16,
+            253u16, 327u16, 328u16, 332u16, 334u16, 336u16, 338u16, 339u16, 340u16, 341u16, 342u16,
+            347u16, 349u16, 350u16, 384u16, 385u16, 386u16, 387u16, 388u16, 389u16, 390u16, 391u16,
+            392u16, 393u16, 394u16, 413u16, 414u16, 415u16, 429u16, 430u16, 434u16, 435u16, 439u16,
+            440u16, 446u16, 447u16, 448u16, 449u16, 455u16, 458u16, 462u16, 463u16, 527u16, 531u16,
+            532u16, 534u16, 535u16, 536u16, 537u16, 540u16, 581u16, 582u16, 585u16, 586u16, 587u16,
+            594u16, 595u16, 613u16, 658u16, 659u16, 660u16, 686u16, 688u16, 689u16, 690u16, 724u16,
+            726u16, 728u16, 733u16, 735u16, 736u16, 739u16, 740u16, 741u16, 742u16, 744u16, 844u16,
+            846u16, 938u16, 939u16, 940u16, 941u16, 942u16, 943u16, 944u16, 945u16, 946u16, 947u16,
+            959u16, 960u16, 966u16, 968u16, 975u16, 977u16, 1005u16, 1006u16, 1007u16, 1008u16,
+            1009u16, 1010u16, 1011u16, 1012u16, 1013u16, 1014u16, 1015u16, 1016u16, 1017u16,
+            1018u16, 1023u16, 1024u16, 1028u16, 1029u16, 1030u16, 1031u16, 1035u16, 1041u16,
+            1042u16, 1043u16, 1078u16, 1080u16, 1085u16, 1089u16, 1093u16, 1094u16, 1098u16,
+            1099u16, 1100u16, 1104u16, 1108u16, 1112u16, 1113u16, 1117u16, 1121u16, 1125u16,
+            1126u16, 1127u16, 1131u16, 1135u16, 1139u16, 1141u16, 1142u16, 1143u16, 1145u16,
+            1146u16, 1246u16, 1259u16, 1265u16, 1266u16, 1267u16, 1271u16, 1275u16, 1279u16,
+            1283u16, 1284u16, 1285u16, 1286u16, 1287u16, 1288u16, 1289u16, 1290u16, 1293u16,
+            1294u16, 1295u16, 1297u16, 1298u16, 1299u16, 1300u16, 1147u16, 1301u16, 1303u16,
+            135u16,
         ],
         "minecraft:blocks_motion_in_heightmap_no_leaves",
     );
@@ -9646,6 +9812,11 @@ pub mod Block {
             "sulfur_wall",
             "polished_sulfur_wall",
             "sulfur_brick_wall",
+            "packed_ice_brick_wall",
+            "snow_brick_wall",
+            "calcite_wall",
+            "polished_calcite_wall",
+            "polished_calcite_brick_wall",
             "tube_coral_block",
             "brain_coral_block",
             "bubble_coral_block",
@@ -9792,6 +9963,11 @@ pub mod Block {
             "sulfur_stairs",
             "polished_sulfur_stairs",
             "sulfur_brick_stairs",
+            "packed_ice_brick_stairs",
+            "snow_brick_stairs",
+            "calcite_stairs",
+            "polished_calcite_stairs",
+            "polished_calcite_brick_stairs",
             "white_wool_stairs",
             "orange_wool_stairs",
             "magenta_wool_stairs",
@@ -9869,6 +10045,9 @@ pub mod Block {
             "blackstone_slab",
             "polished_blackstone_slab",
             "polished_blackstone_brick_slab",
+            "calcite_slab",
+            "polished_calcite_slab",
+            "polished_calcite_brick_slab",
             "cut_copper_slab",
             "exposed_cut_copper_slab",
             "weathered_cut_copper_slab",
@@ -9893,6 +10072,8 @@ pub mod Block {
             "sulfur_slab",
             "polished_sulfur_slab",
             "sulfur_brick_slab",
+            "packed_ice_brick_slab",
+            "snow_brick_slab",
             "white_wool_slab",
             "orange_wool_slab",
             "magenta_wool_slab",
@@ -9987,6 +10168,7 @@ pub mod Block {
             "redstone_ore",
             "deepslate_redstone_ore",
             "nether_quartz_ore",
+            "icicle",
             "pointed_dripstone",
             "sulfur_spike",
             "grass_block",
@@ -10000,7 +10182,10 @@ pub mod Block {
             "suspicious_sand",
             "ice",
             "packed_ice",
+            "packed_ice_bricks",
+            "chiseled_packed_ice",
             "blue_ice",
+            "brittle_ice",
             "frosted_ice",
             "stone_bricks",
             "mossy_stone_bricks",
@@ -10147,6 +10332,7 @@ pub mod Block {
             "farmland",
             "furnace",
             "snow_block",
+            "snow_bricks",
             "cactus",
             "clay",
             "jukebox",
@@ -10279,6 +10465,9 @@ pub mod Block {
             "cinnabar_bricks",
             "chiseled_cinnabar",
             "calcite",
+            "calcite_pillar",
+            "polished_calcite",
+            "polished_calcite_bricks",
             "tinted_glass",
             "sculk_sensor",
             "calibrated_sculk_sensor",
@@ -10308,6 +10497,7 @@ pub mod Block {
             "decorated_pot",
             "crafter",
             "trial_spawner",
+            "chiseled_soulshale",
             "vault",
             "pale_moss_block",
             "straw_bed",
@@ -10315,104 +10505,107 @@ pub mod Block {
         &[
             280u16, 281u16, 282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16,
             291u16, 292u16, 293u16, 294u16, 295u16, 296u16, 297u16, 298u16, 299u16, 300u16, 303u16,
-            304u16, 301u16, 305u16, 302u16, 400u16, 401u16, 402u16, 403u16, 404u16, 405u16, 406u16,
-            407u16, 408u16, 617u16, 618u16, 619u16, 620u16, 621u16, 622u16, 623u16, 624u16, 625u16,
-            626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16,
-            637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16, 646u16, 647u16,
-            648u16, 735u16, 736u16, 737u16, 738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16,
-            745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 939u16, 940u16, 941u16, 942u16,
-            943u16, 944u16, 945u16, 946u16, 947u16, 948u16, 1051u16, 1052u16, 1053u16, 1054u16,
-            1055u16, 1056u16, 1057u16, 1058u16, 1059u16, 1060u16, 1061u16, 1062u16, 1063u16,
-            1064u16, 1065u16, 1066u16, 1067u16, 1214u16, 1215u16, 1216u16, 1217u16, 1218u16,
-            1219u16, 1220u16, 1221u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
+            304u16, 301u16, 305u16, 302u16, 404u16, 405u16, 406u16, 407u16, 408u16, 409u16, 410u16,
+            411u16, 412u16, 626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16,
+            635u16, 636u16, 637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16,
+            646u16, 647u16, 648u16, 649u16, 650u16, 651u16, 652u16, 653u16, 654u16, 655u16, 656u16,
+            657u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 752u16, 753u16, 754u16,
+            755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 949u16, 950u16, 951u16, 952u16,
+            953u16, 954u16, 955u16, 956u16, 957u16, 958u16, 1061u16, 1062u16, 1063u16, 1064u16,
+            1065u16, 1066u16, 1067u16, 1068u16, 1069u16, 1070u16, 1071u16, 1072u16, 1073u16,
+            1074u16, 1075u16, 1076u16, 1077u16, 1238u16, 1239u16, 1240u16, 1241u16, 1242u16,
+            1243u16, 1244u16, 1245u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
             126u16, 127u16, 128u16, 129u16, 130u16, 131u16, 132u16, 133u16, 134u16, 151u16, 152u16,
             153u16, 154u16, 155u16, 156u16, 157u16, 158u16, 159u16, 160u16, 161u16, 162u16, 163u16,
-            164u16, 165u16, 166u16, 391u16, 392u16, 393u16, 394u16, 395u16, 396u16, 397u16, 398u16,
-            399u16, 437u16, 438u16, 439u16, 440u16, 608u16, 537u16, 538u16, 539u16, 540u16, 541u16,
-            542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16,
-            752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 762u16,
-            763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16, 773u16,
-            774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16, 816u16,
-            817u16, 818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 826u16, 827u16,
-            828u16, 829u16, 830u16, 831u16, 1124u16, 1125u16, 1126u16, 1127u16, 1128u16, 1129u16,
-            1130u16, 1131u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16,
-            1205u16, 524u16, 525u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
-            977u16, 978u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1028u16, 333u16, 695u16,
-            697u16, 698u16, 692u16, 693u16, 694u16, 979u16, 980u16, 699u16, 701u16, 696u16, 700u16,
-            432u16, 685u16, 683u16, 687u16, 688u16, 684u16, 419u16, 682u16, 983u16, 984u16, 689u16,
-            691u16, 686u16, 690u16, 460u16, 461u16, 914u16, 915u16, 916u16, 917u16, 918u16, 919u16,
-            921u16, 922u16, 923u16, 924u16, 925u16, 926u16, 1016u16, 1024u16, 1030u16, 1245u16,
-            1249u16, 1253u16, 1257u16, 920u16, 1077u16, 1081u16, 1086u16, 429u16, 1105u16, 1109u16,
-            1113u16, 1092u16, 1096u16, 1100u16, 843u16, 844u16, 845u16, 846u16, 847u16, 13u16,
-            14u16, 15u16, 16u16, 17u16, 19u16, 21u16, 973u16, 974u16, 22u16, 24u16, 18u16, 23u16,
-            57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16, 51u16, 75u16, 71u16, 84u16,
-            55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16, 54u16, 78u16, 66u16, 87u16,
-            52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16, 56u16, 80u16, 68u16, 89u16,
-            60u16, 83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16, 952u16, 953u16, 954u16,
-            955u16, 63u16, 74u16, 223u16, 224u16, 225u16, 226u16, 227u16, 228u16, 229u16, 230u16,
-            231u16, 232u16, 234u16, 235u16, 233u16, 244u16, 455u16, 456u16, 457u16, 569u16, 571u16,
-            572u16, 985u16, 986u16, 573u16, 575u16, 570u16, 574u16, 268u16, 448u16, 420u16, 421u16,
-            433u16, 534u16, 652u16, 584u16, 585u16, 586u16, 718u16, 892u16, 893u16, 894u16, 888u16,
-            895u16, 891u16, 889u16, 896u16, 887u16, 900u16, 890u16, 897u16, 899u16, 898u16,
-            1015u16, 1026u16, 1023u16, 1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16,
-            1156u16, 1157u16, 1243u16, 1247u16, 1255u16, 1251u16, 422u16, 576u16, 1076u16, 1080u16,
-            1085u16, 427u16, 1104u16, 1108u16, 1112u16, 1091u16, 1095u16, 1099u16, 167u16, 168u16,
-            169u16, 170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16,
-            180u16, 181u16, 182u16, 784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16,
-            792u16, 793u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 653u16, 654u16, 655u16,
-            656u16, 657u16, 659u16, 660u16, 975u16, 976u16, 661u16, 663u16, 658u16, 662u16, 665u16,
-            678u16, 671u16, 666u16, 669u16, 670u16, 673u16, 674u16, 675u16, 587u16, 588u16, 589u16,
-            716u16, 906u16, 668u16, 667u16, 907u16, 676u16, 902u16, 908u16, 905u16, 903u16, 909u16,
-            901u16, 913u16, 904u16, 910u16, 912u16, 911u16, 1017u16, 1027u16, 1022u16, 1158u16,
-            1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1244u16, 1248u16,
-            1256u16, 1252u16, 672u16, 664u16, 1075u16, 1079u16, 1084u16, 428u16, 1103u16, 1107u16,
-            1111u16, 1090u16, 1094u16, 1098u16, 183u16, 184u16, 185u16, 186u16, 187u16, 188u16,
-            189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16, 196u16, 197u16, 198u16, 800u16,
-            801u16, 802u16, 803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 810u16, 811u16,
-            812u16, 813u16, 814u16, 815u16, 265u16, 702u16, 703u16, 704u16, 705u16, 707u16, 708u16,
-            989u16, 990u16, 709u16, 711u16, 706u16, 710u16, 1166u16, 1167u16, 1168u16, 1169u16,
-            1170u16, 1171u16, 1172u16, 1173u16, 308u16, 369u16, 367u16, 371u16, 372u16, 368u16,
-            365u16, 366u16, 981u16, 982u16, 373u16, 375u16, 370u16, 374u16, 580u16, 1174u16,
-            1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1132u16, 1133u16, 44u16,
-            50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16, 449u16, 450u16, 111u16,
-            112u16, 320u16, 321u16, 529u16, 1223u16, 1224u16, 8u16, 11u16, 423u16, 9u16, 10u16,
-            1239u16, 39u16, 41u16, 40u16, 326u16, 610u16, 879u16, 728u16, 376u16, 377u16, 378u16,
-            379u16, 520u16, 521u16, 522u16, 349u16, 350u16, 351u16, 352u16, 353u16, 354u16, 355u16,
-            356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16, 364u16, 553u16, 554u16,
-            555u16, 556u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16, 563u16, 564u16, 565u16,
-            566u16, 567u16, 568u16, 1134u16, 1135u16, 1136u16, 1137u16, 1138u16, 1139u16, 1140u16,
-            1141u16, 1142u16, 1143u16, 1144u16, 1145u16, 1146u16, 1147u16, 1148u16, 1149u16,
-            1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16, 1190u16,
-            1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 868u16, 869u16, 870u16,
-            871u16, 872u16, 199u16, 150u16, 347u16, 835u16, 837u16, 838u16, 839u16, 840u16, 841u16,
-            842u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16, 859u16, 860u16, 861u16, 862u16,
-            880u16, 882u16, 938u16, 1070u16, 1071u16, 1072u16, 1073u16, 1121u16, 1u16, 2u16, 3u16,
-            4u16, 5u16, 6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16,
-            109u16, 110u16, 113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16,
-            218u16, 219u16, 220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16,
-            250u16, 252u16, 253u16, 327u16, 328u16, 330u16, 332u16, 334u16, 335u16, 336u16, 337u16,
-            338u16, 343u16, 345u16, 346u16, 380u16, 381u16, 382u16, 383u16, 384u16, 385u16, 386u16,
-            387u16, 388u16, 389u16, 390u16, 409u16, 410u16, 411u16, 425u16, 426u16, 430u16, 431u16,
-            435u16, 436u16, 442u16, 443u16, 444u16, 445u16, 451u16, 454u16, 458u16, 459u16, 523u16,
-            527u16, 528u16, 530u16, 531u16, 532u16, 533u16, 536u16, 577u16, 578u16, 581u16, 582u16,
-            583u16, 590u16, 591u16, 609u16, 649u16, 650u16, 651u16, 677u16, 679u16, 680u16, 681u16,
-            715u16, 717u16, 719u16, 724u16, 726u16, 727u16, 729u16, 730u16, 731u16, 732u16, 734u16,
-            834u16, 836u16, 928u16, 929u16, 930u16, 931u16, 932u16, 933u16, 934u16, 935u16, 936u16,
-            937u16, 949u16, 950u16, 956u16, 958u16, 965u16, 967u16, 995u16, 996u16, 997u16, 998u16,
-            999u16, 1000u16, 1001u16, 1002u16, 1003u16, 1004u16, 1005u16, 1006u16, 1007u16,
-            1008u16, 1013u16, 1014u16, 1018u16, 1019u16, 1020u16, 1021u16, 1025u16, 1031u16,
-            1032u16, 1033u16, 1068u16, 1069u16, 1074u16, 1078u16, 1082u16, 1083u16, 1087u16,
-            1088u16, 1089u16, 1093u16, 1097u16, 1101u16, 1102u16, 1106u16, 1110u16, 1114u16,
-            1115u16, 1116u16, 1118u16, 1119u16, 1120u16, 1122u16, 1123u16, 1222u16, 1234u16,
-            1240u16, 1241u16, 1242u16, 1246u16, 1250u16, 1254u16, 1258u16, 1259u16, 1260u16,
-            1261u16, 1262u16, 1263u16, 1264u16, 1265u16, 1268u16, 1269u16, 1270u16, 1272u16,
-            1273u16, 1274u16, 1275u16, 1276u16, 1278u16, 135u16,
+            164u16, 165u16, 166u16, 395u16, 396u16, 397u16, 398u16, 399u16, 400u16, 401u16, 402u16,
+            403u16, 441u16, 442u16, 443u16, 444u16, 612u16, 541u16, 542u16, 543u16, 544u16, 545u16,
+            546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 556u16,
+            762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16,
+            773u16, 774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16,
+            784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16, 792u16, 793u16, 826u16,
+            827u16, 828u16, 829u16, 830u16, 831u16, 832u16, 833u16, 834u16, 835u16, 836u16, 837u16,
+            838u16, 839u16, 840u16, 841u16, 1148u16, 1149u16, 1150u16, 1151u16, 1152u16, 1153u16,
+            1154u16, 1155u16, 1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16,
+            1229u16, 528u16, 529u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
+            987u16, 988u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1038u16, 337u16, 704u16,
+            706u16, 707u16, 701u16, 702u16, 703u16, 989u16, 990u16, 708u16, 710u16, 705u16, 709u16,
+            436u16, 694u16, 692u16, 696u16, 697u16, 693u16, 423u16, 691u16, 993u16, 994u16, 698u16,
+            700u16, 695u16, 699u16, 464u16, 465u16, 924u16, 925u16, 926u16, 927u16, 928u16, 929u16,
+            931u16, 932u16, 933u16, 934u16, 935u16, 936u16, 1026u16, 1034u16, 1040u16, 1270u16,
+            1274u16, 1278u16, 1282u16, 930u16, 1088u16, 1092u16, 1097u16, 433u16, 1116u16, 1120u16,
+            1124u16, 1103u16, 1107u16, 1111u16, 618u16, 331u16, 1130u16, 1134u16, 1138u16, 853u16,
+            854u16, 855u16, 856u16, 857u16, 13u16, 14u16, 15u16, 16u16, 17u16, 19u16, 21u16,
+            983u16, 984u16, 22u16, 24u16, 18u16, 23u16, 57u16, 81u16, 69u16, 90u16, 58u16, 20u16,
+            70u16, 91u16, 51u16, 75u16, 71u16, 84u16, 55u16, 79u16, 67u16, 88u16, 53u16, 77u16,
+            65u16, 86u16, 54u16, 78u16, 66u16, 87u16, 52u16, 76u16, 64u16, 85u16, 59u16, 82u16,
+            72u16, 92u16, 56u16, 80u16, 68u16, 89u16, 60u16, 83u16, 73u16, 93u16, 971u16, 972u16,
+            973u16, 974u16, 962u16, 963u16, 964u16, 965u16, 63u16, 74u16, 223u16, 224u16, 225u16,
+            226u16, 227u16, 228u16, 229u16, 230u16, 231u16, 232u16, 234u16, 235u16, 233u16, 244u16,
+            459u16, 460u16, 461u16, 573u16, 575u16, 576u16, 995u16, 996u16, 577u16, 579u16, 574u16,
+            578u16, 268u16, 452u16, 424u16, 425u16, 437u16, 538u16, 661u16, 588u16, 589u16, 590u16,
+            727u16, 902u16, 903u16, 904u16, 898u16, 905u16, 901u16, 899u16, 906u16, 897u16, 910u16,
+            900u16, 907u16, 909u16, 908u16, 1025u16, 1036u16, 1033u16, 1174u16, 1175u16, 1176u16,
+            1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1268u16, 1272u16, 1280u16, 1276u16,
+            426u16, 580u16, 1087u16, 1091u16, 1096u16, 431u16, 1115u16, 1119u16, 1123u16, 1102u16,
+            1106u16, 1110u16, 617u16, 330u16, 1129u16, 1133u16, 1137u16, 167u16, 168u16, 169u16,
+            170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16,
+            181u16, 182u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 800u16, 801u16, 802u16,
+            803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 662u16, 663u16, 664u16, 665u16,
+            666u16, 668u16, 669u16, 985u16, 986u16, 670u16, 672u16, 667u16, 671u16, 674u16, 687u16,
+            680u16, 675u16, 678u16, 679u16, 682u16, 683u16, 684u16, 591u16, 592u16, 593u16, 725u16,
+            916u16, 677u16, 676u16, 917u16, 685u16, 912u16, 918u16, 915u16, 913u16, 919u16, 911u16,
+            923u16, 914u16, 920u16, 922u16, 921u16, 1027u16, 1037u16, 1032u16, 1128u16, 1132u16,
+            1136u16, 1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16,
+            1269u16, 1273u16, 1281u16, 1277u16, 681u16, 673u16, 1086u16, 1090u16, 1095u16, 432u16,
+            1114u16, 1118u16, 1122u16, 1101u16, 1105u16, 1109u16, 616u16, 329u16, 183u16, 184u16,
+            185u16, 186u16, 187u16, 188u16, 189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16,
+            196u16, 197u16, 198u16, 810u16, 811u16, 812u16, 813u16, 814u16, 815u16, 816u16, 817u16,
+            818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 265u16, 711u16, 712u16,
+            713u16, 714u16, 716u16, 717u16, 999u16, 1000u16, 718u16, 720u16, 715u16, 719u16,
+            1190u16, 1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 308u16, 373u16,
+            371u16, 375u16, 376u16, 372u16, 369u16, 370u16, 991u16, 992u16, 377u16, 379u16, 374u16,
+            378u16, 584u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16,
+            1156u16, 1157u16, 44u16, 50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16,
+            453u16, 454u16, 111u16, 112u16, 320u16, 321u16, 533u16, 1247u16, 1248u16, 1249u16,
+            8u16, 11u16, 427u16, 9u16, 10u16, 1264u16, 39u16, 41u16, 40u16, 326u16, 614u16, 615u16,
+            619u16, 889u16, 738u16, 737u16, 380u16, 381u16, 382u16, 383u16, 524u16, 525u16, 526u16,
+            353u16, 354u16, 355u16, 356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16,
+            364u16, 365u16, 366u16, 367u16, 368u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16,
+            563u16, 564u16, 565u16, 566u16, 567u16, 568u16, 569u16, 570u16, 571u16, 572u16,
+            1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1166u16,
+            1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16, 1206u16, 1207u16,
+            1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 1214u16, 1215u16, 1216u16,
+            1217u16, 1218u16, 1219u16, 1220u16, 1221u16, 878u16, 879u16, 880u16, 881u16, 882u16,
+            199u16, 150u16, 351u16, 845u16, 847u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16,
+            859u16, 860u16, 861u16, 862u16, 868u16, 869u16, 870u16, 871u16, 872u16, 890u16, 892u16,
+            948u16, 1081u16, 1082u16, 1083u16, 1084u16, 1144u16, 1u16, 2u16, 3u16, 4u16, 5u16,
+            6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16, 109u16, 110u16,
+            113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16, 218u16, 219u16,
+            220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16, 250u16, 252u16,
+            253u16, 327u16, 328u16, 332u16, 334u16, 336u16, 338u16, 339u16, 340u16, 341u16, 342u16,
+            347u16, 349u16, 350u16, 384u16, 385u16, 386u16, 387u16, 388u16, 389u16, 390u16, 391u16,
+            392u16, 393u16, 394u16, 413u16, 414u16, 415u16, 429u16, 430u16, 434u16, 435u16, 439u16,
+            440u16, 446u16, 447u16, 448u16, 449u16, 455u16, 458u16, 462u16, 463u16, 527u16, 531u16,
+            532u16, 534u16, 535u16, 536u16, 537u16, 540u16, 581u16, 582u16, 585u16, 586u16, 587u16,
+            594u16, 595u16, 613u16, 658u16, 659u16, 660u16, 686u16, 688u16, 689u16, 690u16, 724u16,
+            726u16, 728u16, 733u16, 735u16, 736u16, 739u16, 740u16, 741u16, 742u16, 744u16, 844u16,
+            846u16, 938u16, 939u16, 940u16, 941u16, 942u16, 943u16, 944u16, 945u16, 946u16, 947u16,
+            959u16, 960u16, 966u16, 968u16, 975u16, 977u16, 1005u16, 1006u16, 1007u16, 1008u16,
+            1009u16, 1010u16, 1011u16, 1012u16, 1013u16, 1014u16, 1015u16, 1016u16, 1017u16,
+            1018u16, 1023u16, 1024u16, 1028u16, 1029u16, 1030u16, 1031u16, 1035u16, 1041u16,
+            1042u16, 1043u16, 1078u16, 1080u16, 1085u16, 1089u16, 1093u16, 1094u16, 1098u16,
+            1099u16, 1100u16, 1104u16, 1108u16, 1112u16, 1113u16, 1117u16, 1121u16, 1125u16,
+            1126u16, 1127u16, 1131u16, 1135u16, 1139u16, 1141u16, 1142u16, 1143u16, 1145u16,
+            1146u16, 1246u16, 1259u16, 1265u16, 1266u16, 1267u16, 1271u16, 1275u16, 1279u16,
+            1283u16, 1284u16, 1285u16, 1286u16, 1287u16, 1288u16, 1289u16, 1290u16, 1293u16,
+            1294u16, 1295u16, 1297u16, 1298u16, 1299u16, 1300u16, 1147u16, 1301u16, 1303u16,
+            135u16,
         ],
         "minecraft:blocks_motion_no_leaves",
     );
     pub const MINECRAFT_BLOCKS_WIND_CHARGE_EXPLOSIONS: Tag = (
         &["barrier", "bedrock"],
-        &[578u16, 36u16],
+        &[582u16, 36u16],
         "minecraft:blocks_wind_charge_explosions",
     );
     pub const MINECRAFT_BUTTONS: Tag = (
@@ -10434,8 +10627,8 @@ pub mod Block {
             "polished_blackstone_button",
         ],
         &[
-            495u16, 496u16, 497u16, 498u16, 499u16, 501u16, 502u16, 987u16, 988u16, 503u16, 505u16,
-            500u16, 504u16, 324u16, 1029u16,
+            499u16, 500u16, 501u16, 502u16, 503u16, 505u16, 506u16, 997u16, 998u16, 507u16, 509u16,
+            504u16, 508u16, 324u16, 1039u16,
         ],
         "minecraft:buttons",
     );
@@ -10462,8 +10655,8 @@ pub mod Block {
             "black_concrete_powder",
         ],
         &[
-            39u16, 41u16, 40u16, 816u16, 817u16, 818u16, 819u16, 820u16, 821u16, 822u16, 823u16,
-            824u16, 825u16, 826u16, 827u16, 828u16, 829u16, 830u16, 831u16,
+            39u16, 41u16, 40u16, 826u16, 827u16, 828u16, 829u16, 830u16, 831u16, 832u16, 833u16,
+            834u16, 835u16, 836u16, 837u16, 838u16, 839u16, 840u16, 841u16,
         ],
         "minecraft:camel_sand_step_sound_blocks",
     );
@@ -10474,7 +10667,7 @@ pub mod Block {
     );
     pub const MINECRAFT_CAMPFIRES: Tag = (
         &["campfire", "soul_campfire"],
-        &[949u16, 950u16],
+        &[959u16, 960u16],
         "minecraft:campfires",
     );
     pub const MINECRAFT_CAN_GLIDE_THROUGH: Tag = (
@@ -10487,7 +10680,7 @@ pub mod Block {
             "cave_vines_plant",
             "cave_vines",
         ],
-        &[416u16, 970u16, 971u16, 968u16, 969u16, 1226u16, 1225u16],
+        &[420u16, 980u16, 981u16, 978u16, 979u16, 1251u16, 1250u16],
         "minecraft:can_glide_through",
     );
     pub const MINECRAFT_CANDLE_CAKES: Tag = (
@@ -10511,8 +10704,8 @@ pub mod Block {
             "black_candle_cake",
         ],
         &[
-            1051u16, 1052u16, 1053u16, 1054u16, 1055u16, 1056u16, 1057u16, 1058u16, 1059u16,
-            1060u16, 1061u16, 1062u16, 1063u16, 1064u16, 1065u16, 1066u16, 1067u16,
+            1061u16, 1062u16, 1063u16, 1064u16, 1065u16, 1066u16, 1067u16, 1068u16, 1069u16,
+            1070u16, 1071u16, 1072u16, 1073u16, 1074u16, 1075u16, 1076u16, 1077u16,
         ],
         "minecraft:candle_cakes",
     );
@@ -10537,8 +10730,8 @@ pub mod Block {
             "black_candle",
         ],
         &[
-            1034u16, 1035u16, 1036u16, 1037u16, 1038u16, 1039u16, 1040u16, 1041u16, 1042u16,
-            1043u16, 1044u16, 1045u16, 1046u16, 1047u16, 1048u16, 1049u16, 1050u16,
+            1044u16, 1045u16, 1046u16, 1047u16, 1048u16, 1049u16, 1050u16, 1051u16, 1052u16,
+            1053u16, 1054u16, 1055u16, 1056u16, 1057u16, 1058u16, 1059u16, 1060u16,
         ],
         "minecraft:candles",
     );
@@ -10556,7 +10749,7 @@ pub mod Block {
             "spawner",
         ],
         &[
-            38u16, 36u16, 729u16, 335u16, 431u16, 432u16, 433u16, 434u16, 245u16, 242u16,
+            38u16, 36u16, 739u16, 339u16, 435u16, 436u16, 437u16, 438u16, 245u16, 242u16,
         ],
         "minecraft:cannot_place_basalt_pillar_on",
     );
@@ -10572,20 +10765,20 @@ pub mod Block {
             "podzol",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 11u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 11u16,
         ],
         "minecraft:cannot_replace_below_tree_trunk",
     );
     pub const MINECRAFT_CANNOT_SUPPORT_KELP: Tag =
-        (&["magma_block"], &[729u16], "minecraft:cannot_support_kelp");
+        (&["magma_block"], &[739u16], "minecraft:cannot_support_kelp");
     pub const MINECRAFT_CANNOT_SUPPORT_SEAGRASS: Tag = (
         &["magma_block"],
-        &[729u16],
+        &[739u16],
         "minecraft:cannot_support_seagrass",
     );
     pub const MINECRAFT_CANNOT_SUPPORT_SNOW_LAYER: Tag = (
-        &["ice", "packed_ice", "barrier"],
-        &[326u16, 610u16, 578u16],
+        &["ice", "barrier"],
+        &[326u16, 582u16],
         "minecraft:cannot_support_snow_layer",
     );
     pub const MINECRAFT_CAT_DOES_NOT_TELEPORT_TO: Tag = (
@@ -10601,10 +10794,12 @@ pub mod Block {
             "wither_rose",
             "pointed_dripstone",
             "powder_snow",
+            "sulfur_spike",
+            "icicle",
         ],
         &[
-            240u16, 241u16, 439u16, 949u16, 950u16, 328u16, 729u16, 951u16, 213u16, 1223u16,
-            1117u16,
+            240u16, 241u16, 443u16, 959u16, 960u16, 332u16, 739u16, 961u16, 213u16, 1248u16,
+            1140u16, 1249u16, 1247u16,
         ],
         "minecraft:cat_does_not_teleport_to",
     );
@@ -10667,7 +10862,7 @@ pub mod Block {
             "lava_cauldron",
             "powder_snow_cauldron",
         ],
-        &[437u16, 438u16, 439u16, 440u16],
+        &[441u16, 442u16, 443u16, 444u16],
         "minecraft:cauldrons",
     );
     pub const MINECRAFT_CAUSES_CONTINUOUS_GEYSER_ERUPTIONS: Tag = (
@@ -10677,7 +10872,7 @@ pub mod Block {
     );
     pub const MINECRAFT_CAUSES_PERIODIC_GEYSER_ERUPTIONS: Tag = (
         &["magma_block"],
-        &[729u16],
+        &[739u16],
         "minecraft:causes_periodic_geyser_eruptions",
     );
     pub const MINECRAFT_CAUSES_SUFFOCATION: Tag = (
@@ -11003,6 +11198,11 @@ pub mod Block {
             "sulfur_wall",
             "polished_sulfur_wall",
             "sulfur_brick_wall",
+            "packed_ice_brick_wall",
+            "snow_brick_wall",
+            "calcite_wall",
+            "polished_calcite_wall",
+            "polished_calcite_brick_wall",
             "tube_coral_block",
             "brain_coral_block",
             "bubble_coral_block",
@@ -11149,6 +11349,11 @@ pub mod Block {
             "sulfur_stairs",
             "polished_sulfur_stairs",
             "sulfur_brick_stairs",
+            "packed_ice_brick_stairs",
+            "snow_brick_stairs",
+            "calcite_stairs",
+            "polished_calcite_stairs",
+            "polished_calcite_brick_stairs",
             "white_wool_stairs",
             "orange_wool_stairs",
             "magenta_wool_stairs",
@@ -11226,6 +11431,9 @@ pub mod Block {
             "blackstone_slab",
             "polished_blackstone_slab",
             "polished_blackstone_brick_slab",
+            "calcite_slab",
+            "polished_calcite_slab",
+            "polished_calcite_brick_slab",
             "cut_copper_slab",
             "exposed_cut_copper_slab",
             "weathered_cut_copper_slab",
@@ -11250,6 +11458,8 @@ pub mod Block {
             "sulfur_slab",
             "polished_sulfur_slab",
             "sulfur_brick_slab",
+            "packed_ice_brick_slab",
+            "snow_brick_slab",
             "white_wool_slab",
             "orange_wool_slab",
             "magenta_wool_slab",
@@ -11344,6 +11554,7 @@ pub mod Block {
             "redstone_ore",
             "deepslate_redstone_ore",
             "nether_quartz_ore",
+            "icicle",
             "pointed_dripstone",
             "sulfur_spike",
             "grass_block",
@@ -11357,7 +11568,10 @@ pub mod Block {
             "suspicious_sand",
             "ice",
             "packed_ice",
+            "packed_ice_bricks",
+            "chiseled_packed_ice",
             "blue_ice",
+            "brittle_ice",
             "frosted_ice",
             "stone_bricks",
             "mossy_stone_bricks",
@@ -11504,6 +11718,7 @@ pub mod Block {
             "farmland",
             "furnace",
             "snow_block",
+            "snow_bricks",
             "cactus",
             "clay",
             "jukebox",
@@ -11636,6 +11851,9 @@ pub mod Block {
             "cinnabar_bricks",
             "chiseled_cinnabar",
             "calcite",
+            "calcite_pillar",
+            "polished_calcite",
+            "polished_calcite_bricks",
             "tinted_glass",
             "sculk_sensor",
             "calibrated_sculk_sensor",
@@ -11665,6 +11883,7 @@ pub mod Block {
             "decorated_pot",
             "crafter",
             "trial_spawner",
+            "chiseled_soulshale",
             "vault",
             "pale_moss_block",
             "straw_bed",
@@ -11686,105 +11905,108 @@ pub mod Block {
         &[
             280u16, 281u16, 282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16,
             291u16, 292u16, 293u16, 294u16, 295u16, 296u16, 297u16, 298u16, 299u16, 300u16, 303u16,
-            304u16, 301u16, 305u16, 302u16, 400u16, 401u16, 402u16, 403u16, 404u16, 405u16, 406u16,
-            407u16, 408u16, 617u16, 618u16, 619u16, 620u16, 621u16, 622u16, 623u16, 624u16, 625u16,
-            626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16,
-            637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16, 646u16, 647u16,
-            648u16, 735u16, 736u16, 737u16, 738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16,
-            745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 939u16, 940u16, 941u16, 942u16,
-            943u16, 944u16, 945u16, 946u16, 947u16, 948u16, 1051u16, 1052u16, 1053u16, 1054u16,
-            1055u16, 1056u16, 1057u16, 1058u16, 1059u16, 1060u16, 1061u16, 1062u16, 1063u16,
-            1064u16, 1065u16, 1066u16, 1067u16, 1214u16, 1215u16, 1216u16, 1217u16, 1218u16,
-            1219u16, 1220u16, 1221u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
+            304u16, 301u16, 305u16, 302u16, 404u16, 405u16, 406u16, 407u16, 408u16, 409u16, 410u16,
+            411u16, 412u16, 626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16,
+            635u16, 636u16, 637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16,
+            646u16, 647u16, 648u16, 649u16, 650u16, 651u16, 652u16, 653u16, 654u16, 655u16, 656u16,
+            657u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 752u16, 753u16, 754u16,
+            755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 949u16, 950u16, 951u16, 952u16,
+            953u16, 954u16, 955u16, 956u16, 957u16, 958u16, 1061u16, 1062u16, 1063u16, 1064u16,
+            1065u16, 1066u16, 1067u16, 1068u16, 1069u16, 1070u16, 1071u16, 1072u16, 1073u16,
+            1074u16, 1075u16, 1076u16, 1077u16, 1238u16, 1239u16, 1240u16, 1241u16, 1242u16,
+            1243u16, 1244u16, 1245u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
             126u16, 127u16, 128u16, 129u16, 130u16, 131u16, 132u16, 133u16, 134u16, 151u16, 152u16,
             153u16, 154u16, 155u16, 156u16, 157u16, 158u16, 159u16, 160u16, 161u16, 162u16, 163u16,
-            164u16, 165u16, 166u16, 391u16, 392u16, 393u16, 394u16, 395u16, 396u16, 397u16, 398u16,
-            399u16, 437u16, 438u16, 439u16, 440u16, 608u16, 537u16, 538u16, 539u16, 540u16, 541u16,
-            542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16,
-            752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 762u16,
-            763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16, 773u16,
-            774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16, 816u16,
-            817u16, 818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 826u16, 827u16,
-            828u16, 829u16, 830u16, 831u16, 1124u16, 1125u16, 1126u16, 1127u16, 1128u16, 1129u16,
-            1130u16, 1131u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16,
-            1205u16, 524u16, 525u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
-            977u16, 978u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1028u16, 333u16, 695u16,
-            697u16, 698u16, 692u16, 693u16, 694u16, 979u16, 980u16, 699u16, 701u16, 696u16, 700u16,
-            432u16, 685u16, 683u16, 687u16, 688u16, 684u16, 419u16, 682u16, 983u16, 984u16, 689u16,
-            691u16, 686u16, 690u16, 460u16, 461u16, 914u16, 915u16, 916u16, 917u16, 918u16, 919u16,
-            921u16, 922u16, 923u16, 924u16, 925u16, 926u16, 1016u16, 1024u16, 1030u16, 1245u16,
-            1249u16, 1253u16, 1257u16, 920u16, 1077u16, 1081u16, 1086u16, 429u16, 1105u16, 1109u16,
-            1113u16, 1092u16, 1096u16, 1100u16, 843u16, 844u16, 845u16, 846u16, 847u16, 13u16,
-            14u16, 15u16, 16u16, 17u16, 19u16, 21u16, 973u16, 974u16, 22u16, 24u16, 18u16, 23u16,
-            57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16, 51u16, 75u16, 71u16, 84u16,
-            55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16, 54u16, 78u16, 66u16, 87u16,
-            52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16, 56u16, 80u16, 68u16, 89u16,
-            60u16, 83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16, 952u16, 953u16, 954u16,
-            955u16, 63u16, 74u16, 223u16, 224u16, 225u16, 226u16, 227u16, 228u16, 229u16, 230u16,
-            231u16, 232u16, 234u16, 235u16, 233u16, 244u16, 455u16, 456u16, 457u16, 569u16, 571u16,
-            572u16, 985u16, 986u16, 573u16, 575u16, 570u16, 574u16, 268u16, 448u16, 420u16, 421u16,
-            433u16, 534u16, 652u16, 584u16, 585u16, 586u16, 718u16, 892u16, 893u16, 894u16, 888u16,
-            895u16, 891u16, 889u16, 896u16, 887u16, 900u16, 890u16, 897u16, 899u16, 898u16,
-            1015u16, 1026u16, 1023u16, 1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16,
-            1156u16, 1157u16, 1243u16, 1247u16, 1255u16, 1251u16, 422u16, 576u16, 1076u16, 1080u16,
-            1085u16, 427u16, 1104u16, 1108u16, 1112u16, 1091u16, 1095u16, 1099u16, 167u16, 168u16,
-            169u16, 170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16,
-            180u16, 181u16, 182u16, 784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16,
-            792u16, 793u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 653u16, 654u16, 655u16,
-            656u16, 657u16, 659u16, 660u16, 975u16, 976u16, 661u16, 663u16, 658u16, 662u16, 665u16,
-            678u16, 671u16, 666u16, 669u16, 670u16, 673u16, 674u16, 675u16, 587u16, 588u16, 589u16,
-            716u16, 906u16, 668u16, 667u16, 907u16, 676u16, 902u16, 908u16, 905u16, 903u16, 909u16,
-            901u16, 913u16, 904u16, 910u16, 912u16, 911u16, 1017u16, 1027u16, 1022u16, 1158u16,
-            1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1244u16, 1248u16,
-            1256u16, 1252u16, 672u16, 664u16, 1075u16, 1079u16, 1084u16, 428u16, 1103u16, 1107u16,
-            1111u16, 1090u16, 1094u16, 1098u16, 183u16, 184u16, 185u16, 186u16, 187u16, 188u16,
-            189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16, 196u16, 197u16, 198u16, 800u16,
-            801u16, 802u16, 803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 810u16, 811u16,
-            812u16, 813u16, 814u16, 815u16, 265u16, 702u16, 703u16, 704u16, 705u16, 707u16, 708u16,
-            989u16, 990u16, 709u16, 711u16, 706u16, 710u16, 1166u16, 1167u16, 1168u16, 1169u16,
-            1170u16, 1171u16, 1172u16, 1173u16, 308u16, 369u16, 367u16, 371u16, 372u16, 368u16,
-            365u16, 366u16, 981u16, 982u16, 373u16, 375u16, 370u16, 374u16, 580u16, 1174u16,
-            1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1132u16, 1133u16, 44u16,
-            50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16, 449u16, 450u16, 111u16,
-            112u16, 320u16, 321u16, 529u16, 1223u16, 1224u16, 8u16, 11u16, 423u16, 9u16, 10u16,
-            1239u16, 39u16, 41u16, 40u16, 326u16, 610u16, 879u16, 728u16, 376u16, 377u16, 378u16,
-            379u16, 520u16, 521u16, 522u16, 349u16, 350u16, 351u16, 352u16, 353u16, 354u16, 355u16,
-            356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16, 364u16, 553u16, 554u16,
-            555u16, 556u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16, 563u16, 564u16, 565u16,
-            566u16, 567u16, 568u16, 1134u16, 1135u16, 1136u16, 1137u16, 1138u16, 1139u16, 1140u16,
-            1141u16, 1142u16, 1143u16, 1144u16, 1145u16, 1146u16, 1147u16, 1148u16, 1149u16,
-            1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16, 1190u16,
-            1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 868u16, 869u16, 870u16,
-            871u16, 872u16, 199u16, 150u16, 347u16, 835u16, 837u16, 838u16, 839u16, 840u16, 841u16,
-            842u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16, 859u16, 860u16, 861u16, 862u16,
-            880u16, 882u16, 938u16, 1070u16, 1071u16, 1072u16, 1073u16, 1121u16, 1u16, 2u16, 3u16,
-            4u16, 5u16, 6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16,
-            109u16, 110u16, 113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16,
-            218u16, 219u16, 220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16,
-            250u16, 252u16, 253u16, 327u16, 328u16, 330u16, 332u16, 334u16, 335u16, 336u16, 337u16,
-            338u16, 343u16, 345u16, 346u16, 380u16, 381u16, 382u16, 383u16, 384u16, 385u16, 386u16,
-            387u16, 388u16, 389u16, 390u16, 409u16, 410u16, 411u16, 425u16, 426u16, 430u16, 431u16,
-            435u16, 436u16, 442u16, 443u16, 444u16, 445u16, 451u16, 454u16, 458u16, 459u16, 523u16,
-            527u16, 528u16, 530u16, 531u16, 532u16, 533u16, 536u16, 577u16, 578u16, 581u16, 582u16,
-            583u16, 590u16, 591u16, 609u16, 649u16, 650u16, 651u16, 677u16, 679u16, 680u16, 681u16,
-            715u16, 717u16, 719u16, 724u16, 726u16, 727u16, 729u16, 730u16, 731u16, 732u16, 734u16,
-            834u16, 836u16, 928u16, 929u16, 930u16, 931u16, 932u16, 933u16, 934u16, 935u16, 936u16,
-            937u16, 949u16, 950u16, 956u16, 958u16, 965u16, 967u16, 995u16, 996u16, 997u16, 998u16,
-            999u16, 1000u16, 1001u16, 1002u16, 1003u16, 1004u16, 1005u16, 1006u16, 1007u16,
-            1008u16, 1013u16, 1014u16, 1018u16, 1019u16, 1020u16, 1021u16, 1025u16, 1031u16,
-            1032u16, 1033u16, 1068u16, 1069u16, 1074u16, 1078u16, 1082u16, 1083u16, 1087u16,
-            1088u16, 1089u16, 1093u16, 1097u16, 1101u16, 1102u16, 1106u16, 1110u16, 1114u16,
-            1115u16, 1116u16, 1118u16, 1119u16, 1120u16, 1122u16, 1123u16, 1222u16, 1234u16,
-            1240u16, 1241u16, 1242u16, 1246u16, 1250u16, 1254u16, 1258u16, 1259u16, 1260u16,
-            1261u16, 1262u16, 1263u16, 1264u16, 1265u16, 1268u16, 1269u16, 1270u16, 1272u16,
-            1273u16, 1274u16, 1275u16, 1276u16, 1278u16, 135u16, 97u16, 94u16, 95u16, 101u16,
-            100u16, 98u16, 96u16, 106u16, 107u16, 102u16, 99u16, 103u16, 104u16, 105u16,
+            164u16, 165u16, 166u16, 395u16, 396u16, 397u16, 398u16, 399u16, 400u16, 401u16, 402u16,
+            403u16, 441u16, 442u16, 443u16, 444u16, 612u16, 541u16, 542u16, 543u16, 544u16, 545u16,
+            546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 556u16,
+            762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16,
+            773u16, 774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16,
+            784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16, 792u16, 793u16, 826u16,
+            827u16, 828u16, 829u16, 830u16, 831u16, 832u16, 833u16, 834u16, 835u16, 836u16, 837u16,
+            838u16, 839u16, 840u16, 841u16, 1148u16, 1149u16, 1150u16, 1151u16, 1152u16, 1153u16,
+            1154u16, 1155u16, 1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16,
+            1229u16, 528u16, 529u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
+            987u16, 988u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1038u16, 337u16, 704u16,
+            706u16, 707u16, 701u16, 702u16, 703u16, 989u16, 990u16, 708u16, 710u16, 705u16, 709u16,
+            436u16, 694u16, 692u16, 696u16, 697u16, 693u16, 423u16, 691u16, 993u16, 994u16, 698u16,
+            700u16, 695u16, 699u16, 464u16, 465u16, 924u16, 925u16, 926u16, 927u16, 928u16, 929u16,
+            931u16, 932u16, 933u16, 934u16, 935u16, 936u16, 1026u16, 1034u16, 1040u16, 1270u16,
+            1274u16, 1278u16, 1282u16, 930u16, 1088u16, 1092u16, 1097u16, 433u16, 1116u16, 1120u16,
+            1124u16, 1103u16, 1107u16, 1111u16, 618u16, 331u16, 1130u16, 1134u16, 1138u16, 853u16,
+            854u16, 855u16, 856u16, 857u16, 13u16, 14u16, 15u16, 16u16, 17u16, 19u16, 21u16,
+            983u16, 984u16, 22u16, 24u16, 18u16, 23u16, 57u16, 81u16, 69u16, 90u16, 58u16, 20u16,
+            70u16, 91u16, 51u16, 75u16, 71u16, 84u16, 55u16, 79u16, 67u16, 88u16, 53u16, 77u16,
+            65u16, 86u16, 54u16, 78u16, 66u16, 87u16, 52u16, 76u16, 64u16, 85u16, 59u16, 82u16,
+            72u16, 92u16, 56u16, 80u16, 68u16, 89u16, 60u16, 83u16, 73u16, 93u16, 971u16, 972u16,
+            973u16, 974u16, 962u16, 963u16, 964u16, 965u16, 63u16, 74u16, 223u16, 224u16, 225u16,
+            226u16, 227u16, 228u16, 229u16, 230u16, 231u16, 232u16, 234u16, 235u16, 233u16, 244u16,
+            459u16, 460u16, 461u16, 573u16, 575u16, 576u16, 995u16, 996u16, 577u16, 579u16, 574u16,
+            578u16, 268u16, 452u16, 424u16, 425u16, 437u16, 538u16, 661u16, 588u16, 589u16, 590u16,
+            727u16, 902u16, 903u16, 904u16, 898u16, 905u16, 901u16, 899u16, 906u16, 897u16, 910u16,
+            900u16, 907u16, 909u16, 908u16, 1025u16, 1036u16, 1033u16, 1174u16, 1175u16, 1176u16,
+            1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1268u16, 1272u16, 1280u16, 1276u16,
+            426u16, 580u16, 1087u16, 1091u16, 1096u16, 431u16, 1115u16, 1119u16, 1123u16, 1102u16,
+            1106u16, 1110u16, 617u16, 330u16, 1129u16, 1133u16, 1137u16, 167u16, 168u16, 169u16,
+            170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16,
+            181u16, 182u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 800u16, 801u16, 802u16,
+            803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 662u16, 663u16, 664u16, 665u16,
+            666u16, 668u16, 669u16, 985u16, 986u16, 670u16, 672u16, 667u16, 671u16, 674u16, 687u16,
+            680u16, 675u16, 678u16, 679u16, 682u16, 683u16, 684u16, 591u16, 592u16, 593u16, 725u16,
+            916u16, 677u16, 676u16, 917u16, 685u16, 912u16, 918u16, 915u16, 913u16, 919u16, 911u16,
+            923u16, 914u16, 920u16, 922u16, 921u16, 1027u16, 1037u16, 1032u16, 1128u16, 1132u16,
+            1136u16, 1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16,
+            1269u16, 1273u16, 1281u16, 1277u16, 681u16, 673u16, 1086u16, 1090u16, 1095u16, 432u16,
+            1114u16, 1118u16, 1122u16, 1101u16, 1105u16, 1109u16, 616u16, 329u16, 183u16, 184u16,
+            185u16, 186u16, 187u16, 188u16, 189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16,
+            196u16, 197u16, 198u16, 810u16, 811u16, 812u16, 813u16, 814u16, 815u16, 816u16, 817u16,
+            818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 265u16, 711u16, 712u16,
+            713u16, 714u16, 716u16, 717u16, 999u16, 1000u16, 718u16, 720u16, 715u16, 719u16,
+            1190u16, 1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 308u16, 373u16,
+            371u16, 375u16, 376u16, 372u16, 369u16, 370u16, 991u16, 992u16, 377u16, 379u16, 374u16,
+            378u16, 584u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16,
+            1156u16, 1157u16, 44u16, 50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16,
+            453u16, 454u16, 111u16, 112u16, 320u16, 321u16, 533u16, 1247u16, 1248u16, 1249u16,
+            8u16, 11u16, 427u16, 9u16, 10u16, 1264u16, 39u16, 41u16, 40u16, 326u16, 614u16, 615u16,
+            619u16, 889u16, 738u16, 737u16, 380u16, 381u16, 382u16, 383u16, 524u16, 525u16, 526u16,
+            353u16, 354u16, 355u16, 356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16,
+            364u16, 365u16, 366u16, 367u16, 368u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16,
+            563u16, 564u16, 565u16, 566u16, 567u16, 568u16, 569u16, 570u16, 571u16, 572u16,
+            1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1166u16,
+            1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16, 1206u16, 1207u16,
+            1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 1214u16, 1215u16, 1216u16,
+            1217u16, 1218u16, 1219u16, 1220u16, 1221u16, 878u16, 879u16, 880u16, 881u16, 882u16,
+            199u16, 150u16, 351u16, 845u16, 847u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16,
+            859u16, 860u16, 861u16, 862u16, 868u16, 869u16, 870u16, 871u16, 872u16, 890u16, 892u16,
+            948u16, 1081u16, 1082u16, 1083u16, 1084u16, 1144u16, 1u16, 2u16, 3u16, 4u16, 5u16,
+            6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16, 109u16, 110u16,
+            113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16, 218u16, 219u16,
+            220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16, 250u16, 252u16,
+            253u16, 327u16, 328u16, 332u16, 334u16, 336u16, 338u16, 339u16, 340u16, 341u16, 342u16,
+            347u16, 349u16, 350u16, 384u16, 385u16, 386u16, 387u16, 388u16, 389u16, 390u16, 391u16,
+            392u16, 393u16, 394u16, 413u16, 414u16, 415u16, 429u16, 430u16, 434u16, 435u16, 439u16,
+            440u16, 446u16, 447u16, 448u16, 449u16, 455u16, 458u16, 462u16, 463u16, 527u16, 531u16,
+            532u16, 534u16, 535u16, 536u16, 537u16, 540u16, 581u16, 582u16, 585u16, 586u16, 587u16,
+            594u16, 595u16, 613u16, 658u16, 659u16, 660u16, 686u16, 688u16, 689u16, 690u16, 724u16,
+            726u16, 728u16, 733u16, 735u16, 736u16, 739u16, 740u16, 741u16, 742u16, 744u16, 844u16,
+            846u16, 938u16, 939u16, 940u16, 941u16, 942u16, 943u16, 944u16, 945u16, 946u16, 947u16,
+            959u16, 960u16, 966u16, 968u16, 975u16, 977u16, 1005u16, 1006u16, 1007u16, 1008u16,
+            1009u16, 1010u16, 1011u16, 1012u16, 1013u16, 1014u16, 1015u16, 1016u16, 1017u16,
+            1018u16, 1023u16, 1024u16, 1028u16, 1029u16, 1030u16, 1031u16, 1035u16, 1041u16,
+            1042u16, 1043u16, 1078u16, 1080u16, 1085u16, 1089u16, 1093u16, 1094u16, 1098u16,
+            1099u16, 1100u16, 1104u16, 1108u16, 1112u16, 1113u16, 1117u16, 1121u16, 1125u16,
+            1126u16, 1127u16, 1131u16, 1135u16, 1139u16, 1141u16, 1142u16, 1143u16, 1145u16,
+            1146u16, 1246u16, 1259u16, 1265u16, 1266u16, 1267u16, 1271u16, 1275u16, 1279u16,
+            1283u16, 1284u16, 1285u16, 1286u16, 1287u16, 1288u16, 1289u16, 1290u16, 1293u16,
+            1294u16, 1295u16, 1297u16, 1298u16, 1299u16, 1300u16, 1147u16, 1301u16, 1303u16,
+            135u16, 97u16, 94u16, 95u16, 101u16, 100u16, 98u16, 96u16, 106u16, 107u16, 102u16,
+            99u16, 103u16, 104u16, 105u16,
         ],
         "minecraft:causes_suffocation",
     );
     pub const MINECRAFT_CAVE_VINES: Tag = (
         &["cave_vines_plant", "cave_vines"],
-        &[1226u16, 1225u16],
+        &[1251u16, 1250u16],
         "minecraft:cave_vines",
     );
     pub const MINECRAFT_CEILING_HANGING_SIGNS: Tag = (
@@ -11822,7 +12044,7 @@ pub mod Block {
             "waxed_oxidized_copper_chain",
         ],
         &[
-            400u16, 401u16, 402u16, 403u16, 404u16, 405u16, 406u16, 407u16, 408u16,
+            404u16, 405u16, 406u16, 407u16, 408u16, 409u16, 410u16, 411u16, 412u16,
         ],
         "minecraft:chains",
     );
@@ -11849,7 +12071,7 @@ pub mod Block {
             "cave_vines_plant",
         ],
         &[
-            266u16, 416u16, 927u16, 968u16, 969u16, 970u16, 971u16, 1225u16, 1226u16,
+            266u16, 420u16, 937u16, 978u16, 979u16, 980u16, 981u16, 1250u16, 1251u16,
         ],
         "minecraft:climbable",
     );
@@ -11885,9 +12107,9 @@ pub mod Block {
             "resin_clump",
         ],
         &[
-            592u16, 593u16, 594u16, 595u16, 596u16, 597u16, 598u16, 599u16, 600u16, 601u16, 602u16,
-            603u16, 604u16, 605u16, 606u16, 607u16, 1230u16, 1279u16, 325u16, 960u16, 959u16,
-            972u16, 418u16,
+            596u16, 597u16, 598u16, 599u16, 600u16, 601u16, 602u16, 603u16, 604u16, 605u16, 606u16,
+            607u16, 608u16, 609u16, 610u16, 611u16, 1255u16, 1304u16, 325u16, 970u16, 969u16,
+            982u16, 422u16,
         ],
         "minecraft:combination_step_sound_blocks",
     );
@@ -11962,9 +12184,9 @@ pub mod Block {
             57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16, 51u16, 75u16, 71u16, 84u16,
             55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16, 54u16, 78u16, 66u16, 87u16,
             52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16, 56u16, 80u16, 68u16, 89u16,
-            60u16, 83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16, 952u16, 953u16, 954u16,
-            955u16, 97u16, 94u16, 95u16, 101u16, 100u16, 98u16, 96u16, 106u16, 107u16, 102u16,
-            99u16, 103u16, 104u16, 105u16, 730u16, 958u16,
+            60u16, 83u16, 73u16, 93u16, 971u16, 972u16, 973u16, 974u16, 962u16, 963u16, 964u16,
+            965u16, 97u16, 94u16, 95u16, 101u16, 100u16, 98u16, 96u16, 106u16, 107u16, 102u16,
+            99u16, 103u16, 104u16, 105u16, 740u16, 968u16,
         ],
         "minecraft:completes_find_tree_tutorial",
     );
@@ -11988,8 +12210,8 @@ pub mod Block {
             "black_concrete",
         ],
         &[
-            768u16, 769u16, 770u16, 771u16, 772u16, 773u16, 774u16, 775u16, 776u16, 777u16, 778u16,
-            779u16, 780u16, 781u16, 782u16, 783u16,
+            778u16, 779u16, 780u16, 781u16, 782u16, 783u16, 784u16, 785u16, 786u16, 787u16, 788u16,
+            789u16, 790u16, 791u16, 792u16, 793u16,
         ],
         "minecraft:concrete",
     );
@@ -12013,8 +12235,8 @@ pub mod Block {
             "black_concrete_powder",
         ],
         &[
-            816u16, 817u16, 818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 826u16,
-            827u16, 828u16, 829u16, 830u16, 831u16,
+            826u16, 827u16, 828u16, 829u16, 830u16, 831u16, 832u16, 833u16, 834u16, 835u16, 836u16,
+            837u16, 838u16, 839u16, 840u16, 841u16,
         ],
         "minecraft:concrete_powders",
     );
@@ -12038,8 +12260,8 @@ pub mod Block {
             "black_concrete_slab",
         ],
         &[
-            800u16, 801u16, 802u16, 803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 810u16,
-            811u16, 812u16, 813u16, 814u16, 815u16,
+            810u16, 811u16, 812u16, 813u16, 814u16, 815u16, 816u16, 817u16, 818u16, 819u16, 820u16,
+            821u16, 822u16, 823u16, 824u16, 825u16,
         ],
         "minecraft:concrete_slabs",
     );
@@ -12063,8 +12285,8 @@ pub mod Block {
             "black_concrete_stairs",
         ],
         &[
-            784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16, 792u16, 793u16, 794u16,
-            795u16, 796u16, 797u16, 798u16, 799u16,
+            794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 800u16, 801u16, 802u16, 803u16, 804u16,
+            805u16, 806u16, 807u16, 808u16, 809u16,
         ],
         "minecraft:concrete_stairs",
     );
@@ -12075,12 +12297,12 @@ pub mod Block {
             "sea_lantern",
             "dark_prismarine",
         ],
-        &[581u16, 582u16, 590u16, 583u16],
+        &[585u16, 586u16, 594u16, 587u16],
         "minecraft:conduit_effect_block",
     );
     pub const MINECRAFT_CONVERTIBLE_TO_MUD: Tag = (
         &["dirt", "coarse_dirt", "rooted_dirt"],
-        &[9u16, 10u16, 1239u16],
+        &[9u16, 10u16, 1264u16],
         "minecraft:convertible_to_mud",
     );
     pub const MINECRAFT_COPPER: Tag = (
@@ -12095,7 +12317,7 @@ pub mod Block {
             "waxed_oxidized_copper",
         ],
         &[
-            1124u16, 1125u16, 1126u16, 1127u16, 1128u16, 1129u16, 1130u16, 1131u16,
+            1148u16, 1149u16, 1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16,
         ],
         "minecraft:copper",
     );
@@ -12111,7 +12333,7 @@ pub mod Block {
             "waxed_oxidized_copper_chest",
         ],
         &[
-            1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16,
+            1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16, 1229u16,
         ],
         "minecraft:copper_chests",
     );
@@ -12127,13 +12349,13 @@ pub mod Block {
             "waxed_oxidized_copper_golem_statue",
         ],
         &[
-            1206u16, 1207u16, 1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16,
+            1230u16, 1231u16, 1232u16, 1233u16, 1234u16, 1235u16, 1236u16, 1237u16,
         ],
         "minecraft:copper_golem_statues",
     );
     pub const MINECRAFT_COPPER_ORES: Tag = (
         &["copper_ore", "deepslate_copper_ore"],
-        &[1132u16, 1133u16],
+        &[1156u16, 1157u16],
         "minecraft:copper_ores",
     );
     pub const MINECRAFT_CORAL_BLOCKS: Tag = (
@@ -12144,7 +12366,7 @@ pub mod Block {
             "fire_coral_block",
             "horn_coral_block",
         ],
-        &[843u16, 844u16, 845u16, 846u16, 847u16],
+        &[853u16, 854u16, 855u16, 856u16, 857u16],
         "minecraft:coral_blocks",
     );
     pub const MINECRAFT_CORAL_PLANTS: Tag = (
@@ -12155,7 +12377,7 @@ pub mod Block {
             "fire_coral",
             "horn_coral",
         ],
-        &[853u16, 854u16, 855u16, 856u16, 857u16],
+        &[863u16, 864u16, 865u16, 866u16, 867u16],
         "minecraft:coral_plants",
     );
     pub const MINECRAFT_CORALS: Tag = (
@@ -12172,7 +12394,7 @@ pub mod Block {
             "horn_coral_fan",
         ],
         &[
-            853u16, 854u16, 855u16, 856u16, 857u16, 863u16, 864u16, 865u16, 866u16, 867u16,
+            863u16, 864u16, 865u16, 866u16, 867u16, 873u16, 874u16, 875u16, 876u16, 877u16,
         ],
         "minecraft:corals",
     );
@@ -12183,7 +12405,7 @@ pub mod Block {
             "crimson_hyphae",
             "stripped_crimson_hyphae",
         ],
-        &[961u16, 962u16, 963u16, 964u16],
+        &[971u16, 972u16, 973u16, 974u16],
         "minecraft:crimson_stems",
     );
     pub const MINECRAFT_CROPS: Tag = (
@@ -12198,13 +12420,13 @@ pub mod Block {
             "pitcher_crop",
         ],
         &[
-            723u16, 493u16, 494u16, 251u16, 415u16, 414u16, 720u16, 721u16,
+            732u16, 497u16, 498u16, 251u16, 419u16, 418u16, 729u16, 730u16,
         ],
         "minecraft:crops",
     );
     pub const MINECRAFT_CRYSTAL_SOUND_BLOCKS: Tag = (
         &["amethyst_block", "budding_amethyst"],
-        &[1068u16, 1069u16],
+        &[1078u16, 1080u16],
         "minecraft:crystal_sound_blocks",
     );
     pub const MINECRAFT_CUSHION_USES_COLLISION_SHAPE: Tag = (
@@ -12216,7 +12438,7 @@ pub mod Block {
             "hopper",
             "composter",
         ],
-        &[437u16, 438u16, 439u16, 440u16, 530u16, 999u16],
+        &[441u16, 442u16, 443u16, 444u16, 534u16, 1009u16],
         "minecraft:cushion_uses_collision_shape",
     );
     pub const MINECRAFT_DAMPENS_VIBRATIONS: Tag = (
@@ -12288,8 +12510,8 @@ pub mod Block {
         ],
         &[
             151u16, 152u16, 153u16, 154u16, 155u16, 156u16, 157u16, 158u16, 159u16, 160u16, 161u16,
-            162u16, 163u16, 164u16, 165u16, 166u16, 592u16, 593u16, 594u16, 595u16, 596u16, 597u16,
-            598u16, 599u16, 600u16, 601u16, 602u16, 603u16, 604u16, 605u16, 606u16, 607u16, 183u16,
+            162u16, 163u16, 164u16, 165u16, 166u16, 596u16, 597u16, 598u16, 599u16, 600u16, 601u16,
+            602u16, 603u16, 604u16, 605u16, 606u16, 607u16, 608u16, 609u16, 610u16, 611u16, 183u16,
             184u16, 185u16, 186u16, 187u16, 188u16, 189u16, 190u16, 191u16, 192u16, 193u16, 194u16,
             195u16, 196u16, 197u16, 198u16, 167u16, 168u16, 169u16, 170u16, 171u16, 172u16, 173u16,
             174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16, 181u16, 182u16,
@@ -12309,10 +12531,12 @@ pub mod Block {
             "wither_rose",
             "pointed_dripstone",
             "powder_snow",
+            "sulfur_spike",
+            "icicle",
         ],
         &[
-            240u16, 241u16, 439u16, 949u16, 950u16, 328u16, 729u16, 951u16, 213u16, 1223u16,
-            1117u16,
+            240u16, 241u16, 443u16, 959u16, 960u16, 332u16, 739u16, 961u16, 213u16, 1248u16,
+            1140u16, 1249u16, 1247u16,
         ],
         "minecraft:dangerous_for_teleportation",
     );
@@ -12328,7 +12552,7 @@ pub mod Block {
     );
     pub const MINECRAFT_DEEPSLATE_ORE_REPLACEABLES: Tag = (
         &["deepslate"],
-        &[1241u16],
+        &[1266u16],
         "minecraft:deepslate_ore_replaceables",
     );
     pub const MINECRAFT_DEFAULT_IMMUNE_TO: Tag = (&[], &[], "minecraft:default_immune_to");
@@ -12339,12 +12563,12 @@ pub mod Block {
     );
     pub const MINECRAFT_DIRT: Tag = (
         &["dirt", "coarse_dirt", "rooted_dirt"],
-        &[9u16, 10u16, 1239u16],
+        &[9u16, 10u16, 1264u16],
         "minecraft:dirt",
     );
     pub const MINECRAFT_DOES_NOT_BLOCK_HOPPERS: Tag = (
         &["bee_nest", "beehive"],
-        &[1001u16, 1002u16],
+        &[1011u16, 1012u16],
         "minecraft:does_not_block_hoppers",
     );
     pub const MINECRAFT_DOORS: Tag = (
@@ -12373,9 +12597,9 @@ pub mod Block {
             "iron_door",
         ],
         &[
-            265u16, 702u16, 703u16, 704u16, 705u16, 707u16, 708u16, 989u16, 990u16, 709u16, 711u16,
-            706u16, 710u16, 1166u16, 1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16,
-            308u16,
+            265u16, 711u16, 712u16, 713u16, 714u16, 716u16, 717u16, 999u16, 1000u16, 718u16,
+            720u16, 715u16, 719u16, 1190u16, 1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16,
+            1197u16, 308u16,
         ],
         "minecraft:doors",
     );
@@ -12402,14 +12626,14 @@ pub mod Block {
             "test_instance_block",
         ],
         &[
-            578u16, 36u16, 441u16, 442u16, 725u16, 458u16, 726u16, 727u16, 995u16, 996u16, 199u16,
-            237u16, 1007u16, 443u16, 391u16, 1008u16, 1272u16, 997u16, 998u16,
+            582u16, 36u16, 445u16, 446u16, 734u16, 462u16, 735u16, 736u16, 1005u16, 1006u16,
+            199u16, 237u16, 1017u16, 447u16, 395u16, 1018u16, 1297u16, 1007u16, 1008u16,
         ],
         "minecraft:dragon_immune",
     );
     pub const MINECRAFT_DRAGON_TRANSPARENT: Tag = (
         &["light", "fire", "soul_fire"],
-        &[579u16, 240u16, 241u16],
+        &[583u16, 240u16, 241u16],
         "minecraft:dragon_transparent",
     );
     pub const MINECRAFT_DRIPSTONE_REPLACEABLE_BLOCKS: Tag = (
@@ -12421,7 +12645,7 @@ pub mod Block {
             "tuff",
             "deepslate",
         ],
-        &[1u16, 2u16, 4u16, 6u16, 1074u16, 1241u16],
+        &[1u16, 2u16, 4u16, 6u16, 1085u16, 1266u16],
         "minecraft:dripstone_replaceable_blocks",
     );
     pub const MINECRAFT_EDIBLE_FOR_SHEEP: Tag = (
@@ -12431,17 +12655,17 @@ pub mod Block {
     );
     pub const MINECRAFT_EMERALD_ORES: Tag = (
         &["emerald_ore", "deepslate_emerald_ore"],
-        &[449u16, 450u16],
+        &[453u16, 454u16],
         "minecraft:emerald_ores",
     );
     pub const MINECRAFT_ENABLES_BUBBLE_COLUMN_DRAG_DOWN: Tag = (
         &["magma_block"],
-        &[729u16],
+        &[739u16],
         "minecraft:enables_bubble_column_drag_down",
     );
     pub const MINECRAFT_ENABLES_BUBBLE_COLUMN_PUSH_UP: Tag = (
         &["soul_sand"],
-        &[335u16],
+        &[339u16],
         "minecraft:enables_bubble_column_push_up",
     );
     pub const MINECRAFT_ENCHANTMENT_POWER_PROVIDER: Tag = (
@@ -12484,8 +12708,8 @@ pub mod Block {
         ],
         &[
             0u16, 37u16, 38u16, 140u16, 141u16, 142u16, 143u16, 144u16, 145u16, 146u16, 147u16,
-            148u16, 240u16, 241u16, 325u16, 416u16, 417u16, 418u16, 579u16, 615u16, 616u16, 733u16,
-            884u16, 885u16, 886u16, 959u16, 960u16, 972u16, 1233u16, 1238u16,
+            148u16, 240u16, 241u16, 325u16, 420u16, 421u16, 422u16, 583u16, 624u16, 625u16, 743u16,
+            894u16, 895u16, 896u16, 969u16, 970u16, 982u16, 1258u16, 1263u16,
         ],
         "minecraft:enchantment_power_transmitter",
     );
@@ -12502,11 +12726,13 @@ pub mod Block {
             "wither_rose",
             "pointed_dripstone",
             "powder_snow",
+            "sulfur_spike",
+            "icicle",
             "bedrock",
         ],
         &[
-            240u16, 241u16, 439u16, 949u16, 950u16, 328u16, 729u16, 951u16, 213u16, 1223u16,
-            1117u16, 36u16,
+            240u16, 241u16, 443u16, 959u16, 960u16, 332u16, 739u16, 961u16, 213u16, 1248u16,
+            1140u16, 1249u16, 1247u16, 36u16,
         ],
         "minecraft:enderman_does_not_teleport_to",
     );
@@ -12559,11 +12785,11 @@ pub mod Block {
             "cactus_flower",
         ],
         &[
-            200u16, 1281u16, 203u16, 204u16, 205u16, 206u16, 207u16, 208u16, 209u16, 210u16,
-            211u16, 212u16, 214u16, 213u16, 202u16, 1282u16, 201u16, 9u16, 10u16, 1239u16, 1240u16,
-            62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 39u16, 41u16, 42u16, 215u16, 216u16,
-            220u16, 328u16, 330u16, 410u16, 345u16, 411u16, 966u16, 965u16, 972u16, 957u16, 956u16,
-            959u16, 329u16,
+            200u16, 1306u16, 203u16, 204u16, 205u16, 206u16, 207u16, 208u16, 209u16, 210u16,
+            211u16, 212u16, 214u16, 213u16, 202u16, 1307u16, 201u16, 9u16, 10u16, 1264u16, 1265u16,
+            62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 39u16, 41u16, 42u16, 215u16, 216u16,
+            220u16, 332u16, 334u16, 414u16, 349u16, 415u16, 976u16, 975u16, 982u16, 967u16, 966u16,
+            969u16, 333u16,
         ],
         "minecraft:enderman_holdable",
     );
@@ -12890,6 +13116,11 @@ pub mod Block {
             "sulfur_wall",
             "polished_sulfur_wall",
             "sulfur_brick_wall",
+            "packed_ice_brick_wall",
+            "snow_brick_wall",
+            "calcite_wall",
+            "polished_calcite_wall",
+            "polished_calcite_brick_wall",
             "tube_coral_block",
             "brain_coral_block",
             "bubble_coral_block",
@@ -13036,6 +13267,11 @@ pub mod Block {
             "sulfur_stairs",
             "polished_sulfur_stairs",
             "sulfur_brick_stairs",
+            "packed_ice_brick_stairs",
+            "snow_brick_stairs",
+            "calcite_stairs",
+            "polished_calcite_stairs",
+            "polished_calcite_brick_stairs",
             "white_wool_stairs",
             "orange_wool_stairs",
             "magenta_wool_stairs",
@@ -13113,6 +13349,9 @@ pub mod Block {
             "blackstone_slab",
             "polished_blackstone_slab",
             "polished_blackstone_brick_slab",
+            "calcite_slab",
+            "polished_calcite_slab",
+            "polished_calcite_brick_slab",
             "cut_copper_slab",
             "exposed_cut_copper_slab",
             "weathered_cut_copper_slab",
@@ -13137,6 +13376,8 @@ pub mod Block {
             "sulfur_slab",
             "polished_sulfur_slab",
             "sulfur_brick_slab",
+            "packed_ice_brick_slab",
+            "snow_brick_slab",
             "white_wool_slab",
             "orange_wool_slab",
             "magenta_wool_slab",
@@ -13231,6 +13472,7 @@ pub mod Block {
             "redstone_ore",
             "deepslate_redstone_ore",
             "nether_quartz_ore",
+            "icicle",
             "pointed_dripstone",
             "sulfur_spike",
             "grass_block",
@@ -13244,7 +13486,10 @@ pub mod Block {
             "suspicious_sand",
             "ice",
             "packed_ice",
+            "packed_ice_bricks",
+            "chiseled_packed_ice",
             "blue_ice",
+            "brittle_ice",
             "frosted_ice",
             "stone_bricks",
             "mossy_stone_bricks",
@@ -13391,6 +13636,7 @@ pub mod Block {
             "farmland",
             "furnace",
             "snow_block",
+            "snow_bricks",
             "cactus",
             "clay",
             "jukebox",
@@ -13523,6 +13769,9 @@ pub mod Block {
             "cinnabar_bricks",
             "chiseled_cinnabar",
             "calcite",
+            "calcite_pillar",
+            "polished_calcite",
+            "polished_calcite_bricks",
             "tinted_glass",
             "sculk_sensor",
             "calibrated_sculk_sensor",
@@ -13552,6 +13801,7 @@ pub mod Block {
             "decorated_pot",
             "crafter",
             "trial_spawner",
+            "chiseled_soulshale",
             "vault",
             "pale_moss_block",
             "straw_bed",
@@ -13573,101 +13823,109 @@ pub mod Block {
         &[
             280u16, 281u16, 282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16,
             291u16, 292u16, 293u16, 294u16, 295u16, 296u16, 297u16, 298u16, 299u16, 300u16, 303u16,
-            304u16, 301u16, 305u16, 302u16, 400u16, 401u16, 402u16, 403u16, 404u16, 405u16, 406u16,
-            407u16, 408u16, 617u16, 618u16, 619u16, 620u16, 621u16, 622u16, 623u16, 624u16, 625u16,
-            626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16,
-            637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16, 646u16, 647u16,
-            648u16, 735u16, 736u16, 737u16, 738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16,
-            745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 939u16, 940u16, 941u16, 942u16,
-            943u16, 944u16, 945u16, 946u16, 947u16, 948u16, 1051u16, 1052u16, 1053u16, 1054u16,
-            1055u16, 1056u16, 1057u16, 1058u16, 1059u16, 1060u16, 1061u16, 1062u16, 1063u16,
-            1064u16, 1065u16, 1066u16, 1067u16, 1214u16, 1215u16, 1216u16, 1217u16, 1218u16,
-            1219u16, 1220u16, 1221u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
+            304u16, 301u16, 305u16, 302u16, 404u16, 405u16, 406u16, 407u16, 408u16, 409u16, 410u16,
+            411u16, 412u16, 626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16,
+            635u16, 636u16, 637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16,
+            646u16, 647u16, 648u16, 649u16, 650u16, 651u16, 652u16, 653u16, 654u16, 655u16, 656u16,
+            657u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 752u16, 753u16, 754u16,
+            755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 949u16, 950u16, 951u16, 952u16,
+            953u16, 954u16, 955u16, 956u16, 957u16, 958u16, 1061u16, 1062u16, 1063u16, 1064u16,
+            1065u16, 1066u16, 1067u16, 1068u16, 1069u16, 1070u16, 1071u16, 1072u16, 1073u16,
+            1074u16, 1075u16, 1076u16, 1077u16, 1238u16, 1239u16, 1240u16, 1241u16, 1242u16,
+            1243u16, 1244u16, 1245u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
             126u16, 127u16, 128u16, 129u16, 130u16, 131u16, 132u16, 133u16, 134u16, 151u16, 152u16,
             153u16, 154u16, 155u16, 156u16, 157u16, 158u16, 159u16, 160u16, 161u16, 162u16, 163u16,
-            164u16, 165u16, 166u16, 391u16, 392u16, 393u16, 394u16, 395u16, 396u16, 397u16, 398u16,
-            399u16, 437u16, 438u16, 439u16, 440u16, 608u16, 537u16, 538u16, 539u16, 540u16, 541u16,
-            542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16,
-            752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 762u16,
-            763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16, 773u16,
-            774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16, 816u16,
-            817u16, 818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 826u16, 827u16,
-            828u16, 829u16, 830u16, 831u16, 1124u16, 1125u16, 1126u16, 1127u16, 1128u16, 1129u16,
-            1130u16, 1131u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16,
-            1205u16, 524u16, 525u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
-            977u16, 978u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1028u16, 333u16, 695u16,
-            697u16, 698u16, 692u16, 693u16, 694u16, 979u16, 980u16, 699u16, 701u16, 696u16, 700u16,
-            432u16, 685u16, 683u16, 687u16, 688u16, 684u16, 419u16, 682u16, 983u16, 984u16, 689u16,
-            691u16, 686u16, 690u16, 460u16, 461u16, 914u16, 915u16, 916u16, 917u16, 918u16, 919u16,
-            921u16, 922u16, 923u16, 924u16, 925u16, 926u16, 1016u16, 1024u16, 1030u16, 1245u16,
-            1249u16, 1253u16, 1257u16, 920u16, 1077u16, 1081u16, 1086u16, 429u16, 1105u16, 1109u16,
-            1113u16, 1092u16, 1096u16, 1100u16, 843u16, 844u16, 845u16, 846u16, 847u16, 13u16,
-            14u16, 15u16, 16u16, 17u16, 19u16, 21u16, 973u16, 974u16, 22u16, 24u16, 18u16, 23u16,
-            57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16, 51u16, 75u16, 71u16, 84u16,
-            55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16, 54u16, 78u16, 66u16, 87u16,
-            52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16, 56u16, 80u16, 68u16, 89u16,
-            60u16, 83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16, 952u16, 953u16, 954u16,
-            955u16, 63u16, 74u16, 223u16, 224u16, 225u16, 226u16, 227u16, 228u16, 229u16, 230u16,
-            231u16, 232u16, 234u16, 235u16, 233u16, 244u16, 455u16, 456u16, 457u16, 569u16, 571u16,
-            572u16, 985u16, 986u16, 573u16, 575u16, 570u16, 574u16, 268u16, 448u16, 420u16, 421u16,
-            433u16, 534u16, 652u16, 584u16, 585u16, 586u16, 718u16, 892u16, 893u16, 894u16, 888u16,
-            895u16, 891u16, 889u16, 896u16, 887u16, 900u16, 890u16, 897u16, 899u16, 898u16,
-            1015u16, 1026u16, 1023u16, 1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16,
-            1156u16, 1157u16, 1243u16, 1247u16, 1255u16, 1251u16, 422u16, 576u16, 1076u16, 1080u16,
-            1085u16, 427u16, 1104u16, 1108u16, 1112u16, 1091u16, 1095u16, 1099u16, 167u16, 168u16,
-            169u16, 170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16,
-            180u16, 181u16, 182u16, 784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16,
-            792u16, 793u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 653u16, 654u16, 655u16,
-            656u16, 657u16, 659u16, 660u16, 975u16, 976u16, 661u16, 663u16, 658u16, 662u16, 665u16,
-            678u16, 671u16, 666u16, 669u16, 670u16, 673u16, 674u16, 675u16, 587u16, 588u16, 589u16,
-            716u16, 906u16, 668u16, 667u16, 907u16, 676u16, 902u16, 908u16, 905u16, 903u16, 909u16,
-            901u16, 913u16, 904u16, 910u16, 912u16, 911u16, 1017u16, 1027u16, 1022u16, 1158u16,
-            1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1244u16, 1248u16,
-            1256u16, 1252u16, 672u16, 664u16, 1075u16, 1079u16, 1084u16, 428u16, 1103u16, 1107u16,
-            1111u16, 1090u16, 1094u16, 1098u16, 183u16, 184u16, 185u16, 186u16, 187u16, 188u16,
-            189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16, 196u16, 197u16, 198u16, 800u16,
-            801u16, 802u16, 803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 810u16, 811u16,
-            812u16, 813u16, 814u16, 815u16, 265u16, 702u16, 703u16, 704u16, 705u16, 707u16, 708u16,
-            989u16, 990u16, 709u16, 711u16, 706u16, 710u16, 1166u16, 1167u16, 1168u16, 1169u16,
-            1170u16, 1171u16, 1172u16, 1173u16, 308u16, 369u16, 367u16, 371u16, 372u16, 368u16,
-            365u16, 366u16, 981u16, 982u16, 373u16, 375u16, 370u16, 374u16, 580u16, 1174u16,
-            1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1132u16, 1133u16, 44u16,
-            50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16, 449u16, 450u16, 111u16,
-            112u16, 320u16, 321u16, 529u16, 1223u16, 1224u16, 8u16, 11u16, 423u16, 9u16, 10u16,
-            1239u16, 39u16, 41u16, 40u16, 326u16, 610u16, 879u16, 728u16, 376u16, 377u16, 378u16,
-            379u16, 520u16, 521u16, 522u16, 349u16, 350u16, 351u16, 352u16, 353u16, 354u16, 355u16,
-            356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16, 364u16, 553u16, 554u16,
-            555u16, 556u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16, 563u16, 564u16, 565u16,
-            566u16, 567u16, 568u16, 1134u16, 1135u16, 1136u16, 1137u16, 1138u16, 1139u16, 1140u16,
-            1141u16, 1142u16, 1143u16, 1144u16, 1145u16, 1146u16, 1147u16, 1148u16, 1149u16,
-            1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16, 1190u16,
-            1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 868u16, 869u16, 870u16,
-            871u16, 872u16, 199u16, 150u16, 347u16, 835u16, 837u16, 838u16, 839u16, 840u16, 841u16,
-            842u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16, 859u16, 860u16, 861u16, 862u16,
-            880u16, 882u16, 938u16, 1070u16, 1071u16, 1072u16, 1073u16, 1121u16, 1u16, 2u16, 3u16,
-            4u16, 5u16, 6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16,
-            109u16, 110u16, 113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16,
-            218u16, 219u16, 220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16,
-            250u16, 252u16, 253u16, 327u16, 328u16, 330u16, 332u16, 334u16, 335u16, 336u16, 337u16,
-            338u16, 343u16, 345u16, 346u16, 380u16, 381u16, 382u16, 383u16, 384u16, 385u16, 386u16,
-            387u16, 388u16, 389u16, 390u16, 409u16, 410u16, 411u16, 425u16, 426u16, 430u16, 431u16,
-            435u16, 436u16, 442u16, 443u16, 444u16, 445u16, 451u16, 454u16, 458u16, 459u16, 523u16,
-            527u16, 528u16, 530u16, 531u16, 532u16, 533u16, 536u16, 577u16, 578u16, 581u16, 582u16,
-            583u16, 590u16, 591u16, 609u16, 649u16, 650u16, 651u16, 677u16, 679u16, 680u16, 681u16,
-            715u16, 717u16, 719u16, 724u16, 726u16, 727u16, 729u16, 730u16, 731u16, 732u16, 734u16,
-            834u16, 836u16, 928u16, 929u16, 930u16, 931u16, 932u16, 933u16, 934u16, 935u16, 936u16,
-            937u16, 949u16, 950u16, 956u16, 958u16, 965u16, 967u16, 995u16, 996u16, 997u16, 998u16,
-            999u16, 1000u16, 1001u16, 1002u16, 1003u16, 1004u16, 1005u16, 1006u16, 1007u16,
-            1008u16, 1013u16, 1014u16, 1018u16, 1019u16, 1020u16, 1021u16, 1025u16, 1031u16,
-            1032u16, 1033u16, 1068u16, 1069u16, 1074u16, 1078u16, 1082u16, 1083u16, 1087u16,
-            1088u16, 1089u16, 1093u16, 1097u16, 1101u16, 1102u16, 1106u16, 1110u16, 1114u16,
-            1115u16, 1116u16, 1118u16, 1119u16, 1120u16, 1122u16, 1123u16, 1222u16, 1234u16,
-            1240u16, 1241u16, 1242u16, 1246u16, 1250u16, 1254u16, 1258u16, 1259u16, 1260u16,
-            1261u16, 1262u16, 1263u16, 1264u16, 1265u16, 1268u16, 1269u16, 1270u16, 1272u16,
-            1273u16, 1274u16, 1275u16, 1276u16, 1278u16, 135u16, 97u16, 94u16, 95u16, 101u16,
-            100u16, 98u16, 96u16, 106u16, 107u16, 102u16, 99u16, 103u16, 104u16, 105u16,
+            164u16, 165u16, 166u16, 395u16, 396u16, 397u16, 398u16, 399u16, 400u16, 401u16, 402u16,
+            403u16, 441u16, 442u16, 443u16, 444u16, 612u16, 541u16, 542u16, 543u16, 544u16, 545u16,
+            546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 556u16,
+            762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16,
+            773u16, 774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16,
+            784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16, 792u16, 793u16, 826u16,
+            827u16, 828u16, 829u16, 830u16, 831u16, 832u16, 833u16, 834u16, 835u16, 836u16, 837u16,
+            838u16, 839u16, 840u16, 841u16, 1148u16, 1149u16, 1150u16, 1151u16, 1152u16, 1153u16,
+            1154u16, 1155u16, 1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16,
+            1229u16, 528u16, 529u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
+            987u16, 988u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1038u16, 337u16, 704u16,
+            706u16, 707u16, 701u16, 702u16, 703u16, 989u16, 990u16, 708u16, 710u16, 705u16, 709u16,
+            436u16, 694u16, 692u16, 696u16, 697u16, 693u16, 423u16, 691u16, 993u16, 994u16, 698u16,
+            700u16, 695u16, 699u16, 464u16, 465u16, 924u16, 925u16, 926u16, 927u16, 928u16, 929u16,
+            931u16, 932u16, 933u16, 934u16, 935u16, 936u16, 1026u16, 1034u16, 1040u16, 1270u16,
+            1274u16, 1278u16, 1282u16, 930u16, 1088u16, 1092u16, 1097u16, 433u16, 1116u16, 1120u16,
+            1124u16, 1103u16, 1107u16, 1111u16, 618u16, 331u16, 1130u16, 1134u16, 1138u16, 853u16,
+            854u16, 855u16, 856u16, 857u16, 13u16, 14u16, 15u16, 16u16, 17u16, 19u16, 21u16,
+            983u16, 984u16, 22u16, 24u16, 18u16, 23u16, 57u16, 81u16, 69u16, 90u16, 58u16, 20u16,
+            70u16, 91u16, 51u16, 75u16, 71u16, 84u16, 55u16, 79u16, 67u16, 88u16, 53u16, 77u16,
+            65u16, 86u16, 54u16, 78u16, 66u16, 87u16, 52u16, 76u16, 64u16, 85u16, 59u16, 82u16,
+            72u16, 92u16, 56u16, 80u16, 68u16, 89u16, 60u16, 83u16, 73u16, 93u16, 971u16, 972u16,
+            973u16, 974u16, 962u16, 963u16, 964u16, 965u16, 63u16, 74u16, 223u16, 224u16, 225u16,
+            226u16, 227u16, 228u16, 229u16, 230u16, 231u16, 232u16, 234u16, 235u16, 233u16, 244u16,
+            459u16, 460u16, 461u16, 573u16, 575u16, 576u16, 995u16, 996u16, 577u16, 579u16, 574u16,
+            578u16, 268u16, 452u16, 424u16, 425u16, 437u16, 538u16, 661u16, 588u16, 589u16, 590u16,
+            727u16, 902u16, 903u16, 904u16, 898u16, 905u16, 901u16, 899u16, 906u16, 897u16, 910u16,
+            900u16, 907u16, 909u16, 908u16, 1025u16, 1036u16, 1033u16, 1174u16, 1175u16, 1176u16,
+            1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1268u16, 1272u16, 1280u16, 1276u16,
+            426u16, 580u16, 1087u16, 1091u16, 1096u16, 431u16, 1115u16, 1119u16, 1123u16, 1102u16,
+            1106u16, 1110u16, 617u16, 330u16, 1129u16, 1133u16, 1137u16, 167u16, 168u16, 169u16,
+            170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16,
+            181u16, 182u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 800u16, 801u16, 802u16,
+            803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 662u16, 663u16, 664u16, 665u16,
+            666u16, 668u16, 669u16, 985u16, 986u16, 670u16, 672u16, 667u16, 671u16, 674u16, 687u16,
+            680u16, 675u16, 678u16, 679u16, 682u16, 683u16, 684u16, 591u16, 592u16, 593u16, 725u16,
+            916u16, 677u16, 676u16, 917u16, 685u16, 912u16, 918u16, 915u16, 913u16, 919u16, 911u16,
+            923u16, 914u16, 920u16, 922u16, 921u16, 1027u16, 1037u16, 1032u16, 1128u16, 1132u16,
+            1136u16, 1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16,
+            1269u16, 1273u16, 1281u16, 1277u16, 681u16, 673u16, 1086u16, 1090u16, 1095u16, 432u16,
+            1114u16, 1118u16, 1122u16, 1101u16, 1105u16, 1109u16, 616u16, 329u16, 183u16, 184u16,
+            185u16, 186u16, 187u16, 188u16, 189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16,
+            196u16, 197u16, 198u16, 810u16, 811u16, 812u16, 813u16, 814u16, 815u16, 816u16, 817u16,
+            818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 265u16, 711u16, 712u16,
+            713u16, 714u16, 716u16, 717u16, 999u16, 1000u16, 718u16, 720u16, 715u16, 719u16,
+            1190u16, 1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 308u16, 373u16,
+            371u16, 375u16, 376u16, 372u16, 369u16, 370u16, 991u16, 992u16, 377u16, 379u16, 374u16,
+            378u16, 584u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16,
+            1156u16, 1157u16, 44u16, 50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16,
+            453u16, 454u16, 111u16, 112u16, 320u16, 321u16, 533u16, 1247u16, 1248u16, 1249u16,
+            8u16, 11u16, 427u16, 9u16, 10u16, 1264u16, 39u16, 41u16, 40u16, 326u16, 614u16, 615u16,
+            619u16, 889u16, 738u16, 737u16, 380u16, 381u16, 382u16, 383u16, 524u16, 525u16, 526u16,
+            353u16, 354u16, 355u16, 356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16,
+            364u16, 365u16, 366u16, 367u16, 368u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16,
+            563u16, 564u16, 565u16, 566u16, 567u16, 568u16, 569u16, 570u16, 571u16, 572u16,
+            1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1166u16,
+            1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16, 1206u16, 1207u16,
+            1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 1214u16, 1215u16, 1216u16,
+            1217u16, 1218u16, 1219u16, 1220u16, 1221u16, 878u16, 879u16, 880u16, 881u16, 882u16,
+            199u16, 150u16, 351u16, 845u16, 847u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16,
+            859u16, 860u16, 861u16, 862u16, 868u16, 869u16, 870u16, 871u16, 872u16, 890u16, 892u16,
+            948u16, 1081u16, 1082u16, 1083u16, 1084u16, 1144u16, 1u16, 2u16, 3u16, 4u16, 5u16,
+            6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16, 109u16, 110u16,
+            113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16, 218u16, 219u16,
+            220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16, 250u16, 252u16,
+            253u16, 327u16, 328u16, 332u16, 334u16, 336u16, 338u16, 339u16, 340u16, 341u16, 342u16,
+            347u16, 349u16, 350u16, 384u16, 385u16, 386u16, 387u16, 388u16, 389u16, 390u16, 391u16,
+            392u16, 393u16, 394u16, 413u16, 414u16, 415u16, 429u16, 430u16, 434u16, 435u16, 439u16,
+            440u16, 446u16, 447u16, 448u16, 449u16, 455u16, 458u16, 462u16, 463u16, 527u16, 531u16,
+            532u16, 534u16, 535u16, 536u16, 537u16, 540u16, 581u16, 582u16, 585u16, 586u16, 587u16,
+            594u16, 595u16, 613u16, 658u16, 659u16, 660u16, 686u16, 688u16, 689u16, 690u16, 724u16,
+            726u16, 728u16, 733u16, 735u16, 736u16, 739u16, 740u16, 741u16, 742u16, 744u16, 844u16,
+            846u16, 938u16, 939u16, 940u16, 941u16, 942u16, 943u16, 944u16, 945u16, 946u16, 947u16,
+            959u16, 960u16, 966u16, 968u16, 975u16, 977u16, 1005u16, 1006u16, 1007u16, 1008u16,
+            1009u16, 1010u16, 1011u16, 1012u16, 1013u16, 1014u16, 1015u16, 1016u16, 1017u16,
+            1018u16, 1023u16, 1024u16, 1028u16, 1029u16, 1030u16, 1031u16, 1035u16, 1041u16,
+            1042u16, 1043u16, 1078u16, 1080u16, 1085u16, 1089u16, 1093u16, 1094u16, 1098u16,
+            1099u16, 1100u16, 1104u16, 1108u16, 1112u16, 1113u16, 1117u16, 1121u16, 1125u16,
+            1126u16, 1127u16, 1131u16, 1135u16, 1139u16, 1141u16, 1142u16, 1143u16, 1145u16,
+            1146u16, 1246u16, 1259u16, 1265u16, 1266u16, 1267u16, 1271u16, 1275u16, 1279u16,
+            1283u16, 1284u16, 1285u16, 1286u16, 1287u16, 1288u16, 1289u16, 1290u16, 1293u16,
+            1294u16, 1295u16, 1297u16, 1298u16, 1299u16, 1300u16, 1147u16, 1301u16, 1303u16,
+            135u16, 97u16, 94u16, 95u16, 101u16, 100u16, 98u16, 96u16, 106u16, 107u16, 102u16,
+            99u16, 103u16, 104u16, 105u16,
         ],
         "minecraft:entities_can_teleport_to",
+    );
+    pub const MINECRAFT_FACE_OCCLUDING_ICE_BLOCKS: Tag = (
+        &["ice", "brittle_ice", "frosted_ice"],
+        &[326u16, 738u16, 737u16],
+        "minecraft:face_occluding_ice_blocks",
     );
     pub const MINECRAFT_FALL_DAMAGE_RESETTING: Tag = (
         &[
@@ -13684,7 +13942,7 @@ pub mod Block {
             "cobweb",
         ],
         &[
-            266u16, 416u16, 927u16, 968u16, 969u16, 970u16, 971u16, 1225u16, 1226u16, 951u16,
+            266u16, 420u16, 937u16, 978u16, 979u16, 980u16, 981u16, 1250u16, 1251u16, 961u16,
             139u16,
         ],
         "minecraft:fall_damage_resetting",
@@ -13699,7 +13957,7 @@ pub mod Block {
             "trial_spawner",
             "vault",
         ],
-        &[36u16, 242u16, 245u16, 442u16, 1272u16, 1275u16, 1276u16],
+        &[36u16, 242u16, 245u16, 446u16, 1297u16, 1300u16, 1301u16],
         "minecraft:features_cannot_replace",
     );
     pub const MINECRAFT_FENCE_GATES: Tag = (
@@ -13719,8 +13977,8 @@ pub mod Block {
             "poplar_fence_gate",
         ],
         &[
-            685u16, 683u16, 687u16, 688u16, 684u16, 419u16, 682u16, 983u16, 984u16, 689u16, 691u16,
-            686u16, 690u16,
+            694u16, 692u16, 696u16, 697u16, 693u16, 423u16, 691u16, 993u16, 994u16, 698u16, 700u16,
+            695u16, 699u16,
         ],
         "minecraft:fence_gates",
     );
@@ -13742,8 +14000,8 @@ pub mod Block {
             "nether_brick_fence",
         ],
         &[
-            333u16, 695u16, 697u16, 698u16, 692u16, 693u16, 694u16, 979u16, 980u16, 699u16, 701u16,
-            696u16, 700u16, 432u16,
+            337u16, 704u16, 706u16, 707u16, 701u16, 702u16, 703u16, 989u16, 990u16, 708u16, 710u16,
+            705u16, 709u16, 436u16,
         ],
         "minecraft:fences",
     );
@@ -13792,10 +14050,10 @@ pub mod Block {
             "potted_poplar_sapling",
         ],
         &[
-            462u16, 1283u16, 1284u16, 477u16, 478u16, 479u16, 480u16, 481u16, 482u16, 483u16,
-            484u16, 485u16, 475u16, 464u16, 465u16, 466u16, 467u16, 468u16, 470u16, 471u16, 489u16,
-            490u16, 491u16, 474u16, 492u16, 486u16, 487u16, 488u16, 883u16, 1009u16, 1010u16,
-            1011u16, 1012u16, 1266u16, 1267u16, 473u16, 469u16, 463u16, 476u16, 472u16,
+            466u16, 1308u16, 1309u16, 481u16, 482u16, 483u16, 484u16, 485u16, 486u16, 487u16,
+            488u16, 489u16, 479u16, 468u16, 469u16, 470u16, 471u16, 472u16, 474u16, 475u16, 493u16,
+            494u16, 495u16, 478u16, 496u16, 490u16, 491u16, 492u16, 893u16, 1019u16, 1020u16,
+            1021u16, 1022u16, 1291u16, 1292u16, 477u16, 473u16, 467u16, 480u16, 476u16,
         ],
         "minecraft:flower_pots",
     );
@@ -13834,10 +14092,10 @@ pub mod Block {
             "cactus_flower",
         ],
         &[
-            200u16, 1281u16, 203u16, 204u16, 205u16, 206u16, 207u16, 208u16, 209u16, 210u16,
-            211u16, 212u16, 214u16, 213u16, 202u16, 1282u16, 201u16, 611u16, 612u16, 614u16,
-            613u16, 722u16, 107u16, 1229u16, 34u16, 99u16, 1231u16, 1232u16, 714u16, 1227u16,
-            329u16,
+            200u16, 1306u16, 203u16, 204u16, 205u16, 206u16, 207u16, 208u16, 209u16, 210u16,
+            211u16, 212u16, 214u16, 213u16, 202u16, 1307u16, 201u16, 620u16, 621u16, 623u16,
+            622u16, 731u16, 107u16, 1254u16, 34u16, 99u16, 1256u16, 1257u16, 723u16, 1252u16,
+            333u16,
         ],
         "minecraft:flowers",
     );
@@ -13861,13 +14119,13 @@ pub mod Block {
             "deepslate",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 1u16,
-            2u16, 4u16, 6u16, 1074u16, 1241u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 1u16,
+            2u16, 4u16, 6u16, 1085u16, 1266u16,
         ],
         "minecraft:forest_rock_can_place_on",
     );
     pub const MINECRAFT_FOX_IMMUNE_TO: Tag =
-        (&["sweet_berry_bush"], &[951u16], "minecraft:fox_immune_to");
+        (&["sweet_berry_bush"], &[961u16], "minecraft:fox_immune_to");
     pub const MINECRAFT_FOXES_SPAWNABLE_ON: Tag = (
         &["grass_block", "snow", "snow_block", "podzol", "coarse_dirt"],
         &[8u16, 325u16, 327u16, 11u16, 10u16],
@@ -13875,7 +14133,7 @@ pub mod Block {
     );
     pub const MINECRAFT_FROG_PREFER_JUMP_TO: Tag = (
         &["lily_pad", "big_dripleaf"],
-        &[424u16, 1235u16],
+        &[428u16, 1260u16],
         "minecraft:frog_prefer_jump_to",
     );
     pub const MINECRAFT_FROGS_SPAWNABLE_ON: Tag = (
@@ -13885,12 +14143,12 @@ pub mod Block {
             "mangrove_roots",
             "muddy_mangrove_roots",
         ],
-        &[8u16, 1240u16, 61u16, 62u16],
+        &[8u16, 1265u16, 61u16, 62u16],
         "minecraft:frogs_spawnable_on",
     );
     pub const MINECRAFT_GEODE_INVALID_BLOCKS: Tag = (
         &["bedrock", "water", "lava", "ice", "packed_ice", "blue_ice"],
-        &[36u16, 37u16, 38u16, 326u16, 610u16, 879u16],
+        &[36u16, 37u16, 38u16, 326u16, 614u16, 889u16],
         "minecraft:geode_invalid_blocks",
     );
     pub const MINECRAFT_GLAZED_TERRACOTTA: Tag = (
@@ -13913,8 +14171,8 @@ pub mod Block {
             "black_glazed_terracotta",
         ],
         &[
-            752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 762u16,
-            763u16, 764u16, 765u16, 766u16, 767u16,
+            762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16,
+            773u16, 774u16, 775u16, 776u16, 777u16,
         ],
         "minecraft:glazed_terracotta",
     );
@@ -13927,7 +14185,7 @@ pub mod Block {
             "packed_ice",
             "gravel",
         ],
-        &[8u16, 1u16, 325u16, 327u16, 610u16, 42u16],
+        &[8u16, 1u16, 325u16, 327u16, 614u16, 42u16],
         "minecraft:goats_spawnable_on",
     );
     pub const MINECRAFT_GOLD_ORES: Tag = (
@@ -13937,7 +14195,7 @@ pub mod Block {
     );
     pub const MINECRAFT_GRASS_BLOCKS: Tag = (
         &["grass_block", "podzol", "mycelium"],
-        &[8u16, 11u16, 423u16],
+        &[8u16, 11u16, 427u16],
         "minecraft:grass_blocks",
     );
     pub const MINECRAFT_GROWS_CROPS: Tag = (&["farmland"], &[252u16], "minecraft:grows_crops");
@@ -13980,10 +14238,10 @@ pub mod Block {
             "deepslate_gold_ore",
         ],
         &[
-            1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16, 217u16, 929u16,
-            245u16, 451u16, 1025u16, 523u16, 1265u16, 735u16, 736u16, 737u16, 738u16, 739u16,
-            740u16, 741u16, 742u16, 743u16, 744u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16,
-            751u16, 44u16, 50u16, 45u16,
+            1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16, 1229u16, 217u16, 939u16,
+            245u16, 455u16, 1035u16, 527u16, 1290u16, 745u16, 746u16, 747u16, 748u16, 749u16,
+            750u16, 751u16, 752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16, 759u16, 760u16,
+            761u16, 44u16, 50u16, 45u16,
         ],
         "minecraft:guarded_by_piglins",
     );
@@ -13994,15 +14252,18 @@ pub mod Block {
             "wither_rose",
             "magma_block",
             "fire",
+            "icicle",
             "pointed_dripstone",
             "sulfur_spike",
         ],
-        &[951u16, 328u16, 213u16, 729u16, 240u16, 1223u16, 1224u16],
+        &[
+            961u16, 332u16, 213u16, 739u16, 240u16, 1247u16, 1248u16, 1249u16,
+        ],
         "minecraft:happy_ghast_avoids",
     );
     pub const MINECRAFT_HEIGHT_SPECIFIC_ORE_REPLACEABLES: Tag = (
         &["tuff"],
-        &[1074u16],
+        &[1085u16],
         "minecraft:height_specific_ore_replaceables",
     );
     pub const MINECRAFT_HOGLIN_REPELLENTS: Tag = (
@@ -14012,7 +14273,7 @@ pub mod Block {
             "nether_portal",
             "respawn_anchor",
         ],
-        &[957u16, 1010u16, 344u16, 1008u16],
+        &[967u16, 1020u16, 348u16, 1018u16],
         "minecraft:hoglin_repellents",
     );
     pub const MINECRAFT_HUGE_BROWN_MUSHROOM_CAN_PLACE_ON: Tag = (
@@ -14031,8 +14292,8 @@ pub mod Block {
             "warped_nylium",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 965u16,
-            956u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 975u16,
+            966u16,
         ],
         "minecraft:huge_brown_mushroom_can_place_on",
     );
@@ -14052,15 +14313,42 @@ pub mod Block {
             "warped_nylium",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 965u16,
-            956u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 975u16,
+            966u16,
         ],
         "minecraft:huge_red_mushroom_can_place_on",
     );
     pub const MINECRAFT_ICE: Tag = (
-        &["ice", "packed_ice", "blue_ice", "frosted_ice"],
-        &[326u16, 610u16, 879u16, 728u16],
+        &[
+            "ice",
+            "packed_ice",
+            "packed_ice_bricks",
+            "chiseled_packed_ice",
+            "blue_ice",
+            "brittle_ice",
+            "frosted_ice",
+        ],
+        &[326u16, 614u16, 615u16, 619u16, 889u16, 738u16, 737u16],
         "minecraft:ice",
+    );
+    pub const MINECRAFT_ICE_CAVE_ORE_REPLACEABLES: Tag = (
+        &["calcite", "packed_ice"],
+        &[1126u16, 614u16],
+        "minecraft:ice_cave_ore_replaceables",
+    );
+    pub const MINECRAFT_ICE_CREVASSE_REPLACEABLES: Tag = (
+        &[
+            "stone",
+            "granite",
+            "diorite",
+            "andesite",
+            "deepslate",
+            "tuff",
+            "calcite",
+            "packed_ice",
+        ],
+        &[1u16, 2u16, 4u16, 6u16, 1266u16, 1085u16, 1126u16, 614u16],
+        "minecraft:ice_crevasse_replaceables",
     );
     pub const MINECRAFT_ICE_MELTS_WHEN_DESTROYED_ABOVE: Tag = (
         &[
@@ -14385,6 +14673,11 @@ pub mod Block {
             "sulfur_wall",
             "polished_sulfur_wall",
             "sulfur_brick_wall",
+            "packed_ice_brick_wall",
+            "snow_brick_wall",
+            "calcite_wall",
+            "polished_calcite_wall",
+            "polished_calcite_brick_wall",
             "tube_coral_block",
             "brain_coral_block",
             "bubble_coral_block",
@@ -14531,6 +14824,11 @@ pub mod Block {
             "sulfur_stairs",
             "polished_sulfur_stairs",
             "sulfur_brick_stairs",
+            "packed_ice_brick_stairs",
+            "snow_brick_stairs",
+            "calcite_stairs",
+            "polished_calcite_stairs",
+            "polished_calcite_brick_stairs",
             "white_wool_stairs",
             "orange_wool_stairs",
             "magenta_wool_stairs",
@@ -14608,6 +14906,9 @@ pub mod Block {
             "blackstone_slab",
             "polished_blackstone_slab",
             "polished_blackstone_brick_slab",
+            "calcite_slab",
+            "polished_calcite_slab",
+            "polished_calcite_brick_slab",
             "cut_copper_slab",
             "exposed_cut_copper_slab",
             "weathered_cut_copper_slab",
@@ -14632,6 +14933,8 @@ pub mod Block {
             "sulfur_slab",
             "polished_sulfur_slab",
             "sulfur_brick_slab",
+            "packed_ice_brick_slab",
+            "snow_brick_slab",
             "white_wool_slab",
             "orange_wool_slab",
             "magenta_wool_slab",
@@ -14726,6 +15029,7 @@ pub mod Block {
             "redstone_ore",
             "deepslate_redstone_ore",
             "nether_quartz_ore",
+            "icicle",
             "pointed_dripstone",
             "sulfur_spike",
             "grass_block",
@@ -14739,7 +15043,10 @@ pub mod Block {
             "suspicious_sand",
             "ice",
             "packed_ice",
+            "packed_ice_bricks",
+            "chiseled_packed_ice",
             "blue_ice",
+            "brittle_ice",
             "frosted_ice",
             "stone_bricks",
             "mossy_stone_bricks",
@@ -14886,6 +15193,7 @@ pub mod Block {
             "farmland",
             "furnace",
             "snow_block",
+            "snow_bricks",
             "cactus",
             "clay",
             "jukebox",
@@ -15018,6 +15326,9 @@ pub mod Block {
             "cinnabar_bricks",
             "chiseled_cinnabar",
             "calcite",
+            "calcite_pillar",
+            "polished_calcite",
+            "polished_calcite_bricks",
             "tinted_glass",
             "sculk_sensor",
             "calibrated_sculk_sensor",
@@ -15047,6 +15358,7 @@ pub mod Block {
             "decorated_pot",
             "crafter",
             "trial_spawner",
+            "chiseled_soulshale",
             "vault",
             "pale_moss_block",
             "straw_bed",
@@ -15068,99 +15380,102 @@ pub mod Block {
         &[
             280u16, 281u16, 282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16,
             291u16, 292u16, 293u16, 294u16, 295u16, 296u16, 297u16, 298u16, 299u16, 300u16, 303u16,
-            304u16, 301u16, 305u16, 302u16, 400u16, 401u16, 402u16, 403u16, 404u16, 405u16, 406u16,
-            407u16, 408u16, 617u16, 618u16, 619u16, 620u16, 621u16, 622u16, 623u16, 624u16, 625u16,
-            626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16,
-            637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16, 646u16, 647u16,
-            648u16, 735u16, 736u16, 737u16, 738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16,
-            745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 939u16, 940u16, 941u16, 942u16,
-            943u16, 944u16, 945u16, 946u16, 947u16, 948u16, 1051u16, 1052u16, 1053u16, 1054u16,
-            1055u16, 1056u16, 1057u16, 1058u16, 1059u16, 1060u16, 1061u16, 1062u16, 1063u16,
-            1064u16, 1065u16, 1066u16, 1067u16, 1214u16, 1215u16, 1216u16, 1217u16, 1218u16,
-            1219u16, 1220u16, 1221u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
+            304u16, 301u16, 305u16, 302u16, 404u16, 405u16, 406u16, 407u16, 408u16, 409u16, 410u16,
+            411u16, 412u16, 626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16,
+            635u16, 636u16, 637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16,
+            646u16, 647u16, 648u16, 649u16, 650u16, 651u16, 652u16, 653u16, 654u16, 655u16, 656u16,
+            657u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 752u16, 753u16, 754u16,
+            755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 949u16, 950u16, 951u16, 952u16,
+            953u16, 954u16, 955u16, 956u16, 957u16, 958u16, 1061u16, 1062u16, 1063u16, 1064u16,
+            1065u16, 1066u16, 1067u16, 1068u16, 1069u16, 1070u16, 1071u16, 1072u16, 1073u16,
+            1074u16, 1075u16, 1076u16, 1077u16, 1238u16, 1239u16, 1240u16, 1241u16, 1242u16,
+            1243u16, 1244u16, 1245u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
             126u16, 127u16, 128u16, 129u16, 130u16, 131u16, 132u16, 133u16, 134u16, 151u16, 152u16,
             153u16, 154u16, 155u16, 156u16, 157u16, 158u16, 159u16, 160u16, 161u16, 162u16, 163u16,
-            164u16, 165u16, 166u16, 391u16, 392u16, 393u16, 394u16, 395u16, 396u16, 397u16, 398u16,
-            399u16, 437u16, 438u16, 439u16, 440u16, 608u16, 537u16, 538u16, 539u16, 540u16, 541u16,
-            542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16,
-            752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 762u16,
-            763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16, 773u16,
-            774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16, 816u16,
-            817u16, 818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 826u16, 827u16,
-            828u16, 829u16, 830u16, 831u16, 1124u16, 1125u16, 1126u16, 1127u16, 1128u16, 1129u16,
-            1130u16, 1131u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16,
-            1205u16, 524u16, 525u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
-            977u16, 978u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1028u16, 333u16, 695u16,
-            697u16, 698u16, 692u16, 693u16, 694u16, 979u16, 980u16, 699u16, 701u16, 696u16, 700u16,
-            432u16, 685u16, 683u16, 687u16, 688u16, 684u16, 419u16, 682u16, 983u16, 984u16, 689u16,
-            691u16, 686u16, 690u16, 460u16, 461u16, 914u16, 915u16, 916u16, 917u16, 918u16, 919u16,
-            921u16, 922u16, 923u16, 924u16, 925u16, 926u16, 1016u16, 1024u16, 1030u16, 1245u16,
-            1249u16, 1253u16, 1257u16, 920u16, 1077u16, 1081u16, 1086u16, 429u16, 1105u16, 1109u16,
-            1113u16, 1092u16, 1096u16, 1100u16, 843u16, 844u16, 845u16, 846u16, 847u16, 13u16,
-            14u16, 15u16, 16u16, 17u16, 19u16, 21u16, 973u16, 974u16, 22u16, 24u16, 18u16, 23u16,
-            57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16, 51u16, 75u16, 71u16, 84u16,
-            55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16, 54u16, 78u16, 66u16, 87u16,
-            52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16, 56u16, 80u16, 68u16, 89u16,
-            60u16, 83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16, 952u16, 953u16, 954u16,
-            955u16, 63u16, 74u16, 223u16, 224u16, 225u16, 226u16, 227u16, 228u16, 229u16, 230u16,
-            231u16, 232u16, 234u16, 235u16, 233u16, 244u16, 455u16, 456u16, 457u16, 569u16, 571u16,
-            572u16, 985u16, 986u16, 573u16, 575u16, 570u16, 574u16, 268u16, 448u16, 420u16, 421u16,
-            433u16, 534u16, 652u16, 584u16, 585u16, 586u16, 718u16, 892u16, 893u16, 894u16, 888u16,
-            895u16, 891u16, 889u16, 896u16, 887u16, 900u16, 890u16, 897u16, 899u16, 898u16,
-            1015u16, 1026u16, 1023u16, 1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16,
-            1156u16, 1157u16, 1243u16, 1247u16, 1255u16, 1251u16, 422u16, 576u16, 1076u16, 1080u16,
-            1085u16, 427u16, 1104u16, 1108u16, 1112u16, 1091u16, 1095u16, 1099u16, 167u16, 168u16,
-            169u16, 170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16,
-            180u16, 181u16, 182u16, 784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16,
-            792u16, 793u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 653u16, 654u16, 655u16,
-            656u16, 657u16, 659u16, 660u16, 975u16, 976u16, 661u16, 663u16, 658u16, 662u16, 665u16,
-            678u16, 671u16, 666u16, 669u16, 670u16, 673u16, 674u16, 675u16, 587u16, 588u16, 589u16,
-            716u16, 906u16, 668u16, 667u16, 907u16, 676u16, 902u16, 908u16, 905u16, 903u16, 909u16,
-            901u16, 913u16, 904u16, 910u16, 912u16, 911u16, 1017u16, 1027u16, 1022u16, 1158u16,
-            1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1244u16, 1248u16,
-            1256u16, 1252u16, 672u16, 664u16, 1075u16, 1079u16, 1084u16, 428u16, 1103u16, 1107u16,
-            1111u16, 1090u16, 1094u16, 1098u16, 183u16, 184u16, 185u16, 186u16, 187u16, 188u16,
-            189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16, 196u16, 197u16, 198u16, 800u16,
-            801u16, 802u16, 803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 810u16, 811u16,
-            812u16, 813u16, 814u16, 815u16, 265u16, 702u16, 703u16, 704u16, 705u16, 707u16, 708u16,
-            989u16, 990u16, 709u16, 711u16, 706u16, 710u16, 1166u16, 1167u16, 1168u16, 1169u16,
-            1170u16, 1171u16, 1172u16, 1173u16, 308u16, 369u16, 367u16, 371u16, 372u16, 368u16,
-            365u16, 366u16, 981u16, 982u16, 373u16, 375u16, 370u16, 374u16, 580u16, 1174u16,
-            1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1132u16, 1133u16, 44u16,
-            50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16, 449u16, 450u16, 111u16,
-            112u16, 320u16, 321u16, 529u16, 1223u16, 1224u16, 8u16, 11u16, 423u16, 9u16, 10u16,
-            1239u16, 39u16, 41u16, 40u16, 326u16, 610u16, 879u16, 728u16, 376u16, 377u16, 378u16,
-            379u16, 520u16, 521u16, 522u16, 349u16, 350u16, 351u16, 352u16, 353u16, 354u16, 355u16,
-            356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16, 364u16, 553u16, 554u16,
-            555u16, 556u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16, 563u16, 564u16, 565u16,
-            566u16, 567u16, 568u16, 1134u16, 1135u16, 1136u16, 1137u16, 1138u16, 1139u16, 1140u16,
-            1141u16, 1142u16, 1143u16, 1144u16, 1145u16, 1146u16, 1147u16, 1148u16, 1149u16,
-            1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16, 1190u16,
-            1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 868u16, 869u16, 870u16,
-            871u16, 872u16, 199u16, 150u16, 347u16, 835u16, 837u16, 838u16, 839u16, 840u16, 841u16,
-            842u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16, 859u16, 860u16, 861u16, 862u16,
-            880u16, 882u16, 938u16, 1070u16, 1071u16, 1072u16, 1073u16, 1121u16, 1u16, 2u16, 3u16,
-            4u16, 5u16, 6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16,
-            109u16, 110u16, 113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16,
-            218u16, 219u16, 220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16,
-            250u16, 252u16, 253u16, 327u16, 328u16, 330u16, 332u16, 334u16, 335u16, 336u16, 337u16,
-            338u16, 343u16, 345u16, 346u16, 380u16, 381u16, 382u16, 383u16, 384u16, 385u16, 386u16,
-            387u16, 388u16, 389u16, 390u16, 409u16, 410u16, 411u16, 425u16, 426u16, 430u16, 431u16,
-            435u16, 436u16, 442u16, 443u16, 444u16, 445u16, 451u16, 454u16, 458u16, 459u16, 523u16,
-            527u16, 528u16, 530u16, 531u16, 532u16, 533u16, 536u16, 577u16, 578u16, 581u16, 582u16,
-            583u16, 590u16, 591u16, 609u16, 649u16, 650u16, 651u16, 677u16, 679u16, 680u16, 681u16,
-            715u16, 717u16, 719u16, 724u16, 726u16, 727u16, 729u16, 730u16, 731u16, 732u16, 734u16,
-            834u16, 836u16, 928u16, 929u16, 930u16, 931u16, 932u16, 933u16, 934u16, 935u16, 936u16,
-            937u16, 949u16, 950u16, 956u16, 958u16, 965u16, 967u16, 995u16, 996u16, 997u16, 998u16,
-            999u16, 1000u16, 1001u16, 1002u16, 1003u16, 1004u16, 1005u16, 1006u16, 1007u16,
-            1008u16, 1013u16, 1014u16, 1018u16, 1019u16, 1020u16, 1021u16, 1025u16, 1031u16,
-            1032u16, 1033u16, 1068u16, 1069u16, 1074u16, 1078u16, 1082u16, 1083u16, 1087u16,
-            1088u16, 1089u16, 1093u16, 1097u16, 1101u16, 1102u16, 1106u16, 1110u16, 1114u16,
-            1115u16, 1116u16, 1118u16, 1119u16, 1120u16, 1122u16, 1123u16, 1222u16, 1234u16,
-            1240u16, 1241u16, 1242u16, 1246u16, 1250u16, 1254u16, 1258u16, 1259u16, 1260u16,
-            1261u16, 1262u16, 1263u16, 1264u16, 1265u16, 1268u16, 1269u16, 1270u16, 1272u16,
-            1273u16, 1274u16, 1275u16, 1276u16, 1278u16, 135u16, 97u16, 94u16, 95u16, 101u16,
-            100u16, 98u16, 96u16, 106u16, 107u16, 102u16, 99u16, 103u16, 104u16, 105u16,
+            164u16, 165u16, 166u16, 395u16, 396u16, 397u16, 398u16, 399u16, 400u16, 401u16, 402u16,
+            403u16, 441u16, 442u16, 443u16, 444u16, 612u16, 541u16, 542u16, 543u16, 544u16, 545u16,
+            546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 556u16,
+            762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16,
+            773u16, 774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16,
+            784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16, 791u16, 792u16, 793u16, 826u16,
+            827u16, 828u16, 829u16, 830u16, 831u16, 832u16, 833u16, 834u16, 835u16, 836u16, 837u16,
+            838u16, 839u16, 840u16, 841u16, 1148u16, 1149u16, 1150u16, 1151u16, 1152u16, 1153u16,
+            1154u16, 1155u16, 1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16,
+            1229u16, 528u16, 529u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16,
+            987u16, 988u16, 317u16, 319u16, 314u16, 318u16, 307u16, 1038u16, 337u16, 704u16,
+            706u16, 707u16, 701u16, 702u16, 703u16, 989u16, 990u16, 708u16, 710u16, 705u16, 709u16,
+            436u16, 694u16, 692u16, 696u16, 697u16, 693u16, 423u16, 691u16, 993u16, 994u16, 698u16,
+            700u16, 695u16, 699u16, 464u16, 465u16, 924u16, 925u16, 926u16, 927u16, 928u16, 929u16,
+            931u16, 932u16, 933u16, 934u16, 935u16, 936u16, 1026u16, 1034u16, 1040u16, 1270u16,
+            1274u16, 1278u16, 1282u16, 930u16, 1088u16, 1092u16, 1097u16, 433u16, 1116u16, 1120u16,
+            1124u16, 1103u16, 1107u16, 1111u16, 618u16, 331u16, 1130u16, 1134u16, 1138u16, 853u16,
+            854u16, 855u16, 856u16, 857u16, 13u16, 14u16, 15u16, 16u16, 17u16, 19u16, 21u16,
+            983u16, 984u16, 22u16, 24u16, 18u16, 23u16, 57u16, 81u16, 69u16, 90u16, 58u16, 20u16,
+            70u16, 91u16, 51u16, 75u16, 71u16, 84u16, 55u16, 79u16, 67u16, 88u16, 53u16, 77u16,
+            65u16, 86u16, 54u16, 78u16, 66u16, 87u16, 52u16, 76u16, 64u16, 85u16, 59u16, 82u16,
+            72u16, 92u16, 56u16, 80u16, 68u16, 89u16, 60u16, 83u16, 73u16, 93u16, 971u16, 972u16,
+            973u16, 974u16, 962u16, 963u16, 964u16, 965u16, 63u16, 74u16, 223u16, 224u16, 225u16,
+            226u16, 227u16, 228u16, 229u16, 230u16, 231u16, 232u16, 234u16, 235u16, 233u16, 244u16,
+            459u16, 460u16, 461u16, 573u16, 575u16, 576u16, 995u16, 996u16, 577u16, 579u16, 574u16,
+            578u16, 268u16, 452u16, 424u16, 425u16, 437u16, 538u16, 661u16, 588u16, 589u16, 590u16,
+            727u16, 902u16, 903u16, 904u16, 898u16, 905u16, 901u16, 899u16, 906u16, 897u16, 910u16,
+            900u16, 907u16, 909u16, 908u16, 1025u16, 1036u16, 1033u16, 1174u16, 1175u16, 1176u16,
+            1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1268u16, 1272u16, 1280u16, 1276u16,
+            426u16, 580u16, 1087u16, 1091u16, 1096u16, 431u16, 1115u16, 1119u16, 1123u16, 1102u16,
+            1106u16, 1110u16, 617u16, 330u16, 1129u16, 1133u16, 1137u16, 167u16, 168u16, 169u16,
+            170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16,
+            181u16, 182u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 800u16, 801u16, 802u16,
+            803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 662u16, 663u16, 664u16, 665u16,
+            666u16, 668u16, 669u16, 985u16, 986u16, 670u16, 672u16, 667u16, 671u16, 674u16, 687u16,
+            680u16, 675u16, 678u16, 679u16, 682u16, 683u16, 684u16, 591u16, 592u16, 593u16, 725u16,
+            916u16, 677u16, 676u16, 917u16, 685u16, 912u16, 918u16, 915u16, 913u16, 919u16, 911u16,
+            923u16, 914u16, 920u16, 922u16, 921u16, 1027u16, 1037u16, 1032u16, 1128u16, 1132u16,
+            1136u16, 1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16,
+            1269u16, 1273u16, 1281u16, 1277u16, 681u16, 673u16, 1086u16, 1090u16, 1095u16, 432u16,
+            1114u16, 1118u16, 1122u16, 1101u16, 1105u16, 1109u16, 616u16, 329u16, 183u16, 184u16,
+            185u16, 186u16, 187u16, 188u16, 189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16,
+            196u16, 197u16, 198u16, 810u16, 811u16, 812u16, 813u16, 814u16, 815u16, 816u16, 817u16,
+            818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 265u16, 711u16, 712u16,
+            713u16, 714u16, 716u16, 717u16, 999u16, 1000u16, 718u16, 720u16, 715u16, 719u16,
+            1190u16, 1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 308u16, 373u16,
+            371u16, 375u16, 376u16, 372u16, 369u16, 370u16, 991u16, 992u16, 377u16, 379u16, 374u16,
+            378u16, 584u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16,
+            1156u16, 1157u16, 44u16, 50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16,
+            453u16, 454u16, 111u16, 112u16, 320u16, 321u16, 533u16, 1247u16, 1248u16, 1249u16,
+            8u16, 11u16, 427u16, 9u16, 10u16, 1264u16, 39u16, 41u16, 40u16, 326u16, 614u16, 615u16,
+            619u16, 889u16, 738u16, 737u16, 380u16, 381u16, 382u16, 383u16, 524u16, 525u16, 526u16,
+            353u16, 354u16, 355u16, 356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16,
+            364u16, 365u16, 366u16, 367u16, 368u16, 557u16, 558u16, 559u16, 560u16, 561u16, 562u16,
+            563u16, 564u16, 565u16, 566u16, 567u16, 568u16, 569u16, 570u16, 571u16, 572u16,
+            1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1166u16,
+            1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16, 1206u16, 1207u16,
+            1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 1214u16, 1215u16, 1216u16,
+            1217u16, 1218u16, 1219u16, 1220u16, 1221u16, 878u16, 879u16, 880u16, 881u16, 882u16,
+            199u16, 150u16, 351u16, 845u16, 847u16, 848u16, 849u16, 850u16, 851u16, 852u16, 858u16,
+            859u16, 860u16, 861u16, 862u16, 868u16, 869u16, 870u16, 871u16, 872u16, 890u16, 892u16,
+            948u16, 1081u16, 1082u16, 1083u16, 1084u16, 1144u16, 1u16, 2u16, 3u16, 4u16, 5u16,
+            6u16, 7u16, 12u16, 25u16, 36u16, 42u16, 43u16, 61u16, 62u16, 108u16, 109u16, 110u16,
+            113u16, 114u16, 115u16, 116u16, 117u16, 118u16, 138u16, 149u16, 217u16, 218u16, 219u16,
+            220u16, 221u16, 222u16, 236u16, 237u16, 242u16, 243u16, 245u16, 249u16, 250u16, 252u16,
+            253u16, 327u16, 328u16, 332u16, 334u16, 336u16, 338u16, 339u16, 340u16, 341u16, 342u16,
+            347u16, 349u16, 350u16, 384u16, 385u16, 386u16, 387u16, 388u16, 389u16, 390u16, 391u16,
+            392u16, 393u16, 394u16, 413u16, 414u16, 415u16, 429u16, 430u16, 434u16, 435u16, 439u16,
+            440u16, 446u16, 447u16, 448u16, 449u16, 455u16, 458u16, 462u16, 463u16, 527u16, 531u16,
+            532u16, 534u16, 535u16, 536u16, 537u16, 540u16, 581u16, 582u16, 585u16, 586u16, 587u16,
+            594u16, 595u16, 613u16, 658u16, 659u16, 660u16, 686u16, 688u16, 689u16, 690u16, 724u16,
+            726u16, 728u16, 733u16, 735u16, 736u16, 739u16, 740u16, 741u16, 742u16, 744u16, 844u16,
+            846u16, 938u16, 939u16, 940u16, 941u16, 942u16, 943u16, 944u16, 945u16, 946u16, 947u16,
+            959u16, 960u16, 966u16, 968u16, 975u16, 977u16, 1005u16, 1006u16, 1007u16, 1008u16,
+            1009u16, 1010u16, 1011u16, 1012u16, 1013u16, 1014u16, 1015u16, 1016u16, 1017u16,
+            1018u16, 1023u16, 1024u16, 1028u16, 1029u16, 1030u16, 1031u16, 1035u16, 1041u16,
+            1042u16, 1043u16, 1078u16, 1080u16, 1085u16, 1089u16, 1093u16, 1094u16, 1098u16,
+            1099u16, 1100u16, 1104u16, 1108u16, 1112u16, 1113u16, 1117u16, 1121u16, 1125u16,
+            1126u16, 1127u16, 1131u16, 1135u16, 1139u16, 1141u16, 1142u16, 1143u16, 1145u16,
+            1146u16, 1246u16, 1259u16, 1265u16, 1266u16, 1267u16, 1271u16, 1275u16, 1279u16,
+            1283u16, 1284u16, 1285u16, 1286u16, 1287u16, 1288u16, 1289u16, 1290u16, 1293u16,
+            1294u16, 1295u16, 1297u16, 1298u16, 1299u16, 1300u16, 1147u16, 1301u16, 1303u16,
+            135u16, 97u16, 94u16, 95u16, 101u16, 100u16, 98u16, 96u16, 106u16, 107u16, 102u16,
+            99u16, 103u16, 104u16, 105u16,
         ],
         "minecraft:ice_melts_when_destroyed_above",
     );
@@ -15180,7 +15495,7 @@ pub mod Block {
             "ice",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 327u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 327u16,
             326u16,
         ],
         "minecraft:ice_spike_replaceable",
@@ -15208,8 +15523,8 @@ pub mod Block {
             "barrier",
         ],
         &[
-            349u16, 350u16, 351u16, 352u16, 353u16, 354u16, 355u16, 356u16, 357u16, 358u16, 359u16,
-            360u16, 361u16, 362u16, 363u16, 364u16, 110u16, 1116u16, 578u16,
+            353u16, 354u16, 355u16, 356u16, 357u16, 358u16, 359u16, 360u16, 361u16, 362u16, 363u16,
+            364u16, 365u16, 366u16, 367u16, 368u16, 110u16, 1139u16, 582u16,
         ],
         "minecraft:impermeable",
     );
@@ -15234,8 +15549,8 @@ pub mod Block {
             "deepslate_redstone_ore",
         ],
         &[
-            237u16, 1007u16, 1005u16, 1008u16, 1006u16, 249u16, 247u16, 248u16, 449u16, 450u16,
-            454u16, 217u16, 1265u16, 44u16, 45u16, 320u16, 321u16,
+            237u16, 1017u16, 1015u16, 1018u16, 1016u16, 249u16, 247u16, 248u16, 453u16, 454u16,
+            458u16, 217u16, 1290u16, 44u16, 45u16, 320u16, 321u16,
         ],
         "minecraft:incorrect_for_copper_tool",
     );
@@ -15353,18 +15668,18 @@ pub mod Block {
             "waxed_oxidized_copper_grate",
         ],
         &[
-            237u16, 1007u16, 1005u16, 1008u16, 1006u16, 249u16, 247u16, 248u16, 449u16, 450u16,
-            454u16, 217u16, 1265u16, 44u16, 45u16, 320u16, 321u16, 218u16, 1263u16, 46u16, 47u16,
-            113u16, 111u16, 112u16, 1264u16, 1132u16, 1133u16, 1274u16, 1198u16, 1199u16, 1200u16,
-            1201u16, 1202u16, 1203u16, 1204u16, 1205u16, 1214u16, 1215u16, 1216u16, 1217u16,
-            1218u16, 1219u16, 1220u16, 1221u16, 1124u16, 1125u16, 1126u16, 1127u16, 1128u16,
-            1129u16, 1130u16, 1131u16, 1190u16, 1191u16, 1192u16, 1193u16, 1194u16, 1195u16,
-            1196u16, 1197u16, 1134u16, 1135u16, 1136u16, 1137u16, 1138u16, 1139u16, 1140u16,
-            1141u16, 1142u16, 1143u16, 1144u16, 1145u16, 1146u16, 1147u16, 1148u16, 1149u16,
-            1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16, 1156u16, 1157u16, 1158u16,
-            1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1174u16, 1175u16,
-            1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1182u16, 1183u16, 1184u16,
-            1185u16, 1186u16, 1187u16, 1188u16, 1189u16,
+            237u16, 1017u16, 1015u16, 1018u16, 1016u16, 249u16, 247u16, 248u16, 453u16, 454u16,
+            458u16, 217u16, 1290u16, 44u16, 45u16, 320u16, 321u16, 218u16, 1288u16, 46u16, 47u16,
+            113u16, 111u16, 112u16, 1289u16, 1156u16, 1157u16, 1299u16, 1222u16, 1223u16, 1224u16,
+            1225u16, 1226u16, 1227u16, 1228u16, 1229u16, 1238u16, 1239u16, 1240u16, 1241u16,
+            1242u16, 1243u16, 1244u16, 1245u16, 1148u16, 1149u16, 1150u16, 1151u16, 1152u16,
+            1153u16, 1154u16, 1155u16, 1214u16, 1215u16, 1216u16, 1217u16, 1218u16, 1219u16,
+            1220u16, 1221u16, 1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16,
+            1165u16, 1166u16, 1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16,
+            1174u16, 1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1182u16,
+            1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16, 1198u16, 1199u16,
+            1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16, 1206u16, 1207u16, 1208u16,
+            1209u16, 1210u16, 1211u16, 1212u16, 1213u16,
         ],
         "minecraft:incorrect_for_gold_tool",
     );
@@ -15376,7 +15691,7 @@ pub mod Block {
             "respawn_anchor",
             "ancient_debris",
         ],
-        &[237u16, 1007u16, 1005u16, 1008u16, 1006u16],
+        &[237u16, 1017u16, 1015u16, 1018u16, 1016u16],
         "minecraft:incorrect_for_iron_tool",
     );
     pub const MINECRAFT_INCORRECT_FOR_NETHERITE_TOOL: Tag =
@@ -15402,8 +15717,8 @@ pub mod Block {
             "deepslate_redstone_ore",
         ],
         &[
-            237u16, 1007u16, 1005u16, 1008u16, 1006u16, 249u16, 247u16, 248u16, 449u16, 450u16,
-            454u16, 217u16, 1265u16, 44u16, 45u16, 320u16, 321u16,
+            237u16, 1017u16, 1015u16, 1018u16, 1016u16, 249u16, 247u16, 248u16, 453u16, 454u16,
+            458u16, 217u16, 1290u16, 44u16, 45u16, 320u16, 321u16,
         ],
         "minecraft:incorrect_for_stone_tool",
     );
@@ -15519,34 +15834,34 @@ pub mod Block {
             "waxed_oxidized_copper_grate",
         ],
         &[
-            237u16, 1007u16, 1005u16, 1008u16, 1006u16, 249u16, 247u16, 248u16, 449u16, 450u16,
-            454u16, 217u16, 1265u16, 44u16, 45u16, 320u16, 321u16, 218u16, 1263u16, 46u16, 47u16,
-            113u16, 111u16, 112u16, 1264u16, 1132u16, 1133u16, 1274u16, 1198u16, 1199u16, 1200u16,
-            1201u16, 1202u16, 1203u16, 1204u16, 1205u16, 1214u16, 1215u16, 1216u16, 1217u16,
-            1218u16, 1219u16, 1220u16, 1221u16, 1124u16, 1125u16, 1126u16, 1127u16, 1128u16,
-            1129u16, 1130u16, 1131u16, 1190u16, 1191u16, 1192u16, 1193u16, 1194u16, 1195u16,
-            1196u16, 1197u16, 1134u16, 1135u16, 1136u16, 1137u16, 1138u16, 1139u16, 1140u16,
-            1141u16, 1142u16, 1143u16, 1144u16, 1145u16, 1146u16, 1147u16, 1148u16, 1149u16,
-            1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16, 1156u16, 1157u16, 1158u16,
-            1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1174u16, 1175u16,
-            1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1182u16, 1183u16, 1184u16,
-            1185u16, 1186u16, 1187u16, 1188u16, 1189u16,
+            237u16, 1017u16, 1015u16, 1018u16, 1016u16, 249u16, 247u16, 248u16, 453u16, 454u16,
+            458u16, 217u16, 1290u16, 44u16, 45u16, 320u16, 321u16, 218u16, 1288u16, 46u16, 47u16,
+            113u16, 111u16, 112u16, 1289u16, 1156u16, 1157u16, 1299u16, 1222u16, 1223u16, 1224u16,
+            1225u16, 1226u16, 1227u16, 1228u16, 1229u16, 1238u16, 1239u16, 1240u16, 1241u16,
+            1242u16, 1243u16, 1244u16, 1245u16, 1148u16, 1149u16, 1150u16, 1151u16, 1152u16,
+            1153u16, 1154u16, 1155u16, 1214u16, 1215u16, 1216u16, 1217u16, 1218u16, 1219u16,
+            1220u16, 1221u16, 1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16,
+            1165u16, 1166u16, 1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16,
+            1174u16, 1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1182u16,
+            1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16, 1198u16, 1199u16,
+            1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16, 1206u16, 1207u16, 1208u16,
+            1209u16, 1210u16, 1211u16, 1212u16, 1213u16,
         ],
         "minecraft:incorrect_for_wooden_tool",
     );
     pub const MINECRAFT_INFINIBURN_END: Tag = (
         &["netherrack", "magma_block", "bedrock"],
-        &[334u16, 729u16, 36u16],
+        &[338u16, 739u16, 36u16],
         "minecraft:infiniburn_end",
     );
     pub const MINECRAFT_INFINIBURN_NETHER: Tag = (
         &["netherrack", "magma_block"],
-        &[334u16, 729u16],
+        &[338u16, 739u16],
         "minecraft:infiniburn_nether",
     );
     pub const MINECRAFT_INFINIBURN_OVERWORLD: Tag = (
         &["netherrack", "magma_block"],
-        &[334u16, 729u16],
+        &[338u16, 739u16],
         "minecraft:infiniburn_overworld",
     );
     pub const MINECRAFT_INSIDE_STEP_SOUND_BLOCKS: Tag = (
@@ -15561,19 +15876,37 @@ pub mod Block {
             "leaf_litter",
         ],
         &[
-            1117u16, 1121u16, 417u16, 424u16, 1073u16, 1231u16, 1232u16, 1233u16,
+            1140u16, 1144u16, 421u16, 428u16, 1084u16, 1256u16, 1257u16, 1258u16,
         ],
         "minecraft:inside_step_sound_blocks",
     );
     pub const MINECRAFT_INVALID_SPAWN_INSIDE: Tag = (
         &["end_portal", "end_gateway"],
-        &[441u16, 725u16],
+        &[445u16, 734u16],
         "minecraft:invalid_spawn_inside",
     );
     pub const MINECRAFT_IRON_ORES: Tag = (
         &["iron_ore", "deepslate_iron_ore"],
         &[46u16, 47u16],
         "minecraft:iron_ores",
+    );
+    pub const MINECRAFT_JUKEBOX_CONTAINERS: Tag = (
+        &[
+            "chest",
+            "trapped_chest",
+            "copper_chest",
+            "exposed_copper_chest",
+            "weathered_copper_chest",
+            "oxidized_copper_chest",
+            "waxed_copper_chest",
+            "waxed_exposed_copper_chest",
+            "waxed_weathered_copper_chest",
+            "waxed_oxidized_copper_chest",
+        ],
+        &[
+            245u16, 527u16, 1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16, 1229u16,
+        ],
+        "minecraft:jukebox_containers",
     );
     pub const MINECRAFT_JUNGLE_LOGS: Tag = (
         &[
@@ -15599,7 +15932,7 @@ pub mod Block {
             "waxed_oxidized_copper_lantern",
         ],
         &[
-            939u16, 940u16, 941u16, 942u16, 943u16, 944u16, 945u16, 946u16, 947u16, 948u16,
+            949u16, 950u16, 951u16, 952u16, 953u16, 954u16, 955u16, 956u16, 957u16, 958u16,
         ],
         "minecraft:lanterns",
     );
@@ -15607,6 +15940,11 @@ pub mod Block {
         &["lapis_ore", "deepslate_lapis_ore"],
         &[111u16, 112u16],
         "minecraft:lapis_ores",
+    );
+    pub const MINECRAFT_LARGE_ICICLE_REPLACEABLE: Tag = (
+        &["calcite", "stone", "deepslate", "packed_ice"],
+        &[1126u16, 1u16, 1266u16, 614u16],
+        "minecraft:large_icicle_replaceable",
     );
     pub const MINECRAFT_LAVA_POOL_STONE_CANNOT_REPLACE: Tag = (
         &[
@@ -15681,12 +16019,12 @@ pub mod Block {
             "stripped_warped_hyphae",
         ],
         &[
-            36u16, 242u16, 245u16, 442u16, 1272u16, 1275u16, 1276u16, 97u16, 94u16, 95u16, 101u16,
+            36u16, 242u16, 245u16, 446u16, 1297u16, 1300u16, 1301u16, 97u16, 94u16, 95u16, 101u16,
             100u16, 98u16, 96u16, 106u16, 107u16, 102u16, 99u16, 103u16, 104u16, 105u16, 57u16,
             81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16, 51u16, 75u16, 71u16, 84u16, 55u16,
             79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16, 54u16, 78u16, 66u16, 87u16, 52u16,
             76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16, 56u16, 80u16, 68u16, 89u16, 60u16,
-            83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16, 952u16, 953u16, 954u16, 955u16,
+            83u16, 73u16, 93u16, 971u16, 972u16, 973u16, 974u16, 962u16, 963u16, 964u16, 965u16,
         ],
         "minecraft:lava_pool_stone_cannot_replace",
     );
@@ -15725,7 +16063,7 @@ pub mod Block {
             "waxed_oxidized_lightning_rod",
         ],
         &[
-            1214u16, 1215u16, 1216u16, 1217u16, 1218u16, 1219u16, 1220u16, 1221u16,
+            1238u16, 1239u16, 1240u16, 1241u16, 1242u16, 1243u16, 1244u16, 1245u16,
         ],
         "minecraft:lightning_rods",
     );
@@ -15784,8 +16122,8 @@ pub mod Block {
             57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16, 51u16, 75u16, 71u16, 84u16,
             55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16, 54u16, 78u16, 66u16, 87u16,
             52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16, 56u16, 80u16, 68u16, 89u16,
-            60u16, 83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16, 952u16, 953u16, 954u16,
-            955u16,
+            60u16, 83u16, 73u16, 93u16, 971u16, 972u16, 973u16, 974u16, 962u16, 963u16, 964u16,
+            965u16,
         ],
         "minecraft:logs",
     );
@@ -15865,8 +16203,8 @@ pub mod Block {
             "sand",
         ],
         &[
-            1u16, 2u16, 4u16, 6u16, 1074u16, 1241u16, 1226u16, 1225u16, 9u16, 10u16, 1239u16,
-            1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 330u16, 42u16, 39u16,
+            1u16, 2u16, 4u16, 6u16, 1085u16, 1266u16, 1251u16, 1250u16, 9u16, 10u16, 1264u16,
+            1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 334u16, 42u16, 39u16,
         ],
         "minecraft:lush_ground_replaceable",
     );
@@ -15899,9 +16237,9 @@ pub mod Block {
             "poplar_fence_gate",
         ],
         &[
-            414u16, 412u16, 415u16, 413u16, 723u16, 493u16, 494u16, 720u16, 202u16, 721u16, 251u16,
-            199u16, 685u16, 683u16, 687u16, 688u16, 684u16, 419u16, 682u16, 983u16, 984u16, 689u16,
-            691u16, 686u16, 690u16,
+            418u16, 416u16, 419u16, 417u16, 732u16, 497u16, 498u16, 729u16, 202u16, 730u16, 251u16,
+            199u16, 694u16, 692u16, 696u16, 697u16, 693u16, 423u16, 691u16, 993u16, 994u16, 698u16,
+            700u16, 695u16, 699u16,
         ],
         "minecraft:maintains_farmland",
     );
@@ -15926,7 +16264,7 @@ pub mod Block {
             "moss_carpet",
             "vine",
         ],
-        &[1240u16, 62u16, 61u16, 102u16, 59u16, 34u16, 1230u16, 416u16],
+        &[1265u16, 62u16, 61u16, 102u16, 59u16, 34u16, 1255u16, 420u16],
         "minecraft:mangrove_logs_can_grow_through",
     );
     pub const MINECRAFT_MANGROVE_ROOTS_CAN_GROW_THROUGH: Tag = (
@@ -15939,9 +16277,11 @@ pub mod Block {
             "mangrove_propagule",
             "snow",
         ],
-        &[1240u16, 62u16, 61u16, 1230u16, 416u16, 34u16, 325u16],
+        &[1265u16, 62u16, 61u16, 1255u16, 420u16, 34u16, 325u16],
         "minecraft:mangrove_roots_can_grow_through",
     );
+    pub const MINECRAFT_MELTS_ICICLE_ABOVE: Tag =
+        (&["magma_block"], &[739u16], "minecraft:melts_icicle_above");
     pub const MINECRAFT_MINEABLE_AXE: Tag = (
         &[
             "note_block",
@@ -16250,34 +16590,34 @@ pub mod Block {
             "creaking_heart",
         ],
         &[
-            118u16, 882u16, 929u16, 1001u16, 1002u16, 1236u16, 1235u16, 221u16, 388u16, 949u16,
-            932u16, 345u16, 245u16, 714u16, 713u16, 446u16, 999u16, 250u16, 527u16, 933u16, 417u16,
-            346u16, 332u16, 266u16, 935u16, 928u16, 411u16, 390u16, 410u16, 389u16, 936u16, 950u16,
-            523u16, 416u16, 617u16, 618u16, 619u16, 620u16, 621u16, 622u16, 623u16, 624u16, 625u16,
-            626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16,
-            637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16, 646u16, 647u16,
-            648u16, 685u16, 683u16, 687u16, 688u16, 684u16, 419u16, 682u16, 983u16, 984u16, 689u16,
-            691u16, 686u16, 690u16, 57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16, 51u16,
-            75u16, 71u16, 84u16, 55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16, 54u16,
-            78u16, 66u16, 87u16, 52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16, 56u16,
-            80u16, 68u16, 89u16, 60u16, 83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16,
-            952u16, 953u16, 954u16, 955u16, 13u16, 14u16, 15u16, 16u16, 17u16, 19u16, 21u16,
-            973u16, 974u16, 22u16, 24u16, 18u16, 23u16, 254u16, 255u16, 256u16, 257u16, 259u16,
-            260u16, 261u16, 991u16, 992u16, 262u16, 263u16, 264u16, 258u16, 269u16, 270u16, 271u16,
-            272u16, 274u16, 275u16, 276u16, 993u16, 994u16, 277u16, 279u16, 273u16, 278u16, 495u16,
-            496u16, 497u16, 498u16, 499u16, 501u16, 502u16, 987u16, 988u16, 503u16, 505u16, 500u16,
-            504u16, 265u16, 702u16, 703u16, 704u16, 705u16, 707u16, 708u16, 989u16, 990u16, 709u16,
-            711u16, 706u16, 710u16, 333u16, 695u16, 697u16, 698u16, 692u16, 693u16, 694u16, 979u16,
-            980u16, 699u16, 701u16, 696u16, 700u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16,
-            316u16, 977u16, 978u16, 317u16, 319u16, 314u16, 318u16, 653u16, 654u16, 655u16, 656u16,
-            657u16, 659u16, 660u16, 975u16, 976u16, 661u16, 663u16, 658u16, 662u16, 244u16, 455u16,
-            456u16, 457u16, 569u16, 571u16, 572u16, 985u16, 986u16, 573u16, 575u16, 570u16, 574u16,
-            369u16, 367u16, 371u16, 372u16, 368u16, 365u16, 366u16, 981u16, 982u16, 373u16, 375u16,
-            370u16, 374u16, 61u16, 280u16, 281u16, 282u16, 283u16, 284u16, 285u16, 286u16, 287u16,
-            288u16, 289u16, 290u16, 291u16, 292u16, 293u16, 294u16, 295u16, 296u16, 297u16, 298u16,
-            299u16, 300u16, 303u16, 304u16, 301u16, 305u16, 302u16, 25u16, 664u16, 576u16, 63u16,
-            74u16, 222u16, 223u16, 224u16, 225u16, 226u16, 227u16, 228u16, 229u16, 230u16, 231u16,
-            232u16, 234u16, 235u16, 233u16, 243u16,
+            118u16, 892u16, 939u16, 1011u16, 1012u16, 1261u16, 1260u16, 221u16, 392u16, 959u16,
+            942u16, 349u16, 245u16, 723u16, 722u16, 450u16, 1009u16, 250u16, 531u16, 943u16,
+            421u16, 350u16, 336u16, 266u16, 945u16, 938u16, 415u16, 394u16, 414u16, 393u16, 946u16,
+            960u16, 527u16, 420u16, 626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16,
+            634u16, 635u16, 636u16, 637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16,
+            645u16, 646u16, 647u16, 648u16, 649u16, 650u16, 651u16, 652u16, 653u16, 654u16, 655u16,
+            656u16, 657u16, 694u16, 692u16, 696u16, 697u16, 693u16, 423u16, 691u16, 993u16, 994u16,
+            698u16, 700u16, 695u16, 699u16, 57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16,
+            51u16, 75u16, 71u16, 84u16, 55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16,
+            54u16, 78u16, 66u16, 87u16, 52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16,
+            56u16, 80u16, 68u16, 89u16, 60u16, 83u16, 73u16, 93u16, 971u16, 972u16, 973u16, 974u16,
+            962u16, 963u16, 964u16, 965u16, 13u16, 14u16, 15u16, 16u16, 17u16, 19u16, 21u16,
+            983u16, 984u16, 22u16, 24u16, 18u16, 23u16, 254u16, 255u16, 256u16, 257u16, 259u16,
+            260u16, 261u16, 1001u16, 1002u16, 262u16, 263u16, 264u16, 258u16, 269u16, 270u16,
+            271u16, 272u16, 274u16, 275u16, 276u16, 1003u16, 1004u16, 277u16, 279u16, 273u16,
+            278u16, 499u16, 500u16, 501u16, 502u16, 503u16, 505u16, 506u16, 997u16, 998u16, 507u16,
+            509u16, 504u16, 508u16, 265u16, 711u16, 712u16, 713u16, 714u16, 716u16, 717u16, 999u16,
+            1000u16, 718u16, 720u16, 715u16, 719u16, 337u16, 704u16, 706u16, 707u16, 701u16,
+            702u16, 703u16, 989u16, 990u16, 708u16, 710u16, 705u16, 709u16, 309u16, 310u16, 311u16,
+            312u16, 313u16, 315u16, 316u16, 987u16, 988u16, 317u16, 319u16, 314u16, 318u16, 662u16,
+            663u16, 664u16, 665u16, 666u16, 668u16, 669u16, 985u16, 986u16, 670u16, 672u16, 667u16,
+            671u16, 244u16, 459u16, 460u16, 461u16, 573u16, 575u16, 576u16, 995u16, 996u16, 577u16,
+            579u16, 574u16, 578u16, 373u16, 371u16, 375u16, 376u16, 372u16, 369u16, 370u16, 991u16,
+            992u16, 377u16, 379u16, 374u16, 378u16, 61u16, 280u16, 281u16, 282u16, 283u16, 284u16,
+            285u16, 286u16, 287u16, 288u16, 289u16, 290u16, 291u16, 292u16, 293u16, 294u16, 295u16,
+            296u16, 297u16, 298u16, 299u16, 300u16, 303u16, 304u16, 301u16, 305u16, 302u16, 25u16,
+            673u16, 580u16, 63u16, 74u16, 222u16, 223u16, 224u16, 225u16, 226u16, 227u16, 228u16,
+            229u16, 230u16, 231u16, 232u16, 234u16, 235u16, 233u16, 243u16,
         ],
         "minecraft:mineable/axe",
     );
@@ -16319,9 +16659,9 @@ pub mod Block {
         ],
         &[
             97u16, 94u16, 95u16, 101u16, 100u16, 98u16, 96u16, 106u16, 107u16, 102u16, 99u16,
-            103u16, 104u16, 105u16, 730u16, 958u16, 591u16, 834u16, 1000u16, 967u16, 108u16,
-            109u16, 1118u16, 1119u16, 1234u16, 1230u16, 1278u16, 1279u16, 1120u16, 1122u16,
-            1121u16, 1123u16, 135u16,
+            103u16, 104u16, 105u16, 740u16, 968u16, 595u16, 844u16, 1010u16, 977u16, 108u16,
+            109u16, 1141u16, 1142u16, 1259u16, 1255u16, 1303u16, 1304u16, 1143u16, 1145u16,
+            1144u16, 1146u16, 135u16,
         ],
         "minecraft:mineable/hoe",
     );
@@ -16542,6 +16882,10 @@ pub mod Block {
             "raw_gold_block",
             "ice",
             "packed_ice",
+            "packed_ice_bricks",
+            "packed_ice_brick_slab",
+            "packed_ice_brick_stairs",
+            "chiseled_packed_ice",
             "blue_ice",
             "piston",
             "sticky_piston",
@@ -16559,8 +16903,6 @@ pub mod Block {
             "infested_stone",
             "infested_mossy_stone_bricks",
             "infested_stone_bricks",
-            "stone_button",
-            "polished_blackstone_button",
             "cobblestone_wall",
             "mossy_cobblestone_wall",
             "brick_wall",
@@ -16593,6 +16935,9 @@ pub mod Block {
             "sulfur_wall",
             "polished_sulfur_wall",
             "sulfur_brick_wall",
+            "packed_ice_brick_wall",
+            "stone_button",
+            "polished_blackstone_button",
             "shulker_box",
             "white_shulker_box",
             "orange_shulker_box",
@@ -16835,6 +17180,7 @@ pub mod Block {
             "green_concrete",
             "red_concrete",
             "black_concrete",
+            "icicle",
             "pointed_dripstone",
             "sulfur_spike",
             "white_concrete_stairs",
@@ -16869,62 +17215,79 @@ pub mod Block {
             "green_concrete_slab",
             "red_concrete_slab",
             "black_concrete_slab",
+            "ice_crystal",
+            "brittle_ice",
+            "calcite_pillar",
+            "calcite_slab",
+            "calcite_stairs",
+            "calcite_wall",
+            "polished_calcite",
+            "polished_calcite_slab",
+            "polished_calcite_stairs",
+            "polished_calcite_wall",
+            "polished_calcite_bricks",
+            "polished_calcite_brick_slab",
+            "polished_calcite_brick_stairs",
+            "polished_calcite_brick_wall",
+            "chiseled_soulshale",
         ],
         &[
             1u16, 2u16, 3u16, 4u16, 5u16, 6u16, 7u16, 12u16, 44u16, 45u16, 46u16, 47u16, 48u16,
             49u16, 50u16, 111u16, 112u16, 113u16, 114u16, 115u16, 116u16, 117u16, 217u16, 218u16,
             219u16, 236u16, 237u16, 242u16, 247u16, 248u16, 249u16, 253u16, 268u16, 307u16, 308u16,
-            320u16, 321u16, 334u16, 337u16, 338u16, 376u16, 377u16, 378u16, 379u16, 420u16, 421u16,
-            431u16, 432u16, 433u16, 435u16, 436u16, 443u16, 448u16, 449u16, 450u16, 451u16, 454u16,
-            524u16, 525u16, 528u16, 529u16, 530u16, 531u16, 532u16, 533u16, 534u16, 536u16, 580u16,
-            581u16, 582u16, 583u16, 584u16, 585u16, 586u16, 587u16, 588u16, 589u16, 608u16, 609u16,
-            649u16, 650u16, 651u16, 652u16, 665u16, 678u16, 666u16, 667u16, 668u16, 669u16, 670u16,
-            671u16, 673u16, 674u16, 675u16, 676u16, 716u16, 677u16, 679u16, 680u16, 681u16, 715u16,
-            717u16, 718u16, 719u16, 729u16, 731u16, 732u16, 734u16, 838u16, 839u16, 840u16, 841u16,
-            842u16, 843u16, 844u16, 845u16, 846u16, 847u16, 848u16, 849u16, 850u16, 851u16, 852u16,
-            858u16, 859u16, 860u16, 861u16, 862u16, 868u16, 869u16, 870u16, 871u16, 872u16, 887u16,
-            888u16, 889u16, 890u16, 891u16, 892u16, 893u16, 894u16, 895u16, 896u16, 897u16, 898u16,
-            899u16, 900u16, 901u16, 902u16, 903u16, 904u16, 905u16, 906u16, 907u16, 908u16, 909u16,
-            910u16, 911u16, 912u16, 913u16, 930u16, 931u16, 934u16, 937u16, 938u16, 956u16, 965u16,
-            1005u16, 1006u16, 1007u16, 1008u16, 1013u16, 1014u16, 1015u16, 1017u16, 1018u16,
-            1019u16, 1020u16, 1021u16, 1022u16, 1023u16, 1025u16, 1026u16, 1027u16, 1028u16,
-            1031u16, 1032u16, 1033u16, 1074u16, 1115u16, 1132u16, 1133u16, 1222u16, 1241u16,
-            1242u16, 1243u16, 1244u16, 1246u16, 1247u16, 1248u16, 1250u16, 1251u16, 1252u16,
-            1254u16, 1255u16, 1256u16, 1258u16, 1259u16, 1260u16, 1262u16, 1263u16, 1264u16,
-            1265u16, 326u16, 610u16, 879u16, 149u16, 138u16, 150u16, 1070u16, 1073u16, 1072u16,
-            1071u16, 1068u16, 1069u16, 383u16, 387u16, 386u16, 1261u16, 382u16, 385u16, 384u16,
-            324u16, 1029u16, 460u16, 461u16, 914u16, 915u16, 916u16, 917u16, 918u16, 919u16,
-            921u16, 922u16, 923u16, 924u16, 925u16, 926u16, 1016u16, 1024u16, 1030u16, 1245u16,
-            1249u16, 1253u16, 1257u16, 920u16, 1077u16, 1081u16, 1086u16, 429u16, 1105u16, 1109u16,
-            1113u16, 1092u16, 1096u16, 1100u16, 735u16, 736u16, 737u16, 738u16, 739u16, 740u16,
-            741u16, 742u16, 743u16, 744u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16,
-            520u16, 521u16, 522u16, 437u16, 438u16, 439u16, 440u16, 267u16, 136u16, 137u16, 535u16,
-            880u16, 381u16, 422u16, 672u16, 380u16, 1274u16, 1075u16, 1076u16, 1082u16, 1078u16,
-            1079u16, 1080u16, 1083u16, 1084u16, 1085u16, 1087u16, 1277u16, 426u16, 428u16, 427u16,
-            430u16, 1102u16, 1103u16, 1104u16, 1106u16, 1107u16, 1108u16, 1110u16, 1111u16,
-            1112u16, 1114u16, 1088u16, 1089u16, 1090u16, 1091u16, 1093u16, 1094u16, 1095u16,
-            1097u16, 1098u16, 1099u16, 1101u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16,
-            1203u16, 1204u16, 1205u16, 1206u16, 1207u16, 1208u16, 1209u16, 1210u16, 1211u16,
-            1212u16, 1213u16, 1214u16, 1215u16, 1216u16, 1217u16, 1218u16, 1219u16, 1220u16,
-            1221u16, 939u16, 940u16, 941u16, 942u16, 943u16, 944u16, 945u16, 946u16, 947u16,
-            948u16, 400u16, 401u16, 402u16, 403u16, 404u16, 405u16, 406u16, 407u16, 408u16, 391u16,
-            392u16, 393u16, 394u16, 395u16, 396u16, 397u16, 398u16, 399u16, 1124u16, 1125u16,
-            1126u16, 1127u16, 1128u16, 1129u16, 1130u16, 1131u16, 1190u16, 1191u16, 1192u16,
-            1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 1134u16, 1135u16, 1136u16, 1137u16,
-            1138u16, 1139u16, 1140u16, 1141u16, 1142u16, 1143u16, 1144u16, 1145u16, 1146u16,
-            1147u16, 1148u16, 1149u16, 1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16,
-            1156u16, 1157u16, 1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16,
-            1165u16, 1166u16, 1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16,
-            1174u16, 1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1182u16,
-            1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16, 752u16, 753u16, 754u16,
-            755u16, 756u16, 757u16, 758u16, 759u16, 760u16, 761u16, 762u16, 763u16, 764u16, 765u16,
-            766u16, 767u16, 537u16, 538u16, 539u16, 540u16, 541u16, 542u16, 543u16, 544u16, 545u16,
-            546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 768u16, 769u16, 770u16, 771u16,
-            772u16, 773u16, 774u16, 775u16, 776u16, 777u16, 778u16, 779u16, 780u16, 781u16, 782u16,
-            783u16, 1223u16, 1224u16, 784u16, 785u16, 786u16, 787u16, 788u16, 789u16, 790u16,
-            791u16, 792u16, 793u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 800u16, 801u16,
-            802u16, 803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16, 810u16, 811u16, 812u16,
-            813u16, 814u16, 815u16,
+            320u16, 321u16, 338u16, 341u16, 342u16, 380u16, 381u16, 382u16, 383u16, 424u16, 425u16,
+            435u16, 436u16, 437u16, 439u16, 440u16, 447u16, 452u16, 453u16, 454u16, 455u16, 458u16,
+            528u16, 529u16, 532u16, 533u16, 534u16, 535u16, 536u16, 537u16, 538u16, 540u16, 584u16,
+            585u16, 586u16, 587u16, 588u16, 589u16, 590u16, 591u16, 592u16, 593u16, 612u16, 613u16,
+            658u16, 659u16, 660u16, 661u16, 674u16, 687u16, 675u16, 676u16, 677u16, 678u16, 679u16,
+            680u16, 682u16, 683u16, 684u16, 685u16, 725u16, 686u16, 688u16, 689u16, 690u16, 724u16,
+            726u16, 727u16, 728u16, 739u16, 741u16, 742u16, 744u16, 848u16, 849u16, 850u16, 851u16,
+            852u16, 853u16, 854u16, 855u16, 856u16, 857u16, 858u16, 859u16, 860u16, 861u16, 862u16,
+            868u16, 869u16, 870u16, 871u16, 872u16, 878u16, 879u16, 880u16, 881u16, 882u16, 897u16,
+            898u16, 899u16, 900u16, 901u16, 902u16, 903u16, 904u16, 905u16, 906u16, 907u16, 908u16,
+            909u16, 910u16, 911u16, 912u16, 913u16, 914u16, 915u16, 916u16, 917u16, 918u16, 919u16,
+            920u16, 921u16, 922u16, 923u16, 940u16, 941u16, 944u16, 947u16, 948u16, 966u16, 975u16,
+            1015u16, 1016u16, 1017u16, 1018u16, 1023u16, 1024u16, 1025u16, 1027u16, 1028u16,
+            1029u16, 1030u16, 1031u16, 1032u16, 1033u16, 1035u16, 1036u16, 1037u16, 1038u16,
+            1041u16, 1042u16, 1043u16, 1085u16, 1126u16, 1156u16, 1157u16, 1246u16, 1266u16,
+            1267u16, 1268u16, 1269u16, 1271u16, 1272u16, 1273u16, 1275u16, 1276u16, 1277u16,
+            1279u16, 1280u16, 1281u16, 1283u16, 1284u16, 1285u16, 1287u16, 1288u16, 1289u16,
+            1290u16, 326u16, 614u16, 615u16, 616u16, 617u16, 619u16, 889u16, 149u16, 138u16,
+            150u16, 1081u16, 1084u16, 1083u16, 1082u16, 1078u16, 1080u16, 387u16, 391u16, 390u16,
+            1286u16, 386u16, 389u16, 388u16, 464u16, 465u16, 924u16, 925u16, 926u16, 927u16,
+            928u16, 929u16, 931u16, 932u16, 933u16, 934u16, 935u16, 936u16, 1026u16, 1034u16,
+            1040u16, 1270u16, 1274u16, 1278u16, 1282u16, 930u16, 1088u16, 1092u16, 1097u16, 433u16,
+            1116u16, 1120u16, 1124u16, 1103u16, 1107u16, 1111u16, 618u16, 324u16, 1039u16, 745u16,
+            746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 752u16, 753u16, 754u16, 755u16, 756u16,
+            757u16, 758u16, 759u16, 760u16, 761u16, 524u16, 525u16, 526u16, 441u16, 442u16, 443u16,
+            444u16, 267u16, 136u16, 137u16, 539u16, 890u16, 385u16, 426u16, 681u16, 384u16,
+            1299u16, 1086u16, 1087u16, 1093u16, 1089u16, 1090u16, 1091u16, 1094u16, 1095u16,
+            1096u16, 1098u16, 1302u16, 430u16, 432u16, 431u16, 434u16, 1113u16, 1114u16, 1115u16,
+            1117u16, 1118u16, 1119u16, 1121u16, 1122u16, 1123u16, 1125u16, 1099u16, 1100u16,
+            1101u16, 1102u16, 1104u16, 1105u16, 1106u16, 1108u16, 1109u16, 1110u16, 1112u16,
+            1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16, 1229u16, 1230u16,
+            1231u16, 1232u16, 1233u16, 1234u16, 1235u16, 1236u16, 1237u16, 1238u16, 1239u16,
+            1240u16, 1241u16, 1242u16, 1243u16, 1244u16, 1245u16, 949u16, 950u16, 951u16, 952u16,
+            953u16, 954u16, 955u16, 956u16, 957u16, 958u16, 404u16, 405u16, 406u16, 407u16, 408u16,
+            409u16, 410u16, 411u16, 412u16, 395u16, 396u16, 397u16, 398u16, 399u16, 400u16, 401u16,
+            402u16, 403u16, 1148u16, 1149u16, 1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16,
+            1214u16, 1215u16, 1216u16, 1217u16, 1218u16, 1219u16, 1220u16, 1221u16, 1158u16,
+            1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1166u16, 1167u16,
+            1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16, 1174u16, 1175u16, 1176u16,
+            1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1182u16, 1183u16, 1184u16, 1185u16,
+            1186u16, 1187u16, 1188u16, 1189u16, 1190u16, 1191u16, 1192u16, 1193u16, 1194u16,
+            1195u16, 1196u16, 1197u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16,
+            1204u16, 1205u16, 1206u16, 1207u16, 1208u16, 1209u16, 1210u16, 1211u16, 1212u16,
+            1213u16, 762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16,
+            771u16, 772u16, 773u16, 774u16, 775u16, 776u16, 777u16, 541u16, 542u16, 543u16, 544u16,
+            545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16,
+            556u16, 778u16, 779u16, 780u16, 781u16, 782u16, 783u16, 784u16, 785u16, 786u16, 787u16,
+            788u16, 789u16, 790u16, 791u16, 792u16, 793u16, 1247u16, 1248u16, 1249u16, 794u16,
+            795u16, 796u16, 797u16, 798u16, 799u16, 800u16, 801u16, 802u16, 803u16, 804u16, 805u16,
+            806u16, 807u16, 808u16, 809u16, 810u16, 811u16, 812u16, 813u16, 814u16, 815u16, 816u16,
+            817u16, 818u16, 819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 1079u16,
+            738u16, 1127u16, 1128u16, 1129u16, 1130u16, 1131u16, 1132u16, 1133u16, 1134u16,
+            1135u16, 1136u16, 1137u16, 1138u16, 1147u16,
         ],
         "minecraft:mineable/pickaxe",
     );
@@ -16942,6 +17305,10 @@ pub mod Block {
             "red_sand",
             "snow_block",
             "snow",
+            "snow_bricks",
+            "snow_brick_slab",
+            "snow_brick_wall",
+            "snow_brick_stairs",
             "soul_sand",
             "dirt_path",
             "soul_soil",
@@ -16968,10 +17335,10 @@ pub mod Block {
             "black_concrete_powder",
         ],
         &[
-            330u16, 9u16, 10u16, 11u16, 252u16, 8u16, 42u16, 423u16, 39u16, 41u16, 327u16, 325u16,
-            335u16, 724u16, 336u16, 1239u16, 62u16, 1240u16, 40u16, 43u16, 816u16, 817u16, 818u16,
-            819u16, 820u16, 821u16, 822u16, 823u16, 824u16, 825u16, 826u16, 827u16, 828u16, 829u16,
-            830u16, 831u16,
+            334u16, 9u16, 10u16, 11u16, 252u16, 8u16, 42u16, 427u16, 39u16, 41u16, 327u16, 325u16,
+            328u16, 329u16, 331u16, 330u16, 339u16, 733u16, 340u16, 1264u16, 62u16, 1265u16, 40u16,
+            43u16, 826u16, 827u16, 828u16, 829u16, 830u16, 831u16, 832u16, 833u16, 834u16, 835u16,
+            836u16, 837u16, 838u16, 839u16, 840u16, 841u16,
         ],
         "minecraft:mineable/shovel",
     );
@@ -17000,19 +17367,20 @@ pub mod Block {
             "waxed_oxidized_copper_door",
         ],
         &[
-            265u16, 702u16, 703u16, 704u16, 705u16, 707u16, 708u16, 989u16, 990u16, 709u16, 711u16,
-            706u16, 710u16, 1166u16, 1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16,
+            265u16, 711u16, 712u16, 713u16, 714u16, 716u16, 717u16, 999u16, 1000u16, 718u16,
+            720u16, 715u16, 719u16, 1190u16, 1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16,
+            1197u16,
         ],
         "minecraft:mob_interactable_doors",
     );
     pub const MINECRAFT_MOOSHROOMS_SPAWNABLE_ON: Tag = (
         &["mycelium"],
-        &[423u16],
+        &[427u16],
         "minecraft:mooshrooms_spawnable_on",
     );
     pub const MINECRAFT_MOSS_BLOCKS: Tag = (
         &["moss_block", "pale_moss_block"],
-        &[1234u16, 1278u16],
+        &[1259u16, 1303u16],
         "minecraft:moss_blocks",
     );
     pub const MINECRAFT_MOSS_REPLACEABLE: Tag = (
@@ -17037,14 +17405,14 @@ pub mod Block {
             "mycelium",
         ],
         &[
-            1u16, 2u16, 4u16, 6u16, 1074u16, 1241u16, 1226u16, 1225u16, 9u16, 10u16, 1239u16,
-            1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16,
+            1u16, 2u16, 4u16, 6u16, 1085u16, 1266u16, 1251u16, 1250u16, 9u16, 10u16, 1264u16,
+            1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16,
         ],
         "minecraft:moss_replaceable",
     );
     pub const MINECRAFT_MUD: Tag = (
         &["mud", "muddy_mangrove_roots"],
-        &[1240u16, 62u16],
+        &[1265u16, 62u16],
         "minecraft:mud",
     );
     pub const MINECRAFT_NEEDS_DIAMOND_TOOL: Tag = (
@@ -17055,7 +17423,7 @@ pub mod Block {
             "respawn_anchor",
             "ancient_debris",
         ],
-        &[237u16, 1007u16, 1005u16, 1008u16, 1006u16],
+        &[237u16, 1017u16, 1015u16, 1018u16, 1016u16],
         "minecraft:needs_diamond_tool",
     );
     pub const MINECRAFT_NEEDS_IRON_TOOL: Tag = (
@@ -17074,7 +17442,7 @@ pub mod Block {
             "deepslate_redstone_ore",
         ],
         &[
-            249u16, 247u16, 248u16, 449u16, 450u16, 454u16, 217u16, 1265u16, 44u16, 45u16, 320u16,
+            249u16, 247u16, 248u16, 453u16, 454u16, 458u16, 217u16, 1290u16, 44u16, 45u16, 320u16,
             321u16,
         ],
         "minecraft:needs_iron_tool",
@@ -17174,16 +17542,16 @@ pub mod Block {
             "waxed_oxidized_copper_grate",
         ],
         &[
-            218u16, 1263u16, 46u16, 47u16, 113u16, 111u16, 112u16, 1264u16, 1132u16, 1133u16,
-            1274u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16,
-            1214u16, 1215u16, 1216u16, 1217u16, 1218u16, 1219u16, 1220u16, 1221u16, 1124u16,
-            1125u16, 1126u16, 1127u16, 1128u16, 1129u16, 1130u16, 1131u16, 1190u16, 1191u16,
-            1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 1134u16, 1135u16, 1136u16,
-            1137u16, 1138u16, 1139u16, 1140u16, 1141u16, 1142u16, 1143u16, 1144u16, 1145u16,
-            1146u16, 1147u16, 1148u16, 1149u16, 1150u16, 1151u16, 1152u16, 1153u16, 1154u16,
-            1155u16, 1156u16, 1157u16, 1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16,
-            1164u16, 1165u16, 1174u16, 1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16,
-            1181u16, 1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16,
+            218u16, 1288u16, 46u16, 47u16, 113u16, 111u16, 112u16, 1289u16, 1156u16, 1157u16,
+            1299u16, 1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16, 1229u16,
+            1238u16, 1239u16, 1240u16, 1241u16, 1242u16, 1243u16, 1244u16, 1245u16, 1148u16,
+            1149u16, 1150u16, 1151u16, 1152u16, 1153u16, 1154u16, 1155u16, 1214u16, 1215u16,
+            1216u16, 1217u16, 1218u16, 1219u16, 1220u16, 1221u16, 1158u16, 1159u16, 1160u16,
+            1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1166u16, 1167u16, 1168u16, 1169u16,
+            1170u16, 1171u16, 1172u16, 1173u16, 1174u16, 1175u16, 1176u16, 1177u16, 1178u16,
+            1179u16, 1180u16, 1181u16, 1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16,
+            1188u16, 1189u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16,
+            1205u16, 1206u16, 1207u16, 1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16,
         ],
         "minecraft:needs_stone_tool",
     );
@@ -17191,7 +17559,7 @@ pub mod Block {
         (&["obsidian"], &[237u16], "minecraft:nether_portal_frame");
     pub const MINECRAFT_NYLIUM: Tag = (
         &["crimson_nylium", "warped_nylium"],
-        &[965u16, 956u16],
+        &[975u16, 966u16],
         "minecraft:nylium",
     );
     pub const MINECRAFT_OAK_LOGS: Tag = (
@@ -17251,14 +17619,14 @@ pub mod Block {
             "nether_quartz_ore",
         ],
         &[
-            1132u16, 1133u16, 44u16, 50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16,
-            449u16, 450u16, 111u16, 112u16, 320u16, 321u16, 529u16,
+            1156u16, 1157u16, 44u16, 50u16, 45u16, 46u16, 47u16, 48u16, 49u16, 247u16, 248u16,
+            453u16, 454u16, 111u16, 112u16, 320u16, 321u16, 533u16,
         ],
         "minecraft:ores",
     );
     pub const MINECRAFT_OVERRIDES_MUSHROOM_LIGHT_REQUIREMENT: Tag = (
         &["mycelium", "podzol", "crimson_nylium", "warped_nylium"],
-        &[423u16, 11u16, 965u16, 956u16],
+        &[427u16, 11u16, 975u16, 966u16],
         "minecraft:overrides_mushroom_light_requirement",
     );
     pub const MINECRAFT_OVERWORLD_NATURAL_LOGS: Tag = (
@@ -17361,11 +17729,97 @@ pub mod Block {
             99u16, 103u16, 104u16, 105u16, 57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16,
             51u16, 75u16, 71u16, 84u16, 55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16,
             54u16, 78u16, 66u16, 87u16, 52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16,
-            56u16, 80u16, 68u16, 89u16, 60u16, 83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16,
-            952u16, 953u16, 954u16, 955u16,
+            56u16, 80u16, 68u16, 89u16, 60u16, 83u16, 73u16, 93u16, 971u16, 972u16, 973u16, 974u16,
+            962u16, 963u16, 964u16, 965u16,
         ],
         "minecraft:parrots_spawnable_on",
     );
+    pub const MINECRAFT_PATHFINDING_AVOID_IN_AIR: Tag =
+        (&["cocoa"], &[450u16], "minecraft:pathfinding/avoid_in_air");
+    pub const MINECRAFT_PATHFINDING_DAMAGE_CAUTIOUS: Tag = (
+        &["wither_rose", "icicle", "pointed_dripstone", "sulfur_spike"],
+        &[213u16, 1247u16, 1248u16, 1249u16],
+        "minecraft:pathfinding/damage_cautious",
+    );
+    pub const MINECRAFT_PATHFINDING_DAMAGING: Tag = (
+        &["cactus", "sweet_berry_bush"],
+        &[332u16, 961u16],
+        "minecraft:pathfinding/damaging",
+    );
+    pub const MINECRAFT_PATHFINDING_DROP_DOWN: Tag = (
+        &[
+            "acacia_trapdoor",
+            "birch_trapdoor",
+            "dark_oak_trapdoor",
+            "pale_oak_trapdoor",
+            "jungle_trapdoor",
+            "oak_trapdoor",
+            "spruce_trapdoor",
+            "crimson_trapdoor",
+            "warped_trapdoor",
+            "mangrove_trapdoor",
+            "bamboo_trapdoor",
+            "cherry_trapdoor",
+            "poplar_trapdoor",
+            "iron_trapdoor",
+            "copper_trapdoor",
+            "exposed_copper_trapdoor",
+            "weathered_copper_trapdoor",
+            "oxidized_copper_trapdoor",
+            "waxed_copper_trapdoor",
+            "waxed_exposed_copper_trapdoor",
+            "waxed_weathered_copper_trapdoor",
+            "waxed_oxidized_copper_trapdoor",
+            "lily_pad",
+            "big_dripleaf",
+        ],
+        &[
+            373u16, 371u16, 375u16, 376u16, 372u16, 369u16, 370u16, 991u16, 992u16, 377u16, 379u16,
+            374u16, 378u16, 584u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16,
+            1205u16, 428u16, 1260u16,
+        ],
+        "minecraft:pathfinding/drop_down",
+    );
+    pub const MINECRAFT_PATHFINDING_LEAVES: Tag = (
+        &[
+            "jungle_leaves",
+            "oak_leaves",
+            "spruce_leaves",
+            "pale_oak_leaves",
+            "dark_oak_leaves",
+            "acacia_leaves",
+            "birch_leaves",
+            "azalea_leaves",
+            "flowering_azalea_leaves",
+            "mangrove_leaves",
+            "cherry_leaves",
+            "red_poplar_leaves",
+            "orange_poplar_leaves",
+            "yellow_poplar_leaves",
+        ],
+        &[
+            97u16, 94u16, 95u16, 101u16, 100u16, 98u16, 96u16, 106u16, 107u16, 102u16, 99u16,
+            103u16, 104u16, 105u16,
+        ],
+        "minecraft:pathfinding/leaves",
+    );
+    pub const MINECRAFT_PATHFINDING_OPEN: Tag = (
+        &["air", "void_air", "cave_air"],
+        &[0u16, 894u16, 895u16],
+        "minecraft:pathfinding/open",
+    );
+    pub const MINECRAFT_PATHFINDING_POWDER_SNOW: Tag = (
+        &["powder_snow"],
+        &[1140u16],
+        "minecraft:pathfinding/powder_snow",
+    );
+    pub const MINECRAFT_PATHFINDING_RAILS: Tag = (
+        &["rail", "powered_rail", "detector_rail", "activator_rail"],
+        &[267u16, 136u16, 137u16, 539u16],
+        "minecraft:pathfinding/rails",
+    );
+    pub const MINECRAFT_PATHFINDING_STICKY: Tag =
+        (&["honey_block"], &[1013u16], "minecraft:pathfinding/sticky");
     pub const MINECRAFT_PIGLIN_REPELLENTS: Tag = (
         &[
             "soul_fire",
@@ -17374,7 +17828,7 @@ pub mod Block {
             "soul_wall_torch",
             "soul_campfire",
         ],
-        &[241u16, 339u16, 940u16, 340u16, 950u16],
+        &[241u16, 343u16, 950u16, 344u16, 960u16],
         "minecraft:piglin_repellents",
     );
     pub const MINECRAFT_PLANKS: Tag = (
@@ -17394,14 +17848,14 @@ pub mod Block {
             "poplar_planks",
         ],
         &[
-            13u16, 14u16, 15u16, 16u16, 17u16, 19u16, 21u16, 973u16, 974u16, 22u16, 24u16, 18u16,
+            13u16, 14u16, 15u16, 16u16, 17u16, 19u16, 21u16, 983u16, 984u16, 22u16, 24u16, 18u16,
             23u16,
         ],
         "minecraft:planks",
     );
     pub const MINECRAFT_POLAR_BEAR_IMMUNE_TO: Tag = (
         &["powder_snow"],
-        &[1117u16],
+        &[1140u16],
         "minecraft:polar_bear_immune_to",
     );
     pub const MINECRAFT_POLAR_BEARS_SPAWNABLE_ON_ALTERNATE: Tag = (
@@ -17421,7 +17875,7 @@ pub mod Block {
     );
     pub const MINECRAFT_PORTALS: Tag = (
         &["nether_portal", "end_portal", "end_gateway"],
-        &[344u16, 441u16, 725u16],
+        &[348u16, 445u16, 734u16],
         "minecraft:portals",
     );
     pub const MINECRAFT_PRESSURE_PLATES: Tag = (
@@ -17445,14 +17899,14 @@ pub mod Block {
             "polished_blackstone_pressure_plate",
         ],
         &[
-            524u16, 525u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16, 977u16, 978u16,
-            317u16, 319u16, 314u16, 318u16, 307u16, 1028u16,
+            528u16, 529u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16, 987u16, 988u16,
+            317u16, 319u16, 314u16, 318u16, 307u16, 1038u16,
         ],
         "minecraft:pressure_plates",
     );
     pub const MINECRAFT_PREVENT_MOB_SPAWNING_INSIDE: Tag = (
         &["rail", "powered_rail", "detector_rail", "activator_rail"],
-        &[267u16, 136u16, 137u16, 535u16],
+        &[267u16, 136u16, 137u16, 539u16],
         "minecraft:prevent_mob_spawning_inside",
     );
     pub const MINECRAFT_PREVENTS_NEARBY_LEAF_DECAY: Tag = (
@@ -17510,8 +17964,8 @@ pub mod Block {
             57u16, 81u16, 69u16, 90u16, 58u16, 20u16, 70u16, 91u16, 51u16, 75u16, 71u16, 84u16,
             55u16, 79u16, 67u16, 88u16, 53u16, 77u16, 65u16, 86u16, 54u16, 78u16, 66u16, 87u16,
             52u16, 76u16, 64u16, 85u16, 59u16, 82u16, 72u16, 92u16, 56u16, 80u16, 68u16, 89u16,
-            60u16, 83u16, 73u16, 93u16, 961u16, 962u16, 963u16, 964u16, 952u16, 953u16, 954u16,
-            955u16,
+            60u16, 83u16, 73u16, 93u16, 971u16, 972u16, 973u16, 974u16, 962u16, 963u16, 964u16,
+            965u16,
         ],
         "minecraft:prevents_nearby_leaf_decay",
     );
@@ -17522,7 +17976,7 @@ pub mod Block {
     );
     pub const MINECRAFT_RAILS: Tag = (
         &["rail", "powered_rail", "detector_rail", "activator_rail"],
-        &[267u16, 136u16, 137u16, 535u16],
+        &[267u16, 136u16, 137u16, 539u16],
         "minecraft:rails",
     );
     pub const MINECRAFT_REDSTONE_ORES: Tag = (
@@ -17565,8 +18019,8 @@ pub mod Block {
         ],
         &[
             0u16, 37u16, 38u16, 140u16, 141u16, 142u16, 143u16, 144u16, 145u16, 146u16, 147u16,
-            148u16, 240u16, 241u16, 325u16, 416u16, 417u16, 418u16, 579u16, 615u16, 616u16, 733u16,
-            884u16, 885u16, 886u16, 959u16, 960u16, 972u16, 1233u16, 1238u16,
+            148u16, 240u16, 241u16, 325u16, 420u16, 421u16, 422u16, 583u16, 624u16, 625u16, 743u16,
+            894u16, 895u16, 896u16, 969u16, 970u16, 982u16, 1258u16, 1263u16,
         ],
         "minecraft:replaceable",
     );
@@ -17636,11 +18090,11 @@ pub mod Block {
         ],
         &[
             97u16, 94u16, 95u16, 101u16, 100u16, 98u16, 96u16, 106u16, 107u16, 102u16, 99u16,
-            103u16, 104u16, 105u16, 200u16, 1281u16, 203u16, 204u16, 205u16, 206u16, 207u16,
-            208u16, 209u16, 210u16, 211u16, 212u16, 214u16, 213u16, 202u16, 1282u16, 201u16,
-            1279u16, 140u16, 141u16, 142u16, 416u16, 417u16, 611u16, 612u16, 613u16, 614u16,
-            615u16, 616u16, 1238u16, 722u16, 37u16, 147u16, 148u16, 215u16, 216u16, 388u16, 389u16,
-            959u16, 960u16, 972u16, 1233u16, 145u16, 146u16, 143u16, 144u16, 1285u16,
+            103u16, 104u16, 105u16, 200u16, 1306u16, 203u16, 204u16, 205u16, 206u16, 207u16,
+            208u16, 209u16, 210u16, 211u16, 212u16, 214u16, 213u16, 202u16, 1307u16, 201u16,
+            1304u16, 140u16, 141u16, 142u16, 420u16, 421u16, 620u16, 621u16, 622u16, 623u16,
+            624u16, 625u16, 1263u16, 731u16, 37u16, 147u16, 148u16, 215u16, 216u16, 392u16, 393u16,
+            969u16, 970u16, 982u16, 1258u16, 145u16, 146u16, 143u16, 144u16, 1310u16,
         ],
         "minecraft:replaceable_by_mushrooms",
     );
@@ -17706,11 +18160,11 @@ pub mod Block {
         ],
         &[
             97u16, 94u16, 95u16, 101u16, 100u16, 98u16, 96u16, 106u16, 107u16, 102u16, 99u16,
-            103u16, 104u16, 105u16, 200u16, 1281u16, 203u16, 204u16, 205u16, 206u16, 207u16,
-            208u16, 209u16, 210u16, 211u16, 212u16, 214u16, 213u16, 202u16, 1282u16, 201u16,
-            1279u16, 140u16, 141u16, 142u16, 416u16, 417u16, 611u16, 612u16, 613u16, 614u16,
-            615u16, 616u16, 1238u16, 722u16, 37u16, 147u16, 148u16, 143u16, 1285u16, 959u16,
-            960u16, 972u16, 1233u16, 145u16, 146u16, 447u16,
+            103u16, 104u16, 105u16, 200u16, 1306u16, 203u16, 204u16, 205u16, 206u16, 207u16,
+            208u16, 209u16, 210u16, 211u16, 212u16, 214u16, 213u16, 202u16, 1307u16, 201u16,
+            1304u16, 140u16, 141u16, 142u16, 420u16, 421u16, 620u16, 621u16, 622u16, 623u16,
+            624u16, 625u16, 1263u16, 731u16, 37u16, 147u16, 148u16, 143u16, 1310u16, 969u16,
+            970u16, 982u16, 1258u16, 145u16, 146u16, 451u16,
         ],
         "minecraft:replaceable_by_trees",
     );
@@ -17753,13 +18207,13 @@ pub mod Block {
             "poplar_sapling",
         ],
         &[
-            26u16, 27u16, 28u16, 29u16, 30u16, 32u16, 33u16, 1228u16, 1229u16, 34u16, 31u16, 35u16,
+            26u16, 27u16, 28u16, 29u16, 30u16, 32u16, 33u16, 1253u16, 1254u16, 34u16, 31u16, 35u16,
         ],
         "minecraft:saplings",
     );
     pub const MINECRAFT_SCULK_GROWTH_INHIBITORS: Tag = (
         &["sculk_sensor", "sculk_shrieker"],
-        &[1118u16, 1123u16],
+        &[1141u16, 1146u16],
         "minecraft:sculk_growth_inhibitors",
     );
     pub const MINECRAFT_SCULK_REPLACEABLE: Tag = (
@@ -17818,11 +18272,11 @@ pub mod Block {
             "cinnabar",
         ],
         &[
-            1u16, 2u16, 4u16, 6u16, 1074u16, 1241u16, 9u16, 10u16, 1239u16, 1240u16, 62u16,
-            1234u16, 1278u16, 8u16, 11u16, 423u16, 608u16, 537u16, 538u16, 539u16, 540u16, 541u16,
-            542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16,
-            965u16, 956u16, 334u16, 337u16, 1014u16, 39u16, 41u16, 42u16, 335u16, 336u16, 1115u16,
-            1262u16, 330u16, 1222u16, 443u16, 649u16, 115u16, 1088u16, 1102u16,
+            1u16, 2u16, 4u16, 6u16, 1085u16, 1266u16, 9u16, 10u16, 1264u16, 1265u16, 62u16,
+            1259u16, 1303u16, 8u16, 11u16, 427u16, 612u16, 541u16, 542u16, 543u16, 544u16, 545u16,
+            546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 556u16,
+            975u16, 966u16, 338u16, 341u16, 1024u16, 39u16, 41u16, 42u16, 339u16, 340u16, 1126u16,
+            1287u16, 334u16, 1246u16, 447u16, 658u16, 115u16, 1099u16, 1113u16,
         ],
         "minecraft:sculk_replaceable",
     );
@@ -17888,12 +18342,12 @@ pub mod Block {
             "polished_deepslate",
         ],
         &[
-            1u16, 2u16, 4u16, 6u16, 1074u16, 1241u16, 9u16, 10u16, 1239u16, 1240u16, 62u16,
-            1234u16, 1278u16, 8u16, 11u16, 423u16, 608u16, 537u16, 538u16, 539u16, 540u16, 541u16,
-            542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16,
-            965u16, 956u16, 334u16, 337u16, 1014u16, 39u16, 41u16, 42u16, 335u16, 336u16, 1115u16,
-            1262u16, 330u16, 1222u16, 443u16, 649u16, 115u16, 1088u16, 1102u16, 1254u16, 1250u16,
-            1242u16, 1259u16, 1260u16, 1246u16,
+            1u16, 2u16, 4u16, 6u16, 1085u16, 1266u16, 9u16, 10u16, 1264u16, 1265u16, 62u16,
+            1259u16, 1303u16, 8u16, 11u16, 427u16, 612u16, 541u16, 542u16, 543u16, 544u16, 545u16,
+            546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 556u16,
+            975u16, 966u16, 338u16, 341u16, 1024u16, 39u16, 41u16, 42u16, 339u16, 340u16, 1126u16,
+            1287u16, 334u16, 1246u16, 447u16, 658u16, 115u16, 1099u16, 1113u16, 1279u16, 1275u16,
+            1267u16, 1284u16, 1285u16, 1271u16,
         ],
         "minecraft:sculk_replaceable_world_gen",
     );
@@ -17982,7 +18436,7 @@ pub mod Block {
     );
     pub const MINECRAFT_SHEARS_MINOR_BREAKING_SPEED: Tag = (
         &["glow_lichen", "vine"],
-        &[417u16, 416u16],
+        &[421u16, 420u16],
         "minecraft:shears_minor_breaking_speed",
     );
     pub const MINECRAFT_SHULKER_BOXES: Tag = (
@@ -18006,8 +18460,8 @@ pub mod Block {
             "black_shulker_box",
         ],
         &[
-            735u16, 736u16, 737u16, 738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16, 745u16,
-            746u16, 747u16, 748u16, 749u16, 750u16, 751u16,
+            745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 752u16, 753u16, 754u16, 755u16,
+            756u16, 757u16, 758u16, 759u16, 760u16, 761u16,
         ],
         "minecraft:shulker_boxes",
     );
@@ -18046,9 +18500,9 @@ pub mod Block {
             "poplar_wall_sign",
         ],
         &[
-            254u16, 255u16, 256u16, 257u16, 259u16, 260u16, 261u16, 991u16, 992u16, 262u16, 263u16,
-            264u16, 258u16, 269u16, 270u16, 271u16, 272u16, 274u16, 275u16, 276u16, 993u16, 994u16,
-            277u16, 279u16, 273u16, 278u16,
+            254u16, 255u16, 256u16, 257u16, 259u16, 260u16, 261u16, 1001u16, 1002u16, 262u16,
+            263u16, 264u16, 258u16, 269u16, 270u16, 271u16, 272u16, 274u16, 275u16, 276u16,
+            1003u16, 1004u16, 277u16, 279u16, 273u16, 278u16,
         ],
         "minecraft:signs",
     );
@@ -18062,7 +18516,7 @@ pub mod Block {
             "dragon_head",
             "piglin_head",
         ],
-        &[512u16, 514u16, 510u16, 506u16, 508u16, 516u16, 518u16],
+        &[516u16, 518u16, 514u16, 510u16, 512u16, 520u16, 522u16],
         "minecraft:skulls",
     );
     pub const MINECRAFT_SLABS: Tag = (
@@ -18112,6 +18566,9 @@ pub mod Block {
             "blackstone_slab",
             "polished_blackstone_slab",
             "polished_blackstone_brick_slab",
+            "calcite_slab",
+            "polished_calcite_slab",
+            "polished_calcite_brick_slab",
             "cut_copper_slab",
             "exposed_cut_copper_slab",
             "weathered_cut_copper_slab",
@@ -18136,6 +18593,8 @@ pub mod Block {
             "sulfur_slab",
             "polished_sulfur_slab",
             "sulfur_brick_slab",
+            "packed_ice_brick_slab",
+            "snow_brick_slab",
             "white_wool_slab",
             "orange_wool_slab",
             "magenta_wool_slab",
@@ -18170,16 +18629,17 @@ pub mod Block {
             "black_concrete_slab",
         ],
         &[
-            653u16, 654u16, 655u16, 656u16, 657u16, 659u16, 660u16, 975u16, 976u16, 661u16, 663u16,
-            658u16, 662u16, 665u16, 678u16, 671u16, 666u16, 669u16, 670u16, 673u16, 674u16, 675u16,
-            587u16, 588u16, 589u16, 716u16, 906u16, 668u16, 667u16, 907u16, 676u16, 902u16, 908u16,
-            905u16, 903u16, 909u16, 901u16, 913u16, 904u16, 910u16, 912u16, 911u16, 1017u16,
-            1027u16, 1022u16, 1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16,
-            1165u16, 1244u16, 1248u16, 1256u16, 1252u16, 672u16, 664u16, 1075u16, 1079u16, 1084u16,
-            428u16, 1103u16, 1107u16, 1111u16, 1090u16, 1094u16, 1098u16, 183u16, 184u16, 185u16,
-            186u16, 187u16, 188u16, 189u16, 190u16, 191u16, 192u16, 193u16, 194u16, 195u16, 196u16,
-            197u16, 198u16, 800u16, 801u16, 802u16, 803u16, 804u16, 805u16, 806u16, 807u16, 808u16,
-            809u16, 810u16, 811u16, 812u16, 813u16, 814u16, 815u16,
+            662u16, 663u16, 664u16, 665u16, 666u16, 668u16, 669u16, 985u16, 986u16, 670u16, 672u16,
+            667u16, 671u16, 674u16, 687u16, 680u16, 675u16, 678u16, 679u16, 682u16, 683u16, 684u16,
+            591u16, 592u16, 593u16, 725u16, 916u16, 677u16, 676u16, 917u16, 685u16, 912u16, 918u16,
+            915u16, 913u16, 919u16, 911u16, 923u16, 914u16, 920u16, 922u16, 921u16, 1027u16,
+            1037u16, 1032u16, 1128u16, 1132u16, 1136u16, 1182u16, 1183u16, 1184u16, 1185u16,
+            1186u16, 1187u16, 1188u16, 1189u16, 1269u16, 1273u16, 1281u16, 1277u16, 681u16, 673u16,
+            1086u16, 1090u16, 1095u16, 432u16, 1114u16, 1118u16, 1122u16, 1101u16, 1105u16,
+            1109u16, 616u16, 329u16, 183u16, 184u16, 185u16, 186u16, 187u16, 188u16, 189u16,
+            190u16, 191u16, 192u16, 193u16, 194u16, 195u16, 196u16, 197u16, 198u16, 810u16, 811u16,
+            812u16, 813u16, 814u16, 815u16, 816u16, 817u16, 818u16, 819u16, 820u16, 821u16, 822u16,
+            823u16, 824u16, 825u16,
         ],
         "minecraft:slabs",
     );
@@ -18204,8 +18664,8 @@ pub mod Block {
             "golden_dandelion",
         ],
         &[
-            200u16, 1281u16, 203u16, 204u16, 205u16, 206u16, 207u16, 208u16, 209u16, 210u16,
-            211u16, 212u16, 214u16, 213u16, 202u16, 1282u16, 201u16,
+            200u16, 1306u16, 203u16, 204u16, 205u16, 206u16, 207u16, 208u16, 209u16, 210u16,
+            211u16, 212u16, 214u16, 213u16, 202u16, 1307u16, 201u16,
         ],
         "minecraft:small_flowers",
     );
@@ -18234,8 +18694,8 @@ pub mod Block {
             "emerald_ore",
         ],
         &[
-            55u16, 53u16, 51u16, 54u16, 52u16, 57u16, 58u16, 59u16, 56u16, 60u16, 1u16, 610u16,
-            46u16, 48u16, 1132u16, 449u16,
+            55u16, 53u16, 51u16, 54u16, 52u16, 57u16, 58u16, 59u16, 56u16, 60u16, 1u16, 614u16,
+            46u16, 48u16, 1156u16, 453u16,
         ],
         "minecraft:snaps_goat_horn",
     );
@@ -18252,33 +18712,33 @@ pub mod Block {
             "podzol",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16,
         ],
         "minecraft:sniffer_diggable_block",
     );
     pub const MINECRAFT_SNIFFER_EGG_HATCH_BOOST: Tag = (
         &["moss_block"],
-        &[1234u16],
+        &[1259u16],
         "minecraft:sniffer_egg_hatch_boost",
     );
     pub const MINECRAFT_SNOW: Tag = (
         &["snow", "snow_block", "powder_snow"],
-        &[325u16, 327u16, 1117u16],
+        &[325u16, 327u16, 1140u16],
         "minecraft:snow",
     );
     pub const MINECRAFT_SNOW_GOLEM_IMMUNE_TO: Tag = (
         &["powder_snow"],
-        &[1117u16],
+        &[1140u16],
         "minecraft:snow_golem_immune_to",
     );
     pub const MINECRAFT_SOUL_FIRE_BASE_BLOCKS: Tag = (
         &["soul_sand", "soul_soil"],
-        &[335u16, 336u16],
+        &[339u16, 340u16],
         "minecraft:soul_fire_base_blocks",
     );
     pub const MINECRAFT_SOUL_SPEED_BLOCKS: Tag = (
         &["soul_sand", "soul_soil"],
-        &[335u16, 336u16],
+        &[339u16, 340u16],
         "minecraft:soul_speed_blocks",
     );
     pub const MINECRAFT_SPEEDS_UP_ZOMBIE_VILLAGER_CURING: Tag = (
@@ -18302,14 +18762,14 @@ pub mod Block {
             "black_bed",
         ],
         &[
-            391u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16, 126u16, 127u16, 128u16,
+            395u16, 119u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16, 126u16, 127u16, 128u16,
             129u16, 130u16, 131u16, 132u16, 133u16, 134u16,
         ],
         "minecraft:speeds_up_zombie_villager_curing",
     );
     pub const MINECRAFT_SPELEOTHEMS: Tag = (
-        &["pointed_dripstone", "sulfur_spike"],
-        &[1223u16, 1224u16],
+        &["icicle", "pointed_dripstone", "sulfur_spike"],
+        &[1247u16, 1248u16, 1249u16],
         "minecraft:speleothems",
     );
     pub const MINECRAFT_SPRUCE_LOGS: Tag = (
@@ -18389,6 +18849,11 @@ pub mod Block {
             "sulfur_stairs",
             "polished_sulfur_stairs",
             "sulfur_brick_stairs",
+            "packed_ice_brick_stairs",
+            "snow_brick_stairs",
+            "calcite_stairs",
+            "polished_calcite_stairs",
+            "polished_calcite_brick_stairs",
             "white_wool_stairs",
             "orange_wool_stairs",
             "magenta_wool_stairs",
@@ -18423,16 +18888,16 @@ pub mod Block {
             "black_concrete_stairs",
         ],
         &[
-            244u16, 455u16, 456u16, 457u16, 569u16, 571u16, 572u16, 985u16, 986u16, 573u16, 575u16,
-            570u16, 574u16, 268u16, 448u16, 420u16, 421u16, 433u16, 534u16, 652u16, 584u16, 585u16,
-            586u16, 718u16, 892u16, 893u16, 894u16, 888u16, 895u16, 891u16, 889u16, 896u16, 887u16,
-            900u16, 890u16, 897u16, 899u16, 898u16, 1015u16, 1026u16, 1023u16, 1150u16, 1151u16,
-            1152u16, 1153u16, 1154u16, 1155u16, 1156u16, 1157u16, 1243u16, 1247u16, 1255u16,
-            1251u16, 422u16, 576u16, 1076u16, 1080u16, 1085u16, 427u16, 1104u16, 1108u16, 1112u16,
-            1091u16, 1095u16, 1099u16, 167u16, 168u16, 169u16, 170u16, 171u16, 172u16, 173u16,
-            174u16, 175u16, 176u16, 177u16, 178u16, 179u16, 180u16, 181u16, 182u16, 784u16, 785u16,
-            786u16, 787u16, 788u16, 789u16, 790u16, 791u16, 792u16, 793u16, 794u16, 795u16, 796u16,
-            797u16, 798u16, 799u16,
+            244u16, 459u16, 460u16, 461u16, 573u16, 575u16, 576u16, 995u16, 996u16, 577u16, 579u16,
+            574u16, 578u16, 268u16, 452u16, 424u16, 425u16, 437u16, 538u16, 661u16, 588u16, 589u16,
+            590u16, 727u16, 902u16, 903u16, 904u16, 898u16, 905u16, 901u16, 899u16, 906u16, 897u16,
+            910u16, 900u16, 907u16, 909u16, 908u16, 1025u16, 1036u16, 1033u16, 1174u16, 1175u16,
+            1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1268u16, 1272u16, 1280u16,
+            1276u16, 426u16, 580u16, 1087u16, 1091u16, 1096u16, 431u16, 1115u16, 1119u16, 1123u16,
+            1102u16, 1106u16, 1110u16, 617u16, 330u16, 1129u16, 1133u16, 1137u16, 167u16, 168u16,
+            169u16, 170u16, 171u16, 172u16, 173u16, 174u16, 175u16, 176u16, 177u16, 178u16, 179u16,
+            180u16, 181u16, 182u16, 794u16, 795u16, 796u16, 797u16, 798u16, 799u16, 800u16, 801u16,
+            802u16, 803u16, 804u16, 805u16, 806u16, 807u16, 808u16, 809u16,
         ],
         "minecraft:stairs",
     );
@@ -18453,8 +18918,8 @@ pub mod Block {
             "cherry_sign",
         ],
         &[
-            254u16, 255u16, 256u16, 257u16, 259u16, 260u16, 261u16, 991u16, 992u16, 262u16, 263u16,
-            264u16, 258u16,
+            254u16, 255u16, 256u16, 257u16, 259u16, 260u16, 261u16, 1001u16, 1002u16, 262u16,
+            263u16, 264u16, 258u16,
         ],
         "minecraft:standing_signs",
     );
@@ -18465,12 +18930,12 @@ pub mod Block {
             "cracked_stone_bricks",
             "chiseled_stone_bricks",
         ],
-        &[376u16, 377u16, 378u16, 379u16],
+        &[380u16, 381u16, 382u16, 383u16],
         "minecraft:stone_bricks",
     );
     pub const MINECRAFT_STONE_BUTTONS: Tag = (
         &["stone_button", "polished_blackstone_button"],
-        &[324u16, 1029u16],
+        &[324u16, 1039u16],
         "minecraft:stone_buttons",
     );
     pub const MINECRAFT_STONE_ORE_REPLACEABLES: Tag = (
@@ -18480,11 +18945,11 @@ pub mod Block {
     );
     pub const MINECRAFT_STONE_PRESSURE_PLATES: Tag = (
         &["stone_pressure_plate", "polished_blackstone_pressure_plate"],
-        &[307u16, 1028u16],
+        &[307u16, 1038u16],
         "minecraft:stone_pressure_plates",
     );
     pub const MINECRAFT_STRAY_IMMUNE_TO: Tag =
-        (&["powder_snow"], &[1117u16], "minecraft:stray_immune_to");
+        (&["powder_snow"], &[1140u16], "minecraft:stray_immune_to");
     pub const MINECRAFT_STRIDER_WARM_BLOCKS: Tag =
         (&["lava"], &[38u16], "minecraft:strider_warm_blocks");
     pub const MINECRAFT_SUBSTRATE_OVERWORLD: Tag = (
@@ -18501,23 +18966,23 @@ pub mod Block {
             "mycelium",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16,
         ],
         "minecraft:substrate_overworld",
     );
     pub const MINECRAFT_SULFUR_SPIKE_REPLACEABLE_BLOCKS: Tag = (
         &["sulfur", "cinnabar"],
-        &[1088u16, 1102u16],
+        &[1099u16, 1113u16],
         "minecraft:sulfur_spike_replaceable_blocks",
     );
     pub const MINECRAFT_SUPPORT_OVERRIDE_CACTUS_FLOWER: Tag = (
         &["cactus", "farmland"],
-        &[328u16, 252u16],
+        &[332u16, 252u16],
         "minecraft:support_override_cactus_flower",
     );
     pub const MINECRAFT_SUPPORT_OVERRIDE_SNOW_LAYER: Tag = (
         &["honey_block", "soul_sand", "mud"],
-        &[1003u16, 335u16, 1240u16],
+        &[1013u16, 339u16, 1265u16],
         "minecraft:support_override_snow_layer",
     );
     pub const MINECRAFT_SUPPORTS_AZALEA: Tag = (
@@ -18536,8 +19001,8 @@ pub mod Block {
             "clay",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 252u16,
-            330u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 252u16,
+            334u16,
         ],
         "minecraft:supports_azalea",
     );
@@ -18562,8 +19027,8 @@ pub mod Block {
             "suspicious_gravel",
         ],
         &[
-            39u16, 41u16, 40u16, 9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16,
-            11u16, 423u16, 882u16, 881u16, 42u16, 43u16,
+            39u16, 41u16, 40u16, 9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16,
+            11u16, 427u16, 892u16, 891u16, 42u16, 43u16,
         ],
         "minecraft:supports_bamboo",
     );
@@ -18582,7 +19047,7 @@ pub mod Block {
             "farmland",
         ],
         &[
-            330u16, 1234u16, 9u16, 8u16, 11u16, 10u16, 423u16, 1239u16, 1240u16, 62u16, 252u16,
+            334u16, 1259u16, 9u16, 8u16, 11u16, 10u16, 427u16, 1264u16, 1265u16, 62u16, 252u16,
         ],
         "minecraft:supports_big_dripleaf",
     );
@@ -18593,11 +19058,11 @@ pub mod Block {
     );
     pub const MINECRAFT_SUPPORTS_CHORUS_FLOWER: Tag = (
         &["end_stone"],
-        &[443u16],
+        &[447u16],
         "minecraft:supports_chorus_flower",
     );
     pub const MINECRAFT_SUPPORTS_CHORUS_PLANT: Tag =
-        (&["end_stone"], &[443u16], "minecraft:supports_chorus_plant");
+        (&["end_stone"], &[447u16], "minecraft:supports_chorus_plant");
     pub const MINECRAFT_SUPPORTS_COCOA: Tag = (
         &[
             "jungle_log",
@@ -18626,8 +19091,8 @@ pub mod Block {
             "soul_soil",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 252u16,
-            965u16, 956u16, 336u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 252u16,
+            975u16, 966u16, 340u16,
         ],
         "minecraft:supports_crimson_fungus",
     );
@@ -18649,8 +19114,8 @@ pub mod Block {
             "soul_soil",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 252u16,
-            965u16, 956u16, 336u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 252u16,
+            975u16, 966u16, 340u16,
         ],
         "minecraft:supports_crimson_roots",
     );
@@ -18691,9 +19156,9 @@ pub mod Block {
             "farmland",
         ],
         &[
-            39u16, 41u16, 40u16, 608u16, 537u16, 538u16, 539u16, 540u16, 541u16, 542u16, 543u16,
-            544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 9u16, 10u16,
-            1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 252u16,
+            39u16, 41u16, 40u16, 612u16, 541u16, 542u16, 543u16, 544u16, 545u16, 546u16, 547u16,
+            548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 556u16, 9u16, 10u16,
+            1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 252u16,
         ],
         "minecraft:supports_dry_vegetation",
     );
@@ -18704,8 +19169,8 @@ pub mod Block {
         "minecraft:supports_hanging_mangrove_propagule",
     );
     pub const MINECRAFT_SUPPORTS_LILY_PAD: Tag = (
-        &["ice", "frosted_ice"],
-        &[326u16, 728u16],
+        &["ice", "brittle_ice", "frosted_ice"],
+        &[326u16, 738u16, 737u16],
         "minecraft:supports_lily_pad",
     );
     pub const MINECRAFT_SUPPORTS_MANGROVE_PROPAGULE: Tag = (
@@ -18724,8 +19189,8 @@ pub mod Block {
             "clay",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 252u16,
-            330u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 252u16,
+            334u16,
         ],
         "minecraft:supports_mangrove_propagule",
     );
@@ -18746,7 +19211,7 @@ pub mod Block {
             "farmland",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 252u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 252u16,
         ],
         "minecraft:supports_melon_stem_fruit",
     );
@@ -18768,13 +19233,13 @@ pub mod Block {
             "soul_soil",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 252u16,
-            965u16, 956u16, 336u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 252u16,
+            975u16, 966u16, 340u16,
         ],
         "minecraft:supports_nether_sprouts",
     );
     pub const MINECRAFT_SUPPORTS_NETHER_WART: Tag =
-        (&["soul_sand"], &[335u16], "minecraft:supports_nether_wart");
+        (&["soul_sand"], &[339u16], "minecraft:supports_nether_wart");
     pub const MINECRAFT_SUPPORTS_PUMPKIN_STEM: Tag =
         (&["farmland"], &[252u16], "minecraft:supports_pumpkin_stem");
     pub const MINECRAFT_SUPPORTS_PUMPKIN_STEM_FRUIT: Tag = (
@@ -18792,13 +19257,13 @@ pub mod Block {
             "farmland",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 252u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 252u16,
         ],
         "minecraft:supports_pumpkin_stem_fruit",
     );
     pub const MINECRAFT_SUPPORTS_SMALL_DRIPLEAF: Tag = (
         &["clay", "moss_block"],
-        &[330u16, 1234u16],
+        &[334u16, 1259u16],
         "minecraft:supports_small_dripleaf",
     );
     pub const MINECRAFT_SUPPORTS_STEM_CROPS: Tag =
@@ -18818,7 +19283,7 @@ pub mod Block {
             "farmland",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 252u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 252u16,
         ],
         "minecraft:supports_stem_fruit",
     );
@@ -18839,14 +19304,14 @@ pub mod Block {
             "suspicious_sand",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 39u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 39u16,
             41u16, 40u16,
         ],
         "minecraft:supports_sugar_cane",
     );
     pub const MINECRAFT_SUPPORTS_SUGAR_CANE_ADJACENTLY: Tag = (
         &["frosted_ice"],
-        &[728u16],
+        &[737u16],
         "minecraft:supports_sugar_cane_adjacently",
     );
     pub const MINECRAFT_SUPPORTS_VEGETATION: Tag = (
@@ -18864,7 +19329,7 @@ pub mod Block {
             "farmland",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 252u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 252u16,
         ],
         "minecraft:supports_vegetation",
     );
@@ -18886,8 +19351,8 @@ pub mod Block {
             "soul_soil",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 252u16,
-            965u16, 956u16, 336u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 252u16,
+            975u16, 966u16, 340u16,
         ],
         "minecraft:supports_warped_fungus",
     );
@@ -18909,8 +19374,8 @@ pub mod Block {
             "soul_soil",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 252u16,
-            965u16, 956u16, 336u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 252u16,
+            975u16, 966u16, 340u16,
         ],
         "minecraft:supports_warped_roots",
     );
@@ -18932,13 +19397,13 @@ pub mod Block {
             "soul_soil",
         ],
         &[
-            9u16, 10u16, 1239u16, 1240u16, 62u16, 1234u16, 1278u16, 8u16, 11u16, 423u16, 252u16,
-            334u16, 335u16, 336u16,
+            9u16, 10u16, 1264u16, 1265u16, 62u16, 1259u16, 1303u16, 8u16, 11u16, 427u16, 252u16,
+            338u16, 339u16, 340u16,
         ],
         "minecraft:supports_wither_rose",
     );
     pub const MINECRAFT_SUPPRESSES_BOUNCE: Tag =
-        (&["honey_block"], &[1003u16], "minecraft:suppresses_bounce");
+        (&["honey_block"], &[1013u16], "minecraft:suppresses_bounce");
     pub const MINECRAFT_SWORD_EFFICIENT: Tag = (
         &[
             "jungle_leaves",
@@ -18969,14 +19434,14 @@ pub mod Block {
         ],
         &[
             97u16, 94u16, 95u16, 101u16, 100u16, 98u16, 96u16, 106u16, 107u16, 102u16, 99u16,
-            103u16, 104u16, 105u16, 416u16, 417u16, 410u16, 345u16, 346u16, 411u16, 446u16,
-            1235u16, 1236u16, 713u16, 714u16,
+            103u16, 104u16, 105u16, 420u16, 421u16, 414u16, 349u16, 350u16, 415u16, 450u16,
+            1260u16, 1261u16, 722u16, 723u16,
         ],
         "minecraft:sword_efficient",
     );
     pub const MINECRAFT_SWORD_INSTANTLY_MINES: Tag = (
         &["bamboo", "bamboo_sapling"],
-        &[882u16, 881u16],
+        &[892u16, 891u16],
         "minecraft:sword_instantly_mines",
     );
     pub const MINECRAFT_TERRACOTTA: Tag = (
@@ -19000,8 +19465,8 @@ pub mod Block {
             "black_terracotta",
         ],
         &[
-            608u16, 537u16, 538u16, 539u16, 540u16, 541u16, 542u16, 543u16, 544u16, 545u16, 546u16,
-            547u16, 548u16, 549u16, 550u16, 551u16, 552u16,
+            612u16, 541u16, 542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16,
+            551u16, 552u16, 553u16, 554u16, 555u16, 556u16,
         ],
         "minecraft:terracotta",
     );
@@ -19033,9 +19498,9 @@ pub mod Block {
             "waxed_oxidized_copper_trapdoor",
         ],
         &[
-            369u16, 367u16, 371u16, 372u16, 368u16, 365u16, 366u16, 981u16, 982u16, 373u16, 375u16,
-            370u16, 374u16, 580u16, 1174u16, 1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16,
-            1181u16,
+            373u16, 371u16, 375u16, 376u16, 372u16, 369u16, 370u16, 991u16, 992u16, 377u16, 379u16,
+            374u16, 378u16, 584u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16,
+            1205u16,
         ],
         "minecraft:trapdoors",
     );
@@ -19062,8 +19527,8 @@ pub mod Block {
             "red_sand",
         ],
         &[
-            608u16, 537u16, 538u16, 539u16, 540u16, 541u16, 542u16, 543u16, 544u16, 545u16, 546u16,
-            547u16, 548u16, 549u16, 550u16, 551u16, 552u16, 39u16, 41u16,
+            612u16, 541u16, 542u16, 543u16, 544u16, 545u16, 546u16, 547u16, 548u16, 549u16, 550u16,
+            551u16, 552u16, 553u16, 554u16, 555u16, 556u16, 39u16, 41u16,
         ],
         "minecraft:triggers_ambient_desert_dry_vegetation_block_sounds",
     );
@@ -19074,8 +19539,18 @@ pub mod Block {
     );
     pub const MINECRAFT_TRIGGERS_AMBIENT_DRIED_GHAST_BLOCK_SOUNDS: Tag = (
         &["soul_sand", "soul_soil"],
-        &[335u16, 336u16],
+        &[339u16, 340u16],
         "minecraft:triggers_ambient_dried_ghast_block_sounds",
+    );
+    pub const MINECRAFT_TRIGGERS_AMBIENT_ICE_BLOCK_SOUNDS: Tag = (
+        &["ice"],
+        &[326u16],
+        "minecraft:triggers_ambient_ice_block_sounds",
+    );
+    pub const MINECRAFT_TRIGGERS_AMBIENT_ICE_CRYSTAL_SOUNDS: Tag = (
+        &["packed_ice"],
+        &[614u16],
+        "minecraft:triggers_ambient_ice_crystal_sounds",
     );
     pub const MINECRAFT_TURNS_INTO_DIRT_PATH: Tag = (
         &[
@@ -19086,12 +19561,12 @@ pub mod Block {
             "mycelium",
             "rooted_dirt",
         ],
-        &[8u16, 9u16, 11u16, 10u16, 423u16, 1239u16],
+        &[8u16, 9u16, 11u16, 10u16, 427u16, 1264u16],
         "minecraft:turns_into_dirt_path",
     );
     pub const MINECRAFT_TURNS_INTO_FARMLAND: Tag = (
         &["grass_block", "dirt_path", "dirt"],
-        &[8u16, 724u16, 9u16],
+        &[8u16, 733u16, 9u16],
         "minecraft:turns_into_farmland",
     );
     pub const MINECRAFT_UNCARVABLE: Tag = (&["bedrock"], &[36u16], "minecraft:uncarvable");
@@ -19115,8 +19590,8 @@ pub mod Block {
             "horn_coral_wall_fan",
         ],
         &[
-            147u16, 853u16, 854u16, 855u16, 856u16, 857u16, 863u16, 864u16, 865u16, 866u16, 867u16,
-            873u16, 874u16, 875u16, 876u16, 877u16,
+            147u16, 863u16, 864u16, 865u16, 866u16, 867u16, 873u16, 874u16, 875u16, 876u16, 877u16,
+            883u16, 884u16, 885u16, 886u16, 887u16,
         ],
         "minecraft:underwater_bonemeals",
     );
@@ -19137,8 +19612,8 @@ pub mod Block {
             "poplar_fence_gate",
         ],
         &[
-            685u16, 683u16, 687u16, 688u16, 684u16, 419u16, 682u16, 983u16, 984u16, 689u16, 691u16,
-            686u16, 690u16,
+            694u16, 692u16, 696u16, 697u16, 693u16, 423u16, 691u16, 993u16, 994u16, 698u16, 700u16,
+            695u16, 699u16,
         ],
         "minecraft:unstable_bottom_center",
     );
@@ -19149,7 +19624,7 @@ pub mod Block {
     );
     pub const MINECRAFT_VIBRATION_RESONATORS: Tag = (
         &["amethyst_block"],
-        &[1068u16],
+        &[1078u16],
         "minecraft:vibration_resonators",
     );
     pub const MINECRAFT_VILLAGER_BABIES_CAN_JUMP_ON_BED: Tag = (
@@ -19210,7 +19685,7 @@ pub mod Block {
             "fire_coral_wall_fan",
             "horn_coral_wall_fan",
         ],
-        &[873u16, 874u16, 875u16, 876u16, 877u16],
+        &[883u16, 884u16, 885u16, 886u16, 887u16],
         "minecraft:wall_corals",
     );
     pub const MINECRAFT_WALL_HANGING_SIGNS: Tag = (
@@ -19318,18 +19793,25 @@ pub mod Block {
             "stone_pressure_plate",
             "polished_blackstone_pressure_plate",
             "cactus_flower",
+            "brown_mushroom",
+            "red_mushroom",
         ],
         &[
-            238u16, 339u16, 322u16, 341u16, 453u16, 254u16, 255u16, 256u16, 257u16, 259u16, 260u16,
-            261u16, 991u16, 992u16, 262u16, 263u16, 264u16, 258u16, 269u16, 270u16, 271u16, 272u16,
-            274u16, 275u16, 276u16, 993u16, 994u16, 277u16, 279u16, 273u16, 278u16, 617u16, 618u16,
-            619u16, 620u16, 621u16, 622u16, 623u16, 624u16, 625u16, 626u16, 627u16, 628u16, 629u16,
-            630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16, 637u16, 638u16, 639u16, 640u16,
-            641u16, 642u16, 643u16, 644u16, 645u16, 646u16, 647u16, 648u16, 524u16, 525u16, 309u16,
-            310u16, 311u16, 312u16, 313u16, 315u16, 316u16, 977u16, 978u16, 317u16, 319u16, 314u16,
-            318u16, 307u16, 1028u16, 329u16,
+            238u16, 343u16, 322u16, 345u16, 457u16, 254u16, 255u16, 256u16, 257u16, 259u16, 260u16,
+            261u16, 1001u16, 1002u16, 262u16, 263u16, 264u16, 258u16, 269u16, 270u16, 271u16,
+            272u16, 274u16, 275u16, 276u16, 1003u16, 1004u16, 277u16, 279u16, 273u16, 278u16,
+            626u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16,
+            637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 643u16, 644u16, 645u16, 646u16, 647u16,
+            648u16, 649u16, 650u16, 651u16, 652u16, 653u16, 654u16, 655u16, 656u16, 657u16, 528u16,
+            529u16, 309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16, 987u16, 988u16, 317u16,
+            319u16, 314u16, 318u16, 307u16, 1038u16, 333u16, 215u16, 216u16,
         ],
         "minecraft:wall_post_override",
+    );
+    pub const MINECRAFT_WALL_SIDE_SHAPE_OVERRIDE: Tag = (
+        &["honey_block"],
+        &[1013u16],
+        "minecraft:wall_side_shape_override",
     );
     pub const MINECRAFT_WALL_SIGNS: Tag = (
         &[
@@ -19348,8 +19830,8 @@ pub mod Block {
             "poplar_wall_sign",
         ],
         &[
-            269u16, 270u16, 271u16, 272u16, 274u16, 275u16, 276u16, 993u16, 994u16, 277u16, 279u16,
-            273u16, 278u16,
+            269u16, 270u16, 271u16, 272u16, 274u16, 275u16, 276u16, 1003u16, 1004u16, 277u16,
+            279u16, 273u16, 278u16,
         ],
         "minecraft:wall_signs",
     );
@@ -19387,12 +19869,17 @@ pub mod Block {
             "sulfur_wall",
             "polished_sulfur_wall",
             "sulfur_brick_wall",
+            "packed_ice_brick_wall",
+            "snow_brick_wall",
+            "calcite_wall",
+            "polished_calcite_wall",
+            "polished_calcite_brick_wall",
         ],
         &[
-            460u16, 461u16, 914u16, 915u16, 916u16, 917u16, 918u16, 919u16, 921u16, 922u16, 923u16,
-            924u16, 925u16, 926u16, 1016u16, 1024u16, 1030u16, 1245u16, 1249u16, 1253u16, 1257u16,
-            920u16, 1077u16, 1081u16, 1086u16, 429u16, 1105u16, 1109u16, 1113u16, 1092u16, 1096u16,
-            1100u16,
+            464u16, 465u16, 924u16, 925u16, 926u16, 927u16, 928u16, 929u16, 931u16, 932u16, 933u16,
+            934u16, 935u16, 936u16, 1026u16, 1034u16, 1040u16, 1270u16, 1274u16, 1278u16, 1282u16,
+            930u16, 1088u16, 1092u16, 1097u16, 433u16, 1116u16, 1120u16, 1124u16, 1103u16, 1107u16,
+            1111u16, 618u16, 331u16, 1130u16, 1134u16, 1138u16,
         ],
         "minecraft:walls",
     );
@@ -19403,12 +19890,12 @@ pub mod Block {
             "warped_hyphae",
             "stripped_warped_hyphae",
         ],
-        &[952u16, 953u16, 954u16, 955u16],
+        &[962u16, 963u16, 964u16, 965u16],
         "minecraft:warped_stems",
     );
     pub const MINECRAFT_WART_BLOCKS: Tag = (
         &["nether_wart_block", "warped_wart_block"],
-        &[730u16, 958u16],
+        &[740u16, 968u16],
         "minecraft:wart_blocks",
     );
     pub const MINECRAFT_WASHED_AWAY_BY_FLUIDS: Tag = (
@@ -19669,31 +20156,31 @@ pub mod Block {
             "straw_bed",
         ],
         &[
-            240u16, 241u16, 26u16, 27u16, 28u16, 29u16, 30u16, 32u16, 33u16, 1228u16, 1229u16,
-            34u16, 31u16, 35u16, 853u16, 854u16, 855u16, 856u16, 857u16, 863u16, 864u16, 865u16,
-            866u16, 867u16, 873u16, 874u16, 875u16, 876u16, 877u16, 0u16, 884u16, 885u16, 462u16,
-            1283u16, 1284u16, 477u16, 478u16, 479u16, 480u16, 481u16, 482u16, 483u16, 484u16,
-            485u16, 475u16, 464u16, 465u16, 466u16, 467u16, 468u16, 470u16, 471u16, 489u16, 490u16,
-            491u16, 474u16, 492u16, 486u16, 487u16, 488u16, 883u16, 1009u16, 1010u16, 1011u16,
-            1012u16, 1266u16, 1267u16, 473u16, 469u16, 463u16, 476u16, 472u16, 495u16, 496u16,
-            497u16, 498u16, 499u16, 501u16, 502u16, 987u16, 988u16, 503u16, 505u16, 500u16, 504u16,
-            324u16, 1029u16, 592u16, 593u16, 594u16, 595u16, 596u16, 597u16, 598u16, 599u16,
-            600u16, 601u16, 602u16, 603u16, 604u16, 605u16, 606u16, 607u16, 1034u16, 1035u16,
-            1036u16, 1037u16, 1038u16, 1039u16, 1040u16, 1041u16, 1042u16, 1043u16, 1044u16,
-            1045u16, 1046u16, 1047u16, 1048u16, 1049u16, 1050u16, 267u16, 136u16, 137u16, 535u16,
-            512u16, 514u16, 510u16, 506u16, 508u16, 516u16, 518u16, 1206u16, 1207u16, 1208u16,
-            1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 37u16, 38u16, 148u16, 239u16, 323u16,
-            340u16, 342u16, 412u16, 413u16, 833u16, 969u16, 971u16, 1226u16, 1236u16, 507u16,
-            509u16, 511u16, 513u16, 515u16, 517u16, 519u16, 881u16, 139u16, 325u16, 712u16, 713u16,
-            714u16, 1235u16, 927u16, 1117u16, 140u16, 141u16, 142u16, 143u16, 145u16, 146u16,
+            240u16, 241u16, 26u16, 27u16, 28u16, 29u16, 30u16, 32u16, 33u16, 1253u16, 1254u16,
+            34u16, 31u16, 35u16, 863u16, 864u16, 865u16, 866u16, 867u16, 873u16, 874u16, 875u16,
+            876u16, 877u16, 883u16, 884u16, 885u16, 886u16, 887u16, 0u16, 894u16, 895u16, 466u16,
+            1308u16, 1309u16, 481u16, 482u16, 483u16, 484u16, 485u16, 486u16, 487u16, 488u16,
+            489u16, 479u16, 468u16, 469u16, 470u16, 471u16, 472u16, 474u16, 475u16, 493u16, 494u16,
+            495u16, 478u16, 496u16, 490u16, 491u16, 492u16, 893u16, 1019u16, 1020u16, 1021u16,
+            1022u16, 1291u16, 1292u16, 477u16, 473u16, 467u16, 480u16, 476u16, 499u16, 500u16,
+            501u16, 502u16, 503u16, 505u16, 506u16, 997u16, 998u16, 507u16, 509u16, 504u16, 508u16,
+            324u16, 1039u16, 596u16, 597u16, 598u16, 599u16, 600u16, 601u16, 602u16, 603u16,
+            604u16, 605u16, 606u16, 607u16, 608u16, 609u16, 610u16, 611u16, 1044u16, 1045u16,
+            1046u16, 1047u16, 1048u16, 1049u16, 1050u16, 1051u16, 1052u16, 1053u16, 1054u16,
+            1055u16, 1056u16, 1057u16, 1058u16, 1059u16, 1060u16, 267u16, 136u16, 137u16, 539u16,
+            516u16, 518u16, 514u16, 510u16, 512u16, 520u16, 522u16, 1230u16, 1231u16, 1232u16,
+            1233u16, 1234u16, 1235u16, 1236u16, 1237u16, 37u16, 38u16, 148u16, 239u16, 323u16,
+            344u16, 346u16, 416u16, 417u16, 843u16, 979u16, 981u16, 1251u16, 1261u16, 511u16,
+            513u16, 515u16, 517u16, 519u16, 521u16, 523u16, 891u16, 139u16, 325u16, 721u16, 722u16,
+            723u16, 1260u16, 937u16, 1140u16, 140u16, 141u16, 142u16, 143u16, 145u16, 146u16,
             147u16, 200u16, 201u16, 202u16, 203u16, 204u16, 205u16, 206u16, 207u16, 208u16, 209u16,
             210u16, 211u16, 212u16, 213u16, 214u16, 215u16, 216u16, 238u16, 246u16, 251u16, 306u16,
-            322u16, 329u16, 339u16, 341u16, 414u16, 415u16, 416u16, 417u16, 418u16, 434u16, 452u16,
-            453u16, 493u16, 494u16, 579u16, 611u16, 612u16, 613u16, 614u16, 615u16, 616u16, 720u16,
-            721u16, 722u16, 723u16, 832u16, 951u16, 957u16, 959u16, 960u16, 966u16, 968u16, 970u16,
-            972u16, 1225u16, 1227u16, 1231u16, 1232u16, 1233u16, 1237u16, 1238u16, 1271u16,
-            1280u16, 1281u16, 1282u16, 1285u16, 348u16, 424u16, 446u16, 526u16, 878u16, 1230u16,
-            1277u16, 1279u16, 144u16, 447u16, 135u16,
+            322u16, 333u16, 343u16, 345u16, 418u16, 419u16, 420u16, 421u16, 422u16, 438u16, 456u16,
+            457u16, 497u16, 498u16, 583u16, 620u16, 621u16, 622u16, 623u16, 624u16, 625u16, 729u16,
+            730u16, 731u16, 732u16, 842u16, 961u16, 967u16, 969u16, 970u16, 976u16, 978u16, 980u16,
+            982u16, 1250u16, 1252u16, 1256u16, 1257u16, 1258u16, 1262u16, 1263u16, 1296u16,
+            1305u16, 1306u16, 1307u16, 1310u16, 352u16, 428u16, 450u16, 530u16, 888u16, 1255u16,
+            1302u16, 1304u16, 144u16, 451u16, 135u16,
         ],
         "minecraft:washed_away_by_fluids",
     );
@@ -19716,8 +20203,8 @@ pub mod Block {
             "test_instance_block",
         ],
         &[
-            578u16, 36u16, 441u16, 442u16, 725u16, 458u16, 726u16, 727u16, 995u16, 996u16, 199u16,
-            579u16, 1272u16, 997u16, 998u16,
+            582u16, 36u16, 445u16, 446u16, 734u16, 462u16, 735u16, 736u16, 1005u16, 1006u16,
+            199u16, 583u16, 1297u16, 1007u16, 1008u16,
         ],
         "minecraft:wither_immune",
     );
@@ -19730,7 +20217,7 @@ pub mod Block {
     );
     pub const MINECRAFT_WITHER_SUMMON_BASE_BLOCKS: Tag = (
         &["soul_sand", "soul_soil"],
-        &[335u16, 336u16],
+        &[339u16, 340u16],
         "minecraft:wither_summon_base_blocks",
     );
     pub const MINECRAFT_WOLVES_SPAWNABLE_ON: Tag = (
@@ -19755,8 +20242,8 @@ pub mod Block {
             "poplar_button",
         ],
         &[
-            495u16, 496u16, 497u16, 498u16, 499u16, 501u16, 502u16, 987u16, 988u16, 503u16, 505u16,
-            500u16, 504u16,
+            499u16, 500u16, 501u16, 502u16, 503u16, 505u16, 506u16, 997u16, 998u16, 507u16, 509u16,
+            504u16, 508u16,
         ],
         "minecraft:wooden_buttons",
     );
@@ -19777,8 +20264,8 @@ pub mod Block {
             "poplar_door",
         ],
         &[
-            265u16, 702u16, 703u16, 704u16, 705u16, 707u16, 708u16, 989u16, 990u16, 709u16, 711u16,
-            706u16, 710u16,
+            265u16, 711u16, 712u16, 713u16, 714u16, 716u16, 717u16, 999u16, 1000u16, 718u16,
+            720u16, 715u16, 719u16,
         ],
         "minecraft:wooden_doors",
     );
@@ -19799,8 +20286,8 @@ pub mod Block {
             "poplar_fence",
         ],
         &[
-            333u16, 695u16, 697u16, 698u16, 692u16, 693u16, 694u16, 979u16, 980u16, 699u16, 701u16,
-            696u16, 700u16,
+            337u16, 704u16, 706u16, 707u16, 701u16, 702u16, 703u16, 989u16, 990u16, 708u16, 710u16,
+            705u16, 709u16,
         ],
         "minecraft:wooden_fences",
     );
@@ -19821,7 +20308,7 @@ pub mod Block {
             "poplar_pressure_plate",
         ],
         &[
-            309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16, 977u16, 978u16, 317u16, 319u16,
+            309u16, 310u16, 311u16, 312u16, 313u16, 315u16, 316u16, 987u16, 988u16, 317u16, 319u16,
             314u16, 318u16,
         ],
         "minecraft:wooden_pressure_plates",
@@ -19865,8 +20352,8 @@ pub mod Block {
             "poplar_slab",
         ],
         &[
-            653u16, 654u16, 655u16, 656u16, 657u16, 659u16, 660u16, 975u16, 976u16, 661u16, 663u16,
-            658u16, 662u16,
+            662u16, 663u16, 664u16, 665u16, 666u16, 668u16, 669u16, 985u16, 986u16, 670u16, 672u16,
+            667u16, 671u16,
         ],
         "minecraft:wooden_slabs",
     );
@@ -19887,8 +20374,8 @@ pub mod Block {
             "poplar_stairs",
         ],
         &[
-            244u16, 455u16, 456u16, 457u16, 569u16, 571u16, 572u16, 985u16, 986u16, 573u16, 575u16,
-            570u16, 574u16,
+            244u16, 459u16, 460u16, 461u16, 573u16, 575u16, 576u16, 995u16, 996u16, 577u16, 579u16,
+            574u16, 578u16,
         ],
         "minecraft:wooden_stairs",
     );
@@ -19909,8 +20396,8 @@ pub mod Block {
             "poplar_trapdoor",
         ],
         &[
-            369u16, 367u16, 371u16, 372u16, 368u16, 365u16, 366u16, 981u16, 982u16, 373u16, 375u16,
-            370u16, 374u16,
+            373u16, 371u16, 375u16, 376u16, 372u16, 369u16, 370u16, 991u16, 992u16, 377u16, 379u16,
+            374u16, 378u16,
         ],
         "minecraft:wooden_trapdoors",
     );
@@ -19959,8 +20446,8 @@ pub mod Block {
             "black_carpet",
         ],
         &[
-            592u16, 593u16, 594u16, 595u16, 596u16, 597u16, 598u16, 599u16, 600u16, 601u16, 602u16,
-            603u16, 604u16, 605u16, 606u16, 607u16,
+            596u16, 597u16, 598u16, 599u16, 600u16, 601u16, 602u16, 603u16, 604u16, 605u16, 606u16,
+            607u16, 608u16, 609u16, 610u16, 611u16,
         ],
         "minecraft:wool_carpets",
     );
@@ -20015,7 +20502,18 @@ pub mod Block {
         "minecraft:wool_stairs",
     );
 }
-static BLOCK_TAGS: phf::Map<&'static str, &'static Tag> = phf::phf_map! { "c:barrels" => & Block :: C_BARRELS , "c:barrels/wooden" => & Block :: C_BARRELS_WOODEN , "c:bars" => & Block :: C_BARS , "c:bars/copper" => & Block :: C_BARS_COPPER , "c:bars/iron" => & Block :: C_BARS_IRON , "c:bookshelves" => & Block :: C_BOOKSHELVES , "c:budding_blocks" => & Block :: C_BUDDING_BLOCKS , "c:buds" => & Block :: C_BUDS , "c:chains" => & Block :: C_CHAINS , "c:chests" => & Block :: C_CHESTS , "c:chests/ender" => & Block :: C_CHESTS_ENDER , "c:chests/trapped" => & Block :: C_CHESTS_TRAPPED , "c:chests/wooden" => & Block :: C_CHESTS_WOODEN , "c:clusters" => & Block :: C_CLUSTERS , "c:cobblestones" => & Block :: C_COBBLESTONES , "c:cobblestones/deepslate" => & Block :: C_COBBLESTONES_DEEPSLATE , "c:cobblestones/infested" => & Block :: C_COBBLESTONES_INFESTED , "c:cobblestones/mossy" => & Block :: C_COBBLESTONES_MOSSY , "c:cobblestones/normal" => & Block :: C_COBBLESTONES_NORMAL , "c:concretes" => & Block :: C_CONCRETES , "c:dyeable" => & Block :: C_DYEABLE , "c:dyeable/dynamic" => & Block :: C_DYEABLE_DYNAMIC , "c:dyeable/simple" => & Block :: C_DYEABLE_SIMPLE , "c:dyeable/simple/redyeable" => & Block :: C_DYEABLE_SIMPLE_REDYEABLE , "c:dyeable/simple/undyed" => & Block :: C_DYEABLE_SIMPLE_UNDYED , "c:dyed" => & Block :: C_DYED , "c:dyed/black" => & Block :: C_DYED_BLACK , "c:dyed/blue" => & Block :: C_DYED_BLUE , "c:dyed/brown" => & Block :: C_DYED_BROWN , "c:dyed/cyan" => & Block :: C_DYED_CYAN , "c:dyed/gray" => & Block :: C_DYED_GRAY , "c:dyed/green" => & Block :: C_DYED_GREEN , "c:dyed/light_blue" => & Block :: C_DYED_LIGHT_BLUE , "c:dyed/light_gray" => & Block :: C_DYED_LIGHT_GRAY , "c:dyed/lime" => & Block :: C_DYED_LIME , "c:dyed/magenta" => & Block :: C_DYED_MAGENTA , "c:dyed/orange" => & Block :: C_DYED_ORANGE , "c:dyed/pink" => & Block :: C_DYED_PINK , "c:dyed/purple" => & Block :: C_DYED_PURPLE , "c:dyed/red" => & Block :: C_DYED_RED , "c:dyed/white" => & Block :: C_DYED_WHITE , "c:dyed/yellow" => & Block :: C_DYED_YELLOW , "c:end_stones" => & Block :: C_END_STONES , "c:fence_gates" => & Block :: C_FENCE_GATES , "c:fence_gates/wooden" => & Block :: C_FENCE_GATES_WOODEN , "c:fences" => & Block :: C_FENCES , "c:fences/nether_brick" => & Block :: C_FENCES_NETHER_BRICK , "c:fences/wooden" => & Block :: C_FENCES_WOODEN , "c:flowers" => & Block :: C_FLOWERS , "c:flowers/small" => & Block :: C_FLOWERS_SMALL , "c:flowers/tall" => & Block :: C_FLOWERS_TALL , "c:froglights" => & Block :: C_FROGLIGHTS , "c:glass_blocks" => & Block :: C_GLASS_BLOCKS , "c:glass_blocks/cheap" => & Block :: C_GLASS_BLOCKS_CHEAP , "c:glass_blocks/colorless" => & Block :: C_GLASS_BLOCKS_COLORLESS , "c:glass_blocks/tinted" => & Block :: C_GLASS_BLOCKS_TINTED , "c:glass_panes" => & Block :: C_GLASS_PANES , "c:glass_panes/colorless" => & Block :: C_GLASS_PANES_COLORLESS , "c:glazed_terracottas" => & Block :: C_GLAZED_TERRACOTTAS , "c:gravels" => & Block :: C_GRAVELS , "c:hidden_from_recipe_viewers" => & Block :: C_HIDDEN_FROM_RECIPE_VIEWERS , "c:natural_logs" => & Block :: C_NATURAL_LOGS , "c:natural_logs/nether" => & Block :: C_NATURAL_LOGS_NETHER , "c:natural_logs/overworld" => & Block :: C_NATURAL_LOGS_OVERWORLD , "c:natural_woods" => & Block :: C_NATURAL_WOODS , "c:netherracks" => & Block :: C_NETHERRACKS , "c:obsidians" => & Block :: C_OBSIDIANS , "c:obsidians/crying" => & Block :: C_OBSIDIANS_CRYING , "c:obsidians/normal" => & Block :: C_OBSIDIANS_NORMAL , "c:ore_bearing_ground/deepslate" => & Block :: C_ORE_BEARING_GROUND_DEEPSLATE , "c:ore_bearing_ground/netherrack" => & Block :: C_ORE_BEARING_GROUND_NETHERRACK , "c:ore_bearing_ground/stone" => & Block :: C_ORE_BEARING_GROUND_STONE , "c:ore_rates/dense" => & Block :: C_ORE_RATES_DENSE , "c:ore_rates/singular" => & Block :: C_ORE_RATES_SINGULAR , "c:ore_rates/sparse" => & Block :: C_ORE_RATES_SPARSE , "c:ores" => & Block :: C_ORES , "c:ores/coal" => & Block :: C_ORES_COAL , "c:ores/copper" => & Block :: C_ORES_COPPER , "c:ores/diamond" => & Block :: C_ORES_DIAMOND , "c:ores/emerald" => & Block :: C_ORES_EMERALD , "c:ores/gold" => & Block :: C_ORES_GOLD , "c:ores/iron" => & Block :: C_ORES_IRON , "c:ores/lapis" => & Block :: C_ORES_LAPIS , "c:ores/netherite_scrap" => & Block :: C_ORES_NETHERITE_SCRAP , "c:ores/quartz" => & Block :: C_ORES_QUARTZ , "c:ores/redstone" => & Block :: C_ORES_REDSTONE , "c:ores_in_ground/deepslate" => & Block :: C_ORES_IN_GROUND_DEEPSLATE , "c:ores_in_ground/netherrack" => & Block :: C_ORES_IN_GROUND_NETHERRACK , "c:ores_in_ground/stone" => & Block :: C_ORES_IN_GROUND_STONE , "c:player_workstations/crafting_tables" => & Block :: C_PLAYER_WORKSTATIONS_CRAFTING_TABLES , "c:player_workstations/furnaces" => & Block :: C_PLAYER_WORKSTATIONS_FURNACES , "c:pumpkins" => & Block :: C_PUMPKINS , "c:pumpkins/carved" => & Block :: C_PUMPKINS_CARVED , "c:pumpkins/jack_o_lanterns" => & Block :: C_PUMPKINS_JACK_O_LANTERNS , "c:pumpkins/normal" => & Block :: C_PUMPKINS_NORMAL , "c:relocation_not_supported" => & Block :: C_RELOCATION_NOT_SUPPORTED , "c:ropes" => & Block :: C_ROPES , "c:sands" => & Block :: C_SANDS , "c:sands/colorless" => & Block :: C_SANDS_COLORLESS , "c:sands/red" => & Block :: C_SANDS_RED , "c:sandstone/blocks" => & Block :: C_SANDSTONE_BLOCKS , "c:sandstone/red_blocks" => & Block :: C_SANDSTONE_RED_BLOCKS , "c:sandstone/red_slabs" => & Block :: C_SANDSTONE_RED_SLABS , "c:sandstone/red_stairs" => & Block :: C_SANDSTONE_RED_STAIRS , "c:sandstone/slabs" => & Block :: C_SANDSTONE_SLABS , "c:sandstone/stairs" => & Block :: C_SANDSTONE_STAIRS , "c:sandstone/uncolored_blocks" => & Block :: C_SANDSTONE_UNCOLORED_BLOCKS , "c:sandstone/uncolored_slabs" => & Block :: C_SANDSTONE_UNCOLORED_SLABS , "c:sandstone/uncolored_stairs" => & Block :: C_SANDSTONE_UNCOLORED_STAIRS , "c:skulls" => & Block :: C_SKULLS , "c:stones" => & Block :: C_STONES , "c:storage_blocks" => & Block :: C_STORAGE_BLOCKS , "c:storage_blocks/bone_meal" => & Block :: C_STORAGE_BLOCKS_BONE_MEAL , "c:storage_blocks/coal" => & Block :: C_STORAGE_BLOCKS_COAL , "c:storage_blocks/copper" => & Block :: C_STORAGE_BLOCKS_COPPER , "c:storage_blocks/diamond" => & Block :: C_STORAGE_BLOCKS_DIAMOND , "c:storage_blocks/dried_kelp" => & Block :: C_STORAGE_BLOCKS_DRIED_KELP , "c:storage_blocks/emerald" => & Block :: C_STORAGE_BLOCKS_EMERALD , "c:storage_blocks/gold" => & Block :: C_STORAGE_BLOCKS_GOLD , "c:storage_blocks/iron" => & Block :: C_STORAGE_BLOCKS_IRON , "c:storage_blocks/lapis" => & Block :: C_STORAGE_BLOCKS_LAPIS , "c:storage_blocks/netherite" => & Block :: C_STORAGE_BLOCKS_NETHERITE , "c:storage_blocks/raw_copper" => & Block :: C_STORAGE_BLOCKS_RAW_COPPER , "c:storage_blocks/raw_gold" => & Block :: C_STORAGE_BLOCKS_RAW_GOLD , "c:storage_blocks/raw_iron" => & Block :: C_STORAGE_BLOCKS_RAW_IRON , "c:storage_blocks/redstone" => & Block :: C_STORAGE_BLOCKS_REDSTONE , "c:storage_blocks/resin" => & Block :: C_STORAGE_BLOCKS_RESIN , "c:storage_blocks/slime" => & Block :: C_STORAGE_BLOCKS_SLIME , "c:storage_blocks/wheat" => & Block :: C_STORAGE_BLOCKS_WHEAT , "c:stripped_logs" => & Block :: C_STRIPPED_LOGS , "c:stripped_woods" => & Block :: C_STRIPPED_WOODS , "c:villager_job_sites" => & Block :: C_VILLAGER_JOB_SITES , "minecraft:acacia_logs" => & Block :: MINECRAFT_ACACIA_LOGS , "minecraft:air" => & Block :: MINECRAFT_AIR , "minecraft:all_hanging_signs" => & Block :: MINECRAFT_ALL_HANGING_SIGNS , "minecraft:all_signs" => & Block :: MINECRAFT_ALL_SIGNS , "minecraft:ancient_city_replaceable" => & Block :: MINECRAFT_ANCIENT_CITY_REPLACEABLE , "minecraft:animals_spawnable_on" => & Block :: MINECRAFT_ANIMALS_SPAWNABLE_ON , "minecraft:anvil" => & Block :: MINECRAFT_ANVIL , "minecraft:armadillo_spawnable_on" => & Block :: MINECRAFT_ARMADILLO_SPAWNABLE_ON , "minecraft:axolotls_spawnable_on" => & Block :: MINECRAFT_AXOLOTLS_SPAWNABLE_ON , "minecraft:azalea_grows_on" => & Block :: MINECRAFT_AZALEA_GROWS_ON , "minecraft:azalea_root_replaceable" => & Block :: MINECRAFT_AZALEA_ROOT_REPLACEABLE , "minecraft:badlands_terracotta" => & Block :: MINECRAFT_BADLANDS_TERRACOTTA , "minecraft:bamboo_blocks" => & Block :: MINECRAFT_BAMBOO_BLOCKS , "minecraft:banners" => & Block :: MINECRAFT_BANNERS , "minecraft:bars" => & Block :: MINECRAFT_BARS , "minecraft:base_stone_nether" => & Block :: MINECRAFT_BASE_STONE_NETHER , "minecraft:base_stone_overworld" => & Block :: MINECRAFT_BASE_STONE_OVERWORLD , "minecraft:bats_spawnable_on" => & Block :: MINECRAFT_BATS_SPAWNABLE_ON , "minecraft:beacon_base_blocks" => & Block :: MINECRAFT_BEACON_BASE_BLOCKS , "minecraft:beds" => & Block :: MINECRAFT_BEDS , "minecraft:bee_attractive" => & Block :: MINECRAFT_BEE_ATTRACTIVE , "minecraft:bee_growables" => & Block :: MINECRAFT_BEE_GROWABLES , "minecraft:beehives" => & Block :: MINECRAFT_BEEHIVES , "minecraft:beneath_bamboo_podzol_replaceable" => & Block :: MINECRAFT_BENEATH_BAMBOO_PODZOL_REPLACEABLE , "minecraft:beneath_tree_podzol_replaceable" => & Block :: MINECRAFT_BENEATH_TREE_PODZOL_REPLACEABLE , "minecraft:birch_logs" => & Block :: MINECRAFT_BIRCH_LOGS , "minecraft:blocks_dolphin_jump" => & Block :: MINECRAFT_BLOCKS_DOLPHIN_JUMP , "minecraft:blocks_fluid_flow" => & Block :: MINECRAFT_BLOCKS_FLUID_FLOW , "minecraft:blocks_lava_fire_spread" => & Block :: MINECRAFT_BLOCKS_LAVA_FIRE_SPREAD , "minecraft:blocks_motion" => & Block :: MINECRAFT_BLOCKS_MOTION , "minecraft:blocks_motion_in_heightmap" => & Block :: MINECRAFT_BLOCKS_MOTION_IN_HEIGHTMAP , "minecraft:blocks_motion_in_heightmap_no_leaves" => & Block :: MINECRAFT_BLOCKS_MOTION_IN_HEIGHTMAP_NO_LEAVES , "minecraft:blocks_motion_no_leaves" => & Block :: MINECRAFT_BLOCKS_MOTION_NO_LEAVES , "minecraft:blocks_wind_charge_explosions" => & Block :: MINECRAFT_BLOCKS_WIND_CHARGE_EXPLOSIONS , "minecraft:buttons" => & Block :: MINECRAFT_BUTTONS , "minecraft:camel_sand_step_sound_blocks" => & Block :: MINECRAFT_CAMEL_SAND_STEP_SOUND_BLOCKS , "minecraft:camels_spawnable_on" => & Block :: MINECRAFT_CAMELS_SPAWNABLE_ON , "minecraft:campfires" => & Block :: MINECRAFT_CAMPFIRES , "minecraft:can_glide_through" => & Block :: MINECRAFT_CAN_GLIDE_THROUGH , "minecraft:candle_cakes" => & Block :: MINECRAFT_CANDLE_CAKES , "minecraft:candles" => & Block :: MINECRAFT_CANDLES , "minecraft:cannot_place_basalt_pillar_on" => & Block :: MINECRAFT_CANNOT_PLACE_BASALT_PILLAR_ON , "minecraft:cannot_replace_below_tree_trunk" => & Block :: MINECRAFT_CANNOT_REPLACE_BELOW_TREE_TRUNK , "minecraft:cannot_support_kelp" => & Block :: MINECRAFT_CANNOT_SUPPORT_KELP , "minecraft:cannot_support_seagrass" => & Block :: MINECRAFT_CANNOT_SUPPORT_SEAGRASS , "minecraft:cannot_support_snow_layer" => & Block :: MINECRAFT_CANNOT_SUPPORT_SNOW_LAYER , "minecraft:cat_does_not_teleport_to" => & Block :: MINECRAFT_CAT_DOES_NOT_TELEPORT_TO , "minecraft:cats_can_lie_on" => & Block :: MINECRAFT_CATS_CAN_LIE_ON , "minecraft:cats_can_sit_on" => & Block :: MINECRAFT_CATS_CAN_SIT_ON , "minecraft:cauldrons" => & Block :: MINECRAFT_CAULDRONS , "minecraft:causes_continuous_geyser_eruptions" => & Block :: MINECRAFT_CAUSES_CONTINUOUS_GEYSER_ERUPTIONS , "minecraft:causes_periodic_geyser_eruptions" => & Block :: MINECRAFT_CAUSES_PERIODIC_GEYSER_ERUPTIONS , "minecraft:causes_suffocation" => & Block :: MINECRAFT_CAUSES_SUFFOCATION , "minecraft:cave_vines" => & Block :: MINECRAFT_CAVE_VINES , "minecraft:ceiling_hanging_signs" => & Block :: MINECRAFT_CEILING_HANGING_SIGNS , "minecraft:chains" => & Block :: MINECRAFT_CHAINS , "minecraft:cherry_logs" => & Block :: MINECRAFT_CHERRY_LOGS , "minecraft:climbable" => & Block :: MINECRAFT_CLIMBABLE , "minecraft:coal_ores" => & Block :: MINECRAFT_COAL_ORES , "minecraft:combination_step_sound_blocks" => & Block :: MINECRAFT_COMBINATION_STEP_SOUND_BLOCKS , "minecraft:completes_find_tree_tutorial" => & Block :: MINECRAFT_COMPLETES_FIND_TREE_TUTORIAL , "minecraft:concrete" => & Block :: MINECRAFT_CONCRETE , "minecraft:concrete_powders" => & Block :: MINECRAFT_CONCRETE_POWDERS , "minecraft:concrete_slabs" => & Block :: MINECRAFT_CONCRETE_SLABS , "minecraft:concrete_stairs" => & Block :: MINECRAFT_CONCRETE_STAIRS , "minecraft:conduit_effect_block" => & Block :: MINECRAFT_CONDUIT_EFFECT_BLOCK , "minecraft:convertible_to_mud" => & Block :: MINECRAFT_CONVERTIBLE_TO_MUD , "minecraft:copper" => & Block :: MINECRAFT_COPPER , "minecraft:copper_chests" => & Block :: MINECRAFT_COPPER_CHESTS , "minecraft:copper_golem_statues" => & Block :: MINECRAFT_COPPER_GOLEM_STATUES , "minecraft:copper_ores" => & Block :: MINECRAFT_COPPER_ORES , "minecraft:coral_blocks" => & Block :: MINECRAFT_CORAL_BLOCKS , "minecraft:coral_plants" => & Block :: MINECRAFT_CORAL_PLANTS , "minecraft:corals" => & Block :: MINECRAFT_CORALS , "minecraft:crimson_stems" => & Block :: MINECRAFT_CRIMSON_STEMS , "minecraft:crops" => & Block :: MINECRAFT_CROPS , "minecraft:crystal_sound_blocks" => & Block :: MINECRAFT_CRYSTAL_SOUND_BLOCKS , "minecraft:cushion_uses_collision_shape" => & Block :: MINECRAFT_CUSHION_USES_COLLISION_SHAPE , "minecraft:dampens_vibrations" => & Block :: MINECRAFT_DAMPENS_VIBRATIONS , "minecraft:dangerous_for_teleportation" => & Block :: MINECRAFT_DANGEROUS_FOR_TELEPORTATION , "minecraft:dark_oak_logs" => & Block :: MINECRAFT_DARK_OAK_LOGS , "minecraft:deepslate_ore_replaceables" => & Block :: MINECRAFT_DEEPSLATE_ORE_REPLACEABLES , "minecraft:default_immune_to" => & Block :: MINECRAFT_DEFAULT_IMMUNE_TO , "minecraft:diamond_ores" => & Block :: MINECRAFT_DIAMOND_ORES , "minecraft:dirt" => & Block :: MINECRAFT_DIRT , "minecraft:does_not_block_hoppers" => & Block :: MINECRAFT_DOES_NOT_BLOCK_HOPPERS , "minecraft:doors" => & Block :: MINECRAFT_DOORS , "minecraft:dragon_immune" => & Block :: MINECRAFT_DRAGON_IMMUNE , "minecraft:dragon_transparent" => & Block :: MINECRAFT_DRAGON_TRANSPARENT , "minecraft:dripstone_replaceable_blocks" => & Block :: MINECRAFT_DRIPSTONE_REPLACEABLE_BLOCKS , "minecraft:edible_for_sheep" => & Block :: MINECRAFT_EDIBLE_FOR_SHEEP , "minecraft:emerald_ores" => & Block :: MINECRAFT_EMERALD_ORES , "minecraft:enables_bubble_column_drag_down" => & Block :: MINECRAFT_ENABLES_BUBBLE_COLUMN_DRAG_DOWN , "minecraft:enables_bubble_column_push_up" => & Block :: MINECRAFT_ENABLES_BUBBLE_COLUMN_PUSH_UP , "minecraft:enchantment_power_provider" => & Block :: MINECRAFT_ENCHANTMENT_POWER_PROVIDER , "minecraft:enchantment_power_transmitter" => & Block :: MINECRAFT_ENCHANTMENT_POWER_TRANSMITTER , "minecraft:enderman_does_not_teleport_to" => & Block :: MINECRAFT_ENDERMAN_DOES_NOT_TELEPORT_TO , "minecraft:enderman_holdable" => & Block :: MINECRAFT_ENDERMAN_HOLDABLE , "minecraft:entities_can_teleport_to" => & Block :: MINECRAFT_ENTITIES_CAN_TELEPORT_TO , "minecraft:fall_damage_resetting" => & Block :: MINECRAFT_FALL_DAMAGE_RESETTING , "minecraft:features_cannot_replace" => & Block :: MINECRAFT_FEATURES_CANNOT_REPLACE , "minecraft:fence_gates" => & Block :: MINECRAFT_FENCE_GATES , "minecraft:fences" => & Block :: MINECRAFT_FENCES , "minecraft:fire" => & Block :: MINECRAFT_FIRE , "minecraft:flower_pots" => & Block :: MINECRAFT_FLOWER_POTS , "minecraft:flowers" => & Block :: MINECRAFT_FLOWERS , "minecraft:forest_rock_can_place_on" => & Block :: MINECRAFT_FOREST_ROCK_CAN_PLACE_ON , "minecraft:fox_immune_to" => & Block :: MINECRAFT_FOX_IMMUNE_TO , "minecraft:foxes_spawnable_on" => & Block :: MINECRAFT_FOXES_SPAWNABLE_ON , "minecraft:frog_prefer_jump_to" => & Block :: MINECRAFT_FROG_PREFER_JUMP_TO , "minecraft:frogs_spawnable_on" => & Block :: MINECRAFT_FROGS_SPAWNABLE_ON , "minecraft:geode_invalid_blocks" => & Block :: MINECRAFT_GEODE_INVALID_BLOCKS , "minecraft:glazed_terracotta" => & Block :: MINECRAFT_GLAZED_TERRACOTTA , "minecraft:goats_spawnable_on" => & Block :: MINECRAFT_GOATS_SPAWNABLE_ON , "minecraft:gold_ores" => & Block :: MINECRAFT_GOLD_ORES , "minecraft:grass_blocks" => & Block :: MINECRAFT_GRASS_BLOCKS , "minecraft:grows_crops" => & Block :: MINECRAFT_GROWS_CROPS , "minecraft:guarded_by_piglins" => & Block :: MINECRAFT_GUARDED_BY_PIGLINS , "minecraft:happy_ghast_avoids" => & Block :: MINECRAFT_HAPPY_GHAST_AVOIDS , "minecraft:height_specific_ore_replaceables" => & Block :: MINECRAFT_HEIGHT_SPECIFIC_ORE_REPLACEABLES , "minecraft:hoglin_repellents" => & Block :: MINECRAFT_HOGLIN_REPELLENTS , "minecraft:huge_brown_mushroom_can_place_on" => & Block :: MINECRAFT_HUGE_BROWN_MUSHROOM_CAN_PLACE_ON , "minecraft:huge_red_mushroom_can_place_on" => & Block :: MINECRAFT_HUGE_RED_MUSHROOM_CAN_PLACE_ON , "minecraft:ice" => & Block :: MINECRAFT_ICE , "minecraft:ice_melts_when_destroyed_above" => & Block :: MINECRAFT_ICE_MELTS_WHEN_DESTROYED_ABOVE , "minecraft:ice_spike_replaceable" => & Block :: MINECRAFT_ICE_SPIKE_REPLACEABLE , "minecraft:impermeable" => & Block :: MINECRAFT_IMPERMEABLE , "minecraft:incorrect_for_copper_tool" => & Block :: MINECRAFT_INCORRECT_FOR_COPPER_TOOL , "minecraft:incorrect_for_diamond_tool" => & Block :: MINECRAFT_INCORRECT_FOR_DIAMOND_TOOL , "minecraft:incorrect_for_gold_tool" => & Block :: MINECRAFT_INCORRECT_FOR_GOLD_TOOL , "minecraft:incorrect_for_iron_tool" => & Block :: MINECRAFT_INCORRECT_FOR_IRON_TOOL , "minecraft:incorrect_for_netherite_tool" => & Block :: MINECRAFT_INCORRECT_FOR_NETHERITE_TOOL , "minecraft:incorrect_for_stone_tool" => & Block :: MINECRAFT_INCORRECT_FOR_STONE_TOOL , "minecraft:incorrect_for_wooden_tool" => & Block :: MINECRAFT_INCORRECT_FOR_WOODEN_TOOL , "minecraft:infiniburn_end" => & Block :: MINECRAFT_INFINIBURN_END , "minecraft:infiniburn_nether" => & Block :: MINECRAFT_INFINIBURN_NETHER , "minecraft:infiniburn_overworld" => & Block :: MINECRAFT_INFINIBURN_OVERWORLD , "minecraft:inside_step_sound_blocks" => & Block :: MINECRAFT_INSIDE_STEP_SOUND_BLOCKS , "minecraft:invalid_spawn_inside" => & Block :: MINECRAFT_INVALID_SPAWN_INSIDE , "minecraft:iron_ores" => & Block :: MINECRAFT_IRON_ORES , "minecraft:jungle_logs" => & Block :: MINECRAFT_JUNGLE_LOGS , "minecraft:lanterns" => & Block :: MINECRAFT_LANTERNS , "minecraft:lapis_ores" => & Block :: MINECRAFT_LAPIS_ORES , "minecraft:lava_pool_stone_cannot_replace" => & Block :: MINECRAFT_LAVA_POOL_STONE_CANNOT_REPLACE , "minecraft:leaves" => & Block :: MINECRAFT_LEAVES , "minecraft:lightning_rods" => & Block :: MINECRAFT_LIGHTNING_RODS , "minecraft:logs" => & Block :: MINECRAFT_LOGS , "minecraft:logs_that_burn" => & Block :: MINECRAFT_LOGS_THAT_BURN , "minecraft:lush_ground_replaceable" => & Block :: MINECRAFT_LUSH_GROUND_REPLACEABLE , "minecraft:maintains_farmland" => & Block :: MINECRAFT_MAINTAINS_FARMLAND , "minecraft:mangrove_logs" => & Block :: MINECRAFT_MANGROVE_LOGS , "minecraft:mangrove_logs_can_grow_through" => & Block :: MINECRAFT_MANGROVE_LOGS_CAN_GROW_THROUGH , "minecraft:mangrove_roots_can_grow_through" => & Block :: MINECRAFT_MANGROVE_ROOTS_CAN_GROW_THROUGH , "minecraft:mineable/axe" => & Block :: MINECRAFT_MINEABLE_AXE , "minecraft:mineable/hoe" => & Block :: MINECRAFT_MINEABLE_HOE , "minecraft:mineable/pickaxe" => & Block :: MINECRAFT_MINEABLE_PICKAXE , "minecraft:mineable/shovel" => & Block :: MINECRAFT_MINEABLE_SHOVEL , "minecraft:mob_interactable_doors" => & Block :: MINECRAFT_MOB_INTERACTABLE_DOORS , "minecraft:mooshrooms_spawnable_on" => & Block :: MINECRAFT_MOOSHROOMS_SPAWNABLE_ON , "minecraft:moss_blocks" => & Block :: MINECRAFT_MOSS_BLOCKS , "minecraft:moss_replaceable" => & Block :: MINECRAFT_MOSS_REPLACEABLE , "minecraft:mud" => & Block :: MINECRAFT_MUD , "minecraft:needs_diamond_tool" => & Block :: MINECRAFT_NEEDS_DIAMOND_TOOL , "minecraft:needs_iron_tool" => & Block :: MINECRAFT_NEEDS_IRON_TOOL , "minecraft:needs_stone_tool" => & Block :: MINECRAFT_NEEDS_STONE_TOOL , "minecraft:nether_portal_frame" => & Block :: MINECRAFT_NETHER_PORTAL_FRAME , "minecraft:nylium" => & Block :: MINECRAFT_NYLIUM , "minecraft:oak_logs" => & Block :: MINECRAFT_OAK_LOGS , "minecraft:occludes_vibration_signals" => & Block :: MINECRAFT_OCCLUDES_VIBRATION_SIGNALS , "minecraft:ores" => & Block :: MINECRAFT_ORES , "minecraft:overrides_mushroom_light_requirement" => & Block :: MINECRAFT_OVERRIDES_MUSHROOM_LIGHT_REQUIREMENT , "minecraft:overworld_natural_logs" => & Block :: MINECRAFT_OVERWORLD_NATURAL_LOGS , "minecraft:pale_oak_logs" => & Block :: MINECRAFT_PALE_OAK_LOGS , "minecraft:parrots_spawnable_on" => & Block :: MINECRAFT_PARROTS_SPAWNABLE_ON , "minecraft:piglin_repellents" => & Block :: MINECRAFT_PIGLIN_REPELLENTS , "minecraft:planks" => & Block :: MINECRAFT_PLANKS , "minecraft:polar_bear_immune_to" => & Block :: MINECRAFT_POLAR_BEAR_IMMUNE_TO , "minecraft:polar_bears_spawnable_on_alternate" => & Block :: MINECRAFT_POLAR_BEARS_SPAWNABLE_ON_ALTERNATE , "minecraft:poplar_logs" => & Block :: MINECRAFT_POPLAR_LOGS , "minecraft:portals" => & Block :: MINECRAFT_PORTALS , "minecraft:pressure_plates" => & Block :: MINECRAFT_PRESSURE_PLATES , "minecraft:prevent_mob_spawning_inside" => & Block :: MINECRAFT_PREVENT_MOB_SPAWNING_INSIDE , "minecraft:prevents_nearby_leaf_decay" => & Block :: MINECRAFT_PREVENTS_NEARBY_LEAF_DECAY , "minecraft:rabbits_spawnable_on" => & Block :: MINECRAFT_RABBITS_SPAWNABLE_ON , "minecraft:rails" => & Block :: MINECRAFT_RAILS , "minecraft:redstone_ores" => & Block :: MINECRAFT_REDSTONE_ORES , "minecraft:replaceable" => & Block :: MINECRAFT_REPLACEABLE , "minecraft:replaceable_by_mushrooms" => & Block :: MINECRAFT_REPLACEABLE_BY_MUSHROOMS , "minecraft:replaceable_by_trees" => & Block :: MINECRAFT_REPLACEABLE_BY_TREES , "minecraft:required_for_poplar_leaf_ambience" => & Block :: MINECRAFT_REQUIRED_FOR_POPLAR_LEAF_AMBIENCE , "minecraft:sand" => & Block :: MINECRAFT_SAND , "minecraft:saplings" => & Block :: MINECRAFT_SAPLINGS , "minecraft:sculk_growth_inhibitors" => & Block :: MINECRAFT_SCULK_GROWTH_INHIBITORS , "minecraft:sculk_replaceable" => & Block :: MINECRAFT_SCULK_REPLACEABLE , "minecraft:sculk_replaceable_world_gen" => & Block :: MINECRAFT_SCULK_REPLACEABLE_WORLD_GEN , "minecraft:shears_extreme_breaking_speed" => & Block :: MINECRAFT_SHEARS_EXTREME_BREAKING_SPEED , "minecraft:shears_major_breaking_speed" => & Block :: MINECRAFT_SHEARS_MAJOR_BREAKING_SPEED , "minecraft:shears_minor_breaking_speed" => & Block :: MINECRAFT_SHEARS_MINOR_BREAKING_SPEED , "minecraft:shulker_boxes" => & Block :: MINECRAFT_SHULKER_BOXES , "minecraft:shulker_does_not_teleport_to" => & Block :: MINECRAFT_SHULKER_DOES_NOT_TELEPORT_TO , "minecraft:signs" => & Block :: MINECRAFT_SIGNS , "minecraft:skulls" => & Block :: MINECRAFT_SKULLS , "minecraft:slabs" => & Block :: MINECRAFT_SLABS , "minecraft:small_flowers" => & Block :: MINECRAFT_SMALL_FLOWERS , "minecraft:smelts_to_glass" => & Block :: MINECRAFT_SMELTS_TO_GLASS , "minecraft:snaps_goat_horn" => & Block :: MINECRAFT_SNAPS_GOAT_HORN , "minecraft:sniffer_diggable_block" => & Block :: MINECRAFT_SNIFFER_DIGGABLE_BLOCK , "minecraft:sniffer_egg_hatch_boost" => & Block :: MINECRAFT_SNIFFER_EGG_HATCH_BOOST , "minecraft:snow" => & Block :: MINECRAFT_SNOW , "minecraft:snow_golem_immune_to" => & Block :: MINECRAFT_SNOW_GOLEM_IMMUNE_TO , "minecraft:soul_fire_base_blocks" => & Block :: MINECRAFT_SOUL_FIRE_BASE_BLOCKS , "minecraft:soul_speed_blocks" => & Block :: MINECRAFT_SOUL_SPEED_BLOCKS , "minecraft:speeds_up_zombie_villager_curing" => & Block :: MINECRAFT_SPEEDS_UP_ZOMBIE_VILLAGER_CURING , "minecraft:speleothems" => & Block :: MINECRAFT_SPELEOTHEMS , "minecraft:spruce_logs" => & Block :: MINECRAFT_SPRUCE_LOGS , "minecraft:stairs" => & Block :: MINECRAFT_STAIRS , "minecraft:standing_signs" => & Block :: MINECRAFT_STANDING_SIGNS , "minecraft:stone_bricks" => & Block :: MINECRAFT_STONE_BRICKS , "minecraft:stone_buttons" => & Block :: MINECRAFT_STONE_BUTTONS , "minecraft:stone_ore_replaceables" => & Block :: MINECRAFT_STONE_ORE_REPLACEABLES , "minecraft:stone_pressure_plates" => & Block :: MINECRAFT_STONE_PRESSURE_PLATES , "minecraft:stray_immune_to" => & Block :: MINECRAFT_STRAY_IMMUNE_TO , "minecraft:strider_warm_blocks" => & Block :: MINECRAFT_STRIDER_WARM_BLOCKS , "minecraft:substrate_overworld" => & Block :: MINECRAFT_SUBSTRATE_OVERWORLD , "minecraft:sulfur_spike_replaceable_blocks" => & Block :: MINECRAFT_SULFUR_SPIKE_REPLACEABLE_BLOCKS , "minecraft:support_override_cactus_flower" => & Block :: MINECRAFT_SUPPORT_OVERRIDE_CACTUS_FLOWER , "minecraft:support_override_snow_layer" => & Block :: MINECRAFT_SUPPORT_OVERRIDE_SNOW_LAYER , "minecraft:supports_azalea" => & Block :: MINECRAFT_SUPPORTS_AZALEA , "minecraft:supports_bamboo" => & Block :: MINECRAFT_SUPPORTS_BAMBOO , "minecraft:supports_big_dripleaf" => & Block :: MINECRAFT_SUPPORTS_BIG_DRIPLEAF , "minecraft:supports_cactus" => & Block :: MINECRAFT_SUPPORTS_CACTUS , "minecraft:supports_chorus_flower" => & Block :: MINECRAFT_SUPPORTS_CHORUS_FLOWER , "minecraft:supports_chorus_plant" => & Block :: MINECRAFT_SUPPORTS_CHORUS_PLANT , "minecraft:supports_cocoa" => & Block :: MINECRAFT_SUPPORTS_COCOA , "minecraft:supports_crimson_fungus" => & Block :: MINECRAFT_SUPPORTS_CRIMSON_FUNGUS , "minecraft:supports_crimson_roots" => & Block :: MINECRAFT_SUPPORTS_CRIMSON_ROOTS , "minecraft:supports_crops" => & Block :: MINECRAFT_SUPPORTS_CROPS , "minecraft:supports_dry_vegetation" => & Block :: MINECRAFT_SUPPORTS_DRY_VEGETATION , "minecraft:supports_frogspawn" => & Block :: MINECRAFT_SUPPORTS_FROGSPAWN , "minecraft:supports_hanging_mangrove_propagule" => & Block :: MINECRAFT_SUPPORTS_HANGING_MANGROVE_PROPAGULE , "minecraft:supports_lily_pad" => & Block :: MINECRAFT_SUPPORTS_LILY_PAD , "minecraft:supports_mangrove_propagule" => & Block :: MINECRAFT_SUPPORTS_MANGROVE_PROPAGULE , "minecraft:supports_melon_stem" => & Block :: MINECRAFT_SUPPORTS_MELON_STEM , "minecraft:supports_melon_stem_fruit" => & Block :: MINECRAFT_SUPPORTS_MELON_STEM_FRUIT , "minecraft:supports_nether_sprouts" => & Block :: MINECRAFT_SUPPORTS_NETHER_SPROUTS , "minecraft:supports_nether_wart" => & Block :: MINECRAFT_SUPPORTS_NETHER_WART , "minecraft:supports_pumpkin_stem" => & Block :: MINECRAFT_SUPPORTS_PUMPKIN_STEM , "minecraft:supports_pumpkin_stem_fruit" => & Block :: MINECRAFT_SUPPORTS_PUMPKIN_STEM_FRUIT , "minecraft:supports_small_dripleaf" => & Block :: MINECRAFT_SUPPORTS_SMALL_DRIPLEAF , "minecraft:supports_stem_crops" => & Block :: MINECRAFT_SUPPORTS_STEM_CROPS , "minecraft:supports_stem_fruit" => & Block :: MINECRAFT_SUPPORTS_STEM_FRUIT , "minecraft:supports_sugar_cane" => & Block :: MINECRAFT_SUPPORTS_SUGAR_CANE , "minecraft:supports_sugar_cane_adjacently" => & Block :: MINECRAFT_SUPPORTS_SUGAR_CANE_ADJACENTLY , "minecraft:supports_vegetation" => & Block :: MINECRAFT_SUPPORTS_VEGETATION , "minecraft:supports_warped_fungus" => & Block :: MINECRAFT_SUPPORTS_WARPED_FUNGUS , "minecraft:supports_warped_roots" => & Block :: MINECRAFT_SUPPORTS_WARPED_ROOTS , "minecraft:supports_wither_rose" => & Block :: MINECRAFT_SUPPORTS_WITHER_ROSE , "minecraft:suppresses_bounce" => & Block :: MINECRAFT_SUPPRESSES_BOUNCE , "minecraft:sword_efficient" => & Block :: MINECRAFT_SWORD_EFFICIENT , "minecraft:sword_instantly_mines" => & Block :: MINECRAFT_SWORD_INSTANTLY_MINES , "minecraft:terracotta" => & Block :: MINECRAFT_TERRACOTTA , "minecraft:trail_ruins_replaceable" => & Block :: MINECRAFT_TRAIL_RUINS_REPLACEABLE , "minecraft:trapdoors" => & Block :: MINECRAFT_TRAPDOORS , "minecraft:triggers_ambient_desert_dry_vegetation_block_sounds" => & Block :: MINECRAFT_TRIGGERS_AMBIENT_DESERT_DRY_VEGETATION_BLOCK_SOUNDS , "minecraft:triggers_ambient_desert_sand_block_sounds" => & Block :: MINECRAFT_TRIGGERS_AMBIENT_DESERT_SAND_BLOCK_SOUNDS , "minecraft:triggers_ambient_dried_ghast_block_sounds" => & Block :: MINECRAFT_TRIGGERS_AMBIENT_DRIED_GHAST_BLOCK_SOUNDS , "minecraft:turns_into_dirt_path" => & Block :: MINECRAFT_TURNS_INTO_DIRT_PATH , "minecraft:turns_into_farmland" => & Block :: MINECRAFT_TURNS_INTO_FARMLAND , "minecraft:uncarvable" => & Block :: MINECRAFT_UNCARVABLE , "minecraft:underwater_bonemeals" => & Block :: MINECRAFT_UNDERWATER_BONEMEALS , "minecraft:unstable_bottom_center" => & Block :: MINECRAFT_UNSTABLE_BOTTOM_CENTER , "minecraft:valid_spawn" => & Block :: MINECRAFT_VALID_SPAWN , "minecraft:vibration_resonators" => & Block :: MINECRAFT_VIBRATION_RESONATORS , "minecraft:villager_babies_can_jump_on_bed" => & Block :: MINECRAFT_VILLAGER_BABIES_CAN_JUMP_ON_BED , "minecraft:villagers_can_sleep_on_bed" => & Block :: MINECRAFT_VILLAGERS_CAN_SLEEP_ON_BED , "minecraft:wall_corals" => & Block :: MINECRAFT_WALL_CORALS , "minecraft:wall_hanging_signs" => & Block :: MINECRAFT_WALL_HANGING_SIGNS , "minecraft:wall_post_override" => & Block :: MINECRAFT_WALL_POST_OVERRIDE , "minecraft:wall_signs" => & Block :: MINECRAFT_WALL_SIGNS , "minecraft:walls" => & Block :: MINECRAFT_WALLS , "minecraft:warped_stems" => & Block :: MINECRAFT_WARPED_STEMS , "minecraft:wart_blocks" => & Block :: MINECRAFT_WART_BLOCKS , "minecraft:washed_away_by_fluids" => & Block :: MINECRAFT_WASHED_AWAY_BY_FLUIDS , "minecraft:wither_immune" => & Block :: MINECRAFT_WITHER_IMMUNE , "minecraft:wither_immune_to" => & Block :: MINECRAFT_WITHER_IMMUNE_TO , "minecraft:wither_skeleton_immune_to" => & Block :: MINECRAFT_WITHER_SKELETON_IMMUNE_TO , "minecraft:wither_summon_base_blocks" => & Block :: MINECRAFT_WITHER_SUMMON_BASE_BLOCKS , "minecraft:wolves_spawnable_on" => & Block :: MINECRAFT_WOLVES_SPAWNABLE_ON , "minecraft:wooden_buttons" => & Block :: MINECRAFT_WOODEN_BUTTONS , "minecraft:wooden_doors" => & Block :: MINECRAFT_WOODEN_DOORS , "minecraft:wooden_fences" => & Block :: MINECRAFT_WOODEN_FENCES , "minecraft:wooden_pressure_plates" => & Block :: MINECRAFT_WOODEN_PRESSURE_PLATES , "minecraft:wooden_shelves" => & Block :: MINECRAFT_WOODEN_SHELVES , "minecraft:wooden_slabs" => & Block :: MINECRAFT_WOODEN_SLABS , "minecraft:wooden_stairs" => & Block :: MINECRAFT_WOODEN_STAIRS , "minecraft:wooden_trapdoors" => & Block :: MINECRAFT_WOODEN_TRAPDOORS , "minecraft:wool" => & Block :: MINECRAFT_WOOL , "minecraft:wool_carpets" => & Block :: MINECRAFT_WOOL_CARPETS , "minecraft:wool_slabs" => & Block :: MINECRAFT_WOOL_SLABS , "minecraft:wool_stairs" => & Block :: MINECRAFT_WOOL_STAIRS };
+static BLOCK_TAGS: phf::Map<&'static str, &'static Tag> = phf::phf_map! { "c:barrels" => & Block :: C_BARRELS , "c:barrels/wooden" => & Block :: C_BARRELS_WOODEN , "c:bars" => & Block :: C_BARS , "c:bars/copper" => & Block :: C_BARS_COPPER , "c:bars/iron" => & Block :: C_BARS_IRON , "c:bookshelves" => & Block :: C_BOOKSHELVES , "c:budding_blocks" => & Block :: C_BUDDING_BLOCKS , "c:buds" => & Block :: C_BUDS , "c:chains" => & Block :: C_CHAINS , "c:chests" => & Block :: C_CHESTS , "c:chests/ender" => & Block :: C_CHESTS_ENDER , "c:chests/trapped" => & Block :: C_CHESTS_TRAPPED , "c:chests/wooden" => & Block :: C_CHESTS_WOODEN , "c:clusters" => & Block :: C_CLUSTERS , "c:cobblestones" => & Block :: C_COBBLESTONES , "c:cobblestones/deepslate" => & Block :: C_COBBLESTONES_DEEPSLATE , "c:cobblestones/infested" => & Block :: C_COBBLESTONES_INFESTED , "c:cobblestones/mossy" => & Block :: C_COBBLESTONES_MOSSY , "c:cobblestones/normal" => & Block :: C_COBBLESTONES_NORMAL , "c:concretes" => & Block :: C_CONCRETES , "c:dyeable" => & Block :: C_DYEABLE , "c:dyeable/dynamic" => & Block :: C_DYEABLE_DYNAMIC , "c:dyeable/simple" => & Block :: C_DYEABLE_SIMPLE , "c:dyeable/simple/redyeable" => & Block :: C_DYEABLE_SIMPLE_REDYEABLE , "c:dyeable/simple/undyed" => & Block :: C_DYEABLE_SIMPLE_UNDYED , "c:dyed" => & Block :: C_DYED , "c:dyed/black" => & Block :: C_DYED_BLACK , "c:dyed/blue" => & Block :: C_DYED_BLUE , "c:dyed/brown" => & Block :: C_DYED_BROWN , "c:dyed/cyan" => & Block :: C_DYED_CYAN , "c:dyed/gray" => & Block :: C_DYED_GRAY , "c:dyed/green" => & Block :: C_DYED_GREEN , "c:dyed/light_blue" => & Block :: C_DYED_LIGHT_BLUE , "c:dyed/light_gray" => & Block :: C_DYED_LIGHT_GRAY , "c:dyed/lime" => & Block :: C_DYED_LIME , "c:dyed/magenta" => & Block :: C_DYED_MAGENTA , "c:dyed/orange" => & Block :: C_DYED_ORANGE , "c:dyed/pink" => & Block :: C_DYED_PINK , "c:dyed/purple" => & Block :: C_DYED_PURPLE , "c:dyed/red" => & Block :: C_DYED_RED , "c:dyed/white" => & Block :: C_DYED_WHITE , "c:dyed/yellow" => & Block :: C_DYED_YELLOW , "c:end_stones" => & Block :: C_END_STONES , "c:fence_gates" => & Block :: C_FENCE_GATES , "c:fence_gates/wooden" => & Block :: C_FENCE_GATES_WOODEN , "c:fences" => & Block :: C_FENCES , "c:fences/nether_brick" => & Block :: C_FENCES_NETHER_BRICK , "c:fences/wooden" => & Block :: C_FENCES_WOODEN , "c:flowers" => & Block :: C_FLOWERS , "c:flowers/small" => & Block :: C_FLOWERS_SMALL , "c:flowers/tall" => & Block :: C_FLOWERS_TALL , "c:froglights" => & Block :: C_FROGLIGHTS , "c:glass_blocks" => & Block :: C_GLASS_BLOCKS , "c:glass_blocks/cheap" => & Block :: C_GLASS_BLOCKS_CHEAP , "c:glass_blocks/colorless" => & Block :: C_GLASS_BLOCKS_COLORLESS , "c:glass_blocks/tinted" => & Block :: C_GLASS_BLOCKS_TINTED , "c:glass_panes" => & Block :: C_GLASS_PANES , "c:glass_panes/colorless" => & Block :: C_GLASS_PANES_COLORLESS , "c:glazed_terracottas" => & Block :: C_GLAZED_TERRACOTTAS , "c:gravels" => & Block :: C_GRAVELS , "c:hidden_from_recipe_viewers" => & Block :: C_HIDDEN_FROM_RECIPE_VIEWERS , "c:natural_logs" => & Block :: C_NATURAL_LOGS , "c:natural_logs/nether" => & Block :: C_NATURAL_LOGS_NETHER , "c:natural_logs/overworld" => & Block :: C_NATURAL_LOGS_OVERWORLD , "c:natural_woods" => & Block :: C_NATURAL_WOODS , "c:netherracks" => & Block :: C_NETHERRACKS , "c:obsidians" => & Block :: C_OBSIDIANS , "c:obsidians/crying" => & Block :: C_OBSIDIANS_CRYING , "c:obsidians/normal" => & Block :: C_OBSIDIANS_NORMAL , "c:ore_bearing_ground/deepslate" => & Block :: C_ORE_BEARING_GROUND_DEEPSLATE , "c:ore_bearing_ground/netherrack" => & Block :: C_ORE_BEARING_GROUND_NETHERRACK , "c:ore_bearing_ground/stone" => & Block :: C_ORE_BEARING_GROUND_STONE , "c:ore_rates/dense" => & Block :: C_ORE_RATES_DENSE , "c:ore_rates/singular" => & Block :: C_ORE_RATES_SINGULAR , "c:ore_rates/sparse" => & Block :: C_ORE_RATES_SPARSE , "c:ores" => & Block :: C_ORES , "c:ores/coal" => & Block :: C_ORES_COAL , "c:ores/copper" => & Block :: C_ORES_COPPER , "c:ores/diamond" => & Block :: C_ORES_DIAMOND , "c:ores/emerald" => & Block :: C_ORES_EMERALD , "c:ores/gold" => & Block :: C_ORES_GOLD , "c:ores/iron" => & Block :: C_ORES_IRON , "c:ores/lapis" => & Block :: C_ORES_LAPIS , "c:ores/netherite_scrap" => & Block :: C_ORES_NETHERITE_SCRAP , "c:ores/quartz" => & Block :: C_ORES_QUARTZ , "c:ores/redstone" => & Block :: C_ORES_REDSTONE , "c:ores_in_ground/deepslate" => & Block :: C_ORES_IN_GROUND_DEEPSLATE , "c:ores_in_ground/netherrack" => & Block :: C_ORES_IN_GROUND_NETHERRACK , "c:ores_in_ground/stone" => & Block :: C_ORES_IN_GROUND_STONE , "c:player_workstations/crafting_tables" => & Block :: C_PLAYER_WORKSTATIONS_CRAFTING_TABLES , "c:player_workstations/furnaces" => & Block :: C_PLAYER_WORKSTATIONS_FURNACES , "c:pumpkins" => & Block :: C_PUMPKINS , "c:pumpkins/carved" => & Block :: C_PUMPKINS_CARVED , "c:pumpkins/jack_o_lanterns" => & Block :: C_PUMPKINS_JACK_O_LANTERNS , "c:pumpkins/normal" => & Block :: C_PUMPKINS_NORMAL , "c:relocation_not_supported" => & Block :: C_RELOCATION_NOT_SUPPORTED , "c:ropes" => & Block :: C_ROPES , "c:sands" => & Block :: C_SANDS , "c:sands/colorless" => & Block :: C_SANDS_COLORLESS , "c:sands/red" => & Block :: C_SANDS_RED , "c:sandstone/blocks" => & Block :: C_SANDSTONE_BLOCKS , "c:sandstone/red_blocks" => & Block :: C_SANDSTONE_RED_BLOCKS , "c:sandstone/red_slabs" => & Block :: C_SANDSTONE_RED_SLABS , "c:sandstone/red_stairs" => & Block :: C_SANDSTONE_RED_STAIRS , "c:sandstone/slabs" => & Block :: C_SANDSTONE_SLABS , "c:sandstone/stairs" => & Block :: C_SANDSTONE_STAIRS , "c:sandstone/uncolored_blocks" => & Block :: C_SANDSTONE_UNCOLORED_BLOCKS , "c:sandstone/uncolored_slabs" => & Block :: C_SANDSTONE_UNCOLORED_SLABS , "c:sandstone/uncolored_stairs" => & Block :: C_SANDSTONE_UNCOLORED_STAIRS , "c:skulls" => & Block :: C_SKULLS , "c:stones" => & Block :: C_STONES , "c:storage_blocks" => & Block :: C_STORAGE_BLOCKS , "c:storage_blocks/bone_meal" => & Block :: C_STORAGE_BLOCKS_BONE_MEAL , "c:storage_blocks/coal" => & Block :: C_STORAGE_BLOCKS_COAL , "c:storage_blocks/copper" => & Block :: C_STORAGE_BLOCKS_COPPER , "c:storage_blocks/diamond" => & Block :: C_STORAGE_BLOCKS_DIAMOND , "c:storage_blocks/dried_kelp" => & Block :: C_STORAGE_BLOCKS_DRIED_KELP , "c:storage_blocks/emerald" => & Block :: C_STORAGE_BLOCKS_EMERALD , "c:storage_blocks/gold" => & Block :: C_STORAGE_BLOCKS_GOLD , "c:storage_blocks/iron" => & Block :: C_STORAGE_BLOCKS_IRON , "c:storage_blocks/lapis" => & Block :: C_STORAGE_BLOCKS_LAPIS , "c:storage_blocks/netherite" => & Block :: C_STORAGE_BLOCKS_NETHERITE , "c:storage_blocks/raw_copper" => & Block :: C_STORAGE_BLOCKS_RAW_COPPER , "c:storage_blocks/raw_gold" => & Block :: C_STORAGE_BLOCKS_RAW_GOLD , "c:storage_blocks/raw_iron" => & Block :: C_STORAGE_BLOCKS_RAW_IRON , "c:storage_blocks/redstone" => & Block :: C_STORAGE_BLOCKS_REDSTONE , "c:storage_blocks/resin" => & Block :: C_STORAGE_BLOCKS_RESIN , "c:storage_blocks/slime" => & Block :: C_STORAGE_BLOCKS_SLIME , "c:storage_blocks/wheat" => & Block :: C_STORAGE_BLOCKS_WHEAT , "c:stripped_logs" => & Block :: C_STRIPPED_LOGS , "c:stripped_woods" => & Block :: C_STRIPPED_WOODS , "c:villager_job_sites" => & Block :: C_VILLAGER_JOB_SITES , "minecraft:acacia_logs" => & Block :: MINECRAFT_ACACIA_LOGS , "minecraft:air" => & Block :: MINECRAFT_AIR , "minecraft:all_hanging_signs" => & Block :: MINECRAFT_ALL_HANGING_SIGNS , "minecraft:all_signs" => & Block :: MINECRAFT_ALL_SIGNS , "minecraft:ancient_city_replaceable" => & Block :: MINECRAFT_ANCIENT_CITY_REPLACEABLE , "minecraft:animals_spawnable_on" => & Block :: MINECRAFT_ANIMALS_SPAWNABLE_ON , "minecraft:anvil" => & Block :: MINECRAFT_ANVIL , "minecraft:armadillo_spawnable_on" => & Block :: MINECRAFT_ARMADILLO_SPAWNABLE_ON , "minecraft:axolotls_spawnable_on" => & Block :: MINECRAFT_AXOLOTLS_SPAWNABLE_ON , "minecraft:azalea_grows_on" => & Block :: MINECRAFT_AZALEA_GROWS_ON , "minecraft:azalea_root_replaceable" => & Block :: MINECRAFT_AZALEA_ROOT_REPLACEABLE , "minecraft:badlands_terracotta" => & Block :: MINECRAFT_BADLANDS_TERRACOTTA , "minecraft:bamboo_blocks" => & Block :: MINECRAFT_BAMBOO_BLOCKS , "minecraft:banners" => & Block :: MINECRAFT_BANNERS , "minecraft:bars" => & Block :: MINECRAFT_BARS , "minecraft:base_stone_nether" => & Block :: MINECRAFT_BASE_STONE_NETHER , "minecraft:base_stone_overworld" => & Block :: MINECRAFT_BASE_STONE_OVERWORLD , "minecraft:bats_spawnable_on" => & Block :: MINECRAFT_BATS_SPAWNABLE_ON , "minecraft:beacon_base_blocks" => & Block :: MINECRAFT_BEACON_BASE_BLOCKS , "minecraft:beds" => & Block :: MINECRAFT_BEDS , "minecraft:bee_attractive" => & Block :: MINECRAFT_BEE_ATTRACTIVE , "minecraft:bee_growables" => & Block :: MINECRAFT_BEE_GROWABLES , "minecraft:beehives" => & Block :: MINECRAFT_BEEHIVES , "minecraft:beneath_bamboo_podzol_replaceable" => & Block :: MINECRAFT_BENEATH_BAMBOO_PODZOL_REPLACEABLE , "minecraft:beneath_tree_podzol_replaceable" => & Block :: MINECRAFT_BENEATH_TREE_PODZOL_REPLACEABLE , "minecraft:birch_logs" => & Block :: MINECRAFT_BIRCH_LOGS , "minecraft:blocks_dolphin_jump" => & Block :: MINECRAFT_BLOCKS_DOLPHIN_JUMP , "minecraft:blocks_fluid_flow" => & Block :: MINECRAFT_BLOCKS_FLUID_FLOW , "minecraft:blocks_lava_fire_spread" => & Block :: MINECRAFT_BLOCKS_LAVA_FIRE_SPREAD , "minecraft:blocks_motion" => & Block :: MINECRAFT_BLOCKS_MOTION , "minecraft:blocks_motion_in_heightmap" => & Block :: MINECRAFT_BLOCKS_MOTION_IN_HEIGHTMAP , "minecraft:blocks_motion_in_heightmap_no_leaves" => & Block :: MINECRAFT_BLOCKS_MOTION_IN_HEIGHTMAP_NO_LEAVES , "minecraft:blocks_motion_no_leaves" => & Block :: MINECRAFT_BLOCKS_MOTION_NO_LEAVES , "minecraft:blocks_wind_charge_explosions" => & Block :: MINECRAFT_BLOCKS_WIND_CHARGE_EXPLOSIONS , "minecraft:buttons" => & Block :: MINECRAFT_BUTTONS , "minecraft:camel_sand_step_sound_blocks" => & Block :: MINECRAFT_CAMEL_SAND_STEP_SOUND_BLOCKS , "minecraft:camels_spawnable_on" => & Block :: MINECRAFT_CAMELS_SPAWNABLE_ON , "minecraft:campfires" => & Block :: MINECRAFT_CAMPFIRES , "minecraft:can_glide_through" => & Block :: MINECRAFT_CAN_GLIDE_THROUGH , "minecraft:candle_cakes" => & Block :: MINECRAFT_CANDLE_CAKES , "minecraft:candles" => & Block :: MINECRAFT_CANDLES , "minecraft:cannot_place_basalt_pillar_on" => & Block :: MINECRAFT_CANNOT_PLACE_BASALT_PILLAR_ON , "minecraft:cannot_replace_below_tree_trunk" => & Block :: MINECRAFT_CANNOT_REPLACE_BELOW_TREE_TRUNK , "minecraft:cannot_support_kelp" => & Block :: MINECRAFT_CANNOT_SUPPORT_KELP , "minecraft:cannot_support_seagrass" => & Block :: MINECRAFT_CANNOT_SUPPORT_SEAGRASS , "minecraft:cannot_support_snow_layer" => & Block :: MINECRAFT_CANNOT_SUPPORT_SNOW_LAYER , "minecraft:cat_does_not_teleport_to" => & Block :: MINECRAFT_CAT_DOES_NOT_TELEPORT_TO , "minecraft:cats_can_lie_on" => & Block :: MINECRAFT_CATS_CAN_LIE_ON , "minecraft:cats_can_sit_on" => & Block :: MINECRAFT_CATS_CAN_SIT_ON , "minecraft:cauldrons" => & Block :: MINECRAFT_CAULDRONS , "minecraft:causes_continuous_geyser_eruptions" => & Block :: MINECRAFT_CAUSES_CONTINUOUS_GEYSER_ERUPTIONS , "minecraft:causes_periodic_geyser_eruptions" => & Block :: MINECRAFT_CAUSES_PERIODIC_GEYSER_ERUPTIONS , "minecraft:causes_suffocation" => & Block :: MINECRAFT_CAUSES_SUFFOCATION , "minecraft:cave_vines" => & Block :: MINECRAFT_CAVE_VINES , "minecraft:ceiling_hanging_signs" => & Block :: MINECRAFT_CEILING_HANGING_SIGNS , "minecraft:chains" => & Block :: MINECRAFT_CHAINS , "minecraft:cherry_logs" => & Block :: MINECRAFT_CHERRY_LOGS , "minecraft:climbable" => & Block :: MINECRAFT_CLIMBABLE , "minecraft:coal_ores" => & Block :: MINECRAFT_COAL_ORES , "minecraft:combination_step_sound_blocks" => & Block :: MINECRAFT_COMBINATION_STEP_SOUND_BLOCKS , "minecraft:completes_find_tree_tutorial" => & Block :: MINECRAFT_COMPLETES_FIND_TREE_TUTORIAL , "minecraft:concrete" => & Block :: MINECRAFT_CONCRETE , "minecraft:concrete_powders" => & Block :: MINECRAFT_CONCRETE_POWDERS , "minecraft:concrete_slabs" => & Block :: MINECRAFT_CONCRETE_SLABS , "minecraft:concrete_stairs" => & Block :: MINECRAFT_CONCRETE_STAIRS , "minecraft:conduit_effect_block" => & Block :: MINECRAFT_CONDUIT_EFFECT_BLOCK , "minecraft:convertible_to_mud" => & Block :: MINECRAFT_CONVERTIBLE_TO_MUD , "minecraft:copper" => & Block :: MINECRAFT_COPPER , "minecraft:copper_chests" => & Block :: MINECRAFT_COPPER_CHESTS , "minecraft:copper_golem_statues" => & Block :: MINECRAFT_COPPER_GOLEM_STATUES , "minecraft:copper_ores" => & Block :: MINECRAFT_COPPER_ORES , "minecraft:coral_blocks" => & Block :: MINECRAFT_CORAL_BLOCKS , "minecraft:coral_plants" => & Block :: MINECRAFT_CORAL_PLANTS , "minecraft:corals" => & Block :: MINECRAFT_CORALS , "minecraft:crimson_stems" => & Block :: MINECRAFT_CRIMSON_STEMS , "minecraft:crops" => & Block :: MINECRAFT_CROPS , "minecraft:crystal_sound_blocks" => & Block :: MINECRAFT_CRYSTAL_SOUND_BLOCKS , "minecraft:cushion_uses_collision_shape" => & Block :: MINECRAFT_CUSHION_USES_COLLISION_SHAPE , "minecraft:dampens_vibrations" => & Block :: MINECRAFT_DAMPENS_VIBRATIONS , "minecraft:dangerous_for_teleportation" => & Block :: MINECRAFT_DANGEROUS_FOR_TELEPORTATION , "minecraft:dark_oak_logs" => & Block :: MINECRAFT_DARK_OAK_LOGS , "minecraft:deepslate_ore_replaceables" => & Block :: MINECRAFT_DEEPSLATE_ORE_REPLACEABLES , "minecraft:default_immune_to" => & Block :: MINECRAFT_DEFAULT_IMMUNE_TO , "minecraft:diamond_ores" => & Block :: MINECRAFT_DIAMOND_ORES , "minecraft:dirt" => & Block :: MINECRAFT_DIRT , "minecraft:does_not_block_hoppers" => & Block :: MINECRAFT_DOES_NOT_BLOCK_HOPPERS , "minecraft:doors" => & Block :: MINECRAFT_DOORS , "minecraft:dragon_immune" => & Block :: MINECRAFT_DRAGON_IMMUNE , "minecraft:dragon_transparent" => & Block :: MINECRAFT_DRAGON_TRANSPARENT , "minecraft:dripstone_replaceable_blocks" => & Block :: MINECRAFT_DRIPSTONE_REPLACEABLE_BLOCKS , "minecraft:edible_for_sheep" => & Block :: MINECRAFT_EDIBLE_FOR_SHEEP , "minecraft:emerald_ores" => & Block :: MINECRAFT_EMERALD_ORES , "minecraft:enables_bubble_column_drag_down" => & Block :: MINECRAFT_ENABLES_BUBBLE_COLUMN_DRAG_DOWN , "minecraft:enables_bubble_column_push_up" => & Block :: MINECRAFT_ENABLES_BUBBLE_COLUMN_PUSH_UP , "minecraft:enchantment_power_provider" => & Block :: MINECRAFT_ENCHANTMENT_POWER_PROVIDER , "minecraft:enchantment_power_transmitter" => & Block :: MINECRAFT_ENCHANTMENT_POWER_TRANSMITTER , "minecraft:enderman_does_not_teleport_to" => & Block :: MINECRAFT_ENDERMAN_DOES_NOT_TELEPORT_TO , "minecraft:enderman_holdable" => & Block :: MINECRAFT_ENDERMAN_HOLDABLE , "minecraft:entities_can_teleport_to" => & Block :: MINECRAFT_ENTITIES_CAN_TELEPORT_TO , "minecraft:face_occluding_ice_blocks" => & Block :: MINECRAFT_FACE_OCCLUDING_ICE_BLOCKS , "minecraft:fall_damage_resetting" => & Block :: MINECRAFT_FALL_DAMAGE_RESETTING , "minecraft:features_cannot_replace" => & Block :: MINECRAFT_FEATURES_CANNOT_REPLACE , "minecraft:fence_gates" => & Block :: MINECRAFT_FENCE_GATES , "minecraft:fences" => & Block :: MINECRAFT_FENCES , "minecraft:fire" => & Block :: MINECRAFT_FIRE , "minecraft:flower_pots" => & Block :: MINECRAFT_FLOWER_POTS , "minecraft:flowers" => & Block :: MINECRAFT_FLOWERS , "minecraft:forest_rock_can_place_on" => & Block :: MINECRAFT_FOREST_ROCK_CAN_PLACE_ON , "minecraft:fox_immune_to" => & Block :: MINECRAFT_FOX_IMMUNE_TO , "minecraft:foxes_spawnable_on" => & Block :: MINECRAFT_FOXES_SPAWNABLE_ON , "minecraft:frog_prefer_jump_to" => & Block :: MINECRAFT_FROG_PREFER_JUMP_TO , "minecraft:frogs_spawnable_on" => & Block :: MINECRAFT_FROGS_SPAWNABLE_ON , "minecraft:geode_invalid_blocks" => & Block :: MINECRAFT_GEODE_INVALID_BLOCKS , "minecraft:glazed_terracotta" => & Block :: MINECRAFT_GLAZED_TERRACOTTA , "minecraft:goats_spawnable_on" => & Block :: MINECRAFT_GOATS_SPAWNABLE_ON , "minecraft:gold_ores" => & Block :: MINECRAFT_GOLD_ORES , "minecraft:grass_blocks" => & Block :: MINECRAFT_GRASS_BLOCKS , "minecraft:grows_crops" => & Block :: MINECRAFT_GROWS_CROPS , "minecraft:guarded_by_piglins" => & Block :: MINECRAFT_GUARDED_BY_PIGLINS , "minecraft:happy_ghast_avoids" => & Block :: MINECRAFT_HAPPY_GHAST_AVOIDS , "minecraft:height_specific_ore_replaceables" => & Block :: MINECRAFT_HEIGHT_SPECIFIC_ORE_REPLACEABLES , "minecraft:hoglin_repellents" => & Block :: MINECRAFT_HOGLIN_REPELLENTS , "minecraft:huge_brown_mushroom_can_place_on" => & Block :: MINECRAFT_HUGE_BROWN_MUSHROOM_CAN_PLACE_ON , "minecraft:huge_red_mushroom_can_place_on" => & Block :: MINECRAFT_HUGE_RED_MUSHROOM_CAN_PLACE_ON , "minecraft:ice" => & Block :: MINECRAFT_ICE , "minecraft:ice_cave_ore_replaceables" => & Block :: MINECRAFT_ICE_CAVE_ORE_REPLACEABLES , "minecraft:ice_crevasse_replaceables" => & Block :: MINECRAFT_ICE_CREVASSE_REPLACEABLES , "minecraft:ice_melts_when_destroyed_above" => & Block :: MINECRAFT_ICE_MELTS_WHEN_DESTROYED_ABOVE , "minecraft:ice_spike_replaceable" => & Block :: MINECRAFT_ICE_SPIKE_REPLACEABLE , "minecraft:impermeable" => & Block :: MINECRAFT_IMPERMEABLE , "minecraft:incorrect_for_copper_tool" => & Block :: MINECRAFT_INCORRECT_FOR_COPPER_TOOL , "minecraft:incorrect_for_diamond_tool" => & Block :: MINECRAFT_INCORRECT_FOR_DIAMOND_TOOL , "minecraft:incorrect_for_gold_tool" => & Block :: MINECRAFT_INCORRECT_FOR_GOLD_TOOL , "minecraft:incorrect_for_iron_tool" => & Block :: MINECRAFT_INCORRECT_FOR_IRON_TOOL , "minecraft:incorrect_for_netherite_tool" => & Block :: MINECRAFT_INCORRECT_FOR_NETHERITE_TOOL , "minecraft:incorrect_for_stone_tool" => & Block :: MINECRAFT_INCORRECT_FOR_STONE_TOOL , "minecraft:incorrect_for_wooden_tool" => & Block :: MINECRAFT_INCORRECT_FOR_WOODEN_TOOL , "minecraft:infiniburn_end" => & Block :: MINECRAFT_INFINIBURN_END , "minecraft:infiniburn_nether" => & Block :: MINECRAFT_INFINIBURN_NETHER , "minecraft:infiniburn_overworld" => & Block :: MINECRAFT_INFINIBURN_OVERWORLD , "minecraft:inside_step_sound_blocks" => & Block :: MINECRAFT_INSIDE_STEP_SOUND_BLOCKS , "minecraft:invalid_spawn_inside" => & Block :: MINECRAFT_INVALID_SPAWN_INSIDE , "minecraft:iron_ores" => & Block :: MINECRAFT_IRON_ORES , "minecraft:jukebox_containers" => & Block :: MINECRAFT_JUKEBOX_CONTAINERS , "minecraft:jungle_logs" => & Block :: MINECRAFT_JUNGLE_LOGS , "minecraft:lanterns" => & Block :: MINECRAFT_LANTERNS , "minecraft:lapis_ores" => & Block :: MINECRAFT_LAPIS_ORES , "minecraft:large_icicle_replaceable" => & Block :: MINECRAFT_LARGE_ICICLE_REPLACEABLE , "minecraft:lava_pool_stone_cannot_replace" => & Block :: MINECRAFT_LAVA_POOL_STONE_CANNOT_REPLACE , "minecraft:leaves" => & Block :: MINECRAFT_LEAVES , "minecraft:lightning_rods" => & Block :: MINECRAFT_LIGHTNING_RODS , "minecraft:logs" => & Block :: MINECRAFT_LOGS , "minecraft:logs_that_burn" => & Block :: MINECRAFT_LOGS_THAT_BURN , "minecraft:lush_ground_replaceable" => & Block :: MINECRAFT_LUSH_GROUND_REPLACEABLE , "minecraft:maintains_farmland" => & Block :: MINECRAFT_MAINTAINS_FARMLAND , "minecraft:mangrove_logs" => & Block :: MINECRAFT_MANGROVE_LOGS , "minecraft:mangrove_logs_can_grow_through" => & Block :: MINECRAFT_MANGROVE_LOGS_CAN_GROW_THROUGH , "minecraft:mangrove_roots_can_grow_through" => & Block :: MINECRAFT_MANGROVE_ROOTS_CAN_GROW_THROUGH , "minecraft:melts_icicle_above" => & Block :: MINECRAFT_MELTS_ICICLE_ABOVE , "minecraft:mineable/axe" => & Block :: MINECRAFT_MINEABLE_AXE , "minecraft:mineable/hoe" => & Block :: MINECRAFT_MINEABLE_HOE , "minecraft:mineable/pickaxe" => & Block :: MINECRAFT_MINEABLE_PICKAXE , "minecraft:mineable/shovel" => & Block :: MINECRAFT_MINEABLE_SHOVEL , "minecraft:mob_interactable_doors" => & Block :: MINECRAFT_MOB_INTERACTABLE_DOORS , "minecraft:mooshrooms_spawnable_on" => & Block :: MINECRAFT_MOOSHROOMS_SPAWNABLE_ON , "minecraft:moss_blocks" => & Block :: MINECRAFT_MOSS_BLOCKS , "minecraft:moss_replaceable" => & Block :: MINECRAFT_MOSS_REPLACEABLE , "minecraft:mud" => & Block :: MINECRAFT_MUD , "minecraft:needs_diamond_tool" => & Block :: MINECRAFT_NEEDS_DIAMOND_TOOL , "minecraft:needs_iron_tool" => & Block :: MINECRAFT_NEEDS_IRON_TOOL , "minecraft:needs_stone_tool" => & Block :: MINECRAFT_NEEDS_STONE_TOOL , "minecraft:nether_portal_frame" => & Block :: MINECRAFT_NETHER_PORTAL_FRAME , "minecraft:nylium" => & Block :: MINECRAFT_NYLIUM , "minecraft:oak_logs" => & Block :: MINECRAFT_OAK_LOGS , "minecraft:occludes_vibration_signals" => & Block :: MINECRAFT_OCCLUDES_VIBRATION_SIGNALS , "minecraft:ores" => & Block :: MINECRAFT_ORES , "minecraft:overrides_mushroom_light_requirement" => & Block :: MINECRAFT_OVERRIDES_MUSHROOM_LIGHT_REQUIREMENT , "minecraft:overworld_natural_logs" => & Block :: MINECRAFT_OVERWORLD_NATURAL_LOGS , "minecraft:pale_oak_logs" => & Block :: MINECRAFT_PALE_OAK_LOGS , "minecraft:parrots_spawnable_on" => & Block :: MINECRAFT_PARROTS_SPAWNABLE_ON , "minecraft:pathfinding/avoid_in_air" => & Block :: MINECRAFT_PATHFINDING_AVOID_IN_AIR , "minecraft:pathfinding/damage_cautious" => & Block :: MINECRAFT_PATHFINDING_DAMAGE_CAUTIOUS , "minecraft:pathfinding/damaging" => & Block :: MINECRAFT_PATHFINDING_DAMAGING , "minecraft:pathfinding/drop_down" => & Block :: MINECRAFT_PATHFINDING_DROP_DOWN , "minecraft:pathfinding/leaves" => & Block :: MINECRAFT_PATHFINDING_LEAVES , "minecraft:pathfinding/open" => & Block :: MINECRAFT_PATHFINDING_OPEN , "minecraft:pathfinding/powder_snow" => & Block :: MINECRAFT_PATHFINDING_POWDER_SNOW , "minecraft:pathfinding/rails" => & Block :: MINECRAFT_PATHFINDING_RAILS , "minecraft:pathfinding/sticky" => & Block :: MINECRAFT_PATHFINDING_STICKY , "minecraft:piglin_repellents" => & Block :: MINECRAFT_PIGLIN_REPELLENTS , "minecraft:planks" => & Block :: MINECRAFT_PLANKS , "minecraft:polar_bear_immune_to" => & Block :: MINECRAFT_POLAR_BEAR_IMMUNE_TO , "minecraft:polar_bears_spawnable_on_alternate" => & Block :: MINECRAFT_POLAR_BEARS_SPAWNABLE_ON_ALTERNATE , "minecraft:poplar_logs" => & Block :: MINECRAFT_POPLAR_LOGS , "minecraft:portals" => & Block :: MINECRAFT_PORTALS , "minecraft:pressure_plates" => & Block :: MINECRAFT_PRESSURE_PLATES , "minecraft:prevent_mob_spawning_inside" => & Block :: MINECRAFT_PREVENT_MOB_SPAWNING_INSIDE , "minecraft:prevents_nearby_leaf_decay" => & Block :: MINECRAFT_PREVENTS_NEARBY_LEAF_DECAY , "minecraft:rabbits_spawnable_on" => & Block :: MINECRAFT_RABBITS_SPAWNABLE_ON , "minecraft:rails" => & Block :: MINECRAFT_RAILS , "minecraft:redstone_ores" => & Block :: MINECRAFT_REDSTONE_ORES , "minecraft:replaceable" => & Block :: MINECRAFT_REPLACEABLE , "minecraft:replaceable_by_mushrooms" => & Block :: MINECRAFT_REPLACEABLE_BY_MUSHROOMS , "minecraft:replaceable_by_trees" => & Block :: MINECRAFT_REPLACEABLE_BY_TREES , "minecraft:required_for_poplar_leaf_ambience" => & Block :: MINECRAFT_REQUIRED_FOR_POPLAR_LEAF_AMBIENCE , "minecraft:sand" => & Block :: MINECRAFT_SAND , "minecraft:saplings" => & Block :: MINECRAFT_SAPLINGS , "minecraft:sculk_growth_inhibitors" => & Block :: MINECRAFT_SCULK_GROWTH_INHIBITORS , "minecraft:sculk_replaceable" => & Block :: MINECRAFT_SCULK_REPLACEABLE , "minecraft:sculk_replaceable_world_gen" => & Block :: MINECRAFT_SCULK_REPLACEABLE_WORLD_GEN , "minecraft:shears_extreme_breaking_speed" => & Block :: MINECRAFT_SHEARS_EXTREME_BREAKING_SPEED , "minecraft:shears_major_breaking_speed" => & Block :: MINECRAFT_SHEARS_MAJOR_BREAKING_SPEED , "minecraft:shears_minor_breaking_speed" => & Block :: MINECRAFT_SHEARS_MINOR_BREAKING_SPEED , "minecraft:shulker_boxes" => & Block :: MINECRAFT_SHULKER_BOXES , "minecraft:shulker_does_not_teleport_to" => & Block :: MINECRAFT_SHULKER_DOES_NOT_TELEPORT_TO , "minecraft:signs" => & Block :: MINECRAFT_SIGNS , "minecraft:skulls" => & Block :: MINECRAFT_SKULLS , "minecraft:slabs" => & Block :: MINECRAFT_SLABS , "minecraft:small_flowers" => & Block :: MINECRAFT_SMALL_FLOWERS , "minecraft:smelts_to_glass" => & Block :: MINECRAFT_SMELTS_TO_GLASS , "minecraft:snaps_goat_horn" => & Block :: MINECRAFT_SNAPS_GOAT_HORN , "minecraft:sniffer_diggable_block" => & Block :: MINECRAFT_SNIFFER_DIGGABLE_BLOCK , "minecraft:sniffer_egg_hatch_boost" => & Block :: MINECRAFT_SNIFFER_EGG_HATCH_BOOST , "minecraft:snow" => & Block :: MINECRAFT_SNOW , "minecraft:snow_golem_immune_to" => & Block :: MINECRAFT_SNOW_GOLEM_IMMUNE_TO , "minecraft:soul_fire_base_blocks" => & Block :: MINECRAFT_SOUL_FIRE_BASE_BLOCKS , "minecraft:soul_speed_blocks" => & Block :: MINECRAFT_SOUL_SPEED_BLOCKS , "minecraft:speeds_up_zombie_villager_curing" => & Block :: MINECRAFT_SPEEDS_UP_ZOMBIE_VILLAGER_CURING , "minecraft:speleothems" => & Block :: MINECRAFT_SPELEOTHEMS , "minecraft:spruce_logs" => & Block :: MINECRAFT_SPRUCE_LOGS , "minecraft:stairs" => & Block :: MINECRAFT_STAIRS , "minecraft:standing_signs" => & Block :: MINECRAFT_STANDING_SIGNS , "minecraft:stone_bricks" => & Block :: MINECRAFT_STONE_BRICKS , "minecraft:stone_buttons" => & Block :: MINECRAFT_STONE_BUTTONS , "minecraft:stone_ore_replaceables" => & Block :: MINECRAFT_STONE_ORE_REPLACEABLES , "minecraft:stone_pressure_plates" => & Block :: MINECRAFT_STONE_PRESSURE_PLATES , "minecraft:stray_immune_to" => & Block :: MINECRAFT_STRAY_IMMUNE_TO , "minecraft:strider_warm_blocks" => & Block :: MINECRAFT_STRIDER_WARM_BLOCKS , "minecraft:substrate_overworld" => & Block :: MINECRAFT_SUBSTRATE_OVERWORLD , "minecraft:sulfur_spike_replaceable_blocks" => & Block :: MINECRAFT_SULFUR_SPIKE_REPLACEABLE_BLOCKS , "minecraft:support_override_cactus_flower" => & Block :: MINECRAFT_SUPPORT_OVERRIDE_CACTUS_FLOWER , "minecraft:support_override_snow_layer" => & Block :: MINECRAFT_SUPPORT_OVERRIDE_SNOW_LAYER , "minecraft:supports_azalea" => & Block :: MINECRAFT_SUPPORTS_AZALEA , "minecraft:supports_bamboo" => & Block :: MINECRAFT_SUPPORTS_BAMBOO , "minecraft:supports_big_dripleaf" => & Block :: MINECRAFT_SUPPORTS_BIG_DRIPLEAF , "minecraft:supports_cactus" => & Block :: MINECRAFT_SUPPORTS_CACTUS , "minecraft:supports_chorus_flower" => & Block :: MINECRAFT_SUPPORTS_CHORUS_FLOWER , "minecraft:supports_chorus_plant" => & Block :: MINECRAFT_SUPPORTS_CHORUS_PLANT , "minecraft:supports_cocoa" => & Block :: MINECRAFT_SUPPORTS_COCOA , "minecraft:supports_crimson_fungus" => & Block :: MINECRAFT_SUPPORTS_CRIMSON_FUNGUS , "minecraft:supports_crimson_roots" => & Block :: MINECRAFT_SUPPORTS_CRIMSON_ROOTS , "minecraft:supports_crops" => & Block :: MINECRAFT_SUPPORTS_CROPS , "minecraft:supports_dry_vegetation" => & Block :: MINECRAFT_SUPPORTS_DRY_VEGETATION , "minecraft:supports_frogspawn" => & Block :: MINECRAFT_SUPPORTS_FROGSPAWN , "minecraft:supports_hanging_mangrove_propagule" => & Block :: MINECRAFT_SUPPORTS_HANGING_MANGROVE_PROPAGULE , "minecraft:supports_lily_pad" => & Block :: MINECRAFT_SUPPORTS_LILY_PAD , "minecraft:supports_mangrove_propagule" => & Block :: MINECRAFT_SUPPORTS_MANGROVE_PROPAGULE , "minecraft:supports_melon_stem" => & Block :: MINECRAFT_SUPPORTS_MELON_STEM , "minecraft:supports_melon_stem_fruit" => & Block :: MINECRAFT_SUPPORTS_MELON_STEM_FRUIT , "minecraft:supports_nether_sprouts" => & Block :: MINECRAFT_SUPPORTS_NETHER_SPROUTS , "minecraft:supports_nether_wart" => & Block :: MINECRAFT_SUPPORTS_NETHER_WART , "minecraft:supports_pumpkin_stem" => & Block :: MINECRAFT_SUPPORTS_PUMPKIN_STEM , "minecraft:supports_pumpkin_stem_fruit" => & Block :: MINECRAFT_SUPPORTS_PUMPKIN_STEM_FRUIT , "minecraft:supports_small_dripleaf" => & Block :: MINECRAFT_SUPPORTS_SMALL_DRIPLEAF , "minecraft:supports_stem_crops" => & Block :: MINECRAFT_SUPPORTS_STEM_CROPS , "minecraft:supports_stem_fruit" => & Block :: MINECRAFT_SUPPORTS_STEM_FRUIT , "minecraft:supports_sugar_cane" => & Block :: MINECRAFT_SUPPORTS_SUGAR_CANE , "minecraft:supports_sugar_cane_adjacently" => & Block :: MINECRAFT_SUPPORTS_SUGAR_CANE_ADJACENTLY , "minecraft:supports_vegetation" => & Block :: MINECRAFT_SUPPORTS_VEGETATION , "minecraft:supports_warped_fungus" => & Block :: MINECRAFT_SUPPORTS_WARPED_FUNGUS , "minecraft:supports_warped_roots" => & Block :: MINECRAFT_SUPPORTS_WARPED_ROOTS , "minecraft:supports_wither_rose" => & Block :: MINECRAFT_SUPPORTS_WITHER_ROSE , "minecraft:suppresses_bounce" => & Block :: MINECRAFT_SUPPRESSES_BOUNCE , "minecraft:sword_efficient" => & Block :: MINECRAFT_SWORD_EFFICIENT , "minecraft:sword_instantly_mines" => & Block :: MINECRAFT_SWORD_INSTANTLY_MINES , "minecraft:terracotta" => & Block :: MINECRAFT_TERRACOTTA , "minecraft:trail_ruins_replaceable" => & Block :: MINECRAFT_TRAIL_RUINS_REPLACEABLE , "minecraft:trapdoors" => & Block :: MINECRAFT_TRAPDOORS , "minecraft:triggers_ambient_desert_dry_vegetation_block_sounds" => & Block :: MINECRAFT_TRIGGERS_AMBIENT_DESERT_DRY_VEGETATION_BLOCK_SOUNDS , "minecraft:triggers_ambient_desert_sand_block_sounds" => & Block :: MINECRAFT_TRIGGERS_AMBIENT_DESERT_SAND_BLOCK_SOUNDS , "minecraft:triggers_ambient_dried_ghast_block_sounds" => & Block :: MINECRAFT_TRIGGERS_AMBIENT_DRIED_GHAST_BLOCK_SOUNDS , "minecraft:triggers_ambient_ice_block_sounds" => & Block :: MINECRAFT_TRIGGERS_AMBIENT_ICE_BLOCK_SOUNDS , "minecraft:triggers_ambient_ice_crystal_sounds" => & Block :: MINECRAFT_TRIGGERS_AMBIENT_ICE_CRYSTAL_SOUNDS , "minecraft:turns_into_dirt_path" => & Block :: MINECRAFT_TURNS_INTO_DIRT_PATH , "minecraft:turns_into_farmland" => & Block :: MINECRAFT_TURNS_INTO_FARMLAND , "minecraft:uncarvable" => & Block :: MINECRAFT_UNCARVABLE , "minecraft:underwater_bonemeals" => & Block :: MINECRAFT_UNDERWATER_BONEMEALS , "minecraft:unstable_bottom_center" => & Block :: MINECRAFT_UNSTABLE_BOTTOM_CENTER , "minecraft:valid_spawn" => & Block :: MINECRAFT_VALID_SPAWN , "minecraft:vibration_resonators" => & Block :: MINECRAFT_VIBRATION_RESONATORS , "minecraft:villager_babies_can_jump_on_bed" => & Block :: MINECRAFT_VILLAGER_BABIES_CAN_JUMP_ON_BED , "minecraft:villagers_can_sleep_on_bed" => & Block :: MINECRAFT_VILLAGERS_CAN_SLEEP_ON_BED , "minecraft:wall_corals" => & Block :: MINECRAFT_WALL_CORALS , "minecraft:wall_hanging_signs" => & Block :: MINECRAFT_WALL_HANGING_SIGNS , "minecraft:wall_post_override" => & Block :: MINECRAFT_WALL_POST_OVERRIDE , "minecraft:wall_side_shape_override" => & Block :: MINECRAFT_WALL_SIDE_SHAPE_OVERRIDE , "minecraft:wall_signs" => & Block :: MINECRAFT_WALL_SIGNS , "minecraft:walls" => & Block :: MINECRAFT_WALLS , "minecraft:warped_stems" => & Block :: MINECRAFT_WARPED_STEMS , "minecraft:wart_blocks" => & Block :: MINECRAFT_WART_BLOCKS , "minecraft:washed_away_by_fluids" => & Block :: MINECRAFT_WASHED_AWAY_BY_FLUIDS , "minecraft:wither_immune" => & Block :: MINECRAFT_WITHER_IMMUNE , "minecraft:wither_immune_to" => & Block :: MINECRAFT_WITHER_IMMUNE_TO , "minecraft:wither_skeleton_immune_to" => & Block :: MINECRAFT_WITHER_SKELETON_IMMUNE_TO , "minecraft:wither_summon_base_blocks" => & Block :: MINECRAFT_WITHER_SUMMON_BASE_BLOCKS , "minecraft:wolves_spawnable_on" => & Block :: MINECRAFT_WOLVES_SPAWNABLE_ON , "minecraft:wooden_buttons" => & Block :: MINECRAFT_WOODEN_BUTTONS , "minecraft:wooden_doors" => & Block :: MINECRAFT_WOODEN_DOORS , "minecraft:wooden_fences" => & Block :: MINECRAFT_WOODEN_FENCES , "minecraft:wooden_pressure_plates" => & Block :: MINECRAFT_WOODEN_PRESSURE_PLATES , "minecraft:wooden_shelves" => & Block :: MINECRAFT_WOODEN_SHELVES , "minecraft:wooden_slabs" => & Block :: MINECRAFT_WOODEN_SLABS , "minecraft:wooden_stairs" => & Block :: MINECRAFT_WOODEN_STAIRS , "minecraft:wooden_trapdoors" => & Block :: MINECRAFT_WOODEN_TRAPDOORS , "minecraft:wool" => & Block :: MINECRAFT_WOOL , "minecraft:wool_carpets" => & Block :: MINECRAFT_WOOL_CARPETS , "minecraft:wool_slabs" => & Block :: MINECRAFT_WOOL_SLABS , "minecraft:wool_stairs" => & Block :: MINECRAFT_WOOL_STAIRS };
+#[allow(non_snake_case)]
+pub mod BlockSoundSet {
+    use super::Tag;
+    pub const MINECRAFT_SOUNDS_WOODEN: Tag = (
+        &["wood", "nether_wood", "stem", "cherry_wood", "bamboo_wood"],
+        &[136u16, 81u16, 119u16, 22u16, 8u16],
+        "minecraft:sounds_wooden",
+    );
+}
+static BLOCKSOUNDSET_TAGS: phf::Map<&'static str, &'static Tag> =
+    phf::phf_map! { "minecraft:sounds_wooden" => & BlockSoundSet :: MINECRAFT_SOUNDS_WOODEN };
 #[allow(non_snake_case)]
 pub mod DamageType {
     use super::Tag;
@@ -20094,7 +20592,8 @@ pub mod DamageType {
         ],
         "minecraft:bypasses_armor",
     );
-    pub const MINECRAFT_BYPASSES_COOLDOWN: Tag = (&[], &[], "minecraft:bypasses_cooldown");
+    pub const MINECRAFT_BYPASSES_COOLDOWN: Tag =
+        (&["generic_kill"], &[19u16], "minecraft:bypasses_cooldown");
     pub const MINECRAFT_BYPASSES_EFFECTS: Tag =
         (&["starve"], &[40u16], "minecraft:bypasses_effects");
     pub const MINECRAFT_BYPASSES_ENCHANTMENTS: Tag =
@@ -20175,6 +20674,11 @@ pub mod DamageType {
         &[35u16, 34u16, 37u16, 26u16],
         "minecraft:can_break_armor_stand",
     );
+    pub const MINECRAFT_CANNOT_HURT_PERCHING_ENDER_DRAGON: Tag = (
+        &["arrow", "thrown", "trident", "wind_charge"],
+        &[0u16, 45u16, 46u16, 48u16],
+        "minecraft:cannot_hurt_perching_ender_dragon",
+    );
     pub const MINECRAFT_DAMAGES_HELMET: Tag = (
         &["falling_anvil", "falling_block", "falling_stalactite"],
         &[11u16, 12u16, 13u16],
@@ -20239,6 +20743,7 @@ pub mod DamageType {
     );
     pub const MINECRAFT_MACE_SMASH: Tag = (&["mace_smash"], &[26u16], "minecraft:mace_smash");
     pub const MINECRAFT_NO_ANGER: Tag = (&["mob_attack_no_aggro"], &[29u16], "minecraft:no_anger");
+    pub const MINECRAFT_NO_HURT_SOUND: Tag = (&[], &[], "minecraft:no_hurt_sound");
     pub const MINECRAFT_NO_IMPACT: Tag = (&["drown"], &[6u16], "minecraft:no_impact");
     pub const MINECRAFT_NO_KNOCKBACK: Tag = (
         &[
@@ -20382,7 +20887,7 @@ pub mod DamageType {
     );
     pub const MINECRAFT_WITHER_IMMUNE_TO: Tag = (&["drown"], &[6u16], "minecraft:wither_immune_to");
 }
-static DAMAGETYPE_TAGS: phf::Map<&'static str, &'static Tag> = phf::phf_map! { "minecraft:always_hurts_ender_dragons" => & DamageType :: MINECRAFT_ALWAYS_HURTS_ENDER_DRAGONS , "minecraft:always_kills_armor_stands" => & DamageType :: MINECRAFT_ALWAYS_KILLS_ARMOR_STANDS , "minecraft:always_most_significant_fall" => & DamageType :: MINECRAFT_ALWAYS_MOST_SIGNIFICANT_FALL , "minecraft:always_triggers_silverfish" => & DamageType :: MINECRAFT_ALWAYS_TRIGGERS_SILVERFISH , "minecraft:avoids_guardian_thorns" => & DamageType :: MINECRAFT_AVOIDS_GUARDIAN_THORNS , "minecraft:burn_from_stepping" => & DamageType :: MINECRAFT_BURN_FROM_STEPPING , "minecraft:burns_armor_stands" => & DamageType :: MINECRAFT_BURNS_ARMOR_STANDS , "minecraft:bypasses_armor" => & DamageType :: MINECRAFT_BYPASSES_ARMOR , "minecraft:bypasses_cooldown" => & DamageType :: MINECRAFT_BYPASSES_COOLDOWN , "minecraft:bypasses_effects" => & DamageType :: MINECRAFT_BYPASSES_EFFECTS , "minecraft:bypasses_enchantments" => & DamageType :: MINECRAFT_BYPASSES_ENCHANTMENTS , "minecraft:bypasses_invulnerability" => & DamageType :: MINECRAFT_BYPASSES_INVULNERABILITY , "minecraft:bypasses_resistance" => & DamageType :: MINECRAFT_BYPASSES_RESISTANCE , "minecraft:bypasses_shield" => & DamageType :: MINECRAFT_BYPASSES_SHIELD , "minecraft:bypasses_wolf_armor" => & DamageType :: MINECRAFT_BYPASSES_WOLF_ARMOR , "minecraft:can_break_armor_stand" => & DamageType :: MINECRAFT_CAN_BREAK_ARMOR_STAND , "minecraft:damages_helmet" => & DamageType :: MINECRAFT_DAMAGES_HELMET , "minecraft:ignites_armor_stands" => & DamageType :: MINECRAFT_IGNITES_ARMOR_STANDS , "minecraft:is_drowning" => & DamageType :: MINECRAFT_IS_DROWNING , "minecraft:is_explosion" => & DamageType :: MINECRAFT_IS_EXPLOSION , "minecraft:is_fall" => & DamageType :: MINECRAFT_IS_FALL , "minecraft:is_fire" => & DamageType :: MINECRAFT_IS_FIRE , "minecraft:is_freezing" => & DamageType :: MINECRAFT_IS_FREEZING , "minecraft:is_lightning" => & DamageType :: MINECRAFT_IS_LIGHTNING , "minecraft:is_player_attack" => & DamageType :: MINECRAFT_IS_PLAYER_ATTACK , "minecraft:is_projectile" => & DamageType :: MINECRAFT_IS_PROJECTILE , "minecraft:mace_smash" => & DamageType :: MINECRAFT_MACE_SMASH , "minecraft:no_anger" => & DamageType :: MINECRAFT_NO_ANGER , "minecraft:no_impact" => & DamageType :: MINECRAFT_NO_IMPACT , "minecraft:no_knockback" => & DamageType :: MINECRAFT_NO_KNOCKBACK , "minecraft:no_wolf_retaliation" => & DamageType :: MINECRAFT_NO_WOLF_RETALIATION , "minecraft:panic_causes" => & DamageType :: MINECRAFT_PANIC_CAUSES , "minecraft:panic_environmental_causes" => & DamageType :: MINECRAFT_PANIC_ENVIRONMENTAL_CAUSES , "minecraft:sulfur_cube_with_block_immune_to" => & DamageType :: MINECRAFT_SULFUR_CUBE_WITH_BLOCK_IMMUNE_TO , "minecraft:witch_resistant_to" => & DamageType :: MINECRAFT_WITCH_RESISTANT_TO , "minecraft:wither_immune_to" => & DamageType :: MINECRAFT_WITHER_IMMUNE_TO };
+static DAMAGETYPE_TAGS: phf::Map<&'static str, &'static Tag> = phf::phf_map! { "minecraft:always_hurts_ender_dragons" => & DamageType :: MINECRAFT_ALWAYS_HURTS_ENDER_DRAGONS , "minecraft:always_kills_armor_stands" => & DamageType :: MINECRAFT_ALWAYS_KILLS_ARMOR_STANDS , "minecraft:always_most_significant_fall" => & DamageType :: MINECRAFT_ALWAYS_MOST_SIGNIFICANT_FALL , "minecraft:always_triggers_silverfish" => & DamageType :: MINECRAFT_ALWAYS_TRIGGERS_SILVERFISH , "minecraft:avoids_guardian_thorns" => & DamageType :: MINECRAFT_AVOIDS_GUARDIAN_THORNS , "minecraft:burn_from_stepping" => & DamageType :: MINECRAFT_BURN_FROM_STEPPING , "minecraft:burns_armor_stands" => & DamageType :: MINECRAFT_BURNS_ARMOR_STANDS , "minecraft:bypasses_armor" => & DamageType :: MINECRAFT_BYPASSES_ARMOR , "minecraft:bypasses_cooldown" => & DamageType :: MINECRAFT_BYPASSES_COOLDOWN , "minecraft:bypasses_effects" => & DamageType :: MINECRAFT_BYPASSES_EFFECTS , "minecraft:bypasses_enchantments" => & DamageType :: MINECRAFT_BYPASSES_ENCHANTMENTS , "minecraft:bypasses_invulnerability" => & DamageType :: MINECRAFT_BYPASSES_INVULNERABILITY , "minecraft:bypasses_resistance" => & DamageType :: MINECRAFT_BYPASSES_RESISTANCE , "minecraft:bypasses_shield" => & DamageType :: MINECRAFT_BYPASSES_SHIELD , "minecraft:bypasses_wolf_armor" => & DamageType :: MINECRAFT_BYPASSES_WOLF_ARMOR , "minecraft:can_break_armor_stand" => & DamageType :: MINECRAFT_CAN_BREAK_ARMOR_STAND , "minecraft:cannot_hurt_perching_ender_dragon" => & DamageType :: MINECRAFT_CANNOT_HURT_PERCHING_ENDER_DRAGON , "minecraft:damages_helmet" => & DamageType :: MINECRAFT_DAMAGES_HELMET , "minecraft:ignites_armor_stands" => & DamageType :: MINECRAFT_IGNITES_ARMOR_STANDS , "minecraft:is_drowning" => & DamageType :: MINECRAFT_IS_DROWNING , "minecraft:is_explosion" => & DamageType :: MINECRAFT_IS_EXPLOSION , "minecraft:is_fall" => & DamageType :: MINECRAFT_IS_FALL , "minecraft:is_fire" => & DamageType :: MINECRAFT_IS_FIRE , "minecraft:is_freezing" => & DamageType :: MINECRAFT_IS_FREEZING , "minecraft:is_lightning" => & DamageType :: MINECRAFT_IS_LIGHTNING , "minecraft:is_player_attack" => & DamageType :: MINECRAFT_IS_PLAYER_ATTACK , "minecraft:is_projectile" => & DamageType :: MINECRAFT_IS_PROJECTILE , "minecraft:mace_smash" => & DamageType :: MINECRAFT_MACE_SMASH , "minecraft:no_anger" => & DamageType :: MINECRAFT_NO_ANGER , "minecraft:no_hurt_sound" => & DamageType :: MINECRAFT_NO_HURT_SOUND , "minecraft:no_impact" => & DamageType :: MINECRAFT_NO_IMPACT , "minecraft:no_knockback" => & DamageType :: MINECRAFT_NO_KNOCKBACK , "minecraft:no_wolf_retaliation" => & DamageType :: MINECRAFT_NO_WOLF_RETALIATION , "minecraft:panic_causes" => & DamageType :: MINECRAFT_PANIC_CAUSES , "minecraft:panic_environmental_causes" => & DamageType :: MINECRAFT_PANIC_ENVIRONMENTAL_CAUSES , "minecraft:sulfur_cube_with_block_immune_to" => & DamageType :: MINECRAFT_SULFUR_CUBE_WITH_BLOCK_IMMUNE_TO , "minecraft:witch_resistant_to" => & DamageType :: MINECRAFT_WITCH_RESISTANT_TO , "minecraft:wither_immune_to" => & DamageType :: MINECRAFT_WITHER_IMMUNE_TO };
 #[allow(non_snake_case)]
 pub mod Dialog {
     use super::Tag;
@@ -20896,16 +21401,16 @@ pub mod EntityType {
             "bamboo_chest_raft",
         ],
         &[
-            90u16, 128u16, 12u16, 75u16, 0u16, 23u16, 34u16, 95u16, 82u16, 9u16, 106u16, 91u16,
-            129u16, 13u16, 76u16, 1u16, 24u16, 96u16, 35u16, 83u16, 8u16,
+            92u16, 130u16, 12u16, 77u16, 0u16, 23u16, 34u16, 97u16, 84u16, 9u16, 108u16, 93u16,
+            131u16, 13u16, 78u16, 1u16, 24u16, 98u16, 35u16, 85u16, 8u16,
         ],
         "c:boats",
     );
-    pub const C_BOSSES: Tag = (&["ender_dragon", "wither"], &[44u16, 149u16], "c:bosses");
+    pub const C_BOSSES: Tag = (&["ender_dragon", "wither"], &[44u16, 151u16], "c:bosses");
     pub const C_CAPTURING_NOT_SUPPORTED: Tag = (&[], &[], "c:capturing_not_supported");
     pub const C_ITEM_FRAMES: Tag = (
         &["item_frame", "glow_item_frame"],
-        &[74u16, 61u16],
+        &[76u16, 62u16],
         "c:item_frames",
     );
     pub const C_MINECARTS: Tag = (
@@ -20918,7 +21423,7 @@ pub mod EntityType {
             "hopper_minecart",
             "spawner_minecart",
         ],
-        &[86u16, 137u16, 25u16, 57u16, 29u16, 66u16, 125u16],
+        &[88u16, 139u16, 25u16, 58u16, 29u16, 67u16, 127u16],
         "c:minecarts",
     );
     pub const C_TELEPORTING_NOT_SUPPORTED: Tag = (&[], &[], "c:teleporting_not_supported");
@@ -20945,24 +21450,24 @@ pub mod EntityType {
             "zombie_nautilus",
         ],
         &[
-            141u16, 7u16, 64u16, 41u16, 27u16, 110u16, 113u16, 140u16, 36u16, 130u16, 62u16,
-            134u16, 89u16, 156u16,
+            143u16, 7u16, 65u16, 41u16, 27u16, 112u16, 115u16, 142u16, 36u16, 132u16, 63u16,
+            136u16, 91u16, 158u16,
         ],
         "minecraft:aquatic",
     );
     pub const MINECRAFT_ARROWS: Tag = (
         &["arrow", "spectral_arrow"],
-        &[6u16, 126u16],
+        &[6u16, 128u16],
         "minecraft:arrows",
     );
     pub const MINECRAFT_ARTHROPOD: Tag = (
         &["bee", "endermite", "silverfish", "spider", "cave_spider"],
-        &[11u16, 43u16, 117u16, 127u16, 22u16],
+        &[11u16, 43u16, 119u16, 129u16, 22u16],
         "minecraft:arthropod",
     );
     pub const MINECRAFT_AXOLOTL_ALWAYS_HOSTILES: Tag = (
         &["drowned", "guardian", "elder_guardian"],
-        &[39u16, 64u16, 41u16],
+        &[39u16, 65u16, 41u16],
         "minecraft:axolotl_always_hostiles",
     );
     pub const MINECRAFT_AXOLOTL_HUNT_TARGETS: Tag = (
@@ -20975,7 +21480,7 @@ pub mod EntityType {
             "glow_squid",
             "tadpole",
         ],
-        &[140u16, 110u16, 113u16, 27u16, 130u16, 62u16, 134u16],
+        &[142u16, 112u16, 115u16, 27u16, 132u16, 63u16, 136u16],
         "minecraft:axolotl_hunt_targets",
     );
     pub const MINECRAFT_BEEHIVE_INHABITORS: Tag =
@@ -20995,7 +21500,7 @@ pub mod EntityType {
             "poplar_boat",
         ],
         &[
-            90u16, 128u16, 12u16, 75u16, 0u16, 23u16, 34u16, 95u16, 82u16, 9u16, 106u16,
+            92u16, 130u16, 12u16, 77u16, 0u16, 23u16, 34u16, 97u16, 84u16, 9u16, 108u16,
         ],
         "minecraft:boat",
     );
@@ -21010,10 +21515,11 @@ pub mod EntityType {
             "zombie_villager",
             "drowned",
             "zombie_nautilus",
+            "frostbite",
             "phantom",
         ],
         &[
-            118u16, 131u16, 150u16, 16u16, 154u16, 155u16, 157u16, 39u16, 156u16, 100u16,
+            120u16, 133u16, 152u16, 16u16, 156u16, 157u16, 159u16, 39u16, 158u16, 57u16, 102u16,
         ],
         "minecraft:burn_in_daylight",
     );
@@ -21034,6 +21540,7 @@ pub mod EntityType {
             "drowned",
             "husk",
             "zombie_nautilus",
+            "frostbite",
             "wither",
             "phantom",
             "axolotl",
@@ -21053,14 +21560,14 @@ pub mod EntityType {
             "nautilus",
         ],
         &[
-            118u16, 131u16, 150u16, 119u16, 16u16, 98u16, 155u16, 20u16, 154u16, 157u16, 158u16,
-            153u16, 39u16, 68u16, 156u16, 149u16, 100u16, 7u16, 56u16, 64u16, 41u16, 141u16, 62u16,
-            27u16, 110u16, 113u16, 130u16, 140u16, 134u16, 5u16, 28u16, 89u16,
+            120u16, 133u16, 152u16, 121u16, 16u16, 100u16, 157u16, 20u16, 156u16, 159u16, 160u16,
+            155u16, 39u16, 69u16, 158u16, 57u16, 151u16, 102u16, 7u16, 56u16, 65u16, 41u16, 143u16,
+            63u16, 27u16, 112u16, 115u16, 132u16, 142u16, 136u16, 5u16, 28u16, 91u16,
         ],
         "minecraft:can_breathe_under_water",
     );
     pub const MINECRAFT_CAN_EQUIP_HARNESS: Tag =
-        (&["happy_ghast"], &[59u16], "minecraft:can_equip_harness");
+        (&["happy_ghast"], &[60u16], "minecraft:can_equip_harness");
     pub const MINECRAFT_CAN_EQUIP_SADDLE: Tag = (
         &[
             "horse",
@@ -21076,7 +21583,7 @@ pub mod EntityType {
             "zombie_nautilus",
         ],
         &[
-            67u16, 119u16, 155u16, 37u16, 88u16, 101u16, 132u16, 19u16, 20u16, 89u16, 156u16,
+            68u16, 121u16, 157u16, 37u16, 90u16, 103u16, 134u16, 19u16, 20u16, 91u16, 158u16,
         ],
         "minecraft:can_equip_saddle",
     );
@@ -21089,34 +21596,34 @@ pub mod EntityType {
             "camel",
             "camel_husk",
         ],
-        &[67u16, 155u16, 88u16, 37u16, 19u16, 20u16],
+        &[68u16, 157u16, 90u16, 37u16, 19u16, 20u16],
         "minecraft:can_float_while_ridden",
     );
     pub const MINECRAFT_CAN_TURN_IN_BOATS: Tag =
         (&["breeze"], &[17u16], "minecraft:can_turn_in_boats");
     pub const MINECRAFT_CAN_WEAR_HORSE_ARMOR: Tag = (
         &["horse", "zombie_horse"],
-        &[67u16, 155u16],
+        &[68u16, 157u16],
         "minecraft:can_wear_horse_armor",
     );
     pub const MINECRAFT_CAN_WEAR_NAUTILUS_ARMOR: Tag = (
         &["nautilus", "zombie_nautilus"],
-        &[89u16, 156u16],
+        &[91u16, 158u16],
         "minecraft:can_wear_nautilus_armor",
     );
     pub const MINECRAFT_CANDIDATE_FOR_IRON_GOLEM_GIFT: Tag = (
         &["villager", "copper_golem"],
-        &[143u16, 28u16],
+        &[145u16, 28u16],
         "minecraft:candidate_for_iron_golem_gift",
     );
     pub const MINECRAFT_CANNOT_BE_AGE_LOCKED: Tag = (
         &["zombie_horse", "skeleton_horse", "villager"],
-        &[155u16, 119u16, 143u16],
+        &[157u16, 121u16, 145u16],
         "minecraft:cannot_be_age_locked",
     );
     pub const MINECRAFT_CANNOT_BE_DISMOUNTED_BY_ITEM_USAGE: Tag = (
         &["interaction"],
-        &[70u16],
+        &[72u16],
         "minecraft:cannot_be_dismounted_by_item_usage",
     );
     pub const MINECRAFT_CANNOT_BE_PUSHED_ONTO_BOATS: Tag = (
@@ -21137,8 +21644,8 @@ pub mod EntityType {
             "sulfur_cube",
         ],
         &[
-            159u16, 41u16, 27u16, 110u16, 113u16, 140u16, 36u16, 130u16, 62u16, 134u16, 31u16,
-            89u16, 156u16, 133u16,
+            161u16, 41u16, 27u16, 112u16, 115u16, 142u16, 36u16, 132u16, 63u16, 136u16, 31u16,
+            91u16, 158u16, 135u16,
         ],
         "minecraft:cannot_be_pushed_onto_boats",
     );
@@ -21161,10 +21668,15 @@ pub mod EntityType {
             "zombie_horse",
         ],
         &[
-            19u16, 26u16, 37u16, 59u16, 67u16, 79u16, 88u16, 101u16, 112u16, 127u16, 132u16,
-            138u16, 155u16,
+            19u16, 26u16, 37u16, 60u16, 68u16, 81u16, 90u16, 103u16, 114u16, 129u16, 134u16,
+            140u16, 157u16,
         ],
         "minecraft:dismounts_underwater",
+    );
+    pub const MINECRAFT_DOES_NOT_BREAK_BRITTLE_ICE: Tag = (
+        &["frostbite", "stray"],
+        &[57u16, 133u16],
+        "minecraft:does_not_break_brittle_ice",
     );
     pub const MINECRAFT_FALL_DAMAGE_IMMUNE: Tag = (
         &[
@@ -21188,8 +21700,8 @@ pub mod EntityType {
             "breeze",
         ],
         &[
-            28u16, 71u16, 124u16, 115u16, 2u16, 10u16, 11u16, 14u16, 21u16, 26u16, 58u16, 59u16,
-            100u16, 81u16, 92u16, 99u16, 149u16, 17u16,
+            28u16, 73u16, 126u16, 117u16, 2u16, 10u16, 11u16, 14u16, 21u16, 26u16, 59u16, 60u16,
+            102u16, 83u16, 94u16, 101u16, 151u16, 17u16,
         ],
         "minecraft:fall_damage_immune",
     );
@@ -21222,28 +21734,66 @@ pub mod EntityType {
             "wolf",
         ],
         &[
-            4u16, 11u16, 19u16, 21u16, 26u16, 30u16, 37u16, 55u16, 63u16, 59u16, 67u16, 119u16,
-            79u16, 88u16, 92u16, 97u16, 99u16, 101u16, 105u16, 111u16, 114u16, 122u16, 132u16,
-            143u16, 152u16,
+            4u16, 11u16, 19u16, 21u16, 26u16, 30u16, 37u16, 55u16, 64u16, 60u16, 68u16, 121u16,
+            81u16, 90u16, 94u16, 99u16, 101u16, 103u16, 107u16, 113u16, 116u16, 124u16, 134u16,
+            145u16, 154u16,
         ],
         "minecraft:followable_friendly_mobs",
     );
     pub const MINECRAFT_FREEZE_HURTS_EXTRA_TYPES: Tag = (
         &["strider", "blaze", "magma_cube"],
-        &[132u16, 14u16, 81u16],
+        &[134u16, 14u16, 83u16],
         "minecraft:freeze_hurts_extra_types",
-    );
-    pub const MINECRAFT_FREEZE_IMMUNE_ENTITY_TYPES: Tag = (
-        &["stray", "polar_bear", "snow_golem", "wither"],
-        &[131u16, 105u16, 124u16, 149u16],
-        "minecraft:freeze_immune_entity_types",
     );
     pub const MINECRAFT_FROG_FOOD: Tag = (
         &["slime", "magma_cube"],
-        &[120u16, 81u16],
+        &[122u16, 83u16],
         "minecraft:frog_food",
     );
-    pub const MINECRAFT_IGNORES_POISON_AND_REGEN: Tag = (
+    pub const MINECRAFT_ILLAGER: Tag = (
+        &["evoker", "illusioner", "pillager", "vindicator"],
+        &[47u16, 71u16, 106u16, 146u16],
+        "minecraft:illager",
+    );
+    pub const MINECRAFT_ILLAGER_FRIENDS: Tag = (
+        &["evoker", "illusioner", "pillager", "vindicator"],
+        &[47u16, 71u16, 106u16, 146u16],
+        "minecraft:illager_friends",
+    );
+    pub const MINECRAFT_IMMUNE_TO_FREEZING: Tag = (
+        &[
+            "polar_bear",
+            "snow_golem",
+            "skeleton",
+            "stray",
+            "wither_skeleton",
+            "skeleton_horse",
+            "bogged",
+            "parched",
+            "zombie_horse",
+            "camel_husk",
+            "zombie",
+            "zombie_villager",
+            "zombified_piglin",
+            "zoglin",
+            "drowned",
+            "husk",
+            "zombie_nautilus",
+            "frostbite",
+            "wither",
+            "phantom",
+        ],
+        &[
+            107u16, 126u16, 120u16, 133u16, 152u16, 121u16, 16u16, 100u16, 157u16, 20u16, 156u16,
+            159u16, 160u16, 155u16, 39u16, 69u16, 158u16, 57u16, 151u16, 102u16,
+        ],
+        "minecraft:immune_to_freezing",
+    );
+    pub const MINECRAFT_IMMUNE_TO_INFESTED: Tag =
+        (&["silverfish"], &[119u16], "minecraft:immune_to_infested");
+    pub const MINECRAFT_IMMUNE_TO_OOZING: Tag =
+        (&["slime"], &[122u16], "minecraft:immune_to_oozing");
+    pub const MINECRAFT_IMMUNE_TO_POISON: Tag = (
         &[
             "skeleton",
             "stray",
@@ -21260,34 +21810,59 @@ pub mod EntityType {
             "drowned",
             "husk",
             "zombie_nautilus",
+            "frostbite",
+            "wither",
+            "phantom",
+            "nautilus",
+            "spider",
+            "cave_spider",
+        ],
+        &[
+            120u16, 133u16, 152u16, 121u16, 16u16, 100u16, 157u16, 20u16, 156u16, 159u16, 160u16,
+            155u16, 39u16, 69u16, 158u16, 57u16, 151u16, 102u16, 91u16, 129u16, 22u16,
+        ],
+        "minecraft:immune_to_poison",
+    );
+    pub const MINECRAFT_IMMUNE_TO_REGENERATION: Tag = (
+        &[
+            "skeleton",
+            "stray",
+            "wither_skeleton",
+            "skeleton_horse",
+            "bogged",
+            "parched",
+            "zombie_horse",
+            "camel_husk",
+            "zombie",
+            "zombie_villager",
+            "zombified_piglin",
+            "zoglin",
+            "drowned",
+            "husk",
+            "zombie_nautilus",
+            "frostbite",
             "wither",
             "phantom",
         ],
         &[
-            118u16, 131u16, 150u16, 119u16, 16u16, 98u16, 155u16, 20u16, 154u16, 157u16, 158u16,
-            153u16, 39u16, 68u16, 156u16, 149u16, 100u16,
+            120u16, 133u16, 152u16, 121u16, 16u16, 100u16, 157u16, 20u16, 156u16, 159u16, 160u16,
+            155u16, 39u16, 69u16, 158u16, 57u16, 151u16, 102u16,
         ],
-        "minecraft:ignores_poison_and_regen",
+        "minecraft:immune_to_regeneration",
     );
-    pub const MINECRAFT_ILLAGER: Tag = (
-        &["evoker", "illusioner", "pillager", "vindicator"],
-        &[47u16, 69u16, 104u16, 144u16],
-        "minecraft:illager",
+    pub const MINECRAFT_IMMUNE_TO_WEAKNESS: Tag =
+        (&["parched"], &[100u16], "minecraft:immune_to_weakness");
+    pub const MINECRAFT_IMMUNE_TO_WITHER: Tag = (
+        &["wither", "wither_skeleton"],
+        &[151u16, 152u16],
+        "minecraft:immune_to_wither",
     );
-    pub const MINECRAFT_ILLAGER_FRIENDS: Tag = (
-        &["evoker", "illusioner", "pillager", "vindicator"],
-        &[47u16, 69u16, 104u16, 144u16],
-        "minecraft:illager_friends",
-    );
-    pub const MINECRAFT_IMMUNE_TO_INFESTED: Tag =
-        (&["silverfish"], &[117u16], "minecraft:immune_to_infested");
-    pub const MINECRAFT_IMMUNE_TO_OOZING: Tag =
-        (&["slime"], &[120u16], "minecraft:immune_to_oozing");
     pub const MINECRAFT_IMPACT_PROJECTILES: Tag = (
         &[
             "arrow",
             "spectral_arrow",
             "firework_rocket",
+            "ice_ball",
             "snowball",
             "fireball",
             "small_fireball",
@@ -21299,7 +21874,8 @@ pub mod EntityType {
             "breeze_wind_charge",
         ],
         &[
-            6u16, 126u16, 54u16, 123u16, 53u16, 121u16, 40u16, 139u16, 38u16, 151u16, 147u16, 18u16,
+            6u16, 128u16, 54u16, 70u16, 125u16, 53u16, 123u16, 40u16, 141u16, 38u16, 153u16,
+            149u16, 18u16,
         ],
         "minecraft:impact_projectiles",
     );
@@ -21320,17 +21896,18 @@ pub mod EntityType {
             "drowned",
             "husk",
             "zombie_nautilus",
+            "frostbite",
             "wither",
             "phantom",
         ],
         &[
-            118u16, 131u16, 150u16, 119u16, 16u16, 98u16, 155u16, 20u16, 154u16, 157u16, 158u16,
-            153u16, 39u16, 68u16, 156u16, 149u16, 100u16,
+            120u16, 133u16, 152u16, 121u16, 16u16, 100u16, 157u16, 20u16, 156u16, 159u16, 160u16,
+            155u16, 39u16, 69u16, 158u16, 57u16, 151u16, 102u16,
         ],
         "minecraft:inverted_healing_and_harm",
     );
     pub const MINECRAFT_NAUTILUS_HOSTILES: Tag =
-        (&["pufferfish"], &[110u16], "minecraft:nautilus_hostiles");
+        (&["pufferfish"], &[112u16], "minecraft:nautilus_hostiles");
     pub const MINECRAFT_NO_ANGER_FROM_WIND_CHARGE: Tag = (
         &[
             "breeze",
@@ -21342,15 +21919,16 @@ pub mod EntityType {
             "spider",
             "cave_spider",
             "slime",
+            "frostbite",
         ],
         &[
-            17u16, 118u16, 16u16, 131u16, 154u16, 68u16, 127u16, 22u16, 120u16,
+            17u16, 120u16, 16u16, 133u16, 156u16, 69u16, 129u16, 22u16, 122u16, 57u16,
         ],
         "minecraft:no_anger_from_wind_charge",
     );
     pub const MINECRAFT_NON_CONTROLLING_RIDER: Tag = (
         &["slime", "magma_cube", "sulfur_cube"],
-        &[120u16, 81u16, 133u16],
+        &[122u16, 83u16, 135u16],
         "minecraft:non_controlling_rider",
     );
     pub const MINECRAFT_NOT_AFFECTED_BY_GEYSERS: Tag = (
@@ -21376,14 +21954,14 @@ pub mod EntityType {
             "sulfur_cube",
         ],
         &[
-            141u16, 64u16, 41u16, 27u16, 110u16, 113u16, 140u16, 36u16, 130u16, 62u16, 134u16,
-            89u16, 156u16, 133u16,
+            143u16, 65u16, 41u16, 27u16, 112u16, 115u16, 142u16, 36u16, 132u16, 63u16, 136u16,
+            91u16, 158u16, 135u16,
         ],
         "minecraft:not_scary_for_pufferfish",
     );
     pub const MINECRAFT_POWDER_SNOW_WALKABLE_MOBS: Tag = (
-        &["rabbit", "endermite", "silverfish", "fox"],
-        &[111u16, 43u16, 117u16, 55u16],
+        &["rabbit", "endermite", "silverfish", "fox", "frostbite"],
+        &[113u16, 43u16, 119u16, 55u16, 57u16],
         "minecraft:powder_snow_walkable_mobs",
     );
     pub const MINECRAFT_RAIDERS: Tag = (
@@ -21395,17 +21973,17 @@ pub mod EntityType {
             "illusioner",
             "witch",
         ],
-        &[47u16, 104u16, 112u16, 144u16, 69u16, 148u16],
+        &[47u16, 106u16, 114u16, 146u16, 71u16, 150u16],
         "minecraft:raiders",
     );
     pub const MINECRAFT_REDIRECTABLE_PROJECTILE: Tag = (
         &["fireball", "wind_charge", "breeze_wind_charge"],
-        &[53u16, 147u16, 18u16],
+        &[53u16, 149u16, 18u16],
         "minecraft:redirectable_projectile",
     );
     pub const MINECRAFT_SENSITIVE_TO_BANE_OF_ARTHROPODS: Tag = (
         &["bee", "endermite", "silverfish", "spider", "cave_spider"],
-        &[11u16, 43u16, 117u16, 127u16, 22u16],
+        &[11u16, 43u16, 119u16, 129u16, 22u16],
         "minecraft:sensitive_to_bane_of_arthropods",
     );
     pub const MINECRAFT_SENSITIVE_TO_IMPALING: Tag = (
@@ -21426,8 +22004,8 @@ pub mod EntityType {
             "zombie_nautilus",
         ],
         &[
-            141u16, 7u16, 64u16, 41u16, 27u16, 110u16, 113u16, 140u16, 36u16, 130u16, 62u16,
-            134u16, 89u16, 156u16,
+            143u16, 7u16, 65u16, 41u16, 27u16, 112u16, 115u16, 142u16, 36u16, 132u16, 63u16,
+            136u16, 91u16, 158u16,
         ],
         "minecraft:sensitive_to_impaling",
     );
@@ -21448,12 +22026,13 @@ pub mod EntityType {
             "drowned",
             "husk",
             "zombie_nautilus",
+            "frostbite",
             "wither",
             "phantom",
         ],
         &[
-            118u16, 131u16, 150u16, 119u16, 16u16, 98u16, 155u16, 20u16, 154u16, 157u16, 158u16,
-            153u16, 39u16, 68u16, 156u16, 149u16, 100u16,
+            120u16, 133u16, 152u16, 121u16, 16u16, 100u16, 157u16, 20u16, 156u16, 159u16, 160u16,
+            155u16, 39u16, 69u16, 158u16, 57u16, 151u16, 102u16,
         ],
         "minecraft:sensitive_to_smite",
     );
@@ -21466,7 +22045,7 @@ pub mod EntityType {
             "bogged",
             "parched",
         ],
-        &[118u16, 131u16, 150u16, 119u16, 16u16, 98u16],
+        &[120u16, 133u16, 152u16, 121u16, 16u16, 100u16],
         "minecraft:skeletons",
     );
     pub const MINECRAFT_UNDEAD: Tag = (
@@ -21486,12 +22065,13 @@ pub mod EntityType {
             "drowned",
             "husk",
             "zombie_nautilus",
+            "frostbite",
             "wither",
             "phantom",
         ],
         &[
-            118u16, 131u16, 150u16, 119u16, 16u16, 98u16, 155u16, 20u16, 154u16, 157u16, 158u16,
-            153u16, 39u16, 68u16, 156u16, 149u16, 100u16,
+            120u16, 133u16, 152u16, 121u16, 16u16, 100u16, 157u16, 20u16, 156u16, 159u16, 160u16,
+            155u16, 39u16, 69u16, 158u16, 57u16, 151u16, 102u16,
         ],
         "minecraft:undead",
     );
@@ -21512,12 +22092,13 @@ pub mod EntityType {
             "drowned",
             "husk",
             "zombie_nautilus",
+            "frostbite",
             "wither",
             "phantom",
         ],
         &[
-            118u16, 131u16, 150u16, 119u16, 16u16, 98u16, 155u16, 20u16, 154u16, 157u16, 158u16,
-            153u16, 39u16, 68u16, 156u16, 149u16, 100u16,
+            120u16, 133u16, 152u16, 121u16, 16u16, 100u16, 157u16, 20u16, 156u16, 159u16, 160u16,
+            155u16, 39u16, 69u16, 158u16, 57u16, 151u16, 102u16,
         ],
         "minecraft:wither_friends",
     );
@@ -21532,14 +22113,15 @@ pub mod EntityType {
             "drowned",
             "husk",
             "zombie_nautilus",
+            "frostbite",
         ],
         &[
-            155u16, 20u16, 154u16, 157u16, 158u16, 153u16, 39u16, 68u16, 156u16,
+            157u16, 20u16, 156u16, 159u16, 160u16, 155u16, 39u16, 69u16, 158u16, 57u16,
         ],
         "minecraft:zombies",
     );
 }
-static ENTITYTYPE_TAGS: phf::Map<&'static str, &'static Tag> = phf::phf_map! { "c:boats" => & EntityType :: C_BOATS , "c:bosses" => & EntityType :: C_BOSSES , "c:capturing_not_supported" => & EntityType :: C_CAPTURING_NOT_SUPPORTED , "c:item_frames" => & EntityType :: C_ITEM_FRAMES , "c:minecarts" => & EntityType :: C_MINECARTS , "c:teleporting_not_supported" => & EntityType :: C_TELEPORTING_NOT_SUPPORTED , "minecraft:accepts_iron_golem_gift" => & EntityType :: MINECRAFT_ACCEPTS_IRON_GOLEM_GIFT , "minecraft:aquatic" => & EntityType :: MINECRAFT_AQUATIC , "minecraft:arrows" => & EntityType :: MINECRAFT_ARROWS , "minecraft:arthropod" => & EntityType :: MINECRAFT_ARTHROPOD , "minecraft:axolotl_always_hostiles" => & EntityType :: MINECRAFT_AXOLOTL_ALWAYS_HOSTILES , "minecraft:axolotl_hunt_targets" => & EntityType :: MINECRAFT_AXOLOTL_HUNT_TARGETS , "minecraft:beehive_inhabitors" => & EntityType :: MINECRAFT_BEEHIVE_INHABITORS , "minecraft:boat" => & EntityType :: MINECRAFT_BOAT , "minecraft:burn_in_daylight" => & EntityType :: MINECRAFT_BURN_IN_DAYLIGHT , "minecraft:can_breathe_under_water" => & EntityType :: MINECRAFT_CAN_BREATHE_UNDER_WATER , "minecraft:can_equip_harness" => & EntityType :: MINECRAFT_CAN_EQUIP_HARNESS , "minecraft:can_equip_saddle" => & EntityType :: MINECRAFT_CAN_EQUIP_SADDLE , "minecraft:can_float_while_ridden" => & EntityType :: MINECRAFT_CAN_FLOAT_WHILE_RIDDEN , "minecraft:can_turn_in_boats" => & EntityType :: MINECRAFT_CAN_TURN_IN_BOATS , "minecraft:can_wear_horse_armor" => & EntityType :: MINECRAFT_CAN_WEAR_HORSE_ARMOR , "minecraft:can_wear_nautilus_armor" => & EntityType :: MINECRAFT_CAN_WEAR_NAUTILUS_ARMOR , "minecraft:candidate_for_iron_golem_gift" => & EntityType :: MINECRAFT_CANDIDATE_FOR_IRON_GOLEM_GIFT , "minecraft:cannot_be_age_locked" => & EntityType :: MINECRAFT_CANNOT_BE_AGE_LOCKED , "minecraft:cannot_be_dismounted_by_item_usage" => & EntityType :: MINECRAFT_CANNOT_BE_DISMOUNTED_BY_ITEM_USAGE , "minecraft:cannot_be_pushed_onto_boats" => & EntityType :: MINECRAFT_CANNOT_BE_PUSHED_ONTO_BOATS , "minecraft:deflects_projectiles" => & EntityType :: MINECRAFT_DEFLECTS_PROJECTILES , "minecraft:dismounts_underwater" => & EntityType :: MINECRAFT_DISMOUNTS_UNDERWATER , "minecraft:fall_damage_immune" => & EntityType :: MINECRAFT_FALL_DAMAGE_IMMUNE , "minecraft:followable_friendly_mobs" => & EntityType :: MINECRAFT_FOLLOWABLE_FRIENDLY_MOBS , "minecraft:freeze_hurts_extra_types" => & EntityType :: MINECRAFT_FREEZE_HURTS_EXTRA_TYPES , "minecraft:freeze_immune_entity_types" => & EntityType :: MINECRAFT_FREEZE_IMMUNE_ENTITY_TYPES , "minecraft:frog_food" => & EntityType :: MINECRAFT_FROG_FOOD , "minecraft:ignores_poison_and_regen" => & EntityType :: MINECRAFT_IGNORES_POISON_AND_REGEN , "minecraft:illager" => & EntityType :: MINECRAFT_ILLAGER , "minecraft:illager_friends" => & EntityType :: MINECRAFT_ILLAGER_FRIENDS , "minecraft:immune_to_infested" => & EntityType :: MINECRAFT_IMMUNE_TO_INFESTED , "minecraft:immune_to_oozing" => & EntityType :: MINECRAFT_IMMUNE_TO_OOZING , "minecraft:impact_projectiles" => & EntityType :: MINECRAFT_IMPACT_PROJECTILES , "minecraft:inverted_healing_and_harm" => & EntityType :: MINECRAFT_INVERTED_HEALING_AND_HARM , "minecraft:nautilus_hostiles" => & EntityType :: MINECRAFT_NAUTILUS_HOSTILES , "minecraft:no_anger_from_wind_charge" => & EntityType :: MINECRAFT_NO_ANGER_FROM_WIND_CHARGE , "minecraft:non_controlling_rider" => & EntityType :: MINECRAFT_NON_CONTROLLING_RIDER , "minecraft:not_affected_by_geysers" => & EntityType :: MINECRAFT_NOT_AFFECTED_BY_GEYSERS , "minecraft:not_scary_for_pufferfish" => & EntityType :: MINECRAFT_NOT_SCARY_FOR_PUFFERFISH , "minecraft:powder_snow_walkable_mobs" => & EntityType :: MINECRAFT_POWDER_SNOW_WALKABLE_MOBS , "minecraft:raiders" => & EntityType :: MINECRAFT_RAIDERS , "minecraft:redirectable_projectile" => & EntityType :: MINECRAFT_REDIRECTABLE_PROJECTILE , "minecraft:sensitive_to_bane_of_arthropods" => & EntityType :: MINECRAFT_SENSITIVE_TO_BANE_OF_ARTHROPODS , "minecraft:sensitive_to_impaling" => & EntityType :: MINECRAFT_SENSITIVE_TO_IMPALING , "minecraft:sensitive_to_smite" => & EntityType :: MINECRAFT_SENSITIVE_TO_SMITE , "minecraft:skeletons" => & EntityType :: MINECRAFT_SKELETONS , "minecraft:undead" => & EntityType :: MINECRAFT_UNDEAD , "minecraft:wither_friends" => & EntityType :: MINECRAFT_WITHER_FRIENDS , "minecraft:zombies" => & EntityType :: MINECRAFT_ZOMBIES };
+static ENTITYTYPE_TAGS: phf::Map<&'static str, &'static Tag> = phf::phf_map! { "c:boats" => & EntityType :: C_BOATS , "c:bosses" => & EntityType :: C_BOSSES , "c:capturing_not_supported" => & EntityType :: C_CAPTURING_NOT_SUPPORTED , "c:item_frames" => & EntityType :: C_ITEM_FRAMES , "c:minecarts" => & EntityType :: C_MINECARTS , "c:teleporting_not_supported" => & EntityType :: C_TELEPORTING_NOT_SUPPORTED , "minecraft:accepts_iron_golem_gift" => & EntityType :: MINECRAFT_ACCEPTS_IRON_GOLEM_GIFT , "minecraft:aquatic" => & EntityType :: MINECRAFT_AQUATIC , "minecraft:arrows" => & EntityType :: MINECRAFT_ARROWS , "minecraft:arthropod" => & EntityType :: MINECRAFT_ARTHROPOD , "minecraft:axolotl_always_hostiles" => & EntityType :: MINECRAFT_AXOLOTL_ALWAYS_HOSTILES , "minecraft:axolotl_hunt_targets" => & EntityType :: MINECRAFT_AXOLOTL_HUNT_TARGETS , "minecraft:beehive_inhabitors" => & EntityType :: MINECRAFT_BEEHIVE_INHABITORS , "minecraft:boat" => & EntityType :: MINECRAFT_BOAT , "minecraft:burn_in_daylight" => & EntityType :: MINECRAFT_BURN_IN_DAYLIGHT , "minecraft:can_breathe_under_water" => & EntityType :: MINECRAFT_CAN_BREATHE_UNDER_WATER , "minecraft:can_equip_harness" => & EntityType :: MINECRAFT_CAN_EQUIP_HARNESS , "minecraft:can_equip_saddle" => & EntityType :: MINECRAFT_CAN_EQUIP_SADDLE , "minecraft:can_float_while_ridden" => & EntityType :: MINECRAFT_CAN_FLOAT_WHILE_RIDDEN , "minecraft:can_turn_in_boats" => & EntityType :: MINECRAFT_CAN_TURN_IN_BOATS , "minecraft:can_wear_horse_armor" => & EntityType :: MINECRAFT_CAN_WEAR_HORSE_ARMOR , "minecraft:can_wear_nautilus_armor" => & EntityType :: MINECRAFT_CAN_WEAR_NAUTILUS_ARMOR , "minecraft:candidate_for_iron_golem_gift" => & EntityType :: MINECRAFT_CANDIDATE_FOR_IRON_GOLEM_GIFT , "minecraft:cannot_be_age_locked" => & EntityType :: MINECRAFT_CANNOT_BE_AGE_LOCKED , "minecraft:cannot_be_dismounted_by_item_usage" => & EntityType :: MINECRAFT_CANNOT_BE_DISMOUNTED_BY_ITEM_USAGE , "minecraft:cannot_be_pushed_onto_boats" => & EntityType :: MINECRAFT_CANNOT_BE_PUSHED_ONTO_BOATS , "minecraft:deflects_projectiles" => & EntityType :: MINECRAFT_DEFLECTS_PROJECTILES , "minecraft:dismounts_underwater" => & EntityType :: MINECRAFT_DISMOUNTS_UNDERWATER , "minecraft:does_not_break_brittle_ice" => & EntityType :: MINECRAFT_DOES_NOT_BREAK_BRITTLE_ICE , "minecraft:fall_damage_immune" => & EntityType :: MINECRAFT_FALL_DAMAGE_IMMUNE , "minecraft:followable_friendly_mobs" => & EntityType :: MINECRAFT_FOLLOWABLE_FRIENDLY_MOBS , "minecraft:freeze_hurts_extra_types" => & EntityType :: MINECRAFT_FREEZE_HURTS_EXTRA_TYPES , "minecraft:frog_food" => & EntityType :: MINECRAFT_FROG_FOOD , "minecraft:illager" => & EntityType :: MINECRAFT_ILLAGER , "minecraft:illager_friends" => & EntityType :: MINECRAFT_ILLAGER_FRIENDS , "minecraft:immune_to_freezing" => & EntityType :: MINECRAFT_IMMUNE_TO_FREEZING , "minecraft:immune_to_infested" => & EntityType :: MINECRAFT_IMMUNE_TO_INFESTED , "minecraft:immune_to_oozing" => & EntityType :: MINECRAFT_IMMUNE_TO_OOZING , "minecraft:immune_to_poison" => & EntityType :: MINECRAFT_IMMUNE_TO_POISON , "minecraft:immune_to_regeneration" => & EntityType :: MINECRAFT_IMMUNE_TO_REGENERATION , "minecraft:immune_to_weakness" => & EntityType :: MINECRAFT_IMMUNE_TO_WEAKNESS , "minecraft:immune_to_wither" => & EntityType :: MINECRAFT_IMMUNE_TO_WITHER , "minecraft:impact_projectiles" => & EntityType :: MINECRAFT_IMPACT_PROJECTILES , "minecraft:inverted_healing_and_harm" => & EntityType :: MINECRAFT_INVERTED_HEALING_AND_HARM , "minecraft:nautilus_hostiles" => & EntityType :: MINECRAFT_NAUTILUS_HOSTILES , "minecraft:no_anger_from_wind_charge" => & EntityType :: MINECRAFT_NO_ANGER_FROM_WIND_CHARGE , "minecraft:non_controlling_rider" => & EntityType :: MINECRAFT_NON_CONTROLLING_RIDER , "minecraft:not_affected_by_geysers" => & EntityType :: MINECRAFT_NOT_AFFECTED_BY_GEYSERS , "minecraft:not_scary_for_pufferfish" => & EntityType :: MINECRAFT_NOT_SCARY_FOR_PUFFERFISH , "minecraft:powder_snow_walkable_mobs" => & EntityType :: MINECRAFT_POWDER_SNOW_WALKABLE_MOBS , "minecraft:raiders" => & EntityType :: MINECRAFT_RAIDERS , "minecraft:redirectable_projectile" => & EntityType :: MINECRAFT_REDIRECTABLE_PROJECTILE , "minecraft:sensitive_to_bane_of_arthropods" => & EntityType :: MINECRAFT_SENSITIVE_TO_BANE_OF_ARTHROPODS , "minecraft:sensitive_to_impaling" => & EntityType :: MINECRAFT_SENSITIVE_TO_IMPALING , "minecraft:sensitive_to_smite" => & EntityType :: MINECRAFT_SENSITIVE_TO_SMITE , "minecraft:skeletons" => & EntityType :: MINECRAFT_SKELETONS , "minecraft:undead" => & EntityType :: MINECRAFT_UNDEAD , "minecraft:wither_friends" => & EntityType :: MINECRAFT_WITHER_FRIENDS , "minecraft:zombies" => & EntityType :: MINECRAFT_ZOMBIES };
 #[allow(non_snake_case)]
 pub mod Fluid {
     use super::Tag;
@@ -21548,46 +22130,39 @@ pub mod Fluid {
     pub const C_GASEOUS: Tag = (&[], &[], "c:gaseous");
     pub const C_HIDDEN_FROM_RECIPE_VIEWERS: Tag = (&[], &[], "c:hidden_from_recipe_viewers");
     pub const C_HONEY: Tag = (&[], &[], "c:honey");
-    pub const C_LAVA: Tag = (&["lava", "flowing_lava"], &[4u16, 3u16], "c:lava");
+    pub const C_LAVA: Tag = (&["lava"], &[2u16], "c:lava");
     pub const C_MILK: Tag = (&[], &[], "c:milk");
     pub const C_MUSHROOM_STEW: Tag = (&[], &[], "c:mushroom_stew");
     pub const C_POTION: Tag = (&[], &[], "c:potion");
     pub const C_RABBIT_STEW: Tag = (&[], &[], "c:rabbit_stew");
     pub const C_SUSPICIOUS_STEW: Tag = (&[], &[], "c:suspicious_stew");
-    pub const C_WATER: Tag = (&["water", "flowing_water"], &[2u16, 1u16], "c:water");
+    pub const C_WATER: Tag = (&["water"], &[1u16], "c:water");
     pub const MINECRAFT_AXOLOTL_TRIES_TO_FIND: Tag =
-        (&["water"], &[2u16], "minecraft:axolotl_tries_to_find");
+        (&["water"], &[1u16], "minecraft:axolotl_tries_to_find");
     pub const MINECRAFT_BUBBLE_COLUMN_CAN_OCCUPY: Tag =
-        (&["water"], &[2u16], "minecraft:bubble_column_can_occupy");
+        (&["water"], &[1u16], "minecraft:bubble_column_can_occupy");
     pub const MINECRAFT_DOLPHIN_TRIES_TO_FIND: Tag =
-        (&["water"], &[2u16], "minecraft:dolphin_tries_to_find");
-    pub const MINECRAFT_ENTITY_FLOATABLE: Tag = (
-        &["water", "flowing_water"],
-        &[2u16, 1u16],
-        "minecraft:entity_floatable",
-    );
+        (&["water"], &[1u16], "minecraft:dolphin_tries_to_find");
+    pub const MINECRAFT_ENTITY_FLOATABLE: Tag = (&["water"], &[1u16], "minecraft:entity_floatable");
     pub const MINECRAFT_FROG_TRIES_TO_FIND_LAND_NEAR: Tag = (
         &["water"],
-        &[2u16],
+        &[1u16],
         "minecraft:frog_tries_to_find_land_near",
     );
-    pub const MINECRAFT_LAVA: Tag = (&["lava", "flowing_lava"], &[4u16, 3u16], "minecraft:lava");
+    pub const MINECRAFT_LAVA: Tag = (&["lava"], &[2u16], "minecraft:lava");
     pub const MINECRAFT_SUPPORTS_FROGSPAWN: Tag =
-        (&["water"], &[2u16], "minecraft:supports_frogspawn");
+        (&["water"], &[1u16], "minecraft:supports_frogspawn");
     pub const MINECRAFT_SUPPORTS_LILY_PAD: Tag =
-        (&["water"], &[2u16], "minecraft:supports_lily_pad");
+        (&["water"], &[1u16], "minecraft:supports_lily_pad");
     pub const MINECRAFT_SUPPORTS_SUGAR_CANE_ADJACENTLY: Tag = (
-        &["water", "flowing_water"],
-        &[2u16, 1u16],
+        &["water"],
+        &[1u16],
         "minecraft:supports_sugar_cane_adjacently",
     );
-    pub const MINECRAFT_WATER: Tag = (
-        &["water", "flowing_water"],
-        &[2u16, 1u16],
-        "minecraft:water",
-    );
+    pub const MINECRAFT_SWIMMABLE: Tag = (&["water"], &[1u16], "minecraft:swimmable");
+    pub const MINECRAFT_WATER: Tag = (&["water"], &[1u16], "minecraft:water");
 }
-static FLUID_TAGS: phf::Map<&'static str, &'static Tag> = phf::phf_map! { "c:beetroot_soup" => & Fluid :: C_BEETROOT_SOUP , "c:experience" => & Fluid :: C_EXPERIENCE , "c:gaseous" => & Fluid :: C_GASEOUS , "c:hidden_from_recipe_viewers" => & Fluid :: C_HIDDEN_FROM_RECIPE_VIEWERS , "c:honey" => & Fluid :: C_HONEY , "c:lava" => & Fluid :: C_LAVA , "c:milk" => & Fluid :: C_MILK , "c:mushroom_stew" => & Fluid :: C_MUSHROOM_STEW , "c:potion" => & Fluid :: C_POTION , "c:rabbit_stew" => & Fluid :: C_RABBIT_STEW , "c:suspicious_stew" => & Fluid :: C_SUSPICIOUS_STEW , "c:water" => & Fluid :: C_WATER , "minecraft:axolotl_tries_to_find" => & Fluid :: MINECRAFT_AXOLOTL_TRIES_TO_FIND , "minecraft:bubble_column_can_occupy" => & Fluid :: MINECRAFT_BUBBLE_COLUMN_CAN_OCCUPY , "minecraft:dolphin_tries_to_find" => & Fluid :: MINECRAFT_DOLPHIN_TRIES_TO_FIND , "minecraft:entity_floatable" => & Fluid :: MINECRAFT_ENTITY_FLOATABLE , "minecraft:frog_tries_to_find_land_near" => & Fluid :: MINECRAFT_FROG_TRIES_TO_FIND_LAND_NEAR , "minecraft:lava" => & Fluid :: MINECRAFT_LAVA , "minecraft:supports_frogspawn" => & Fluid :: MINECRAFT_SUPPORTS_FROGSPAWN , "minecraft:supports_lily_pad" => & Fluid :: MINECRAFT_SUPPORTS_LILY_PAD , "minecraft:supports_sugar_cane_adjacently" => & Fluid :: MINECRAFT_SUPPORTS_SUGAR_CANE_ADJACENTLY , "minecraft:water" => & Fluid :: MINECRAFT_WATER };
+static FLUID_TAGS: phf::Map<&'static str, &'static Tag> = phf::phf_map! { "c:beetroot_soup" => & Fluid :: C_BEETROOT_SOUP , "c:experience" => & Fluid :: C_EXPERIENCE , "c:gaseous" => & Fluid :: C_GASEOUS , "c:hidden_from_recipe_viewers" => & Fluid :: C_HIDDEN_FROM_RECIPE_VIEWERS , "c:honey" => & Fluid :: C_HONEY , "c:lava" => & Fluid :: C_LAVA , "c:milk" => & Fluid :: C_MILK , "c:mushroom_stew" => & Fluid :: C_MUSHROOM_STEW , "c:potion" => & Fluid :: C_POTION , "c:rabbit_stew" => & Fluid :: C_RABBIT_STEW , "c:suspicious_stew" => & Fluid :: C_SUSPICIOUS_STEW , "c:water" => & Fluid :: C_WATER , "minecraft:axolotl_tries_to_find" => & Fluid :: MINECRAFT_AXOLOTL_TRIES_TO_FIND , "minecraft:bubble_column_can_occupy" => & Fluid :: MINECRAFT_BUBBLE_COLUMN_CAN_OCCUPY , "minecraft:dolphin_tries_to_find" => & Fluid :: MINECRAFT_DOLPHIN_TRIES_TO_FIND , "minecraft:entity_floatable" => & Fluid :: MINECRAFT_ENTITY_FLOATABLE , "minecraft:frog_tries_to_find_land_near" => & Fluid :: MINECRAFT_FROG_TRIES_TO_FIND_LAND_NEAR , "minecraft:lava" => & Fluid :: MINECRAFT_LAVA , "minecraft:supports_frogspawn" => & Fluid :: MINECRAFT_SUPPORTS_FROGSPAWN , "minecraft:supports_lily_pad" => & Fluid :: MINECRAFT_SUPPORTS_LILY_PAD , "minecraft:supports_sugar_cane_adjacently" => & Fluid :: MINECRAFT_SUPPORTS_SUGAR_CANE_ADJACENTLY , "minecraft:swimmable" => & Fluid :: MINECRAFT_SWIMMABLE , "minecraft:water" => & Fluid :: MINECRAFT_WATER };
 #[allow(non_snake_case)]
 pub mod GameEvent {
     use super::Tag;
@@ -21868,14 +22443,14 @@ pub mod Item {
             "rabbit_stew",
         ],
         &[
-            1272u16, 1138u16, 298u16, 300u16, 302u16, 303u16, 304u16, 305u16, 306u16, 307u16,
-            308u16, 309u16, 310u16, 311u16, 312u16, 313u16, 314u16, 599u16, 600u16, 602u16, 601u16,
-            315u16, 228u16, 243u16, 85u16, 220u16, 329u16, 330u16, 398u16, 316u16, 414u16, 413u16,
-            1190u16, 1191u16, 1065u16, 1259u16, 1258u16, 1439u16, 1436u16, 1437u16, 1066u16,
-            1525u16, 1526u16, 1147u16, 320u16, 1217u16, 579u16, 1007u16, 1378u16, 1383u16, 1100u16,
-            1101u16, 340u16, 1379u16, 1438u16, 1097u16, 1098u16, 321u16, 248u16, 1260u16, 1262u16,
-            1261u16, 1263u16, 1416u16, 1401u16, 1415u16, 1400u16, 1264u16, 1194u16, 1195u16,
-            1192u16, 1193u16, 1402u16,
+            1296u16, 1162u16, 310u16, 312u16, 314u16, 315u16, 316u16, 317u16, 318u16, 319u16,
+            320u16, 321u16, 322u16, 323u16, 324u16, 325u16, 326u16, 621u16, 622u16, 624u16, 623u16,
+            327u16, 240u16, 255u16, 97u16, 232u16, 341u16, 342u16, 410u16, 328u16, 430u16, 429u16,
+            1214u16, 1215u16, 1088u16, 1283u16, 1282u16, 1464u16, 1461u16, 1462u16, 1089u16,
+            1551u16, 1552u16, 1171u16, 332u16, 1241u16, 596u16, 1030u16, 1403u16, 1408u16, 1123u16,
+            1124u16, 352u16, 1404u16, 1463u16, 1120u16, 1121u16, 333u16, 260u16, 1284u16, 1286u16,
+            1285u16, 1287u16, 1441u16, 1426u16, 1440u16, 1425u16, 1288u16, 1218u16, 1219u16,
+            1216u16, 1217u16, 1427u16,
         ],
         "c:animal_foods",
     );
@@ -21924,11 +22499,11 @@ pub mod Item {
             "wolf_armor",
         ],
         &[
-            1068u16, 1072u16, 1076u16, 1088u16, 1080u16, 1084u16, 1092u16, 1001u16, 1069u16,
-            1073u16, 1077u16, 1089u16, 1081u16, 1085u16, 1093u16, 1070u16, 1074u16, 1078u16,
-            1090u16, 1082u16, 1086u16, 1094u16, 1071u16, 1075u16, 1079u16, 1091u16, 1083u16,
-            1087u16, 1095u16, 1411u16, 1406u16, 1407u16, 1408u16, 1409u16, 1410u16, 1489u16,
-            1485u16, 1486u16, 1487u16, 1488u16, 1004u16,
+            1091u16, 1095u16, 1099u16, 1111u16, 1103u16, 1107u16, 1115u16, 1024u16, 1092u16,
+            1096u16, 1100u16, 1112u16, 1104u16, 1108u16, 1116u16, 1093u16, 1097u16, 1101u16,
+            1113u16, 1105u16, 1109u16, 1117u16, 1094u16, 1098u16, 1102u16, 1114u16, 1106u16,
+            1110u16, 1118u16, 1436u16, 1431u16, 1432u16, 1433u16, 1434u16, 1435u16, 1515u16,
+            1511u16, 1512u16, 1513u16, 1514u16, 1027u16,
         ],
         "c:armors",
     );
@@ -21941,7 +22516,7 @@ pub mod Item {
             "diamond_horse_armor",
             "netherite_horse_armor",
         ],
-        &[1411u16, 1406u16, 1407u16, 1408u16, 1409u16, 1410u16],
+        &[1436u16, 1431u16, 1432u16, 1433u16, 1434u16, 1435u16],
         "c:armors/horse",
     );
     pub const C_ARMORS_HUMANOID: Tag = (
@@ -21977,10 +22552,10 @@ pub mod Item {
             "netherite_boots",
         ],
         &[
-            1068u16, 1072u16, 1076u16, 1088u16, 1080u16, 1084u16, 1092u16, 1001u16, 1069u16,
-            1073u16, 1077u16, 1089u16, 1081u16, 1085u16, 1093u16, 1070u16, 1074u16, 1078u16,
-            1090u16, 1082u16, 1086u16, 1094u16, 1071u16, 1075u16, 1079u16, 1091u16, 1083u16,
-            1087u16, 1095u16,
+            1091u16, 1095u16, 1099u16, 1111u16, 1103u16, 1107u16, 1115u16, 1024u16, 1092u16,
+            1096u16, 1100u16, 1112u16, 1104u16, 1108u16, 1116u16, 1093u16, 1097u16, 1101u16,
+            1113u16, 1105u16, 1109u16, 1117u16, 1094u16, 1098u16, 1102u16, 1114u16, 1106u16,
+            1110u16, 1118u16,
         ],
         "c:armors/humanoid",
     );
@@ -21992,12 +22567,12 @@ pub mod Item {
             "diamond_nautilus_armor",
             "netherite_nautilus_armor",
         ],
-        &[1489u16, 1485u16, 1486u16, 1487u16, 1488u16],
+        &[1515u16, 1511u16, 1512u16, 1513u16, 1514u16],
         "c:armors/nautilus",
     );
-    pub const C_ARMORS_WOLF: Tag = (&["wolf_armor"], &[1004u16], "c:armors/wolf");
-    pub const C_BARRELS: Tag = (&["barrel"], &[1506u16], "c:barrels");
-    pub const C_BARRELS_WOODEN: Tag = (&["barrel"], &[1506u16], "c:barrels/wooden");
+    pub const C_ARMORS_WOLF: Tag = (&["wolf_armor"], &[1027u16], "c:armors/wolf");
+    pub const C_BARRELS: Tag = (&["barrel"], &[1532u16], "c:barrels");
+    pub const C_BARRELS_WOODEN: Tag = (&["barrel"], &[1532u16], "c:barrels/wooden");
     pub const C_BARS: Tag = (
         &[
             "iron_bars",
@@ -22011,7 +22586,7 @@ pub mod Item {
             "waxed_oxidized_copper_bars",
         ],
         &[
-            464u16, 465u16, 466u16, 467u16, 468u16, 469u16, 470u16, 471u16, 472u16,
+            480u16, 481u16, 482u16, 483u16, 484u16, 485u16, 486u16, 487u16, 488u16,
         ],
         "c:bars",
     );
@@ -22027,21 +22602,21 @@ pub mod Item {
             "waxed_oxidized_copper_bars",
         ],
         &[
-            465u16, 466u16, 467u16, 468u16, 469u16, 470u16, 471u16, 472u16,
+            481u16, 482u16, 483u16, 484u16, 485u16, 486u16, 487u16, 488u16,
         ],
         "c:bars/copper",
     );
-    pub const C_BARS_IRON: Tag = (&["iron_bars"], &[464u16], "c:bars/iron");
-    pub const C_BONES: Tag = (&["bone"], &[1216u16], "c:bones");
-    pub const C_BOOKSHELVES: Tag = (&["bookshelf"], &[390u16], "c:bookshelves");
+    pub const C_BARS_IRON: Tag = (&["iron_bars"], &[480u16], "c:bars/iron");
+    pub const C_BONES: Tag = (&["bone"], &[1240u16], "c:bones");
+    pub const C_BOOKSHELVES: Tag = (&["bookshelf"], &[402u16], "c:bookshelves");
     pub const C_BRICKS: Tag = (
         &["brick", "nether_brick", "resin_brick"],
-        &[1142u16, 1396u16, 1397u16],
+        &[1166u16, 1421u16, 1422u16],
         "c:bricks",
     );
-    pub const C_BRICKS_NETHER: Tag = (&["nether_brick"], &[1396u16], "c:bricks/nether");
-    pub const C_BRICKS_NORMAL: Tag = (&["brick"], &[1142u16], "c:bricks/normal");
-    pub const C_BRICKS_RESIN: Tag = (&["resin_brick"], &[1397u16], "c:bricks/resin");
+    pub const C_BRICKS_NETHER: Tag = (&["nether_brick"], &[1421u16], "c:bricks/nether");
+    pub const C_BRICKS_NORMAL: Tag = (&["brick"], &[1166u16], "c:bricks/normal");
+    pub const C_BRICKS_RESIN: Tag = (&["resin_brick"], &[1422u16], "c:bricks/resin");
     pub const C_BUCKETS: Tag = (
         &[
             "bucket",
@@ -22058,14 +22633,14 @@ pub mod Item {
             "sulfur_cube_bucket",
         ],
         &[
-            1128u16, 1129u16, 1130u16, 1134u16, 1131u16, 1139u16, 1137u16, 1135u16, 1141u16,
-            1138u16, 1136u16, 1140u16,
+            1151u16, 1152u16, 1153u16, 1158u16, 1154u16, 1163u16, 1161u16, 1159u16, 1165u16,
+            1162u16, 1160u16, 1164u16,
         ],
         "c:buckets",
     );
-    pub const C_BUCKETS_EMPTY: Tag = (&["bucket"], &[1128u16], "c:buckets/empty");
+    pub const C_BUCKETS_EMPTY: Tag = (&["bucket"], &[1151u16], "c:buckets/empty");
     pub const C_BUCKETS_ENTITY_DRY: Tag =
-        (&["sulfur_cube_bucket"], &[1140u16], "c:buckets/entity_dry");
+        (&["sulfur_cube_bucket"], &[1164u16], "c:buckets/entity_dry");
     pub const C_BUCKETS_ENTITY_WATER: Tag = (
         &[
             "axolotl_bucket",
@@ -22075,22 +22650,22 @@ pub mod Item {
             "tropical_fish_bucket",
             "salmon_bucket",
         ],
-        &[1139u16, 1137u16, 1135u16, 1141u16, 1138u16, 1136u16],
+        &[1163u16, 1161u16, 1159u16, 1165u16, 1162u16, 1160u16],
         "c:buckets/entity_water",
     );
-    pub const C_BUCKETS_LAVA: Tag = (&["lava_bucket"], &[1130u16], "c:buckets/lava");
-    pub const C_BUCKETS_MILK: Tag = (&["milk_bucket"], &[1134u16], "c:buckets/milk");
+    pub const C_BUCKETS_LAVA: Tag = (&["lava_bucket"], &[1153u16], "c:buckets/lava");
+    pub const C_BUCKETS_MILK: Tag = (&["milk_bucket"], &[1158u16], "c:buckets/milk");
     pub const C_BUCKETS_POWDER_SNOW: Tag =
-        (&["powder_snow_bucket"], &[1131u16], "c:buckets/powder_snow");
-    pub const C_BUCKETS_WATER: Tag = (&["water_bucket"], &[1129u16], "c:buckets/water");
-    pub const C_BUDDING_BLOCKS: Tag = (&["budding_amethyst"], &[118u16], "c:budding_blocks");
+        (&["powder_snow_bucket"], &[1154u16], "c:buckets/powder_snow");
+    pub const C_BUCKETS_WATER: Tag = (&["water_bucket"], &[1152u16], "c:buckets/water");
+    pub const C_BUDDING_BLOCKS: Tag = (&["budding_amethyst"], &[130u16], "c:budding_blocks");
     pub const C_BUDS: Tag = (
         &[
             "small_amethyst_bud",
             "medium_amethyst_bud",
             "large_amethyst_bud",
         ],
-        &[1567u16, 1568u16, 1569u16],
+        &[1593u16, 1594u16, 1595u16],
         "c:buds",
     );
     pub const C_CHAINS: Tag = (
@@ -22106,7 +22681,7 @@ pub mod Item {
             "waxed_oxidized_copper_chain",
         ],
         &[
-            473u16, 474u16, 475u16, 476u16, 477u16, 478u16, 479u16, 480u16, 481u16,
+            489u16, 490u16, 491u16, 492u16, 493u16, 494u16, 495u16, 496u16, 497u16,
         ],
         "c:chains",
     );
@@ -22125,21 +22700,21 @@ pub mod Item {
             "waxed_oxidized_copper_chest",
         ],
         &[
-            404u16, 852u16, 513u16, 1637u16, 1638u16, 1639u16, 1640u16, 1641u16, 1642u16, 1643u16,
-            1644u16,
+            416u16, 875u16, 530u16, 1665u16, 1666u16, 1667u16, 1668u16, 1669u16, 1670u16, 1671u16,
+            1672u16,
         ],
         "c:chests",
     );
-    pub const C_CHESTS_ENDER: Tag = (&["ender_chest"], &[513u16], "c:chests/ender");
-    pub const C_CHESTS_TRAPPED: Tag = (&["trapped_chest"], &[852u16], "c:chests/trapped");
+    pub const C_CHESTS_ENDER: Tag = (&["ender_chest"], &[530u16], "c:chests/ender");
+    pub const C_CHESTS_TRAPPED: Tag = (&["trapped_chest"], &[875u16], "c:chests/trapped");
     pub const C_CHESTS_WOODEN: Tag = (
         &["chest", "trapped_chest"],
-        &[404u16, 852u16],
+        &[416u16, 875u16],
         "c:chests/wooden",
     );
-    pub const C_CLUMPS: Tag = (&["resin_clump"], &[486u16], "c:clumps");
-    pub const C_CLUMPS_RESIN: Tag = (&["resin_clump"], &[486u16], "c:clumps/resin");
-    pub const C_CLUSTERS: Tag = (&["amethyst_cluster"], &[1570u16], "c:clusters");
+    pub const C_CLUMPS: Tag = (&["resin_clump"], &[502u16], "c:clumps");
+    pub const C_CLUMPS_RESIN: Tag = (&["resin_clump"], &[502u16], "c:clumps/resin");
+    pub const C_CLUSTERS: Tag = (&["amethyst_cluster"], &[1596u16], "c:clusters");
     pub const C_COBBLESTONES: Tag = (
         &[
             "cobblestone",
@@ -22147,19 +22722,19 @@ pub mod Item {
             "infested_cobblestone",
             "cobbled_deepslate",
         ],
-        &[62u16, 393u16, 443u16, 9u16],
+        &[74u16, 405u16, 459u16, 9u16],
         "c:cobblestones",
     );
     pub const C_COBBLESTONES_DEEPSLATE: Tag =
         (&["cobbled_deepslate"], &[9u16], "c:cobblestones/deepslate");
     pub const C_COBBLESTONES_INFESTED: Tag = (
         &["infested_cobblestone"],
-        &[443u16],
+        &[459u16],
         "c:cobblestones/infested",
     );
     pub const C_COBBLESTONES_MOSSY: Tag =
-        (&["mossy_cobblestone"], &[393u16], "c:cobblestones/mossy");
-    pub const C_COBBLESTONES_NORMAL: Tag = (&["cobblestone"], &[62u16], "c:cobblestones/normal");
+        (&["mossy_cobblestone"], &[405u16], "c:cobblestones/mossy");
+    pub const C_COBBLESTONES_NORMAL: Tag = (&["cobblestone"], &[74u16], "c:cobblestones/normal");
     pub const C_CONCRETE_POWDERS: Tag = (
         &[
             "white_concrete_powder",
@@ -22180,8 +22755,8 @@ pub mod Item {
             "black_concrete_powder",
         ],
         &[
-            737u16, 738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16, 745u16, 746u16, 747u16,
-            748u16, 749u16, 750u16, 751u16, 752u16,
+            759u16, 760u16, 761u16, 762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16,
+            770u16, 771u16, 772u16, 773u16, 774u16,
         ],
         "c:concrete_powders",
     );
@@ -22205,8 +22780,8 @@ pub mod Item {
             "black_concrete",
         ],
         &[
-            689u16, 690u16, 691u16, 692u16, 693u16, 694u16, 695u16, 696u16, 697u16, 698u16, 699u16,
-            700u16, 701u16, 702u16, 703u16, 704u16,
+            711u16, 712u16, 713u16, 714u16, 715u16, 716u16, 717u16, 718u16, 719u16, 720u16, 721u16,
+            722u16, 723u16, 724u16, 725u16, 726u16,
         ],
         "c:concretes",
     );
@@ -22224,50 +22799,50 @@ pub mod Item {
             "wheat",
         ],
         &[
-            1438u16, 413u16, 1378u16, 1198u16, 483u16, 1269u16, 1379u16, 430u16, 327u16, 1066u16,
+            1463u16, 429u16, 1403u16, 1222u16, 499u16, 1293u16, 1404u16, 446u16, 339u16, 1089u16,
         ],
         "c:crops",
     );
-    pub const C_CROPS_BEETROOT: Tag = (&["beetroot"], &[1438u16], "c:crops/beetroot");
-    pub const C_CROPS_CACTUS: Tag = (&["cactus"], &[413u16], "c:crops/cactus");
-    pub const C_CROPS_CARROT: Tag = (&["carrot"], &[1378u16], "c:crops/carrot");
-    pub const C_CROPS_COCOA_BEAN: Tag = (&["cocoa_beans"], &[1198u16], "c:crops/cocoa_bean");
-    pub const C_CROPS_MELON: Tag = (&["melon"], &[483u16], "c:crops/melon");
-    pub const C_CROPS_NETHER_WART: Tag = (&["nether_wart"], &[1269u16], "c:crops/nether_wart");
-    pub const C_CROPS_POTATO: Tag = (&["potato"], &[1379u16], "c:crops/potato");
-    pub const C_CROPS_PUMPKIN: Tag = (&["pumpkin"], &[430u16], "c:crops/pumpkin");
-    pub const C_CROPS_SUGAR_CANE: Tag = (&["sugar_cane"], &[327u16], "c:crops/sugar_cane");
-    pub const C_CROPS_WHEAT: Tag = (&["wheat"], &[1066u16], "c:crops/wheat");
+    pub const C_CROPS_BEETROOT: Tag = (&["beetroot"], &[1463u16], "c:crops/beetroot");
+    pub const C_CROPS_CACTUS: Tag = (&["cactus"], &[429u16], "c:crops/cactus");
+    pub const C_CROPS_CARROT: Tag = (&["carrot"], &[1403u16], "c:crops/carrot");
+    pub const C_CROPS_COCOA_BEAN: Tag = (&["cocoa_beans"], &[1222u16], "c:crops/cocoa_bean");
+    pub const C_CROPS_MELON: Tag = (&["melon"], &[499u16], "c:crops/melon");
+    pub const C_CROPS_NETHER_WART: Tag = (&["nether_wart"], &[1293u16], "c:crops/nether_wart");
+    pub const C_CROPS_POTATO: Tag = (&["potato"], &[1404u16], "c:crops/potato");
+    pub const C_CROPS_PUMPKIN: Tag = (&["pumpkin"], &[446u16], "c:crops/pumpkin");
+    pub const C_CROPS_SUGAR_CANE: Tag = (&["sugar_cane"], &[339u16], "c:crops/sugar_cane");
+    pub const C_CROPS_WHEAT: Tag = (&["wheat"], &[1089u16], "c:crops/wheat");
     pub const C_DRINK_CONTAINING_BOTTLE: Tag = (
         &["potion", "honey_bottle", "ominous_bottle"],
-        &[1271u16, 1533u16, 1657u16],
+        &[1295u16, 1559u16, 1685u16],
         "c:drink_containing/bottle",
     );
     pub const C_DRINK_CONTAINING_BUCKET: Tag =
-        (&["milk_bucket"], &[1134u16], "c:drink_containing/bucket");
+        (&["milk_bucket"], &[1158u16], "c:drink_containing/bucket");
     pub const C_DRINKS: Tag = (
         &["potion", "milk_bucket", "honey_bottle", "ominous_bottle"],
-        &[1271u16, 1134u16, 1533u16, 1657u16],
+        &[1295u16, 1158u16, 1559u16, 1685u16],
         "c:drinks",
     );
-    pub const C_DRINKS_HONEY: Tag = (&["honey_bottle"], &[1533u16], "c:drinks/honey");
+    pub const C_DRINKS_HONEY: Tag = (&["honey_bottle"], &[1559u16], "c:drinks/honey");
     pub const C_DRINKS_JUICE: Tag = (&[], &[], "c:drinks/juice");
     pub const C_DRINKS_MAGIC: Tag = (
         &["potion", "ominous_bottle"],
-        &[1271u16, 1657u16],
+        &[1295u16, 1685u16],
         "c:drinks/magic",
     );
-    pub const C_DRINKS_MILK: Tag = (&["milk_bucket"], &[1134u16], "c:drinks/milk");
-    pub const C_DRINKS_OMINOUS: Tag = (&["ominous_bottle"], &[1657u16], "c:drinks/ominous");
+    pub const C_DRINKS_MILK: Tag = (&["milk_bucket"], &[1158u16], "c:drinks/milk");
+    pub const C_DRINKS_OMINOUS: Tag = (&["ominous_bottle"], &[1685u16], "c:drinks/ominous");
     pub const C_DRINKS_WATER: Tag = (&[], &[], "c:drinks/water");
-    pub const C_DRINKS_WATERY: Tag = (&["potion"], &[1271u16], "c:drinks/watery");
+    pub const C_DRINKS_WATERY: Tag = (&["potion"], &[1295u16], "c:drinks/watery");
     pub const C_DUSTS: Tag = (
         &["glowstone_dust", "redstone"],
-        &[1189u16, 824u16],
+        &[1213u16, 847u16],
         "c:dusts",
     );
-    pub const C_DUSTS_GLOWSTONE: Tag = (&["glowstone_dust"], &[1189u16], "c:dusts/glowstone");
-    pub const C_DUSTS_REDSTONE: Tag = (&["redstone"], &[824u16], "c:dusts/redstone");
+    pub const C_DUSTS_GLOWSTONE: Tag = (&["glowstone_dust"], &[1213u16], "c:dusts/glowstone");
+    pub const C_DUSTS_REDSTONE: Tag = (&["redstone"], &[847u16], "c:dusts/redstone");
     pub const C_DYEABLE: Tag = (
         &[
             "bundle",
@@ -22429,22 +23004,22 @@ pub mod Item {
             "firework_star",
         ],
         &[
-            1153u16, 1550u16, 231u16, 482u16, 656u16, 596u16, 1219u16, 1220u16, 1221u16, 1222u16,
-            1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16, 1229u16, 1230u16, 1231u16,
-            1232u16, 1233u16, 1234u16, 1154u16, 1155u16, 1156u16, 1157u16, 1158u16, 1159u16,
-            1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1166u16, 1167u16, 1168u16,
-            1169u16, 1170u16, 1171u16, 1172u16, 1173u16, 1174u16, 1175u16, 1176u16, 1177u16,
-            1178u16, 1179u16, 1180u16, 1181u16, 1182u16, 1183u16, 1184u16, 1185u16, 950u16, 951u16,
-            952u16, 953u16, 954u16, 955u16, 956u16, 957u16, 958u16, 959u16, 960u16, 961u16, 962u16,
-            963u16, 964u16, 965u16, 250u16, 251u16, 252u16, 253u16, 254u16, 255u16, 256u16, 257u16,
-            258u16, 259u16, 260u16, 261u16, 262u16, 263u16, 264u16, 265u16, 580u16, 581u16, 582u16,
-            583u16, 584u16, 585u16, 586u16, 587u16, 588u16, 589u16, 590u16, 591u16, 592u16, 593u16,
-            594u16, 595u16, 282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16,
-            291u16, 292u16, 293u16, 294u16, 295u16, 296u16, 297u16, 266u16, 267u16, 268u16, 269u16,
-            270u16, 271u16, 272u16, 273u16, 274u16, 275u16, 276u16, 277u16, 278u16, 279u16, 280u16,
-            281u16, 657u16, 658u16, 659u16, 660u16, 661u16, 662u16, 663u16, 664u16, 665u16, 666u16,
-            667u16, 668u16, 669u16, 670u16, 671u16, 672u16, 1068u16, 1069u16, 1070u16, 1071u16,
-            1411u16, 1004u16, 1394u16,
+            1177u16, 1576u16, 243u16, 498u16, 678u16, 613u16, 1243u16, 1244u16, 1245u16, 1246u16,
+            1247u16, 1248u16, 1249u16, 1250u16, 1251u16, 1252u16, 1253u16, 1254u16, 1255u16,
+            1256u16, 1257u16, 1258u16, 1178u16, 1179u16, 1180u16, 1181u16, 1182u16, 1183u16,
+            1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16, 1190u16, 1191u16, 1192u16,
+            1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 1198u16, 1199u16, 1200u16, 1201u16,
+            1202u16, 1203u16, 1204u16, 1205u16, 1206u16, 1207u16, 1208u16, 1209u16, 973u16, 974u16,
+            975u16, 976u16, 977u16, 978u16, 979u16, 980u16, 981u16, 982u16, 983u16, 984u16, 985u16,
+            986u16, 987u16, 988u16, 262u16, 263u16, 264u16, 265u16, 266u16, 267u16, 268u16, 269u16,
+            270u16, 271u16, 272u16, 273u16, 274u16, 275u16, 276u16, 277u16, 597u16, 598u16, 599u16,
+            600u16, 601u16, 602u16, 603u16, 604u16, 605u16, 606u16, 607u16, 608u16, 609u16, 610u16,
+            611u16, 612u16, 294u16, 295u16, 296u16, 297u16, 298u16, 299u16, 300u16, 301u16, 302u16,
+            303u16, 304u16, 305u16, 306u16, 307u16, 308u16, 309u16, 278u16, 279u16, 280u16, 281u16,
+            282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16, 291u16, 292u16,
+            293u16, 679u16, 680u16, 681u16, 682u16, 683u16, 684u16, 685u16, 686u16, 687u16, 688u16,
+            689u16, 690u16, 691u16, 692u16, 693u16, 694u16, 1091u16, 1092u16, 1093u16, 1094u16,
+            1436u16, 1027u16, 1419u16,
         ],
         "c:dyeable",
     );
@@ -22459,7 +23034,7 @@ pub mod Item {
             "firework_star",
         ],
         &[
-            1068u16, 1069u16, 1070u16, 1071u16, 1411u16, 1004u16, 1394u16,
+            1091u16, 1092u16, 1093u16, 1094u16, 1436u16, 1027u16, 1419u16,
         ],
         "c:dyeable/dynamic",
     );
@@ -22617,21 +23192,21 @@ pub mod Item {
             "black_shulker_box",
         ],
         &[
-            1153u16, 1550u16, 231u16, 482u16, 656u16, 596u16, 1219u16, 1220u16, 1221u16, 1222u16,
-            1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16, 1229u16, 1230u16, 1231u16,
-            1232u16, 1233u16, 1234u16, 1154u16, 1155u16, 1156u16, 1157u16, 1158u16, 1159u16,
-            1160u16, 1161u16, 1162u16, 1163u16, 1164u16, 1165u16, 1166u16, 1167u16, 1168u16,
-            1169u16, 1170u16, 1171u16, 1172u16, 1173u16, 1174u16, 1175u16, 1176u16, 1177u16,
-            1178u16, 1179u16, 1180u16, 1181u16, 1182u16, 1183u16, 1184u16, 1185u16, 950u16, 951u16,
-            952u16, 953u16, 954u16, 955u16, 956u16, 957u16, 958u16, 959u16, 960u16, 961u16, 962u16,
-            963u16, 964u16, 965u16, 250u16, 251u16, 252u16, 253u16, 254u16, 255u16, 256u16, 257u16,
-            258u16, 259u16, 260u16, 261u16, 262u16, 263u16, 264u16, 265u16, 580u16, 581u16, 582u16,
-            583u16, 584u16, 585u16, 586u16, 587u16, 588u16, 589u16, 590u16, 591u16, 592u16, 593u16,
-            594u16, 595u16, 282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16,
-            291u16, 292u16, 293u16, 294u16, 295u16, 296u16, 297u16, 266u16, 267u16, 268u16, 269u16,
-            270u16, 271u16, 272u16, 273u16, 274u16, 275u16, 276u16, 277u16, 278u16, 279u16, 280u16,
-            281u16, 657u16, 658u16, 659u16, 660u16, 661u16, 662u16, 663u16, 664u16, 665u16, 666u16,
-            667u16, 668u16, 669u16, 670u16, 671u16, 672u16,
+            1177u16, 1576u16, 243u16, 498u16, 678u16, 613u16, 1243u16, 1244u16, 1245u16, 1246u16,
+            1247u16, 1248u16, 1249u16, 1250u16, 1251u16, 1252u16, 1253u16, 1254u16, 1255u16,
+            1256u16, 1257u16, 1258u16, 1178u16, 1179u16, 1180u16, 1181u16, 1182u16, 1183u16,
+            1184u16, 1185u16, 1186u16, 1187u16, 1188u16, 1189u16, 1190u16, 1191u16, 1192u16,
+            1193u16, 1194u16, 1195u16, 1196u16, 1197u16, 1198u16, 1199u16, 1200u16, 1201u16,
+            1202u16, 1203u16, 1204u16, 1205u16, 1206u16, 1207u16, 1208u16, 1209u16, 973u16, 974u16,
+            975u16, 976u16, 977u16, 978u16, 979u16, 980u16, 981u16, 982u16, 983u16, 984u16, 985u16,
+            986u16, 987u16, 988u16, 262u16, 263u16, 264u16, 265u16, 266u16, 267u16, 268u16, 269u16,
+            270u16, 271u16, 272u16, 273u16, 274u16, 275u16, 276u16, 277u16, 597u16, 598u16, 599u16,
+            600u16, 601u16, 602u16, 603u16, 604u16, 605u16, 606u16, 607u16, 608u16, 609u16, 610u16,
+            611u16, 612u16, 294u16, 295u16, 296u16, 297u16, 298u16, 299u16, 300u16, 301u16, 302u16,
+            303u16, 304u16, 305u16, 306u16, 307u16, 308u16, 309u16, 278u16, 279u16, 280u16, 281u16,
+            282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16, 291u16, 292u16,
+            293u16, 679u16, 680u16, 681u16, 682u16, 683u16, 684u16, 685u16, 686u16, 687u16, 688u16,
+            689u16, 690u16, 691u16, 692u16, 693u16, 694u16,
         ],
         "c:dyeable/simple",
     );
@@ -22783,21 +23358,21 @@ pub mod Item {
             "black_shulker_box",
         ],
         &[
-            1219u16, 1220u16, 1221u16, 1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16,
-            1228u16, 1229u16, 1230u16, 1231u16, 1232u16, 1233u16, 1234u16, 1154u16, 1155u16,
-            1156u16, 1157u16, 1158u16, 1159u16, 1160u16, 1161u16, 1162u16, 1163u16, 1164u16,
-            1165u16, 1166u16, 1167u16, 1168u16, 1169u16, 1170u16, 1171u16, 1172u16, 1173u16,
-            1174u16, 1175u16, 1176u16, 1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1182u16,
-            1183u16, 1184u16, 1185u16, 950u16, 951u16, 952u16, 953u16, 954u16, 955u16, 956u16,
-            957u16, 958u16, 959u16, 960u16, 961u16, 962u16, 963u16, 964u16, 965u16, 250u16, 251u16,
-            252u16, 253u16, 254u16, 255u16, 256u16, 257u16, 258u16, 259u16, 260u16, 261u16, 262u16,
-            263u16, 264u16, 265u16, 580u16, 581u16, 582u16, 583u16, 584u16, 585u16, 586u16, 587u16,
-            588u16, 589u16, 590u16, 591u16, 592u16, 593u16, 594u16, 595u16, 282u16, 283u16, 284u16,
-            285u16, 286u16, 287u16, 288u16, 289u16, 290u16, 291u16, 292u16, 293u16, 294u16, 295u16,
-            296u16, 297u16, 266u16, 267u16, 268u16, 269u16, 270u16, 271u16, 272u16, 273u16, 274u16,
-            275u16, 276u16, 277u16, 278u16, 279u16, 280u16, 281u16, 657u16, 658u16, 659u16, 660u16,
-            661u16, 662u16, 663u16, 664u16, 665u16, 666u16, 667u16, 668u16, 669u16, 670u16, 671u16,
-            672u16,
+            1243u16, 1244u16, 1245u16, 1246u16, 1247u16, 1248u16, 1249u16, 1250u16, 1251u16,
+            1252u16, 1253u16, 1254u16, 1255u16, 1256u16, 1257u16, 1258u16, 1178u16, 1179u16,
+            1180u16, 1181u16, 1182u16, 1183u16, 1184u16, 1185u16, 1186u16, 1187u16, 1188u16,
+            1189u16, 1190u16, 1191u16, 1192u16, 1193u16, 1194u16, 1195u16, 1196u16, 1197u16,
+            1198u16, 1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16, 1206u16,
+            1207u16, 1208u16, 1209u16, 973u16, 974u16, 975u16, 976u16, 977u16, 978u16, 979u16,
+            980u16, 981u16, 982u16, 983u16, 984u16, 985u16, 986u16, 987u16, 988u16, 262u16, 263u16,
+            264u16, 265u16, 266u16, 267u16, 268u16, 269u16, 270u16, 271u16, 272u16, 273u16, 274u16,
+            275u16, 276u16, 277u16, 597u16, 598u16, 599u16, 600u16, 601u16, 602u16, 603u16, 604u16,
+            605u16, 606u16, 607u16, 608u16, 609u16, 610u16, 611u16, 612u16, 294u16, 295u16, 296u16,
+            297u16, 298u16, 299u16, 300u16, 301u16, 302u16, 303u16, 304u16, 305u16, 306u16, 307u16,
+            308u16, 309u16, 278u16, 279u16, 280u16, 281u16, 282u16, 283u16, 284u16, 285u16, 286u16,
+            287u16, 288u16, 289u16, 290u16, 291u16, 292u16, 293u16, 679u16, 680u16, 681u16, 682u16,
+            683u16, 684u16, 685u16, 686u16, 687u16, 688u16, 689u16, 690u16, 691u16, 692u16, 693u16,
+            694u16,
         ],
         "c:dyeable/simple/redyeable",
     );
@@ -22810,7 +23385,7 @@ pub mod Item {
             "shulker_box",
             "terracotta",
         ],
-        &[1153u16, 1550u16, 231u16, 482u16, 656u16, 596u16],
+        &[1177u16, 1576u16, 243u16, 498u16, 678u16, 613u16],
         "c:dyeable/simple/undyed",
     );
     pub const C_DYED: Tag = (
@@ -23089,33 +23664,33 @@ pub mod Item {
             "black_harness",
         ],
         &[
-            1417u16, 1219u16, 1551u16, 580u16, 689u16, 737u16, 673u16, 657u16, 605u16, 621u16,
-            561u16, 250u16, 282u16, 266u16, 1154u16, 1170u16, 950u16, 1418u16, 1220u16, 1552u16,
-            581u16, 690u16, 738u16, 674u16, 658u16, 606u16, 622u16, 562u16, 251u16, 283u16, 267u16,
-            1155u16, 1171u16, 951u16, 1419u16, 1221u16, 1553u16, 582u16, 691u16, 739u16, 675u16,
-            659u16, 607u16, 623u16, 563u16, 252u16, 284u16, 268u16, 1156u16, 1172u16, 952u16,
-            1420u16, 1222u16, 1554u16, 583u16, 692u16, 740u16, 676u16, 660u16, 608u16, 624u16,
-            564u16, 253u16, 285u16, 269u16, 1157u16, 1173u16, 953u16, 1421u16, 1223u16, 1555u16,
-            584u16, 693u16, 741u16, 677u16, 661u16, 609u16, 625u16, 565u16, 254u16, 286u16, 270u16,
-            1158u16, 1174u16, 954u16, 1422u16, 1224u16, 1556u16, 585u16, 694u16, 742u16, 678u16,
-            662u16, 610u16, 626u16, 566u16, 255u16, 287u16, 271u16, 1159u16, 1175u16, 955u16,
-            1423u16, 1225u16, 1557u16, 586u16, 695u16, 743u16, 679u16, 663u16, 611u16, 627u16,
-            567u16, 256u16, 288u16, 272u16, 1160u16, 1176u16, 956u16, 1424u16, 1226u16, 1558u16,
-            587u16, 696u16, 744u16, 680u16, 664u16, 612u16, 628u16, 568u16, 257u16, 289u16, 273u16,
-            1161u16, 1177u16, 957u16, 1425u16, 1227u16, 1559u16, 588u16, 697u16, 745u16, 681u16,
-            665u16, 613u16, 629u16, 569u16, 258u16, 290u16, 274u16, 1162u16, 1178u16, 958u16,
-            1426u16, 1228u16, 1560u16, 589u16, 698u16, 746u16, 682u16, 666u16, 614u16, 630u16,
-            570u16, 259u16, 291u16, 275u16, 1163u16, 1179u16, 959u16, 1427u16, 1229u16, 1561u16,
-            590u16, 699u16, 747u16, 683u16, 667u16, 615u16, 631u16, 571u16, 260u16, 292u16, 276u16,
-            1164u16, 1180u16, 960u16, 1428u16, 1230u16, 1562u16, 591u16, 700u16, 748u16, 684u16,
-            668u16, 616u16, 632u16, 572u16, 261u16, 293u16, 277u16, 1165u16, 1181u16, 961u16,
-            1429u16, 1231u16, 1563u16, 592u16, 701u16, 749u16, 685u16, 669u16, 617u16, 633u16,
-            573u16, 262u16, 294u16, 278u16, 1166u16, 1182u16, 962u16, 1430u16, 1232u16, 1564u16,
-            593u16, 702u16, 750u16, 686u16, 670u16, 618u16, 634u16, 574u16, 263u16, 295u16, 279u16,
-            1167u16, 1183u16, 963u16, 1431u16, 1233u16, 1565u16, 594u16, 703u16, 751u16, 687u16,
-            671u16, 619u16, 635u16, 575u16, 264u16, 296u16, 280u16, 1168u16, 1184u16, 964u16,
-            1432u16, 1234u16, 1566u16, 595u16, 704u16, 752u16, 688u16, 672u16, 620u16, 636u16,
-            576u16, 265u16, 297u16, 281u16, 1169u16, 1185u16, 965u16,
+            1442u16, 1243u16, 1577u16, 597u16, 711u16, 759u16, 695u16, 679u16, 627u16, 643u16,
+            578u16, 262u16, 294u16, 278u16, 1178u16, 1194u16, 973u16, 1443u16, 1244u16, 1578u16,
+            598u16, 712u16, 760u16, 696u16, 680u16, 628u16, 644u16, 579u16, 263u16, 295u16, 279u16,
+            1179u16, 1195u16, 974u16, 1444u16, 1245u16, 1579u16, 599u16, 713u16, 761u16, 697u16,
+            681u16, 629u16, 645u16, 580u16, 264u16, 296u16, 280u16, 1180u16, 1196u16, 975u16,
+            1445u16, 1246u16, 1580u16, 600u16, 714u16, 762u16, 698u16, 682u16, 630u16, 646u16,
+            581u16, 265u16, 297u16, 281u16, 1181u16, 1197u16, 976u16, 1446u16, 1247u16, 1581u16,
+            601u16, 715u16, 763u16, 699u16, 683u16, 631u16, 647u16, 582u16, 266u16, 298u16, 282u16,
+            1182u16, 1198u16, 977u16, 1447u16, 1248u16, 1582u16, 602u16, 716u16, 764u16, 700u16,
+            684u16, 632u16, 648u16, 583u16, 267u16, 299u16, 283u16, 1183u16, 1199u16, 978u16,
+            1448u16, 1249u16, 1583u16, 603u16, 717u16, 765u16, 701u16, 685u16, 633u16, 649u16,
+            584u16, 268u16, 300u16, 284u16, 1184u16, 1200u16, 979u16, 1449u16, 1250u16, 1584u16,
+            604u16, 718u16, 766u16, 702u16, 686u16, 634u16, 650u16, 585u16, 269u16, 301u16, 285u16,
+            1185u16, 1201u16, 980u16, 1450u16, 1251u16, 1585u16, 605u16, 719u16, 767u16, 703u16,
+            687u16, 635u16, 651u16, 586u16, 270u16, 302u16, 286u16, 1186u16, 1202u16, 981u16,
+            1451u16, 1252u16, 1586u16, 606u16, 720u16, 768u16, 704u16, 688u16, 636u16, 652u16,
+            587u16, 271u16, 303u16, 287u16, 1187u16, 1203u16, 982u16, 1452u16, 1253u16, 1587u16,
+            607u16, 721u16, 769u16, 705u16, 689u16, 637u16, 653u16, 588u16, 272u16, 304u16, 288u16,
+            1188u16, 1204u16, 983u16, 1453u16, 1254u16, 1588u16, 608u16, 722u16, 770u16, 706u16,
+            690u16, 638u16, 654u16, 589u16, 273u16, 305u16, 289u16, 1189u16, 1205u16, 984u16,
+            1454u16, 1255u16, 1589u16, 609u16, 723u16, 771u16, 707u16, 691u16, 639u16, 655u16,
+            590u16, 274u16, 306u16, 290u16, 1190u16, 1206u16, 985u16, 1455u16, 1256u16, 1590u16,
+            610u16, 724u16, 772u16, 708u16, 692u16, 640u16, 656u16, 591u16, 275u16, 307u16, 291u16,
+            1191u16, 1207u16, 986u16, 1456u16, 1257u16, 1591u16, 611u16, 725u16, 773u16, 709u16,
+            693u16, 641u16, 657u16, 592u16, 276u16, 308u16, 292u16, 1192u16, 1208u16, 987u16,
+            1457u16, 1258u16, 1592u16, 612u16, 726u16, 774u16, 710u16, 694u16, 642u16, 658u16,
+            593u16, 277u16, 309u16, 293u16, 1193u16, 1209u16, 988u16,
         ],
         "c:dyed",
     );
@@ -23140,8 +23715,8 @@ pub mod Item {
             "black_harness",
         ],
         &[
-            1432u16, 1234u16, 1566u16, 595u16, 704u16, 752u16, 688u16, 672u16, 620u16, 636u16,
-            576u16, 265u16, 297u16, 281u16, 1169u16, 1185u16, 965u16,
+            1457u16, 1258u16, 1592u16, 612u16, 726u16, 774u16, 710u16, 694u16, 642u16, 658u16,
+            593u16, 277u16, 309u16, 293u16, 1193u16, 1209u16, 988u16,
         ],
         "c:dyed/black",
     );
@@ -23166,8 +23741,8 @@ pub mod Item {
             "blue_harness",
         ],
         &[
-            1428u16, 1230u16, 1562u16, 591u16, 700u16, 748u16, 684u16, 668u16, 616u16, 632u16,
-            572u16, 261u16, 293u16, 277u16, 1165u16, 1181u16, 961u16,
+            1453u16, 1254u16, 1588u16, 608u16, 722u16, 770u16, 706u16, 690u16, 638u16, 654u16,
+            589u16, 273u16, 305u16, 289u16, 1189u16, 1205u16, 984u16,
         ],
         "c:dyed/blue",
     );
@@ -23192,8 +23767,8 @@ pub mod Item {
             "brown_harness",
         ],
         &[
-            1429u16, 1231u16, 1563u16, 592u16, 701u16, 749u16, 685u16, 669u16, 617u16, 633u16,
-            573u16, 262u16, 294u16, 278u16, 1166u16, 1182u16, 962u16,
+            1454u16, 1255u16, 1589u16, 609u16, 723u16, 771u16, 707u16, 691u16, 639u16, 655u16,
+            590u16, 274u16, 306u16, 290u16, 1190u16, 1206u16, 985u16,
         ],
         "c:dyed/brown",
     );
@@ -23218,8 +23793,8 @@ pub mod Item {
             "cyan_harness",
         ],
         &[
-            1426u16, 1228u16, 1560u16, 589u16, 698u16, 746u16, 682u16, 666u16, 614u16, 630u16,
-            570u16, 259u16, 291u16, 275u16, 1163u16, 1179u16, 959u16,
+            1451u16, 1252u16, 1586u16, 606u16, 720u16, 768u16, 704u16, 688u16, 636u16, 652u16,
+            587u16, 271u16, 303u16, 287u16, 1187u16, 1203u16, 982u16,
         ],
         "c:dyed/cyan",
     );
@@ -23244,8 +23819,8 @@ pub mod Item {
             "gray_harness",
         ],
         &[
-            1424u16, 1226u16, 1558u16, 587u16, 696u16, 744u16, 680u16, 664u16, 612u16, 628u16,
-            568u16, 257u16, 289u16, 273u16, 1161u16, 1177u16, 957u16,
+            1449u16, 1250u16, 1584u16, 604u16, 718u16, 766u16, 702u16, 686u16, 634u16, 650u16,
+            585u16, 269u16, 301u16, 285u16, 1185u16, 1201u16, 980u16,
         ],
         "c:dyed/gray",
     );
@@ -23270,8 +23845,8 @@ pub mod Item {
             "green_harness",
         ],
         &[
-            1430u16, 1232u16, 1564u16, 593u16, 702u16, 750u16, 686u16, 670u16, 618u16, 634u16,
-            574u16, 263u16, 295u16, 279u16, 1167u16, 1183u16, 963u16,
+            1455u16, 1256u16, 1590u16, 610u16, 724u16, 772u16, 708u16, 692u16, 640u16, 656u16,
+            591u16, 275u16, 307u16, 291u16, 1191u16, 1207u16, 986u16,
         ],
         "c:dyed/green",
     );
@@ -23296,8 +23871,8 @@ pub mod Item {
             "light_blue_harness",
         ],
         &[
-            1420u16, 1222u16, 1554u16, 583u16, 692u16, 740u16, 676u16, 660u16, 608u16, 624u16,
-            564u16, 253u16, 285u16, 269u16, 1157u16, 1173u16, 953u16,
+            1445u16, 1246u16, 1580u16, 600u16, 714u16, 762u16, 698u16, 682u16, 630u16, 646u16,
+            581u16, 265u16, 297u16, 281u16, 1181u16, 1197u16, 976u16,
         ],
         "c:dyed/light_blue",
     );
@@ -23322,8 +23897,8 @@ pub mod Item {
             "light_gray_harness",
         ],
         &[
-            1425u16, 1227u16, 1559u16, 588u16, 697u16, 745u16, 681u16, 665u16, 613u16, 629u16,
-            569u16, 258u16, 290u16, 274u16, 1162u16, 1178u16, 958u16,
+            1450u16, 1251u16, 1585u16, 605u16, 719u16, 767u16, 703u16, 687u16, 635u16, 651u16,
+            586u16, 270u16, 302u16, 286u16, 1186u16, 1202u16, 981u16,
         ],
         "c:dyed/light_gray",
     );
@@ -23348,8 +23923,8 @@ pub mod Item {
             "lime_harness",
         ],
         &[
-            1422u16, 1224u16, 1556u16, 585u16, 694u16, 742u16, 678u16, 662u16, 610u16, 626u16,
-            566u16, 255u16, 287u16, 271u16, 1159u16, 1175u16, 955u16,
+            1447u16, 1248u16, 1582u16, 602u16, 716u16, 764u16, 700u16, 684u16, 632u16, 648u16,
+            583u16, 267u16, 299u16, 283u16, 1183u16, 1199u16, 978u16,
         ],
         "c:dyed/lime",
     );
@@ -23374,8 +23949,8 @@ pub mod Item {
             "magenta_harness",
         ],
         &[
-            1419u16, 1221u16, 1553u16, 582u16, 691u16, 739u16, 675u16, 659u16, 607u16, 623u16,
-            563u16, 252u16, 284u16, 268u16, 1156u16, 1172u16, 952u16,
+            1444u16, 1245u16, 1579u16, 599u16, 713u16, 761u16, 697u16, 681u16, 629u16, 645u16,
+            580u16, 264u16, 296u16, 280u16, 1180u16, 1196u16, 975u16,
         ],
         "c:dyed/magenta",
     );
@@ -23400,8 +23975,8 @@ pub mod Item {
             "orange_harness",
         ],
         &[
-            1418u16, 1220u16, 1552u16, 581u16, 690u16, 738u16, 674u16, 658u16, 606u16, 622u16,
-            562u16, 251u16, 283u16, 267u16, 1155u16, 1171u16, 951u16,
+            1443u16, 1244u16, 1578u16, 598u16, 712u16, 760u16, 696u16, 680u16, 628u16, 644u16,
+            579u16, 263u16, 295u16, 279u16, 1179u16, 1195u16, 974u16,
         ],
         "c:dyed/orange",
     );
@@ -23426,8 +24001,8 @@ pub mod Item {
             "pink_harness",
         ],
         &[
-            1423u16, 1225u16, 1557u16, 586u16, 695u16, 743u16, 679u16, 663u16, 611u16, 627u16,
-            567u16, 256u16, 288u16, 272u16, 1160u16, 1176u16, 956u16,
+            1448u16, 1249u16, 1583u16, 603u16, 717u16, 765u16, 701u16, 685u16, 633u16, 649u16,
+            584u16, 268u16, 300u16, 284u16, 1184u16, 1200u16, 979u16,
         ],
         "c:dyed/pink",
     );
@@ -23452,8 +24027,8 @@ pub mod Item {
             "purple_harness",
         ],
         &[
-            1427u16, 1229u16, 1561u16, 590u16, 699u16, 747u16, 683u16, 667u16, 615u16, 631u16,
-            571u16, 260u16, 292u16, 276u16, 1164u16, 1180u16, 960u16,
+            1452u16, 1253u16, 1587u16, 607u16, 721u16, 769u16, 705u16, 689u16, 637u16, 653u16,
+            588u16, 272u16, 304u16, 288u16, 1188u16, 1204u16, 983u16,
         ],
         "c:dyed/purple",
     );
@@ -23478,8 +24053,8 @@ pub mod Item {
             "red_harness",
         ],
         &[
-            1431u16, 1233u16, 1565u16, 594u16, 703u16, 751u16, 687u16, 671u16, 619u16, 635u16,
-            575u16, 264u16, 296u16, 280u16, 1168u16, 1184u16, 964u16,
+            1456u16, 1257u16, 1591u16, 611u16, 725u16, 773u16, 709u16, 693u16, 641u16, 657u16,
+            592u16, 276u16, 308u16, 292u16, 1192u16, 1208u16, 987u16,
         ],
         "c:dyed/red",
     );
@@ -23504,8 +24079,8 @@ pub mod Item {
             "white_harness",
         ],
         &[
-            1417u16, 1219u16, 1551u16, 580u16, 689u16, 737u16, 673u16, 657u16, 605u16, 621u16,
-            561u16, 250u16, 282u16, 266u16, 1154u16, 1170u16, 950u16,
+            1442u16, 1243u16, 1577u16, 597u16, 711u16, 759u16, 695u16, 679u16, 627u16, 643u16,
+            578u16, 262u16, 294u16, 278u16, 1178u16, 1194u16, 973u16,
         ],
         "c:dyed/white",
     );
@@ -23530,8 +24105,8 @@ pub mod Item {
             "yellow_harness",
         ],
         &[
-            1421u16, 1223u16, 1555u16, 584u16, 693u16, 741u16, 677u16, 661u16, 609u16, 625u16,
-            565u16, 254u16, 286u16, 270u16, 1158u16, 1174u16, 954u16,
+            1446u16, 1247u16, 1581u16, 601u16, 715u16, 763u16, 699u16, 683u16, 631u16, 647u16,
+            582u16, 266u16, 298u16, 282u16, 1182u16, 1198u16, 977u16,
         ],
         "c:dyed/yellow",
     );
@@ -23555,30 +24130,30 @@ pub mod Item {
             "black_dye",
         ],
         &[
-            1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16, 1206u16, 1207u16,
-            1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 1214u16,
+            1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16, 1229u16, 1230u16, 1231u16,
+            1232u16, 1233u16, 1234u16, 1235u16, 1236u16, 1237u16, 1238u16,
         ],
         "c:dyes",
     );
-    pub const C_DYES_BLACK: Tag = (&["black_dye"], &[1214u16], "c:dyes/black");
-    pub const C_DYES_BLUE: Tag = (&["blue_dye"], &[1210u16], "c:dyes/blue");
-    pub const C_DYES_BROWN: Tag = (&["brown_dye"], &[1211u16], "c:dyes/brown");
-    pub const C_DYES_CYAN: Tag = (&["cyan_dye"], &[1208u16], "c:dyes/cyan");
-    pub const C_DYES_GRAY: Tag = (&["gray_dye"], &[1206u16], "c:dyes/gray");
-    pub const C_DYES_GREEN: Tag = (&["green_dye"], &[1212u16], "c:dyes/green");
-    pub const C_DYES_LIGHT_BLUE: Tag = (&["light_blue_dye"], &[1202u16], "c:dyes/light_blue");
-    pub const C_DYES_LIGHT_GRAY: Tag = (&["light_gray_dye"], &[1207u16], "c:dyes/light_gray");
-    pub const C_DYES_LIME: Tag = (&["lime_dye"], &[1204u16], "c:dyes/lime");
-    pub const C_DYES_MAGENTA: Tag = (&["magenta_dye"], &[1201u16], "c:dyes/magenta");
-    pub const C_DYES_ORANGE: Tag = (&["orange_dye"], &[1200u16], "c:dyes/orange");
-    pub const C_DYES_PINK: Tag = (&["pink_dye"], &[1205u16], "c:dyes/pink");
-    pub const C_DYES_PURPLE: Tag = (&["purple_dye"], &[1209u16], "c:dyes/purple");
-    pub const C_DYES_RED: Tag = (&["red_dye"], &[1213u16], "c:dyes/red");
-    pub const C_DYES_WHITE: Tag = (&["white_dye"], &[1199u16], "c:dyes/white");
-    pub const C_DYES_YELLOW: Tag = (&["yellow_dye"], &[1203u16], "c:dyes/yellow");
+    pub const C_DYES_BLACK: Tag = (&["black_dye"], &[1238u16], "c:dyes/black");
+    pub const C_DYES_BLUE: Tag = (&["blue_dye"], &[1234u16], "c:dyes/blue");
+    pub const C_DYES_BROWN: Tag = (&["brown_dye"], &[1235u16], "c:dyes/brown");
+    pub const C_DYES_CYAN: Tag = (&["cyan_dye"], &[1232u16], "c:dyes/cyan");
+    pub const C_DYES_GRAY: Tag = (&["gray_dye"], &[1230u16], "c:dyes/gray");
+    pub const C_DYES_GREEN: Tag = (&["green_dye"], &[1236u16], "c:dyes/green");
+    pub const C_DYES_LIGHT_BLUE: Tag = (&["light_blue_dye"], &[1226u16], "c:dyes/light_blue");
+    pub const C_DYES_LIGHT_GRAY: Tag = (&["light_gray_dye"], &[1231u16], "c:dyes/light_gray");
+    pub const C_DYES_LIME: Tag = (&["lime_dye"], &[1228u16], "c:dyes/lime");
+    pub const C_DYES_MAGENTA: Tag = (&["magenta_dye"], &[1225u16], "c:dyes/magenta");
+    pub const C_DYES_ORANGE: Tag = (&["orange_dye"], &[1224u16], "c:dyes/orange");
+    pub const C_DYES_PINK: Tag = (&["pink_dye"], &[1229u16], "c:dyes/pink");
+    pub const C_DYES_PURPLE: Tag = (&["purple_dye"], &[1233u16], "c:dyes/purple");
+    pub const C_DYES_RED: Tag = (&["red_dye"], &[1237u16], "c:dyes/red");
+    pub const C_DYES_WHITE: Tag = (&["white_dye"], &[1223u16], "c:dyes/white");
+    pub const C_DYES_YELLOW: Tag = (&["yellow_dye"], &[1227u16], "c:dyes/yellow");
     pub const C_EGGS: Tag = (
         &["egg", "brown_egg", "blue_egg"],
-        &[1148u16, 1150u16, 1149u16],
+        &[1172u16, 1174u16, 1173u16],
         "c:eggs",
     );
     pub const C_ENCHANTABLES: Tag = (
@@ -23677,23 +24252,23 @@ pub mod Item {
             "compass",
         ],
         &[
-            1071u16, 1075u16, 1079u16, 1091u16, 1083u16, 1087u16, 1095u16, 1070u16, 1074u16,
-            1078u16, 1090u16, 1082u16, 1086u16, 1094u16, 1069u16, 1073u16, 1077u16, 1089u16,
-            1081u16, 1085u16, 1093u16, 1068u16, 1072u16, 1076u16, 1088u16, 1080u16, 1084u16,
-            1092u16, 1001u16, 974u16, 1386u16, 1388u16, 1387u16, 1384u16, 1385u16, 1389u16,
-            1390u16, 431u16, 1050u16, 1035u16, 1040u16, 1055u16, 1025u16, 1045u16, 1030u16,
-            1452u16, 1448u16, 1451u16, 1453u16, 1447u16, 1450u16, 1449u16, 1053u16, 1038u16,
-            1043u16, 1058u16, 1028u16, 1048u16, 1033u16, 1374u16, 1052u16, 1037u16, 1042u16,
-            1057u16, 1027u16, 1047u16, 1032u16, 1051u16, 1036u16, 1041u16, 1056u16, 1026u16,
-            1046u16, 1031u16, 1054u16, 1039u16, 1044u16, 1059u16, 1029u16, 1049u16, 1034u16,
-            1255u16, 1186u16, 1483u16, 1008u16, 1491u16, 1446u16, 1005u16, 1578u16, 971u16, 972u16,
-            1151u16,
+            1094u16, 1098u16, 1102u16, 1114u16, 1106u16, 1110u16, 1118u16, 1093u16, 1097u16,
+            1101u16, 1113u16, 1105u16, 1109u16, 1117u16, 1092u16, 1096u16, 1100u16, 1112u16,
+            1104u16, 1108u16, 1116u16, 1091u16, 1095u16, 1099u16, 1111u16, 1103u16, 1107u16,
+            1115u16, 1024u16, 997u16, 1411u16, 1413u16, 1412u16, 1409u16, 1410u16, 1414u16,
+            1415u16, 447u16, 1073u16, 1058u16, 1063u16, 1078u16, 1048u16, 1068u16, 1053u16,
+            1477u16, 1473u16, 1476u16, 1478u16, 1472u16, 1475u16, 1474u16, 1076u16, 1061u16,
+            1066u16, 1081u16, 1051u16, 1071u16, 1056u16, 1399u16, 1075u16, 1060u16, 1065u16,
+            1080u16, 1050u16, 1070u16, 1055u16, 1074u16, 1059u16, 1064u16, 1079u16, 1049u16,
+            1069u16, 1054u16, 1077u16, 1062u16, 1067u16, 1082u16, 1052u16, 1072u16, 1057u16,
+            1279u16, 1210u16, 1509u16, 1031u16, 1517u16, 1471u16, 1028u16, 1606u16, 994u16, 995u16,
+            1175u16,
         ],
         "c:enchantables",
     );
-    pub const C_END_STONES: Tag = (&["end_stone"], &[509u16], "c:end_stones");
-    pub const C_ENDER_PEARLS: Tag = (&["ender_pearl"], &[1265u16], "c:ender_pearls");
-    pub const C_FEATHERS: Tag = (&["feather"], &[1063u16], "c:feathers");
+    pub const C_END_STONES: Tag = (&["end_stone"], &[526u16], "c:end_stones");
+    pub const C_ENDER_PEARLS: Tag = (&["ender_pearl"], &[1289u16], "c:ender_pearls");
+    pub const C_FEATHERS: Tag = (&["feather"], &[1086u16], "c:feathers");
     pub const C_FENCE_GATES: Tag = (
         &[
             "oak_fence_gate",
@@ -23710,8 +24285,8 @@ pub mod Item {
             "pale_oak_fence_gate",
         ],
         &[
-            932u16, 933u16, 934u16, 935u16, 936u16, 938u16, 943u16, 944u16, 940u16, 942u16, 937u16,
-            939u16,
+            955u16, 956u16, 957u16, 958u16, 959u16, 961u16, 966u16, 967u16, 963u16, 965u16, 960u16,
+            962u16,
         ],
         "c:fence_gates",
     );
@@ -23731,8 +24306,8 @@ pub mod Item {
             "pale_oak_fence_gate",
         ],
         &[
-            932u16, 933u16, 934u16, 935u16, 936u16, 938u16, 943u16, 944u16, 940u16, 942u16, 937u16,
-            939u16,
+            955u16, 956u16, 957u16, 958u16, 959u16, 961u16, 966u16, 967u16, 963u16, 965u16, 960u16,
+            962u16,
         ],
         "c:fence_gates/wooden",
     );
@@ -23753,13 +24328,13 @@ pub mod Item {
             "nether_brick_fence",
         ],
         &[
-            417u16, 418u16, 419u16, 420u16, 421u16, 423u16, 428u16, 429u16, 425u16, 427u16, 422u16,
-            424u16, 501u16,
+            433u16, 434u16, 435u16, 436u16, 437u16, 439u16, 444u16, 445u16, 441u16, 443u16, 438u16,
+            440u16, 517u16,
         ],
         "c:fences",
     );
     pub const C_FENCES_NETHER_BRICK: Tag =
-        (&["nether_brick_fence"], &[501u16], "c:fences/nether_brick");
+        (&["nether_brick_fence"], &[517u16], "c:fences/nether_brick");
     pub const C_FENCES_WOODEN: Tag = (
         &[
             "oak_fence",
@@ -23776,12 +24351,12 @@ pub mod Item {
             "pale_oak_fence",
         ],
         &[
-            417u16, 418u16, 419u16, 420u16, 421u16, 423u16, 428u16, 429u16, 425u16, 427u16, 422u16,
-            424u16,
+            433u16, 434u16, 435u16, 436u16, 437u16, 439u16, 444u16, 445u16, 441u16, 443u16, 438u16,
+            440u16,
         ],
         "c:fences/wooden",
     );
-    pub const C_FERTILIZERS: Tag = (&["bone_meal"], &[1215u16], "c:fertilizers");
+    pub const C_FERTILIZERS: Tag = (&["bone_meal"], &[1239u16], "c:fertilizers");
     pub const C_FLOWERS: Tag = (
         &[
             "cherry_leaves",
@@ -23816,9 +24391,9 @@ pub mod Item {
             "pitcher_plant",
         ],
         &[
-            220u16, 228u16, 243u16, 85u16, 329u16, 330u16, 398u16, 316u16, 414u16, 298u16, 302u16,
-            303u16, 304u16, 305u16, 306u16, 307u16, 308u16, 309u16, 310u16, 311u16, 312u16, 313u16,
-            314u16, 300u16, 301u16, 599u16, 600u16, 602u16, 601u16, 315u16,
+            232u16, 240u16, 255u16, 97u16, 341u16, 342u16, 410u16, 328u16, 430u16, 310u16, 314u16,
+            315u16, 316u16, 317u16, 318u16, 319u16, 320u16, 321u16, 322u16, 323u16, 324u16, 325u16,
+            326u16, 312u16, 313u16, 621u16, 622u16, 624u16, 623u16, 327u16,
         ],
         "c:flowers",
     );
@@ -23842,14 +24417,14 @@ pub mod Item {
             "closed_eyeblossom",
         ],
         &[
-            298u16, 302u16, 303u16, 304u16, 305u16, 306u16, 307u16, 308u16, 309u16, 310u16, 311u16,
-            312u16, 313u16, 314u16, 300u16, 301u16,
+            310u16, 314u16, 315u16, 316u16, 317u16, 318u16, 319u16, 320u16, 321u16, 322u16, 323u16,
+            324u16, 325u16, 326u16, 312u16, 313u16,
         ],
         "c:flowers/small",
     );
     pub const C_FLOWERS_TALL: Tag = (
         &["sunflower", "lilac", "peony", "rose_bush", "pitcher_plant"],
-        &[599u16, 600u16, 602u16, 601u16, 315u16],
+        &[621u16, 622u16, 624u16, 623u16, 327u16],
         "c:flowers/tall",
     );
     pub const C_FOODS: Tag = (
@@ -23898,24 +24473,24 @@ pub mod Item {
             "rotten_flesh",
         ],
         &[
-            1380u16, 1392u16, 1533u16, 1657u16, 1257u16, 1007u16, 1100u16, 1101u16, 1434u16,
-            1256u16, 1378u16, 1383u16, 1379u16, 1438u16, 1525u16, 1526u16, 1067u16, 1236u16,
-            1260u16, 1097u16, 1262u16, 1400u16, 1415u16, 1190u16, 1191u16, 1192u16, 1193u16,
-            1261u16, 1098u16, 1263u16, 1401u16, 1416u16, 1194u16, 1195u16, 1440u16, 1061u16,
-            1402u16, 1492u16, 1218u16, 1381u16, 1272u16, 1264u16,
+            1405u16, 1417u16, 1559u16, 1685u16, 1281u16, 1030u16, 1123u16, 1124u16, 1459u16,
+            1280u16, 1403u16, 1408u16, 1404u16, 1463u16, 1551u16, 1552u16, 1090u16, 1260u16,
+            1284u16, 1120u16, 1286u16, 1425u16, 1440u16, 1214u16, 1215u16, 1216u16, 1217u16,
+            1285u16, 1121u16, 1287u16, 1426u16, 1441u16, 1218u16, 1219u16, 1465u16, 1084u16,
+            1427u16, 1518u16, 1242u16, 1406u16, 1296u16, 1288u16,
         ],
         "c:foods",
     );
     pub const C_FOODS_BERRY: Tag = (
         &["sweet_berries", "glow_berries"],
-        &[1525u16, 1526u16],
+        &[1551u16, 1552u16],
         "c:foods/berry",
     );
-    pub const C_FOODS_BREAD: Tag = (&["bread"], &[1067u16], "c:foods/bread");
+    pub const C_FOODS_BREAD: Tag = (&["bread"], &[1090u16], "c:foods/bread");
     pub const C_FOODS_CANDY: Tag = (&[], &[], "c:foods/candy");
     pub const C_FOODS_COOKED_FISH: Tag = (
         &["cooked_cod", "cooked_salmon"],
-        &[1194u16, 1195u16],
+        &[1218u16, 1219u16],
         "c:foods/cooked_fish",
     );
     pub const C_FOODS_COOKED_MEAT: Tag = (
@@ -23926,13 +24501,13 @@ pub mod Item {
             "cooked_rabbit",
             "cooked_mutton",
         ],
-        &[1261u16, 1098u16, 1263u16, 1401u16, 1416u16],
+        &[1285u16, 1121u16, 1287u16, 1426u16, 1441u16],
         "c:foods/cooked_meat",
     );
-    pub const C_FOODS_COOKIE: Tag = (&["cookie"], &[1236u16], "c:foods/cookie");
+    pub const C_FOODS_COOKIE: Tag = (&["cookie"], &[1260u16], "c:foods/cookie");
     pub const C_FOODS_DOUGH: Tag = (&[], &[], "c:foods/dough");
     pub const C_FOODS_EDIBLE_WHEN_PLACED: Tag =
-        (&["cake"], &[1218u16], "c:foods/edible_when_placed");
+        (&["cake"], &[1242u16], "c:foods/edible_when_placed");
     pub const C_FOODS_FOOD_POISONING: Tag = (
         &[
             "poisonous_potato",
@@ -23941,7 +24516,7 @@ pub mod Item {
             "chicken",
             "rotten_flesh",
         ],
-        &[1381u16, 1193u16, 1272u16, 1262u16, 1264u16],
+        &[1406u16, 1217u16, 1296u16, 1286u16, 1288u16],
         "c:foods/food_poisoning",
     );
     pub const C_FOODS_FRUIT: Tag = (
@@ -23952,23 +24527,23 @@ pub mod Item {
             "chorus_fruit",
             "melon_slice",
         ],
-        &[1007u16, 1100u16, 1101u16, 1434u16, 1256u16],
+        &[1030u16, 1123u16, 1124u16, 1459u16, 1280u16],
         "c:foods/fruit",
     );
     pub const C_FOODS_GOLDEN: Tag = (
         &["golden_apple", "enchanted_golden_apple", "golden_carrot"],
-        &[1100u16, 1101u16, 1383u16],
+        &[1123u16, 1124u16, 1408u16],
         "c:foods/golden",
     );
-    pub const C_FOODS_PIE: Tag = (&["pumpkin_pie"], &[1392u16], "c:foods/pie");
+    pub const C_FOODS_PIE: Tag = (&["pumpkin_pie"], &[1417u16], "c:foods/pie");
     pub const C_FOODS_RAW_FISH: Tag = (
         &["cod", "salmon", "tropical_fish", "pufferfish"],
-        &[1190u16, 1191u16, 1192u16, 1193u16],
+        &[1214u16, 1215u16, 1216u16, 1217u16],
         "c:foods/raw_fish",
     );
     pub const C_FOODS_RAW_MEAT: Tag = (
         &["beef", "porkchop", "chicken", "rabbit", "mutton"],
-        &[1260u16, 1097u16, 1262u16, 1400u16, 1415u16],
+        &[1284u16, 1120u16, 1286u16, 1425u16, 1440u16],
         "c:foods/raw_meat",
     );
     pub const C_FOODS_SOUP: Tag = (
@@ -23978,12 +24553,12 @@ pub mod Item {
             "rabbit_stew",
             "suspicious_stew",
         ],
-        &[1440u16, 1061u16, 1402u16, 1492u16],
+        &[1465u16, 1084u16, 1427u16, 1518u16],
         "c:foods/soup",
     );
     pub const C_FOODS_VEGETABLE: Tag = (
         &["carrot", "golden_carrot", "potato", "beetroot"],
-        &[1378u16, 1383u16, 1379u16, 1438u16],
+        &[1403u16, 1408u16, 1404u16, 1463u16],
         "c:foods/vegetable",
     );
     pub const C_FROGLIGHTS: Tag = (
@@ -23992,7 +24567,7 @@ pub mod Item {
             "pearlescent_froglight",
             "verdant_froglight",
         ],
-        &[1573u16, 1575u16, 1574u16],
+        &[1601u16, 1603u16, 1602u16],
         "c:froglights",
     );
     pub const C_GEMS: Tag = (
@@ -24004,15 +24579,15 @@ pub mod Item {
             "prismarine_crystals",
             "quartz",
         ],
-        &[1016u16, 1012u16, 1013u16, 1014u16, 1399u16, 1015u16],
+        &[1039u16, 1035u16, 1036u16, 1037u16, 1424u16, 1038u16],
         "c:gems",
     );
-    pub const C_GEMS_AMETHYST: Tag = (&["amethyst_shard"], &[1016u16], "c:gems/amethyst");
-    pub const C_GEMS_DIAMOND: Tag = (&["diamond"], &[1012u16], "c:gems/diamond");
-    pub const C_GEMS_EMERALD: Tag = (&["emerald"], &[1013u16], "c:gems/emerald");
-    pub const C_GEMS_LAPIS: Tag = (&["lapis_lazuli"], &[1014u16], "c:gems/lapis");
-    pub const C_GEMS_PRISMARINE: Tag = (&["prismarine_crystals"], &[1399u16], "c:gems/prismarine");
-    pub const C_GEMS_QUARTZ: Tag = (&["quartz"], &[1015u16], "c:gems/quartz");
+    pub const C_GEMS_AMETHYST: Tag = (&["amethyst_shard"], &[1039u16], "c:gems/amethyst");
+    pub const C_GEMS_DIAMOND: Tag = (&["diamond"], &[1035u16], "c:gems/diamond");
+    pub const C_GEMS_EMERALD: Tag = (&["emerald"], &[1036u16], "c:gems/emerald");
+    pub const C_GEMS_LAPIS: Tag = (&["lapis_lazuli"], &[1037u16], "c:gems/lapis");
+    pub const C_GEMS_PRISMARINE: Tag = (&["prismarine_crystals"], &[1424u16], "c:gems/prismarine");
+    pub const C_GEMS_QUARTZ: Tag = (&["quartz"], &[1038u16], "c:gems/quartz");
     pub const C_GLASS_BLOCKS: Tag = (
         &[
             "glass",
@@ -24035,8 +24610,8 @@ pub mod Item {
             "tinted_glass",
         ],
         &[
-            231u16, 605u16, 606u16, 607u16, 608u16, 609u16, 610u16, 611u16, 612u16, 613u16, 614u16,
-            615u16, 616u16, 617u16, 618u16, 619u16, 620u16, 232u16,
+            243u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16,
+            637u16, 638u16, 639u16, 640u16, 641u16, 642u16, 244u16,
         ],
         "c:glass_blocks",
     );
@@ -24061,13 +24636,13 @@ pub mod Item {
             "black_stained_glass",
         ],
         &[
-            231u16, 605u16, 606u16, 607u16, 608u16, 609u16, 610u16, 611u16, 612u16, 613u16, 614u16,
-            615u16, 616u16, 617u16, 618u16, 619u16, 620u16,
+            243u16, 627u16, 628u16, 629u16, 630u16, 631u16, 632u16, 633u16, 634u16, 635u16, 636u16,
+            637u16, 638u16, 639u16, 640u16, 641u16, 642u16,
         ],
         "c:glass_blocks/cheap",
     );
-    pub const C_GLASS_BLOCKS_COLORLESS: Tag = (&["glass"], &[231u16], "c:glass_blocks/colorless");
-    pub const C_GLASS_BLOCKS_TINTED: Tag = (&["tinted_glass"], &[232u16], "c:glass_blocks/tinted");
+    pub const C_GLASS_BLOCKS_COLORLESS: Tag = (&["glass"], &[243u16], "c:glass_blocks/colorless");
+    pub const C_GLASS_BLOCKS_TINTED: Tag = (&["tinted_glass"], &[244u16], "c:glass_blocks/tinted");
     pub const C_GLASS_PANES: Tag = (
         &[
             "white_stained_glass_pane",
@@ -24089,13 +24664,13 @@ pub mod Item {
             "glass_pane",
         ],
         &[
-            621u16, 622u16, 623u16, 624u16, 625u16, 626u16, 627u16, 628u16, 629u16, 630u16, 631u16,
-            632u16, 633u16, 634u16, 635u16, 636u16, 482u16,
+            643u16, 644u16, 645u16, 646u16, 647u16, 648u16, 649u16, 650u16, 651u16, 652u16, 653u16,
+            654u16, 655u16, 656u16, 657u16, 658u16, 498u16,
         ],
         "c:glass_panes",
     );
     pub const C_GLASS_PANES_COLORLESS: Tag =
-        (&["glass_pane"], &[482u16], "c:glass_panes/colorless");
+        (&["glass_pane"], &[498u16], "c:glass_panes/colorless");
     pub const C_GLAZED_TERRACOTTAS: Tag = (
         &[
             "white_glazed_terracotta",
@@ -24116,13 +24691,13 @@ pub mod Item {
             "black_glazed_terracotta",
         ],
         &[
-            673u16, 674u16, 675u16, 676u16, 677u16, 678u16, 679u16, 680u16, 681u16, 682u16, 683u16,
-            684u16, 685u16, 686u16, 687u16, 688u16,
+            695u16, 696u16, 697u16, 698u16, 699u16, 700u16, 701u16, 702u16, 703u16, 704u16, 705u16,
+            706u16, 707u16, 708u16, 709u16, 710u16,
         ],
         "c:glazed_terracottas",
     );
-    pub const C_GRAVELS: Tag = (&["gravel"], &[92u16], "c:gravels");
-    pub const C_GUNPOWDERS: Tag = (&["gunpowder"], &[1064u16], "c:gunpowders");
+    pub const C_GRAVELS: Tag = (&["gravel"], &[104u16], "c:gravels");
+    pub const C_GUNPOWDERS: Tag = (&["gunpowder"], &[1087u16], "c:gunpowders");
     pub const C_HIDDEN_FROM_RECIPE_VIEWERS: Tag = (&[], &[], "c:hidden_from_recipe_viewers");
     pub const C_INGOTS: Tag = (
         &[
@@ -24131,17 +24706,17 @@ pub mod Item {
             "gold_ingot",
             "netherite_ingot",
         ],
-        &[1020u16, 1018u16, 1022u16, 1023u16],
+        &[1043u16, 1041u16, 1045u16, 1046u16],
         "c:ingots",
     );
-    pub const C_INGOTS_COPPER: Tag = (&["copper_ingot"], &[1020u16], "c:ingots/copper");
-    pub const C_INGOTS_GOLD: Tag = (&["gold_ingot"], &[1022u16], "c:ingots/gold");
-    pub const C_INGOTS_IRON: Tag = (&["iron_ingot"], &[1018u16], "c:ingots/iron");
-    pub const C_INGOTS_NETHERITE: Tag = (&["netherite_ingot"], &[1023u16], "c:ingots/netherite");
-    pub const C_LEATHERS: Tag = (&["leather"], &[1133u16], "c:leathers");
+    pub const C_INGOTS_COPPER: Tag = (&["copper_ingot"], &[1043u16], "c:ingots/copper");
+    pub const C_INGOTS_GOLD: Tag = (&["gold_ingot"], &[1045u16], "c:ingots/gold");
+    pub const C_INGOTS_IRON: Tag = (&["iron_ingot"], &[1041u16], "c:ingots/iron");
+    pub const C_INGOTS_NETHERITE: Tag = (&["netherite_ingot"], &[1046u16], "c:ingots/netherite");
+    pub const C_LEATHERS: Tag = (&["leather"], &[1157u16], "c:leathers");
     pub const C_MUSHROOMS: Tag = (
         &["brown_mushroom", "red_mushroom", "shelf_mushroom"],
-        &[317u16, 318u16, 319u16],
+        &[329u16, 330u16, 331u16],
         "c:mushrooms",
     );
     pub const C_MUSIC_DISCS: Tag = (
@@ -24170,9 +24745,9 @@ pub mod Item {
             "music_disc_bounce",
         ],
         &[
-            1460u16, 1461u16, 1462u16, 1464u16, 1467u16, 1469u16, 1470u16, 1471u16, 1472u16,
-            1473u16, 1474u16, 1475u16, 1476u16, 1478u16, 1479u16, 1477u16, 1465u16, 1466u16,
-            1480u16, 1481u16, 1468u16, 1463u16,
+            1485u16, 1486u16, 1487u16, 1489u16, 1492u16, 1495u16, 1496u16, 1497u16, 1498u16,
+            1499u16, 1500u16, 1501u16, 1502u16, 1504u16, 1505u16, 1503u16, 1490u16, 1491u16,
+            1506u16, 1507u16, 1494u16, 1488u16,
         ],
         "c:music_discs",
     );
@@ -24193,14 +24768,14 @@ pub mod Item {
             "warped_stem",
         ],
         &[
-            167u16, 177u16, 165u16, 168u16, 170u16, 166u16, 171u16, 163u16, 169u16, 164u16, 172u16,
-            175u16, 176u16,
+            179u16, 189u16, 177u16, 180u16, 182u16, 178u16, 183u16, 175u16, 181u16, 176u16, 184u16,
+            187u16, 188u16,
         ],
         "c:natural_logs",
     );
     pub const C_NATURAL_LOGS_NETHER: Tag = (
         &["crimson_stem", "warped_stem"],
-        &[175u16, 176u16],
+        &[187u16, 188u16],
         "c:natural_logs/nether",
     );
     pub const C_NATURAL_LOGS_OVERWORLD: Tag = (
@@ -24218,7 +24793,7 @@ pub mod Item {
             "poplar_log",
         ],
         &[
-            167u16, 177u16, 165u16, 168u16, 170u16, 166u16, 171u16, 163u16, 169u16, 164u16, 172u16,
+            179u16, 189u16, 177u16, 180u16, 182u16, 178u16, 183u16, 175u16, 181u16, 176u16, 184u16,
         ],
         "c:natural_logs/overworld",
     );
@@ -24238,33 +24813,33 @@ pub mod Item {
             "warped_hyphae",
         ],
         &[
-            207u16, 205u16, 208u16, 210u16, 206u16, 211u16, 203u16, 209u16, 204u16, 212u16, 213u16,
-            214u16,
+            219u16, 217u16, 220u16, 222u16, 218u16, 223u16, 215u16, 221u16, 216u16, 224u16, 225u16,
+            226u16,
         ],
         "c:natural_woods",
     );
-    pub const C_NETHER_STARS: Tag = (&["nether_star"], &[1391u16], "c:nether_stars");
-    pub const C_NETHERRACKS: Tag = (&["netherrack"], &[433u16], "c:netherracks");
+    pub const C_NETHER_STARS: Tag = (&["nether_star"], &[1416u16], "c:nether_stars");
+    pub const C_NETHERRACKS: Tag = (&["netherrack"], &[449u16], "c:netherracks");
     pub const C_NUGGETS: Tag = (
         &["copper_nugget", "iron_nugget", "gold_nugget"],
-        &[1457u16, 1456u16, 1268u16],
+        &[1482u16, 1481u16, 1292u16],
         "c:nuggets",
     );
-    pub const C_NUGGETS_COPPER: Tag = (&["copper_nugget"], &[1457u16], "c:nuggets/copper");
-    pub const C_NUGGETS_GOLD: Tag = (&["gold_nugget"], &[1268u16], "c:nuggets/gold");
-    pub const C_NUGGETS_IRON: Tag = (&["iron_nugget"], &[1456u16], "c:nuggets/iron");
+    pub const C_NUGGETS_COPPER: Tag = (&["copper_nugget"], &[1482u16], "c:nuggets/copper");
+    pub const C_NUGGETS_GOLD: Tag = (&["gold_nugget"], &[1292u16], "c:nuggets/gold");
+    pub const C_NUGGETS_IRON: Tag = (&["iron_nugget"], &[1481u16], "c:nuggets/iron");
     pub const C_OBSIDIANS: Tag = (
         &["obsidian", "crying_obsidian"],
-        &[394u16, 1536u16],
+        &[406u16, 1562u16],
         "c:obsidians",
     );
-    pub const C_OBSIDIANS_CRYING: Tag = (&["crying_obsidian"], &[1536u16], "c:obsidians/crying");
-    pub const C_OBSIDIANS_NORMAL: Tag = (&["obsidian"], &[394u16], "c:obsidians/normal");
+    pub const C_OBSIDIANS_CRYING: Tag = (&["crying_obsidian"], &[1562u16], "c:obsidians/crying");
+    pub const C_OBSIDIANS_NORMAL: Tag = (&["obsidian"], &[406u16], "c:obsidians/normal");
     pub const C_ORE_BEARING_GROUND_DEEPSLATE: Tag =
         (&["deepslate"], &[8u16], "c:ore_bearing_ground/deepslate");
     pub const C_ORE_BEARING_GROUND_NETHERRACK: Tag = (
         &["netherrack"],
-        &[433u16],
+        &[449u16],
         "c:ore_bearing_ground/netherrack",
     );
     pub const C_ORE_BEARING_GROUND_STONE: Tag = (&["stone"], &[1u16], "c:ore_bearing_ground/stone");
@@ -24277,7 +24852,7 @@ pub mod Item {
             "lapis_ore",
             "redstone_ore",
         ],
-        &[97u16, 98u16, 106u16, 102u16, 105u16, 101u16],
+        &[109u16, 110u16, 118u16, 114u16, 117u16, 113u16],
         "c:ore_rates/dense",
     );
     pub const C_ORE_RATES_SINGULAR: Tag = (
@@ -24296,12 +24871,12 @@ pub mod Item {
             "nether_quartz_ore",
         ],
         &[
-            111u16, 93u16, 94u16, 108u16, 104u16, 100u16, 96u16, 107u16, 103u16, 99u16, 95u16,
-            110u16,
+            123u16, 105u16, 106u16, 120u16, 116u16, 112u16, 108u16, 119u16, 115u16, 111u16, 107u16,
+            122u16,
         ],
         "c:ore_rates/singular",
     );
-    pub const C_ORE_RATES_SPARSE: Tag = (&["nether_gold_ore"], &[109u16], "c:ore_rates/sparse");
+    pub const C_ORE_RATES_SPARSE: Tag = (&["nether_gold_ore"], &[121u16], "c:ore_rates/sparse");
     pub const C_ORES: Tag = (
         &[
             "coal_ore",
@@ -24325,52 +24900,52 @@ pub mod Item {
             "nether_quartz_ore",
         ],
         &[
-            93u16, 94u16, 97u16, 98u16, 107u16, 108u16, 103u16, 104u16, 99u16, 109u16, 100u16,
-            95u16, 96u16, 105u16, 106u16, 111u16, 101u16, 102u16, 110u16,
+            105u16, 106u16, 109u16, 110u16, 119u16, 120u16, 115u16, 116u16, 111u16, 121u16, 112u16,
+            107u16, 108u16, 117u16, 118u16, 123u16, 113u16, 114u16, 122u16,
         ],
         "c:ores",
     );
     pub const C_ORES_COAL: Tag = (
         &["coal_ore", "deepslate_coal_ore"],
-        &[93u16, 94u16],
+        &[105u16, 106u16],
         "c:ores/coal",
     );
     pub const C_ORES_COPPER: Tag = (
         &["copper_ore", "deepslate_copper_ore"],
-        &[97u16, 98u16],
+        &[109u16, 110u16],
         "c:ores/copper",
     );
     pub const C_ORES_DIAMOND: Tag = (
         &["diamond_ore", "deepslate_diamond_ore"],
-        &[107u16, 108u16],
+        &[119u16, 120u16],
         "c:ores/diamond",
     );
     pub const C_ORES_EMERALD: Tag = (
         &["emerald_ore", "deepslate_emerald_ore"],
-        &[103u16, 104u16],
+        &[115u16, 116u16],
         "c:ores/emerald",
     );
     pub const C_ORES_GOLD: Tag = (
         &["gold_ore", "nether_gold_ore", "deepslate_gold_ore"],
-        &[99u16, 109u16, 100u16],
+        &[111u16, 121u16, 112u16],
         "c:ores/gold",
     );
     pub const C_ORES_IRON: Tag = (
         &["iron_ore", "deepslate_iron_ore"],
-        &[95u16, 96u16],
+        &[107u16, 108u16],
         "c:ores/iron",
     );
     pub const C_ORES_LAPIS: Tag = (
         &["lapis_ore", "deepslate_lapis_ore"],
-        &[105u16, 106u16],
+        &[117u16, 118u16],
         "c:ores/lapis",
     );
     pub const C_ORES_NETHERITE_SCRAP: Tag =
-        (&["ancient_debris"], &[111u16], "c:ores/netherite_scrap");
-    pub const C_ORES_QUARTZ: Tag = (&["nether_quartz_ore"], &[110u16], "c:ores/quartz");
+        (&["ancient_debris"], &[123u16], "c:ores/netherite_scrap");
+    pub const C_ORES_QUARTZ: Tag = (&["nether_quartz_ore"], &[122u16], "c:ores/quartz");
     pub const C_ORES_REDSTONE: Tag = (
         &["redstone_ore", "deepslate_redstone_ore"],
-        &[101u16, 102u16],
+        &[113u16, 114u16],
         "c:ores/redstone",
     );
     pub const C_ORES_IN_GROUND_DEEPSLATE: Tag = (
@@ -24384,12 +24959,14 @@ pub mod Item {
             "deepslate_lapis_ore",
             "deepslate_redstone_ore",
         ],
-        &[94u16, 98u16, 108u16, 104u16, 100u16, 96u16, 106u16, 102u16],
+        &[
+            106u16, 110u16, 120u16, 116u16, 112u16, 108u16, 118u16, 114u16,
+        ],
         "c:ores_in_ground/deepslate",
     );
     pub const C_ORES_IN_GROUND_NETHERRACK: Tag = (
         &["nether_gold_ore", "nether_quartz_ore"],
-        &[109u16, 110u16],
+        &[121u16, 122u16],
         "c:ores_in_ground/netherrack",
     );
     pub const C_ORES_IN_GROUND_STONE: Tag = (
@@ -24403,55 +24980,57 @@ pub mod Item {
             "lapis_ore",
             "redstone_ore",
         ],
-        &[93u16, 97u16, 107u16, 103u16, 99u16, 95u16, 105u16, 101u16],
+        &[
+            105u16, 109u16, 119u16, 115u16, 111u16, 107u16, 117u16, 113u16,
+        ],
         "c:ores_in_ground/stone",
     );
     pub const C_PLAYER_WORKSTATIONS_CRAFTING_TABLES: Tag = (
         &["crafting_table"],
-        &[405u16],
+        &[417u16],
         "c:player_workstations/crafting_tables",
     );
     pub const C_PLAYER_WORKSTATIONS_FURNACES: Tag =
-        (&["furnace"], &[407u16], "c:player_workstations/furnaces");
+        (&["furnace"], &[419u16], "c:player_workstations/furnaces");
     pub const C_POTIONS: Tag = (
         &["potion", "splash_potion", "lingering_potion"],
-        &[1271u16, 1442u16, 1445u16],
+        &[1295u16, 1467u16, 1470u16],
         "c:potions",
     );
     pub const C_POTIONS_BOTTLE: Tag = (
         &["potion", "splash_potion", "lingering_potion"],
-        &[1271u16, 1442u16, 1445u16],
+        &[1295u16, 1467u16, 1470u16],
         "c:potions/bottle",
     );
     pub const C_PUMPKINS: Tag = (
         &["pumpkin", "carved_pumpkin", "jack_o_lantern"],
-        &[430u16, 431u16, 432u16],
+        &[446u16, 447u16, 448u16],
         "c:pumpkins",
     );
-    pub const C_PUMPKINS_CARVED: Tag = (&["carved_pumpkin"], &[431u16], "c:pumpkins/carved");
+    pub const C_PUMPKINS_CARVED: Tag = (&["carved_pumpkin"], &[447u16], "c:pumpkins/carved");
     pub const C_PUMPKINS_JACK_O_LANTERNS: Tag =
-        (&["jack_o_lantern"], &[432u16], "c:pumpkins/jack_o_lanterns");
-    pub const C_PUMPKINS_NORMAL: Tag = (&["pumpkin"], &[430u16], "c:pumpkins/normal");
+        (&["jack_o_lantern"], &[448u16], "c:pumpkins/jack_o_lanterns");
+    pub const C_PUMPKINS_NORMAL: Tag = (&["pumpkin"], &[446u16], "c:pumpkins/normal");
     pub const C_RAW_MATERIALS: Tag = (
         &["raw_copper", "raw_gold", "raw_iron"],
-        &[1019u16, 1021u16, 1017u16],
+        &[1042u16, 1044u16, 1040u16],
         "c:raw_materials",
     );
-    pub const C_RAW_MATERIALS_COPPER: Tag = (&["raw_copper"], &[1019u16], "c:raw_materials/copper");
-    pub const C_RAW_MATERIALS_GOLD: Tag = (&["raw_gold"], &[1021u16], "c:raw_materials/gold");
-    pub const C_RAW_MATERIALS_IRON: Tag = (&["raw_iron"], &[1017u16], "c:raw_materials/iron");
+    pub const C_RAW_MATERIALS_COPPER: Tag = (&["raw_copper"], &[1042u16], "c:raw_materials/copper");
+    pub const C_RAW_MATERIALS_GOLD: Tag = (&["raw_gold"], &[1044u16], "c:raw_materials/gold");
+    pub const C_RAW_MATERIALS_IRON: Tag = (&["raw_iron"], &[1040u16], "c:raw_materials/iron");
     pub const C_RODS: Tag = (
         &["stick", "blaze_rod", "breeze_rod"],
-        &[1060u16, 1266u16, 1373u16],
+        &[1083u16, 1290u16, 1398u16],
         "c:rods",
     );
-    pub const C_RODS_BLAZE: Tag = (&["blaze_rod"], &[1266u16], "c:rods/blaze");
-    pub const C_RODS_BREEZE: Tag = (&["breeze_rod"], &[1373u16], "c:rods/breeze");
-    pub const C_RODS_WOODEN: Tag = (&["stick"], &[1060u16], "c:rods/wooden");
+    pub const C_RODS_BLAZE: Tag = (&["blaze_rod"], &[1290u16], "c:rods/blaze");
+    pub const C_RODS_BREEZE: Tag = (&["breeze_rod"], &[1398u16], "c:rods/breeze");
+    pub const C_RODS_WOODEN: Tag = (&["stick"], &[1083u16], "c:rods/wooden");
     pub const C_ROPES: Tag = (&[], &[], "c:ropes");
-    pub const C_SANDS: Tag = (&["sand", "red_sand"], &[88u16, 91u16], "c:sands");
-    pub const C_SANDS_COLORLESS: Tag = (&["sand"], &[88u16], "c:sands/colorless");
-    pub const C_SANDS_RED: Tag = (&["red_sand"], &[91u16], "c:sands/red");
+    pub const C_SANDS: Tag = (&["sand", "red_sand"], &[100u16, 103u16], "c:sands");
+    pub const C_SANDS_COLORLESS: Tag = (&["sand"], &[100u16], "c:sands/colorless");
+    pub const C_SANDS_RED: Tag = (&["red_sand"], &[103u16], "c:sands/red");
     pub const C_SANDSTONE_BLOCKS: Tag = (
         &[
             "sandstone",
@@ -24464,7 +25043,7 @@ pub mod Item {
             "chiseled_red_sandstone",
         ],
         &[
-            234u16, 236u16, 374u16, 235u16, 644u16, 646u16, 373u16, 645u16,
+            246u16, 248u16, 386u16, 247u16, 666u16, 668u16, 385u16, 667u16,
         ],
         "c:sandstone/blocks",
     );
@@ -24475,7 +25054,7 @@ pub mod Item {
             "smooth_red_sandstone",
             "chiseled_red_sandstone",
         ],
-        &[644u16, 646u16, 373u16, 645u16],
+        &[666u16, 668u16, 385u16, 667u16],
         "c:sandstone/red_blocks",
     );
     pub const C_SANDSTONE_RED_SLABS: Tag = (
@@ -24484,12 +25063,12 @@ pub mod Item {
             "cut_red_sandstone_slab",
             "smooth_red_sandstone_slab",
         ],
-        &[366u16, 367u16, 807u16],
+        &[378u16, 379u16, 830u16],
         "c:sandstone/red_slabs",
     );
     pub const C_SANDSTONE_RED_STAIRS: Tag = (
         &["red_sandstone_stairs", "smooth_red_sandstone_stairs"],
-        &[647u16, 789u16],
+        &[669u16, 812u16],
         "c:sandstone/red_stairs",
     );
     pub const C_SANDSTONE_SLABS: Tag = (
@@ -24501,7 +25080,7 @@ pub mod Item {
             "cut_red_sandstone_slab",
             "smooth_red_sandstone_slab",
         ],
-        &[357u16, 358u16, 812u16, 366u16, 367u16, 807u16],
+        &[369u16, 370u16, 835u16, 378u16, 379u16, 830u16],
         "c:sandstone/slabs",
     );
     pub const C_SANDSTONE_STAIRS: Tag = (
@@ -24511,7 +25090,7 @@ pub mod Item {
             "red_sandstone_stairs",
             "smooth_red_sandstone_stairs",
         ],
-        &[512u16, 795u16, 647u16, 789u16],
+        &[529u16, 818u16, 669u16, 812u16],
         "c:sandstone/stairs",
     );
     pub const C_SANDSTONE_UNCOLORED_BLOCKS: Tag = (
@@ -24521,7 +25100,7 @@ pub mod Item {
             "smooth_sandstone",
             "chiseled_sandstone",
         ],
-        &[234u16, 236u16, 374u16, 235u16],
+        &[246u16, 248u16, 386u16, 247u16],
         "c:sandstone/uncolored_blocks",
     );
     pub const C_SANDSTONE_UNCOLORED_SLABS: Tag = (
@@ -24530,12 +25109,12 @@ pub mod Item {
             "cut_sandstone_slab",
             "smooth_sandstone_slab",
         ],
-        &[357u16, 358u16, 812u16],
+        &[369u16, 370u16, 835u16],
         "c:sandstone/uncolored_slabs",
     );
     pub const C_SANDSTONE_UNCOLORED_STAIRS: Tag = (
         &["sandstone_stairs", "smooth_sandstone_stairs"],
-        &[512u16, 795u16],
+        &[529u16, 818u16],
         "c:sandstone/uncolored_stairs",
     );
     pub const C_SEEDS: Tag = (
@@ -24547,16 +25126,16 @@ pub mod Item {
             "pitcher_pod",
             "wheat_seeds",
         ],
-        &[1439u16, 1259u16, 1258u16, 1436u16, 1437u16, 1065u16],
+        &[1464u16, 1283u16, 1282u16, 1461u16, 1462u16, 1088u16],
         "c:seeds",
     );
-    pub const C_SEEDS_BEETROOT: Tag = (&["beetroot_seeds"], &[1439u16], "c:seeds/beetroot");
-    pub const C_SEEDS_MELON: Tag = (&["melon_seeds"], &[1259u16], "c:seeds/melon");
-    pub const C_SEEDS_PITCHER_PLANT: Tag = (&["pitcher_pod"], &[1437u16], "c:seeds/pitcher_plant");
-    pub const C_SEEDS_PUMPKIN: Tag = (&["pumpkin_seeds"], &[1258u16], "c:seeds/pumpkin");
+    pub const C_SEEDS_BEETROOT: Tag = (&["beetroot_seeds"], &[1464u16], "c:seeds/beetroot");
+    pub const C_SEEDS_MELON: Tag = (&["melon_seeds"], &[1283u16], "c:seeds/melon");
+    pub const C_SEEDS_PITCHER_PLANT: Tag = (&["pitcher_pod"], &[1462u16], "c:seeds/pitcher_plant");
+    pub const C_SEEDS_PUMPKIN: Tag = (&["pumpkin_seeds"], &[1282u16], "c:seeds/pumpkin");
     pub const C_SEEDS_TORCHFLOWER: Tag =
-        (&["torchflower_seeds"], &[1436u16], "c:seeds/torchflower");
-    pub const C_SEEDS_WHEAT: Tag = (&["wheat_seeds"], &[1065u16], "c:seeds/wheat");
+        (&["torchflower_seeds"], &[1461u16], "c:seeds/torchflower");
+    pub const C_SEEDS_WHEAT: Tag = (&["wheat_seeds"], &[1088u16], "c:seeds/wheat");
     pub const C_SHULKER_BOXES: Tag = (
         &[
             "shulker_box",
@@ -24578,12 +25157,12 @@ pub mod Item {
             "black_shulker_box",
         ],
         &[
-            656u16, 657u16, 658u16, 659u16, 660u16, 661u16, 662u16, 663u16, 664u16, 665u16, 666u16,
-            667u16, 668u16, 669u16, 670u16, 671u16, 672u16,
+            678u16, 679u16, 680u16, 681u16, 682u16, 683u16, 684u16, 685u16, 686u16, 687u16, 688u16,
+            689u16, 690u16, 691u16, 692u16, 693u16, 694u16,
         ],
         "c:shulker_boxes",
     );
-    pub const C_SLIME_BALLS: Tag = (&["slime_ball"], &[1147u16], "c:slime_balls");
+    pub const C_SLIME_BALLS: Tag = (&["slime_ball"], &[1171u16], "c:slime_balls");
     pub const C_STONES: Tag = (
         &[
             "stone",
@@ -24593,7 +25172,7 @@ pub mod Item {
             "tuff",
             "deepslate",
         ],
-        &[1u16, 6u16, 4u16, 2u16, 12u16, 8u16],
+        &[1u16, 6u16, 4u16, 2u16, 24u16, 8u16],
         "c:stones",
     );
     pub const C_STORAGE_BLOCKS: Tag = (
@@ -24617,48 +25196,48 @@ pub mod Item {
             "hay_block",
         ],
         &[
-            654u16, 112u16, 120u16, 129u16, 1144u16, 514u16, 128u16, 119u16, 233u16, 130u16,
-            114u16, 115u16, 113u16, 826u16, 487u16, 831u16, 579u16,
+            676u16, 124u16, 132u16, 141u16, 1168u16, 531u16, 140u16, 131u16, 245u16, 142u16,
+            126u16, 127u16, 125u16, 849u16, 503u16, 854u16, 596u16,
         ],
         "c:storage_blocks",
     );
     pub const C_STORAGE_BLOCKS_BONE_MEAL: Tag =
-        (&["bone_block"], &[654u16], "c:storage_blocks/bone_meal");
-    pub const C_STORAGE_BLOCKS_COAL: Tag = (&["coal_block"], &[112u16], "c:storage_blocks/coal");
+        (&["bone_block"], &[676u16], "c:storage_blocks/bone_meal");
+    pub const C_STORAGE_BLOCKS_COAL: Tag = (&["coal_block"], &[124u16], "c:storage_blocks/coal");
     pub const C_STORAGE_BLOCKS_COPPER: Tag =
-        (&["copper_block"], &[120u16], "c:storage_blocks/copper");
+        (&["copper_block"], &[132u16], "c:storage_blocks/copper");
     pub const C_STORAGE_BLOCKS_DIAMOND: Tag =
-        (&["diamond_block"], &[129u16], "c:storage_blocks/diamond");
+        (&["diamond_block"], &[141u16], "c:storage_blocks/diamond");
     pub const C_STORAGE_BLOCKS_DRIED_KELP: Tag = (
         &["dried_kelp_block"],
-        &[1144u16],
+        &[1168u16],
         "c:storage_blocks/dried_kelp",
     );
     pub const C_STORAGE_BLOCKS_EMERALD: Tag =
-        (&["emerald_block"], &[514u16], "c:storage_blocks/emerald");
-    pub const C_STORAGE_BLOCKS_GOLD: Tag = (&["gold_block"], &[128u16], "c:storage_blocks/gold");
-    pub const C_STORAGE_BLOCKS_IRON: Tag = (&["iron_block"], &[119u16], "c:storage_blocks/iron");
-    pub const C_STORAGE_BLOCKS_LAPIS: Tag = (&["lapis_block"], &[233u16], "c:storage_blocks/lapis");
+        (&["emerald_block"], &[531u16], "c:storage_blocks/emerald");
+    pub const C_STORAGE_BLOCKS_GOLD: Tag = (&["gold_block"], &[140u16], "c:storage_blocks/gold");
+    pub const C_STORAGE_BLOCKS_IRON: Tag = (&["iron_block"], &[131u16], "c:storage_blocks/iron");
+    pub const C_STORAGE_BLOCKS_LAPIS: Tag = (&["lapis_block"], &[245u16], "c:storage_blocks/lapis");
     pub const C_STORAGE_BLOCKS_NETHERITE: Tag = (
         &["netherite_block"],
-        &[130u16],
+        &[142u16],
         "c:storage_blocks/netherite",
     );
     pub const C_STORAGE_BLOCKS_RAW_COPPER: Tag = (
         &["raw_copper_block"],
-        &[114u16],
+        &[126u16],
         "c:storage_blocks/raw_copper",
     );
     pub const C_STORAGE_BLOCKS_RAW_GOLD: Tag =
-        (&["raw_gold_block"], &[115u16], "c:storage_blocks/raw_gold");
+        (&["raw_gold_block"], &[127u16], "c:storage_blocks/raw_gold");
     pub const C_STORAGE_BLOCKS_RAW_IRON: Tag =
-        (&["raw_iron_block"], &[113u16], "c:storage_blocks/raw_iron");
+        (&["raw_iron_block"], &[125u16], "c:storage_blocks/raw_iron");
     pub const C_STORAGE_BLOCKS_REDSTONE: Tag =
-        (&["redstone_block"], &[826u16], "c:storage_blocks/redstone");
-    pub const C_STORAGE_BLOCKS_RESIN: Tag = (&["resin_block"], &[487u16], "c:storage_blocks/resin");
-    pub const C_STORAGE_BLOCKS_SLIME: Tag = (&["slime_block"], &[831u16], "c:storage_blocks/slime");
-    pub const C_STORAGE_BLOCKS_WHEAT: Tag = (&["hay_block"], &[579u16], "c:storage_blocks/wheat");
-    pub const C_STRINGS: Tag = (&["string"], &[1062u16], "c:strings");
+        (&["redstone_block"], &[849u16], "c:storage_blocks/redstone");
+    pub const C_STORAGE_BLOCKS_RESIN: Tag = (&["resin_block"], &[503u16], "c:storage_blocks/resin");
+    pub const C_STORAGE_BLOCKS_SLIME: Tag = (&["slime_block"], &[854u16], "c:storage_blocks/slime");
+    pub const C_STORAGE_BLOCKS_WHEAT: Tag = (&["hay_block"], &[596u16], "c:storage_blocks/wheat");
+    pub const C_STRINGS: Tag = (&["string"], &[1085u16], "c:strings");
     pub const C_STRIPPED_LOGS: Tag = (
         &[
             "stripped_acacia_log",
@@ -24676,8 +25255,8 @@ pub mod Item {
             "stripped_warped_stem",
         ],
         &[
-            182u16, 202u16, 180u16, 183u16, 184u16, 181u16, 186u16, 178u16, 185u16, 179u16, 187u16,
-            188u16, 189u16,
+            194u16, 214u16, 192u16, 195u16, 196u16, 193u16, 198u16, 190u16, 197u16, 191u16, 199u16,
+            200u16, 201u16,
         ],
         "c:stripped_logs",
     );
@@ -24697,8 +25276,8 @@ pub mod Item {
             "stripped_warped_hyphae",
         ],
         &[
-            194u16, 192u16, 195u16, 196u16, 193u16, 198u16, 190u16, 197u16, 191u16, 199u16, 200u16,
-            201u16,
+            206u16, 204u16, 207u16, 208u16, 205u16, 210u16, 202u16, 209u16, 203u16, 211u16, 212u16,
+            213u16,
         ],
         "c:stripped_woods",
     );
@@ -24757,21 +25336,21 @@ pub mod Item {
             "mace",
         ],
         &[
-            1053u16, 1038u16, 1043u16, 1058u16, 1028u16, 1048u16, 1033u16, 1054u16, 1039u16,
-            1044u16, 1059u16, 1029u16, 1049u16, 1034u16, 1052u16, 1037u16, 1042u16, 1057u16,
-            1027u16, 1047u16, 1032u16, 1051u16, 1036u16, 1041u16, 1056u16, 1026u16, 1046u16,
-            1031u16, 1452u16, 1448u16, 1451u16, 1453u16, 1447u16, 1450u16, 1449u16, 1050u16,
-            1035u16, 1040u16, 1055u16, 1025u16, 1045u16, 1030u16, 1008u16, 1578u16, 1491u16,
-            1186u16, 1005u16, 1255u16, 1446u16, 1483u16, 1374u16,
+            1076u16, 1061u16, 1066u16, 1081u16, 1051u16, 1071u16, 1056u16, 1077u16, 1062u16,
+            1067u16, 1082u16, 1052u16, 1072u16, 1057u16, 1075u16, 1060u16, 1065u16, 1080u16,
+            1050u16, 1070u16, 1055u16, 1074u16, 1059u16, 1064u16, 1079u16, 1049u16, 1069u16,
+            1054u16, 1477u16, 1473u16, 1476u16, 1478u16, 1472u16, 1475u16, 1474u16, 1073u16,
+            1058u16, 1063u16, 1078u16, 1048u16, 1068u16, 1053u16, 1031u16, 1606u16, 1517u16,
+            1210u16, 1028u16, 1279u16, 1471u16, 1509u16, 1399u16,
         ],
         "c:tools",
     );
-    pub const C_TOOLS_BOW: Tag = (&["bow"], &[1008u16], "c:tools/bow");
-    pub const C_TOOLS_BRUSH: Tag = (&["brush"], &[1578u16], "c:tools/brush");
-    pub const C_TOOLS_CROSSBOW: Tag = (&["crossbow"], &[1491u16], "c:tools/crossbow");
-    pub const C_TOOLS_FISHING_ROD: Tag = (&["fishing_rod"], &[1186u16], "c:tools/fishing_rod");
-    pub const C_TOOLS_IGNITER: Tag = (&["flint_and_steel"], &[1005u16], "c:tools/igniter");
-    pub const C_TOOLS_MACE: Tag = (&["mace"], &[1374u16], "c:tools/mace");
+    pub const C_TOOLS_BOW: Tag = (&["bow"], &[1031u16], "c:tools/bow");
+    pub const C_TOOLS_BRUSH: Tag = (&["brush"], &[1606u16], "c:tools/brush");
+    pub const C_TOOLS_CROSSBOW: Tag = (&["crossbow"], &[1517u16], "c:tools/crossbow");
+    pub const C_TOOLS_FISHING_ROD: Tag = (&["fishing_rod"], &[1210u16], "c:tools/fishing_rod");
+    pub const C_TOOLS_IGNITER: Tag = (&["flint_and_steel"], &[1028u16], "c:tools/igniter");
+    pub const C_TOOLS_MACE: Tag = (&["mace"], &[1399u16], "c:tools/mace");
     pub const C_TOOLS_MELEE_WEAPON: Tag = (
         &[
             "mace",
@@ -24799,9 +25378,9 @@ pub mod Item {
             "netherite_spear",
         ],
         &[
-            1374u16, 1483u16, 1025u16, 1035u16, 1030u16, 1040u16, 1045u16, 1050u16, 1055u16,
-            1028u16, 1038u16, 1033u16, 1043u16, 1048u16, 1053u16, 1058u16, 1447u16, 1448u16,
-            1449u16, 1450u16, 1451u16, 1452u16, 1453u16,
+            1399u16, 1509u16, 1048u16, 1058u16, 1053u16, 1063u16, 1068u16, 1073u16, 1078u16,
+            1051u16, 1061u16, 1056u16, 1066u16, 1071u16, 1076u16, 1081u16, 1472u16, 1473u16,
+            1474u16, 1475u16, 1476u16, 1477u16, 1478u16,
         ],
         "c:tools/melee_weapon",
     );
@@ -24816,18 +25395,18 @@ pub mod Item {
             "netherite_pickaxe",
         ],
         &[
-            1027u16, 1037u16, 1032u16, 1042u16, 1047u16, 1052u16, 1057u16,
+            1050u16, 1060u16, 1055u16, 1065u16, 1070u16, 1075u16, 1080u16,
         ],
         "c:tools/mining_tool",
     );
     pub const C_TOOLS_RANGED_WEAPON: Tag = (
         &["bow", "crossbow", "trident"],
-        &[1008u16, 1491u16, 1483u16],
+        &[1031u16, 1517u16, 1509u16],
         "c:tools/ranged_weapon",
     );
-    pub const C_TOOLS_SHEAR: Tag = (&["shears"], &[1255u16], "c:tools/shear");
-    pub const C_TOOLS_SHIELD: Tag = (&["shield"], &[1446u16], "c:tools/shield");
-    pub const C_TOOLS_TRIDENT: Tag = (&["trident"], &[1483u16], "c:tools/trident");
+    pub const C_TOOLS_SHEAR: Tag = (&["shears"], &[1279u16], "c:tools/shear");
+    pub const C_TOOLS_SHIELD: Tag = (&["shield"], &[1471u16], "c:tools/shield");
+    pub const C_TOOLS_TRIDENT: Tag = (&["trident"], &[1509u16], "c:tools/trident");
     pub const C_TOOLS_WRENCH: Tag = (&[], &[], "c:tools/wrench");
     pub const C_VILLAGER_JOB_SITES: Tag = (
         &[
@@ -24846,8 +25425,8 @@ pub mod Item {
             "stonecutter",
         ],
         &[
-            1506u16, 1508u16, 1276u16, 1509u16, 1277u16, 1505u16, 1510u16, 1511u16, 837u16,
-            1493u16, 1512u16, 1507u16, 1513u16,
+            1532u16, 1534u16, 1300u16, 1535u16, 1301u16, 1531u16, 1536u16, 1537u16, 860u16,
+            1519u16, 1538u16, 1533u16, 1539u16,
         ],
         "c:villager_job_sites",
     );
@@ -24858,19 +25437,19 @@ pub mod Item {
             "stripped_acacia_log",
             "stripped_acacia_wood",
         ],
-        &[167u16, 207u16, 182u16, 194u16],
+        &[179u16, 219u16, 194u16, 206u16],
         "minecraft:acacia_logs",
     );
     pub const MINECRAFT_ANVIL: Tag = (
         &["anvil", "chipped_anvil", "damaged_anvil"],
-        &[553u16, 554u16, 555u16],
+        &[570u16, 571u16, 572u16],
         "minecraft:anvil",
     );
     pub const MINECRAFT_ARMADILLO_FOOD: Tag =
-        (&["spider_eye"], &[1272u16], "minecraft:armadillo_food");
+        (&["spider_eye"], &[1296u16], "minecraft:armadillo_food");
     pub const MINECRAFT_ARROWS: Tag = (
         &["arrow", "tipped_arrow", "spectral_arrow"],
-        &[1009u16, 1444u16, 1443u16],
+        &[1032u16, 1469u16, 1468u16],
         "minecraft:arrows",
     );
     pub const MINECRAFT_AXES: Tag = (
@@ -24884,18 +25463,18 @@ pub mod Item {
             "copper_axe",
         ],
         &[
-            1053u16, 1038u16, 1043u16, 1058u16, 1028u16, 1048u16, 1033u16,
+            1076u16, 1061u16, 1066u16, 1081u16, 1051u16, 1071u16, 1056u16,
         ],
         "minecraft:axes",
     );
     pub const MINECRAFT_AXOLOTL_FOOD: Tag = (
         &["tropical_fish_bucket"],
-        &[1138u16],
+        &[1162u16],
         "minecraft:axolotl_food",
     );
     pub const MINECRAFT_BAMBOO_BLOCKS: Tag = (
         &["bamboo_block", "stripped_bamboo_block"],
-        &[177u16, 202u16],
+        &[189u16, 214u16],
         "minecraft:bamboo_blocks",
     );
     pub const MINECRAFT_BANNERS: Tag = (
@@ -24918,8 +25497,8 @@ pub mod Item {
             "black_banner",
         ],
         &[
-            1417u16, 1418u16, 1419u16, 1420u16, 1421u16, 1422u16, 1423u16, 1424u16, 1425u16,
-            1426u16, 1427u16, 1428u16, 1429u16, 1430u16, 1431u16, 1432u16,
+            1442u16, 1443u16, 1444u16, 1445u16, 1446u16, 1447u16, 1448u16, 1449u16, 1450u16,
+            1451u16, 1452u16, 1453u16, 1454u16, 1455u16, 1456u16, 1457u16,
         ],
         "minecraft:banners",
     );
@@ -24936,7 +25515,7 @@ pub mod Item {
             "waxed_oxidized_copper_bars",
         ],
         &[
-            464u16, 465u16, 466u16, 467u16, 468u16, 469u16, 470u16, 471u16, 472u16,
+            480u16, 481u16, 482u16, 483u16, 484u16, 485u16, 486u16, 487u16, 488u16,
         ],
         "minecraft:bars",
     );
@@ -24948,7 +25527,7 @@ pub mod Item {
             "gold_ingot",
             "iron_ingot",
         ],
-        &[1023u16, 1013u16, 1012u16, 1022u16, 1018u16],
+        &[1046u16, 1036u16, 1035u16, 1045u16, 1041u16],
         "minecraft:beacon_payment_items",
     );
     pub const MINECRAFT_BEDS: Tag = (
@@ -24971,8 +25550,8 @@ pub mod Item {
             "black_bed",
         ],
         &[
-            1219u16, 1220u16, 1221u16, 1222u16, 1223u16, 1224u16, 1225u16, 1226u16, 1227u16,
-            1228u16, 1229u16, 1230u16, 1231u16, 1232u16, 1233u16, 1234u16,
+            1243u16, 1244u16, 1245u16, 1246u16, 1247u16, 1248u16, 1249u16, 1250u16, 1251u16,
+            1252u16, 1253u16, 1254u16, 1255u16, 1256u16, 1257u16, 1258u16,
         ],
         "minecraft:beds",
     );
@@ -25009,9 +25588,9 @@ pub mod Item {
             "cactus_flower",
         ],
         &[
-            298u16, 300u16, 302u16, 303u16, 304u16, 305u16, 306u16, 307u16, 308u16, 309u16, 310u16,
-            311u16, 312u16, 313u16, 314u16, 599u16, 600u16, 602u16, 601u16, 315u16, 228u16, 243u16,
-            85u16, 220u16, 329u16, 330u16, 398u16, 316u16, 414u16,
+            310u16, 312u16, 314u16, 315u16, 316u16, 317u16, 318u16, 319u16, 320u16, 321u16, 322u16,
+            323u16, 324u16, 325u16, 326u16, 621u16, 622u16, 624u16, 623u16, 327u16, 240u16, 255u16,
+            97u16, 232u16, 341u16, 342u16, 410u16, 328u16, 430u16,
         ],
         "minecraft:bee_food",
     );
@@ -25022,7 +25601,7 @@ pub mod Item {
             "stripped_birch_log",
             "stripped_birch_wood",
         ],
-        &[165u16, 205u16, 180u16, 192u16],
+        &[177u16, 217u16, 192u16, 204u16],
         "minecraft:birch_logs",
     );
     pub const MINECRAFT_BOATS: Tag = (
@@ -25051,14 +25630,15 @@ pub mod Item {
             "poplar_chest_boat",
         ],
         &[
-            975u16, 977u16, 979u16, 981u16, 983u16, 987u16, 989u16, 991u16, 995u16, 985u16, 993u16,
-            976u16, 978u16, 980u16, 982u16, 984u16, 988u16, 990u16, 992u16, 996u16, 986u16, 994u16,
+            998u16, 1000u16, 1002u16, 1004u16, 1006u16, 1010u16, 1012u16, 1014u16, 1018u16,
+            1008u16, 1016u16, 999u16, 1001u16, 1003u16, 1005u16, 1007u16, 1011u16, 1013u16,
+            1015u16, 1019u16, 1009u16, 1017u16,
         ],
         "minecraft:boats",
     );
     pub const MINECRAFT_BOOK_CLONING_TARGET: Tag = (
         &["writable_book"],
-        &[1371u16],
+        &[1396u16],
         "minecraft:book_cloning_target",
     );
     pub const MINECRAFT_BOOKSHELF_BOOKS: Tag = (
@@ -25069,7 +25649,7 @@ pub mod Item {
             "writable_book",
             "knowledge_book",
         ],
-        &[1146u16, 1372u16, 1395u16, 1371u16, 1458u16],
+        &[1170u16, 1397u16, 1420u16, 1396u16, 1483u16],
         "minecraft:bookshelf_books",
     );
     pub const MINECRAFT_BREAKS_DECORATED_POTS: Tag = (
@@ -25113,11 +25693,11 @@ pub mod Item {
             "mace",
         ],
         &[
-            1050u16, 1035u16, 1040u16, 1055u16, 1025u16, 1045u16, 1030u16, 1053u16, 1038u16,
-            1043u16, 1058u16, 1028u16, 1048u16, 1033u16, 1052u16, 1037u16, 1042u16, 1057u16,
-            1027u16, 1047u16, 1032u16, 1051u16, 1036u16, 1041u16, 1056u16, 1026u16, 1046u16,
-            1031u16, 1054u16, 1039u16, 1044u16, 1059u16, 1029u16, 1049u16, 1034u16, 1483u16,
-            1374u16,
+            1073u16, 1058u16, 1063u16, 1078u16, 1048u16, 1068u16, 1053u16, 1076u16, 1061u16,
+            1066u16, 1081u16, 1051u16, 1071u16, 1056u16, 1075u16, 1060u16, 1065u16, 1080u16,
+            1050u16, 1070u16, 1055u16, 1074u16, 1059u16, 1064u16, 1079u16, 1049u16, 1069u16,
+            1054u16, 1077u16, 1062u16, 1067u16, 1082u16, 1052u16, 1072u16, 1057u16, 1509u16,
+            1399u16,
         ],
         "minecraft:breaks_decorated_pots",
     );
@@ -25128,7 +25708,7 @@ pub mod Item {
             "lingering_potion",
             "glass_bottle",
         ],
-        &[1271u16, 1442u16, 1445u16, 1270u16],
+        &[1295u16, 1467u16, 1470u16, 1294u16],
         "minecraft:brewing_potion_inputs",
     );
     pub const MINECRAFT_BUNDLES: Tag = (
@@ -25152,8 +25732,8 @@ pub mod Item {
             "black_bundle",
         ],
         &[
-            1153u16, 1154u16, 1155u16, 1156u16, 1157u16, 1158u16, 1159u16, 1160u16, 1161u16,
-            1162u16, 1163u16, 1164u16, 1165u16, 1166u16, 1167u16, 1168u16, 1169u16,
+            1177u16, 1178u16, 1179u16, 1180u16, 1181u16, 1182u16, 1183u16, 1184u16, 1185u16,
+            1186u16, 1187u16, 1188u16, 1189u16, 1190u16, 1191u16, 1192u16, 1193u16,
         ],
         "minecraft:bundles",
     );
@@ -25176,14 +25756,14 @@ pub mod Item {
             "polished_blackstone_button",
         ],
         &[
-            858u16, 859u16, 860u16, 861u16, 862u16, 864u16, 865u16, 869u16, 870u16, 866u16, 868u16,
-            863u16, 867u16, 856u16, 857u16,
+            881u16, 882u16, 883u16, 884u16, 885u16, 887u16, 888u16, 892u16, 893u16, 889u16, 891u16,
+            886u16, 890u16, 879u16, 880u16,
         ],
         "minecraft:buttons",
     );
-    pub const MINECRAFT_CAMEL_FOOD: Tag = (&["cactus"], &[413u16], "minecraft:camel_food");
+    pub const MINECRAFT_CAMEL_FOOD: Tag = (&["cactus"], &[429u16], "minecraft:camel_food");
     pub const MINECRAFT_CAMEL_HUSK_FOOD: Tag =
-        (&["rabbit_foot"], &[1403u16], "minecraft:camel_husk_food");
+        (&["rabbit_foot"], &[1428u16], "minecraft:camel_husk_food");
     pub const MINECRAFT_CANDLES: Tag = (
         &[
             "candle",
@@ -25205,8 +25785,8 @@ pub mod Item {
             "black_candle",
         ],
         &[
-            1550u16, 1551u16, 1552u16, 1553u16, 1554u16, 1555u16, 1556u16, 1557u16, 1558u16,
-            1559u16, 1560u16, 1561u16, 1562u16, 1563u16, 1564u16, 1565u16, 1566u16,
+            1576u16, 1577u16, 1578u16, 1579u16, 1580u16, 1581u16, 1582u16, 1583u16, 1584u16,
+            1585u16, 1586u16, 1587u16, 1588u16, 1589u16, 1590u16, 1591u16, 1592u16,
         ],
         "minecraft:candles",
     );
@@ -25230,14 +25810,14 @@ pub mod Item {
             "black_dye",
         ],
         &[
-            1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16, 1206u16, 1207u16,
-            1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 1214u16,
+            1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16, 1229u16, 1230u16, 1231u16,
+            1232u16, 1233u16, 1234u16, 1235u16, 1236u16, 1237u16, 1238u16,
         ],
         "minecraft:cat_collar_dyes",
     );
     pub const MINECRAFT_CAT_FOOD: Tag = (
         &["cod", "salmon"],
-        &[1190u16, 1191u16],
+        &[1214u16, 1215u16],
         "minecraft:cat_food",
     );
     pub const MINECRAFT_CAULDRON_CAN_REMOVE_DYE: Tag = (
@@ -25249,7 +25829,7 @@ pub mod Item {
             "leather_horse_armor",
             "wolf_armor",
         ],
-        &[1068u16, 1069u16, 1070u16, 1071u16, 1411u16, 1004u16],
+        &[1091u16, 1092u16, 1093u16, 1094u16, 1436u16, 1027u16],
         "minecraft:cauldron_can_remove_dye",
     );
     pub const MINECRAFT_CHAINS: Tag = (
@@ -25265,7 +25845,7 @@ pub mod Item {
             "waxed_oxidized_copper_chain",
         ],
         &[
-            473u16, 474u16, 475u16, 476u16, 477u16, 478u16, 479u16, 480u16, 481u16,
+            489u16, 490u16, 491u16, 492u16, 493u16, 494u16, 495u16, 496u16, 497u16,
         ],
         "minecraft:chains",
     );
@@ -25276,7 +25856,7 @@ pub mod Item {
             "stripped_cherry_log",
             "stripped_cherry_wood",
         ],
-        &[168u16, 208u16, 183u16, 195u16],
+        &[180u16, 220u16, 195u16, 207u16],
         "minecraft:cherry_logs",
     );
     pub const MINECRAFT_CHEST_ARMOR: Tag = (
@@ -25290,7 +25870,7 @@ pub mod Item {
             "netherite_chestplate",
         ],
         &[
-            1069u16, 1073u16, 1077u16, 1089u16, 1081u16, 1085u16, 1093u16,
+            1092u16, 1096u16, 1100u16, 1112u16, 1104u16, 1108u16, 1116u16,
         ],
         "minecraft:chest_armor",
     );
@@ -25309,7 +25889,8 @@ pub mod Item {
             "poplar_chest_boat",
         ],
         &[
-            976u16, 978u16, 980u16, 982u16, 984u16, 988u16, 990u16, 992u16, 996u16, 986u16, 994u16,
+            999u16, 1001u16, 1003u16, 1005u16, 1007u16, 1011u16, 1013u16, 1015u16, 1019u16,
+            1009u16, 1017u16,
         ],
         "minecraft:chest_boats",
     );
@@ -25322,7 +25903,7 @@ pub mod Item {
             "torchflower_seeds",
             "pitcher_pod",
         ],
-        &[1065u16, 1259u16, 1258u16, 1439u16, 1436u16, 1437u16],
+        &[1088u16, 1283u16, 1282u16, 1464u16, 1461u16, 1462u16],
         "minecraft:chicken_food",
     );
     pub const MINECRAFT_CLONABLE_MAPS: Tag = (
@@ -25346,8 +25927,8 @@ pub mod Item {
             "warm_ocean_ruins_map",
         ],
         &[
-            1238u16, 1239u16, 1240u16, 1241u16, 1242u16, 1243u16, 1244u16, 1245u16, 1246u16,
-            1247u16, 1248u16, 1249u16, 1250u16, 1251u16, 1252u16, 1253u16, 1254u16,
+            1262u16, 1263u16, 1264u16, 1265u16, 1266u16, 1267u16, 1268u16, 1269u16, 1270u16,
+            1271u16, 1272u16, 1273u16, 1274u16, 1275u16, 1276u16, 1277u16, 1278u16,
         ],
         "minecraft:clonable_maps",
     );
@@ -25362,23 +25943,23 @@ pub mod Item {
             "copper_pickaxe",
         ],
         &[
-            1052u16, 1042u16, 1047u16, 1057u16, 1037u16, 1027u16, 1032u16,
+            1075u16, 1065u16, 1070u16, 1080u16, 1060u16, 1050u16, 1055u16,
         ],
         "minecraft:cluster_max_harvestables",
     );
     pub const MINECRAFT_COAL_ORES: Tag = (
         &["coal_ore", "deepslate_coal_ore"],
-        &[93u16, 94u16],
+        &[105u16, 106u16],
         "minecraft:coal_ores",
     );
     pub const MINECRAFT_COALS: Tag = (
         &["coal", "charcoal"],
-        &[1010u16, 1011u16],
+        &[1033u16, 1034u16],
         "minecraft:coals",
     );
     pub const MINECRAFT_COMPASSES: Tag = (
         &["compass", "recovery_compass"],
-        &[1151u16, 1152u16],
+        &[1175u16, 1176u16],
         "minecraft:compasses",
     );
     pub const MINECRAFT_COMPLETES_FIND_TREE_TUTORIAL: Tag = (
@@ -25449,12 +26030,12 @@ pub mod Item {
             "warped_wart_block",
         ],
         &[
-            170u16, 210u16, 184u16, 196u16, 169u16, 209u16, 185u16, 197u16, 163u16, 203u16, 178u16,
-            190u16, 167u16, 207u16, 182u16, 194u16, 165u16, 205u16, 180u16, 192u16, 166u16, 206u16,
-            181u16, 193u16, 164u16, 204u16, 179u16, 191u16, 171u16, 211u16, 186u16, 198u16, 168u16,
-            208u16, 183u16, 195u16, 172u16, 212u16, 187u16, 199u16, 175u16, 188u16, 213u16, 200u16,
-            176u16, 189u16, 214u16, 201u16, 218u16, 215u16, 216u16, 222u16, 221u16, 219u16, 217u16,
-            227u16, 228u16, 223u16, 220u16, 224u16, 225u16, 226u16, 651u16, 652u16,
+            182u16, 222u16, 196u16, 208u16, 181u16, 221u16, 197u16, 209u16, 175u16, 215u16, 190u16,
+            202u16, 179u16, 219u16, 194u16, 206u16, 177u16, 217u16, 192u16, 204u16, 178u16, 218u16,
+            193u16, 205u16, 176u16, 216u16, 191u16, 203u16, 183u16, 223u16, 198u16, 210u16, 180u16,
+            220u16, 195u16, 207u16, 184u16, 224u16, 199u16, 211u16, 187u16, 200u16, 225u16, 212u16,
+            188u16, 201u16, 226u16, 213u16, 230u16, 227u16, 228u16, 234u16, 233u16, 231u16, 229u16,
+            239u16, 240u16, 235u16, 232u16, 236u16, 237u16, 238u16, 673u16, 674u16,
         ],
         "minecraft:completes_find_tree_tutorial",
     );
@@ -25478,8 +26059,8 @@ pub mod Item {
             "black_concrete",
         ],
         &[
-            689u16, 690u16, 691u16, 692u16, 693u16, 694u16, 695u16, 696u16, 697u16, 698u16, 699u16,
-            700u16, 701u16, 702u16, 703u16, 704u16,
+            711u16, 712u16, 713u16, 714u16, 715u16, 716u16, 717u16, 718u16, 719u16, 720u16, 721u16,
+            722u16, 723u16, 724u16, 725u16, 726u16,
         ],
         "minecraft:concrete",
     );
@@ -25503,8 +26084,8 @@ pub mod Item {
             "black_concrete_powder",
         ],
         &[
-            737u16, 738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16, 745u16, 746u16, 747u16,
-            748u16, 749u16, 750u16, 751u16, 752u16,
+            759u16, 760u16, 761u16, 762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16,
+            770u16, 771u16, 772u16, 773u16, 774u16,
         ],
         "minecraft:concrete_powders",
     );
@@ -25528,8 +26109,8 @@ pub mod Item {
             "black_concrete_slab",
         ],
         &[
-            721u16, 722u16, 723u16, 724u16, 725u16, 726u16, 727u16, 728u16, 729u16, 730u16, 731u16,
-            732u16, 733u16, 734u16, 735u16, 736u16,
+            743u16, 744u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16, 751u16, 752u16, 753u16,
+            754u16, 755u16, 756u16, 757u16, 758u16,
         ],
         "minecraft:concrete_slabs",
     );
@@ -25553,8 +26134,8 @@ pub mod Item {
             "black_concrete_stairs",
         ],
         &[
-            705u16, 706u16, 707u16, 708u16, 709u16, 710u16, 711u16, 712u16, 713u16, 714u16, 715u16,
-            716u16, 717u16, 718u16, 719u16, 720u16,
+            727u16, 728u16, 729u16, 730u16, 731u16, 732u16, 733u16, 734u16, 735u16, 736u16, 737u16,
+            738u16, 739u16, 740u16, 741u16, 742u16,
         ],
         "minecraft:concrete_stairs",
     );
@@ -25570,7 +26151,7 @@ pub mod Item {
             "waxed_oxidized_copper",
         ],
         &[
-            120u16, 121u16, 122u16, 123u16, 124u16, 125u16, 126u16, 127u16,
+            132u16, 133u16, 134u16, 135u16, 136u16, 137u16, 138u16, 139u16,
         ],
         "minecraft:copper",
     );
@@ -25586,7 +26167,7 @@ pub mod Item {
             "waxed_oxidized_copper_chest",
         ],
         &[
-            1637u16, 1638u16, 1639u16, 1640u16, 1641u16, 1642u16, 1643u16, 1644u16,
+            1665u16, 1666u16, 1667u16, 1668u16, 1669u16, 1670u16, 1671u16, 1672u16,
         ],
         "minecraft:copper_chests",
     );
@@ -25602,21 +26183,21 @@ pub mod Item {
             "waxed_oxidized_copper_golem_statue",
         ],
         &[
-            1645u16, 1646u16, 1647u16, 1648u16, 1649u16, 1650u16, 1651u16, 1652u16,
+            1673u16, 1674u16, 1675u16, 1676u16, 1677u16, 1678u16, 1679u16, 1680u16,
         ],
         "minecraft:copper_golem_statues",
     );
     pub const MINECRAFT_COPPER_ORES: Tag = (
         &["copper_ore", "deepslate_copper_ore"],
-        &[97u16, 98u16],
+        &[109u16, 110u16],
         "minecraft:copper_ores",
     );
     pub const MINECRAFT_COPPER_TOOL_MATERIALS: Tag = (
         &["copper_ingot"],
-        &[1020u16],
+        &[1043u16],
         "minecraft:copper_tool_materials",
     );
-    pub const MINECRAFT_COW_FOOD: Tag = (&["wheat"], &[1066u16], "minecraft:cow_food");
+    pub const MINECRAFT_COW_FOOD: Tag = (&["wheat"], &[1089u16], "minecraft:cow_food");
     pub const MINECRAFT_CREEPER_DROP_MUSIC_DISCS: Tag = (
         &[
             "music_disc_13",
@@ -25633,14 +26214,14 @@ pub mod Item {
             "music_disc_wait",
         ],
         &[
-            1460u16, 1461u16, 1462u16, 1464u16, 1467u16, 1469u16, 1470u16, 1471u16, 1472u16,
-            1473u16, 1474u16, 1475u16,
+            1485u16, 1486u16, 1487u16, 1489u16, 1492u16, 1495u16, 1496u16, 1497u16, 1498u16,
+            1499u16, 1500u16, 1501u16,
         ],
         "minecraft:creeper_drop_music_discs",
     );
     pub const MINECRAFT_CREEPER_IGNITERS: Tag = (
         &["flint_and_steel", "fire_charge"],
-        &[1005u16, 1369u16],
+        &[1028u16, 1394u16],
         "minecraft:creeper_igniters",
     );
     pub const MINECRAFT_CRIMSON_STEMS: Tag = (
@@ -25650,7 +26231,7 @@ pub mod Item {
             "crimson_hyphae",
             "stripped_crimson_hyphae",
         ],
-        &[175u16, 188u16, 213u16, 200u16],
+        &[187u16, 200u16, 225u16, 212u16],
         "minecraft:crimson_stems",
     );
     pub const MINECRAFT_CUSHIONS: Tag = (
@@ -25673,8 +26254,8 @@ pub mod Item {
             "black_cushion",
         ],
         &[
-            1170u16, 1171u16, 1172u16, 1173u16, 1174u16, 1175u16, 1176u16, 1177u16, 1178u16,
-            1179u16, 1180u16, 1181u16, 1182u16, 1183u16, 1184u16, 1185u16,
+            1194u16, 1195u16, 1196u16, 1197u16, 1198u16, 1199u16, 1200u16, 1201u16, 1202u16,
+            1203u16, 1204u16, 1205u16, 1206u16, 1207u16, 1208u16, 1209u16,
         ],
         "minecraft:cushions",
     );
@@ -25746,12 +26327,12 @@ pub mod Item {
             "black_wool_stairs",
         ],
         &[
-            250u16, 251u16, 252u16, 253u16, 254u16, 255u16, 256u16, 257u16, 258u16, 259u16, 260u16,
-            261u16, 262u16, 263u16, 264u16, 265u16, 580u16, 581u16, 582u16, 583u16, 584u16, 585u16,
-            586u16, 587u16, 588u16, 589u16, 590u16, 591u16, 592u16, 593u16, 594u16, 595u16, 282u16,
-            283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16, 291u16, 292u16, 293u16,
-            294u16, 295u16, 296u16, 297u16, 266u16, 267u16, 268u16, 269u16, 270u16, 271u16, 272u16,
-            273u16, 274u16, 275u16, 276u16, 277u16, 278u16, 279u16, 280u16, 281u16,
+            262u16, 263u16, 264u16, 265u16, 266u16, 267u16, 268u16, 269u16, 270u16, 271u16, 272u16,
+            273u16, 274u16, 275u16, 276u16, 277u16, 597u16, 598u16, 599u16, 600u16, 601u16, 602u16,
+            603u16, 604u16, 605u16, 606u16, 607u16, 608u16, 609u16, 610u16, 611u16, 612u16, 294u16,
+            295u16, 296u16, 297u16, 298u16, 299u16, 300u16, 301u16, 302u16, 303u16, 304u16, 305u16,
+            306u16, 307u16, 308u16, 309u16, 278u16, 279u16, 280u16, 281u16, 282u16, 283u16, 284u16,
+            285u16, 286u16, 287u16, 288u16, 289u16, 290u16, 291u16, 292u16, 293u16,
         ],
         "minecraft:dampens_vibrations",
     );
@@ -25762,7 +26343,7 @@ pub mod Item {
             "stripped_dark_oak_log",
             "stripped_dark_oak_wood",
         ],
-        &[170u16, 210u16, 184u16, 196u16],
+        &[182u16, 222u16, 196u16, 208u16],
         "minecraft:dark_oak_logs",
     );
     pub const MINECRAFT_DECORATED_POT_INGREDIENTS: Tag = (
@@ -25793,9 +26374,9 @@ pub mod Item {
             "scrape_pottery_sherd",
         ],
         &[
-            1142u16, 1598u16, 1599u16, 1600u16, 1601u16, 1602u16, 1603u16, 1604u16, 1605u16,
-            1607u16, 1609u16, 1610u16, 1611u16, 1612u16, 1613u16, 1614u16, 1615u16, 1617u16,
-            1618u16, 1619u16, 1620u16, 1606u16, 1608u16, 1616u16,
+            1166u16, 1626u16, 1627u16, 1628u16, 1629u16, 1630u16, 1631u16, 1632u16, 1633u16,
+            1635u16, 1637u16, 1638u16, 1639u16, 1640u16, 1641u16, 1642u16, 1643u16, 1645u16,
+            1646u16, 1647u16, 1648u16, 1634u16, 1636u16, 1644u16,
         ],
         "minecraft:decorated_pot_ingredients",
     );
@@ -25826,22 +26407,22 @@ pub mod Item {
             "scrape_pottery_sherd",
         ],
         &[
-            1598u16, 1599u16, 1600u16, 1601u16, 1602u16, 1603u16, 1604u16, 1605u16, 1607u16,
-            1609u16, 1610u16, 1611u16, 1612u16, 1613u16, 1614u16, 1615u16, 1617u16, 1618u16,
-            1619u16, 1620u16, 1606u16, 1608u16, 1616u16,
+            1626u16, 1627u16, 1628u16, 1629u16, 1630u16, 1631u16, 1632u16, 1633u16, 1635u16,
+            1637u16, 1638u16, 1639u16, 1640u16, 1641u16, 1642u16, 1643u16, 1645u16, 1646u16,
+            1647u16, 1648u16, 1634u16, 1636u16, 1644u16,
         ],
         "minecraft:decorated_pot_sherds",
     );
     pub const MINECRAFT_DIAMOND_ORES: Tag = (
         &["diamond_ore", "deepslate_diamond_ore"],
-        &[107u16, 108u16],
+        &[119u16, 120u16],
         "minecraft:diamond_ores",
     );
     pub const MINECRAFT_DIAMOND_TOOL_MATERIALS: Tag =
-        (&["diamond"], &[1012u16], "minecraft:diamond_tool_materials");
+        (&["diamond"], &[1035u16], "minecraft:diamond_tool_materials");
     pub const MINECRAFT_DIRT: Tag = (
         &["dirt", "coarse_dirt", "rooted_dirt"],
-        &[55u16, 56u16, 58u16],
+        &[67u16, 68u16, 70u16],
         "minecraft:dirt",
     );
     pub const MINECRAFT_DOORS: Tag = (
@@ -25870,8 +26451,8 @@ pub mod Item {
             "iron_door",
         ],
         &[
-            889u16, 890u16, 891u16, 892u16, 893u16, 895u16, 896u16, 900u16, 901u16, 897u16, 899u16,
-            894u16, 898u16, 902u16, 903u16, 904u16, 905u16, 906u16, 907u16, 908u16, 909u16, 888u16,
+            912u16, 913u16, 914u16, 915u16, 916u16, 918u16, 919u16, 923u16, 924u16, 920u16, 922u16,
+            917u16, 921u16, 925u16, 926u16, 927u16, 928u16, 929u16, 930u16, 931u16, 932u16, 911u16,
         ],
         "minecraft:doors",
     );
@@ -25886,18 +26467,18 @@ pub mod Item {
             "copper_shovel",
         ],
         &[
-            1051u16, 1036u16, 1041u16, 1056u16, 1026u16, 1046u16, 1031u16,
+            1074u16, 1059u16, 1064u16, 1079u16, 1049u16, 1069u16, 1054u16,
         ],
         "minecraft:douses_campfires",
     );
     pub const MINECRAFT_DROWNED_PREFERRED_WEAPONS: Tag = (
         &["trident"],
-        &[1483u16],
+        &[1509u16],
         "minecraft:drowned_preferred_weapons",
     );
     pub const MINECRAFT_DUPLICATES_ALLAYS: Tag = (
         &["amethyst_shard"],
-        &[1016u16],
+        &[1039u16],
         "minecraft:duplicates_allays",
     );
     pub const MINECRAFT_DYES: Tag = (
@@ -25920,19 +26501,19 @@ pub mod Item {
             "black_dye",
         ],
         &[
-            1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16, 1206u16, 1207u16,
-            1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 1214u16,
+            1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16, 1229u16, 1230u16, 1231u16,
+            1232u16, 1233u16, 1234u16, 1235u16, 1236u16, 1237u16, 1238u16,
         ],
         "minecraft:dyes",
     );
     pub const MINECRAFT_EGGS: Tag = (
         &["egg", "blue_egg", "brown_egg"],
-        &[1148u16, 1149u16, 1150u16],
+        &[1172u16, 1173u16, 1174u16],
         "minecraft:eggs",
     );
     pub const MINECRAFT_EMERALD_ORES: Tag = (
         &["emerald_ore", "deepslate_emerald_ore"],
-        &[103u16, 104u16],
+        &[115u16, 116u16],
         "minecraft:emerald_ores",
     );
     pub const MINECRAFT_ENCHANTABLE_ARMOR: Tag = (
@@ -25968,14 +26549,14 @@ pub mod Item {
             "turtle_helmet",
         ],
         &[
-            1071u16, 1075u16, 1079u16, 1091u16, 1083u16, 1087u16, 1095u16, 1070u16, 1074u16,
-            1078u16, 1090u16, 1082u16, 1086u16, 1094u16, 1069u16, 1073u16, 1077u16, 1089u16,
-            1081u16, 1085u16, 1093u16, 1068u16, 1072u16, 1076u16, 1088u16, 1080u16, 1084u16,
-            1092u16, 1001u16,
+            1094u16, 1098u16, 1102u16, 1114u16, 1106u16, 1110u16, 1118u16, 1093u16, 1097u16,
+            1101u16, 1113u16, 1105u16, 1109u16, 1117u16, 1092u16, 1096u16, 1100u16, 1112u16,
+            1104u16, 1108u16, 1116u16, 1091u16, 1095u16, 1099u16, 1111u16, 1103u16, 1107u16,
+            1115u16, 1024u16,
         ],
         "minecraft:enchantable/armor",
     );
-    pub const MINECRAFT_ENCHANTABLE_BOW: Tag = (&["bow"], &[1008u16], "minecraft:enchantable/bow");
+    pub const MINECRAFT_ENCHANTABLE_BOW: Tag = (&["bow"], &[1031u16], "minecraft:enchantable/bow");
     pub const MINECRAFT_ENCHANTABLE_CHEST_ARMOR: Tag = (
         &[
             "leather_chestplate",
@@ -25987,12 +26568,12 @@ pub mod Item {
             "netherite_chestplate",
         ],
         &[
-            1069u16, 1073u16, 1077u16, 1089u16, 1081u16, 1085u16, 1093u16,
+            1092u16, 1096u16, 1100u16, 1112u16, 1104u16, 1108u16, 1116u16,
         ],
         "minecraft:enchantable/chest_armor",
     );
     pub const MINECRAFT_ENCHANTABLE_CROSSBOW: Tag =
-        (&["crossbow"], &[1491u16], "minecraft:enchantable/crossbow");
+        (&["crossbow"], &[1517u16], "minecraft:enchantable/crossbow");
     pub const MINECRAFT_ENCHANTABLE_DURABILITY: Tag = (
         &[
             "leather_boots",
@@ -26080,16 +26661,16 @@ pub mod Item {
             "copper_spear",
         ],
         &[
-            1071u16, 1075u16, 1079u16, 1091u16, 1083u16, 1087u16, 1095u16, 1070u16, 1074u16,
-            1078u16, 1090u16, 1082u16, 1086u16, 1094u16, 1069u16, 1073u16, 1077u16, 1089u16,
-            1081u16, 1085u16, 1093u16, 1068u16, 1072u16, 1076u16, 1088u16, 1080u16, 1084u16,
-            1092u16, 1001u16, 974u16, 1446u16, 1050u16, 1035u16, 1040u16, 1055u16, 1025u16,
-            1045u16, 1030u16, 1053u16, 1038u16, 1043u16, 1058u16, 1028u16, 1048u16, 1033u16,
-            1052u16, 1037u16, 1042u16, 1057u16, 1027u16, 1047u16, 1032u16, 1051u16, 1036u16,
-            1041u16, 1056u16, 1026u16, 1046u16, 1031u16, 1054u16, 1039u16, 1044u16, 1059u16,
-            1029u16, 1049u16, 1034u16, 1008u16, 1491u16, 1483u16, 1005u16, 1255u16, 1578u16,
-            1186u16, 971u16, 972u16, 1374u16, 1452u16, 1448u16, 1451u16, 1453u16, 1447u16, 1450u16,
-            1449u16,
+            1094u16, 1098u16, 1102u16, 1114u16, 1106u16, 1110u16, 1118u16, 1093u16, 1097u16,
+            1101u16, 1113u16, 1105u16, 1109u16, 1117u16, 1092u16, 1096u16, 1100u16, 1112u16,
+            1104u16, 1108u16, 1116u16, 1091u16, 1095u16, 1099u16, 1111u16, 1103u16, 1107u16,
+            1115u16, 1024u16, 997u16, 1471u16, 1073u16, 1058u16, 1063u16, 1078u16, 1048u16,
+            1068u16, 1053u16, 1076u16, 1061u16, 1066u16, 1081u16, 1051u16, 1071u16, 1056u16,
+            1075u16, 1060u16, 1065u16, 1080u16, 1050u16, 1070u16, 1055u16, 1074u16, 1059u16,
+            1064u16, 1079u16, 1049u16, 1069u16, 1054u16, 1077u16, 1062u16, 1067u16, 1082u16,
+            1052u16, 1072u16, 1057u16, 1031u16, 1517u16, 1509u16, 1028u16, 1279u16, 1606u16,
+            1210u16, 994u16, 995u16, 1399u16, 1477u16, 1473u16, 1476u16, 1478u16, 1472u16, 1475u16,
+            1474u16,
         ],
         "minecraft:enchantable/durability",
     );
@@ -26135,11 +26716,11 @@ pub mod Item {
             "carved_pumpkin",
         ],
         &[
-            1071u16, 1075u16, 1079u16, 1091u16, 1083u16, 1087u16, 1095u16, 1070u16, 1074u16,
-            1078u16, 1090u16, 1082u16, 1086u16, 1094u16, 1069u16, 1073u16, 1077u16, 1089u16,
-            1081u16, 1085u16, 1093u16, 1068u16, 1072u16, 1076u16, 1088u16, 1080u16, 1084u16,
-            1092u16, 1001u16, 974u16, 1386u16, 1388u16, 1387u16, 1384u16, 1385u16, 1389u16,
-            1390u16, 431u16,
+            1094u16, 1098u16, 1102u16, 1114u16, 1106u16, 1110u16, 1118u16, 1093u16, 1097u16,
+            1101u16, 1113u16, 1105u16, 1109u16, 1117u16, 1092u16, 1096u16, 1100u16, 1112u16,
+            1104u16, 1108u16, 1116u16, 1091u16, 1095u16, 1099u16, 1111u16, 1103u16, 1107u16,
+            1115u16, 1024u16, 997u16, 1411u16, 1413u16, 1412u16, 1409u16, 1410u16, 1414u16,
+            1415u16, 447u16,
         ],
         "minecraft:enchantable/equippable",
     );
@@ -26162,14 +26743,14 @@ pub mod Item {
             "mace",
         ],
         &[
-            1050u16, 1035u16, 1040u16, 1055u16, 1025u16, 1045u16, 1030u16, 1452u16, 1448u16,
-            1451u16, 1453u16, 1447u16, 1450u16, 1449u16, 1374u16,
+            1073u16, 1058u16, 1063u16, 1078u16, 1048u16, 1068u16, 1053u16, 1477u16, 1473u16,
+            1476u16, 1478u16, 1472u16, 1475u16, 1474u16, 1399u16,
         ],
         "minecraft:enchantable/fire_aspect",
     );
     pub const MINECRAFT_ENCHANTABLE_FISHING: Tag = (
         &["fishing_rod"],
-        &[1186u16],
+        &[1210u16],
         "minecraft:enchantable/fishing",
     );
     pub const MINECRAFT_ENCHANTABLE_FOOT_ARMOR: Tag = (
@@ -26183,7 +26764,7 @@ pub mod Item {
             "netherite_boots",
         ],
         &[
-            1071u16, 1075u16, 1079u16, 1091u16, 1083u16, 1087u16, 1095u16,
+            1094u16, 1098u16, 1102u16, 1114u16, 1106u16, 1110u16, 1118u16,
         ],
         "minecraft:enchantable/foot_armor",
     );
@@ -26199,7 +26780,7 @@ pub mod Item {
             "turtle_helmet",
         ],
         &[
-            1068u16, 1072u16, 1076u16, 1088u16, 1080u16, 1084u16, 1092u16, 1001u16,
+            1091u16, 1095u16, 1099u16, 1111u16, 1103u16, 1107u16, 1115u16, 1024u16,
         ],
         "minecraft:enchantable/head_armor",
     );
@@ -26214,7 +26795,7 @@ pub mod Item {
             "netherite_leggings",
         ],
         &[
-            1070u16, 1074u16, 1078u16, 1090u16, 1082u16, 1086u16, 1094u16,
+            1093u16, 1097u16, 1101u16, 1113u16, 1105u16, 1109u16, 1117u16,
         ],
         "minecraft:enchantable/leg_armor",
     );
@@ -26229,12 +26810,12 @@ pub mod Item {
             "copper_spear",
         ],
         &[
-            1452u16, 1448u16, 1451u16, 1453u16, 1447u16, 1450u16, 1449u16,
+            1477u16, 1473u16, 1476u16, 1478u16, 1472u16, 1475u16, 1474u16,
         ],
         "minecraft:enchantable/lunge",
     );
     pub const MINECRAFT_ENCHANTABLE_MACE: Tag =
-        (&["mace"], &[1374u16], "minecraft:enchantable/mace");
+        (&["mace"], &[1399u16], "minecraft:enchantable/mace");
     pub const MINECRAFT_ENCHANTABLE_MELEE_WEAPON: Tag = (
         &[
             "diamond_sword",
@@ -26253,8 +26834,8 @@ pub mod Item {
             "copper_spear",
         ],
         &[
-            1050u16, 1035u16, 1040u16, 1055u16, 1025u16, 1045u16, 1030u16, 1452u16, 1448u16,
-            1451u16, 1453u16, 1447u16, 1450u16, 1449u16,
+            1073u16, 1058u16, 1063u16, 1078u16, 1048u16, 1068u16, 1053u16, 1477u16, 1473u16,
+            1476u16, 1478u16, 1472u16, 1475u16, 1474u16,
         ],
         "minecraft:enchantable/melee_weapon",
     );
@@ -26291,10 +26872,10 @@ pub mod Item {
             "shears",
         ],
         &[
-            1053u16, 1038u16, 1043u16, 1058u16, 1028u16, 1048u16, 1033u16, 1052u16, 1037u16,
-            1042u16, 1057u16, 1027u16, 1047u16, 1032u16, 1051u16, 1036u16, 1041u16, 1056u16,
-            1026u16, 1046u16, 1031u16, 1054u16, 1039u16, 1044u16, 1059u16, 1029u16, 1049u16,
-            1034u16, 1255u16,
+            1076u16, 1061u16, 1066u16, 1081u16, 1051u16, 1071u16, 1056u16, 1075u16, 1060u16,
+            1065u16, 1080u16, 1050u16, 1070u16, 1055u16, 1074u16, 1059u16, 1064u16, 1079u16,
+            1049u16, 1069u16, 1054u16, 1077u16, 1062u16, 1067u16, 1082u16, 1052u16, 1072u16,
+            1057u16, 1279u16,
         ],
         "minecraft:enchantable/mining",
     );
@@ -26330,10 +26911,10 @@ pub mod Item {
             "copper_hoe",
         ],
         &[
-            1053u16, 1038u16, 1043u16, 1058u16, 1028u16, 1048u16, 1033u16, 1052u16, 1037u16,
-            1042u16, 1057u16, 1027u16, 1047u16, 1032u16, 1051u16, 1036u16, 1041u16, 1056u16,
-            1026u16, 1046u16, 1031u16, 1054u16, 1039u16, 1044u16, 1059u16, 1029u16, 1049u16,
-            1034u16,
+            1076u16, 1061u16, 1066u16, 1081u16, 1051u16, 1071u16, 1056u16, 1075u16, 1060u16,
+            1065u16, 1080u16, 1050u16, 1070u16, 1055u16, 1074u16, 1059u16, 1064u16, 1079u16,
+            1049u16, 1069u16, 1054u16, 1077u16, 1062u16, 1067u16, 1082u16, 1052u16, 1072u16,
+            1057u16,
         ],
         "minecraft:enchantable/mining_loot",
     );
@@ -26362,9 +26943,9 @@ pub mod Item {
             "copper_axe",
         ],
         &[
-            1050u16, 1035u16, 1040u16, 1055u16, 1025u16, 1045u16, 1030u16, 1452u16, 1448u16,
-            1451u16, 1453u16, 1447u16, 1450u16, 1449u16, 1053u16, 1038u16, 1043u16, 1058u16,
-            1028u16, 1048u16, 1033u16,
+            1073u16, 1058u16, 1063u16, 1078u16, 1048u16, 1068u16, 1053u16, 1477u16, 1473u16,
+            1476u16, 1478u16, 1472u16, 1475u16, 1474u16, 1076u16, 1061u16, 1066u16, 1081u16,
+            1051u16, 1071u16, 1056u16,
         ],
         "minecraft:enchantable/sharp_weapon",
     );
@@ -26379,12 +26960,12 @@ pub mod Item {
             "copper_sword",
         ],
         &[
-            1050u16, 1035u16, 1040u16, 1055u16, 1025u16, 1045u16, 1030u16,
+            1073u16, 1058u16, 1063u16, 1078u16, 1048u16, 1068u16, 1053u16,
         ],
         "minecraft:enchantable/sweeping",
     );
     pub const MINECRAFT_ENCHANTABLE_TRIDENT: Tag =
-        (&["trident"], &[1483u16], "minecraft:enchantable/trident");
+        (&["trident"], &[1509u16], "minecraft:enchantable/trident");
     pub const MINECRAFT_ENCHANTABLE_VANISHING: Tag = (
         &[
             "leather_boots",
@@ -26481,17 +27062,17 @@ pub mod Item {
             "piglin_head",
         ],
         &[
-            1071u16, 1075u16, 1079u16, 1091u16, 1083u16, 1087u16, 1095u16, 1070u16, 1074u16,
-            1078u16, 1090u16, 1082u16, 1086u16, 1094u16, 1069u16, 1073u16, 1077u16, 1089u16,
-            1081u16, 1085u16, 1093u16, 1068u16, 1072u16, 1076u16, 1088u16, 1080u16, 1084u16,
-            1092u16, 1001u16, 974u16, 1446u16, 1050u16, 1035u16, 1040u16, 1055u16, 1025u16,
-            1045u16, 1030u16, 1053u16, 1038u16, 1043u16, 1058u16, 1028u16, 1048u16, 1033u16,
-            1052u16, 1037u16, 1042u16, 1057u16, 1027u16, 1047u16, 1032u16, 1051u16, 1036u16,
-            1041u16, 1056u16, 1026u16, 1046u16, 1031u16, 1054u16, 1039u16, 1044u16, 1059u16,
-            1029u16, 1049u16, 1034u16, 1008u16, 1491u16, 1483u16, 1005u16, 1255u16, 1578u16,
-            1186u16, 971u16, 972u16, 1374u16, 1452u16, 1448u16, 1451u16, 1453u16, 1447u16, 1450u16,
-            1449u16, 1151u16, 431u16, 1386u16, 1388u16, 1387u16, 1384u16, 1385u16, 1389u16,
-            1390u16,
+            1094u16, 1098u16, 1102u16, 1114u16, 1106u16, 1110u16, 1118u16, 1093u16, 1097u16,
+            1101u16, 1113u16, 1105u16, 1109u16, 1117u16, 1092u16, 1096u16, 1100u16, 1112u16,
+            1104u16, 1108u16, 1116u16, 1091u16, 1095u16, 1099u16, 1111u16, 1103u16, 1107u16,
+            1115u16, 1024u16, 997u16, 1471u16, 1073u16, 1058u16, 1063u16, 1078u16, 1048u16,
+            1068u16, 1053u16, 1076u16, 1061u16, 1066u16, 1081u16, 1051u16, 1071u16, 1056u16,
+            1075u16, 1060u16, 1065u16, 1080u16, 1050u16, 1070u16, 1055u16, 1074u16, 1059u16,
+            1064u16, 1079u16, 1049u16, 1069u16, 1054u16, 1077u16, 1062u16, 1067u16, 1082u16,
+            1052u16, 1072u16, 1057u16, 1031u16, 1517u16, 1509u16, 1028u16, 1279u16, 1606u16,
+            1210u16, 994u16, 995u16, 1399u16, 1477u16, 1473u16, 1476u16, 1478u16, 1472u16, 1475u16,
+            1474u16, 1175u16, 447u16, 1411u16, 1413u16, 1412u16, 1409u16, 1410u16, 1414u16,
+            1415u16,
         ],
         "minecraft:enchantable/vanishing",
     );
@@ -26521,14 +27102,14 @@ pub mod Item {
             "mace",
         ],
         &[
-            1050u16, 1035u16, 1040u16, 1055u16, 1025u16, 1045u16, 1030u16, 1452u16, 1448u16,
-            1451u16, 1453u16, 1447u16, 1450u16, 1449u16, 1053u16, 1038u16, 1043u16, 1058u16,
-            1028u16, 1048u16, 1033u16, 1374u16,
+            1073u16, 1058u16, 1063u16, 1078u16, 1048u16, 1068u16, 1053u16, 1477u16, 1473u16,
+            1476u16, 1478u16, 1472u16, 1475u16, 1474u16, 1076u16, 1061u16, 1066u16, 1081u16,
+            1051u16, 1071u16, 1056u16, 1399u16,
         ],
         "minecraft:enchantable/weapon",
     );
     pub const MINECRAFT_EXTENDABLE_MAPS: Tag =
-        (&["filled_map"], &[1238u16], "minecraft:extendable_maps");
+        (&["filled_map"], &[1262u16], "minecraft:extendable_maps");
     pub const MINECRAFT_FENCE_GATES: Tag = (
         &[
             "acacia_fence_gate",
@@ -26546,8 +27127,8 @@ pub mod Item {
             "poplar_fence_gate",
         ],
         &[
-            936u16, 934u16, 938u16, 939u16, 935u16, 932u16, 933u16, 943u16, 944u16, 940u16, 942u16,
-            937u16, 941u16,
+            959u16, 957u16, 961u16, 962u16, 958u16, 955u16, 956u16, 966u16, 967u16, 963u16, 965u16,
+            960u16, 964u16,
         ],
         "minecraft:fence_gates",
     );
@@ -26569,8 +27150,8 @@ pub mod Item {
             "nether_brick_fence",
         ],
         &[
-            417u16, 421u16, 423u16, 424u16, 418u16, 419u16, 420u16, 428u16, 429u16, 425u16, 427u16,
-            422u16, 426u16, 501u16,
+            433u16, 437u16, 439u16, 440u16, 434u16, 435u16, 436u16, 444u16, 445u16, 441u16, 443u16,
+            438u16, 442u16, 517u16,
         ],
         "minecraft:fences",
     );
@@ -26583,7 +27164,7 @@ pub mod Item {
             "pufferfish",
             "tropical_fish",
         ],
-        &[1190u16, 1194u16, 1191u16, 1195u16, 1193u16, 1192u16],
+        &[1214u16, 1218u16, 1215u16, 1219u16, 1217u16, 1216u16],
         "minecraft:fishes",
     );
     pub const MINECRAFT_FLOWERS: Tag = (
@@ -26621,9 +27202,9 @@ pub mod Item {
             "cactus_flower",
         ],
         &[
-            298u16, 300u16, 302u16, 303u16, 304u16, 305u16, 306u16, 307u16, 308u16, 309u16, 310u16,
-            311u16, 312u16, 313u16, 314u16, 301u16, 299u16, 599u16, 600u16, 602u16, 601u16, 315u16,
-            228u16, 243u16, 85u16, 220u16, 329u16, 330u16, 398u16, 316u16, 414u16,
+            310u16, 312u16, 314u16, 315u16, 316u16, 317u16, 318u16, 319u16, 320u16, 321u16, 322u16,
+            323u16, 324u16, 325u16, 326u16, 313u16, 311u16, 621u16, 622u16, 624u16, 623u16, 327u16,
+            240u16, 255u16, 97u16, 232u16, 341u16, 342u16, 410u16, 328u16, 430u16,
         ],
         "minecraft:flowers",
     );
@@ -26638,13 +27219,13 @@ pub mod Item {
             "netherite_boots",
         ],
         &[
-            1071u16, 1075u16, 1079u16, 1091u16, 1083u16, 1087u16, 1095u16,
+            1094u16, 1098u16, 1102u16, 1114u16, 1106u16, 1110u16, 1118u16,
         ],
         "minecraft:foot_armor",
     );
     pub const MINECRAFT_FOX_FOOD: Tag = (
         &["sweet_berries", "glow_berries"],
-        &[1525u16, 1526u16],
+        &[1551u16, 1552u16],
         "minecraft:fox_food",
     );
     pub const MINECRAFT_FREEZE_IMMUNE_WEARABLES: Tag = (
@@ -26655,23 +27236,28 @@ pub mod Item {
             "leather_helmet",
             "leather_horse_armor",
         ],
-        &[1071u16, 1070u16, 1069u16, 1068u16, 1411u16],
+        &[1094u16, 1093u16, 1092u16, 1091u16, 1436u16],
         "minecraft:freeze_immune_wearables",
     );
-    pub const MINECRAFT_FROG_FOOD: Tag = (&["slime_ball"], &[1147u16], "minecraft:frog_food");
+    pub const MINECRAFT_FROG_FOOD: Tag = (&["slime_ball"], &[1171u16], "minecraft:frog_food");
+    pub const MINECRAFT_FROSTBITE_PREFERRED_WEAPONS: Tag = (
+        &["ice_ball"],
+        &[1156u16],
+        "minecraft:frostbite_preferred_weapons",
+    );
     pub const MINECRAFT_FURNACE_FUEL_BOTTOM_TAKEABLE: Tag = (
         &["water_bucket", "bucket"],
-        &[1129u16, 1128u16],
+        &[1152u16, 1151u16],
         "minecraft:furnace_fuel_bottom_takeable",
     );
     pub const MINECRAFT_FURNACE_MINECART_FUEL: Tag = (
         &["coal", "charcoal"],
-        &[1010u16, 1011u16],
+        &[1033u16, 1034u16],
         "minecraft:furnace_minecart_fuel",
     );
     pub const MINECRAFT_GAZE_DISGUISE_EQUIPMENT: Tag = (
         &["carved_pumpkin"],
-        &[431u16],
+        &[447u16],
         "minecraft:gaze_disguise_equipment",
     );
     pub const MINECRAFT_GLAZED_TERRACOTTA: Tag = (
@@ -26694,22 +27280,22 @@ pub mod Item {
             "black_glazed_terracotta",
         ],
         &[
-            673u16, 674u16, 675u16, 676u16, 677u16, 678u16, 679u16, 680u16, 681u16, 682u16, 683u16,
-            684u16, 685u16, 686u16, 687u16, 688u16,
+            695u16, 696u16, 697u16, 698u16, 699u16, 700u16, 701u16, 702u16, 703u16, 704u16, 705u16,
+            706u16, 707u16, 708u16, 709u16, 710u16,
         ],
         "minecraft:glazed_terracotta",
     );
-    pub const MINECRAFT_GOAT_FOOD: Tag = (&["wheat"], &[1066u16], "minecraft:goat_food");
+    pub const MINECRAFT_GOAT_FOOD: Tag = (&["wheat"], &[1089u16], "minecraft:goat_food");
     pub const MINECRAFT_GOLD_ORES: Tag = (
         &["gold_ore", "nether_gold_ore", "deepslate_gold_ore"],
-        &[99u16, 109u16, 100u16],
+        &[111u16, 121u16, 112u16],
         "minecraft:gold_ores",
     );
     pub const MINECRAFT_GOLD_TOOL_MATERIALS: Tag =
-        (&["gold_ingot"], &[1022u16], "minecraft:gold_tool_materials");
+        (&["gold_ingot"], &[1045u16], "minecraft:gold_tool_materials");
     pub const MINECRAFT_GRASS_BLOCKS: Tag = (
         &["grass_block", "podzol", "mycelium"],
-        &[54u16, 57u16, 496u16],
+        &[66u16, 69u16, 512u16],
         "minecraft:grass_blocks",
     );
     pub const MINECRAFT_HANGING_SIGNS: Tag = (
@@ -26729,13 +27315,13 @@ pub mod Item {
             "bamboo_hanging_sign",
         ],
         &[
-            1115u16, 1116u16, 1117u16, 1119u16, 1120u16, 1118u16, 1121u16, 1122u16, 1126u16,
-            1127u16, 1123u16, 1124u16, 1125u16,
+            1138u16, 1139u16, 1140u16, 1142u16, 1143u16, 1141u16, 1144u16, 1145u16, 1149u16,
+            1150u16, 1146u16, 1147u16, 1148u16,
         ],
         "minecraft:hanging_signs",
     );
     pub const MINECRAFT_HAPPY_GHAST_FOOD: Tag =
-        (&["snowball"], &[1132u16], "minecraft:happy_ghast_food");
+        (&["snowball"], &[1155u16], "minecraft:happy_ghast_food");
     pub const MINECRAFT_HAPPY_GHAST_TEMPT_ITEMS: Tag = (
         &[
             "snowball",
@@ -26757,8 +27343,8 @@ pub mod Item {
             "black_harness",
         ],
         &[
-            1132u16, 950u16, 951u16, 952u16, 953u16, 954u16, 955u16, 956u16, 957u16, 958u16,
-            959u16, 960u16, 961u16, 962u16, 963u16, 964u16, 965u16,
+            1155u16, 973u16, 974u16, 975u16, 976u16, 977u16, 978u16, 979u16, 980u16, 981u16,
+            982u16, 983u16, 984u16, 985u16, 986u16, 987u16, 988u16,
         ],
         "minecraft:happy_ghast_tempt_items",
     );
@@ -26782,8 +27368,8 @@ pub mod Item {
             "black_harness",
         ],
         &[
-            950u16, 951u16, 952u16, 953u16, 954u16, 955u16, 956u16, 957u16, 958u16, 959u16, 960u16,
-            961u16, 962u16, 963u16, 964u16, 965u16,
+            973u16, 974u16, 975u16, 976u16, 977u16, 978u16, 979u16, 980u16, 981u16, 982u16, 983u16,
+            984u16, 985u16, 986u16, 987u16, 988u16,
         ],
         "minecraft:harnesses",
     );
@@ -26799,7 +27385,7 @@ pub mod Item {
             "turtle_helmet",
         ],
         &[
-            1068u16, 1072u16, 1076u16, 1088u16, 1080u16, 1084u16, 1092u16, 1001u16,
+            1091u16, 1095u16, 1099u16, 1111u16, 1103u16, 1107u16, 1115u16, 1024u16,
         ],
         "minecraft:head_armor",
     );
@@ -26814,12 +27400,12 @@ pub mod Item {
             "copper_hoe",
         ],
         &[
-            1054u16, 1039u16, 1044u16, 1059u16, 1029u16, 1049u16, 1034u16,
+            1077u16, 1062u16, 1067u16, 1082u16, 1052u16, 1072u16, 1057u16,
         ],
         "minecraft:hoes",
     );
     pub const MINECRAFT_HOGLIN_FOOD: Tag =
-        (&["crimson_fungus"], &[320u16], "minecraft:hoglin_food");
+        (&["crimson_fungus"], &[332u16], "minecraft:hoglin_food");
     pub const MINECRAFT_HORSE_FOOD: Tag = (
         &[
             "wheat",
@@ -26832,27 +27418,45 @@ pub mod Item {
             "enchanted_golden_apple",
         ],
         &[
-            1066u16, 1217u16, 579u16, 1007u16, 1378u16, 1383u16, 1100u16, 1101u16,
+            1089u16, 1241u16, 596u16, 1030u16, 1403u16, 1408u16, 1123u16, 1124u16,
         ],
         "minecraft:horse_food",
     );
     pub const MINECRAFT_HORSE_TEMPT_ITEMS: Tag = (
         &["golden_carrot", "golden_apple", "enchanted_golden_apple"],
-        &[1383u16, 1100u16, 1101u16],
+        &[1408u16, 1123u16, 1124u16],
         "minecraft:horse_tempt_items",
     );
     pub const MINECRAFT_IGNORED_BY_PIGLIN_BABIES: Tag = (
         &["leather"],
-        &[1133u16],
+        &[1157u16],
         "minecraft:ignored_by_piglin_babies",
     );
     pub const MINECRAFT_IRON_ORES: Tag = (
         &["iron_ore", "deepslate_iron_ore"],
-        &[95u16, 96u16],
+        &[107u16, 108u16],
         "minecraft:iron_ores",
     );
     pub const MINECRAFT_IRON_TOOL_MATERIALS: Tag =
-        (&["iron_ingot"], &[1018u16], "minecraft:iron_tool_materials");
+        (&["iron_ingot"], &[1041u16], "minecraft:iron_tool_materials");
+    pub const MINECRAFT_JUKEBOX_CONTAINERS: Tag = (
+        &[
+            "chest",
+            "trapped_chest",
+            "copper_chest",
+            "exposed_copper_chest",
+            "weathered_copper_chest",
+            "oxidized_copper_chest",
+            "waxed_copper_chest",
+            "waxed_exposed_copper_chest",
+            "waxed_weathered_copper_chest",
+            "waxed_oxidized_copper_chest",
+        ],
+        &[
+            416u16, 875u16, 1665u16, 1666u16, 1667u16, 1668u16, 1669u16, 1670u16, 1671u16, 1672u16,
+        ],
+        "minecraft:jukebox_containers",
+    );
     pub const MINECRAFT_JUNGLE_LOGS: Tag = (
         &[
             "jungle_log",
@@ -26860,8 +27464,13 @@ pub mod Item {
             "stripped_jungle_log",
             "stripped_jungle_wood",
         ],
-        &[166u16, 206u16, 181u16, 193u16],
+        &[178u16, 218u16, 193u16, 205u16],
         "minecraft:jungle_logs",
+    );
+    pub const MINECRAFT_KNOCKS_BACK_PLAYERS_EVEN_WITH_ZERO_DAMAGE: Tag = (
+        &["snowball"],
+        &[1155u16],
+        "minecraft:knocks_back_players_even_with_zero_damage",
     );
     pub const MINECRAFT_LANTERNS: Tag = (
         &[
@@ -26877,14 +27486,14 @@ pub mod Item {
             "waxed_oxidized_copper_lantern",
         ],
         &[
-            1515u16, 1516u16, 1517u16, 1518u16, 1519u16, 1520u16, 1521u16, 1522u16, 1523u16,
-            1524u16,
+            1541u16, 1542u16, 1543u16, 1544u16, 1545u16, 1546u16, 1547u16, 1548u16, 1549u16,
+            1550u16,
         ],
         "minecraft:lanterns",
     );
     pub const MINECRAFT_LAPIS_ORES: Tag = (
         &["lapis_ore", "deepslate_lapis_ore"],
-        &[105u16, 106u16],
+        &[117u16, 118u16],
         "minecraft:lapis_ores",
     );
     pub const MINECRAFT_LEAVES: Tag = (
@@ -26905,14 +27514,14 @@ pub mod Item {
             "yellow_poplar_leaves",
         ],
         &[
-            218u16, 215u16, 216u16, 222u16, 221u16, 219u16, 217u16, 227u16, 228u16, 223u16, 220u16,
-            224u16, 225u16, 226u16,
+            230u16, 227u16, 228u16, 234u16, 233u16, 231u16, 229u16, 239u16, 240u16, 235u16, 232u16,
+            236u16, 237u16, 238u16,
         ],
         "minecraft:leaves",
     );
     pub const MINECRAFT_LECTERN_BOOKS: Tag = (
         &["written_book", "writable_book"],
-        &[1372u16, 1371u16],
+        &[1397u16, 1396u16],
         "minecraft:lectern_books",
     );
     pub const MINECRAFT_LEG_ARMOR: Tag = (
@@ -26926,7 +27535,7 @@ pub mod Item {
             "netherite_leggings",
         ],
         &[
-            1070u16, 1074u16, 1078u16, 1090u16, 1082u16, 1086u16, 1094u16,
+            1093u16, 1097u16, 1101u16, 1113u16, 1105u16, 1109u16, 1117u16,
         ],
         "minecraft:leg_armor",
     );
@@ -26942,17 +27551,17 @@ pub mod Item {
             "waxed_oxidized_lightning_rod",
         ],
         &[
-            840u16, 841u16, 842u16, 843u16, 844u16, 845u16, 846u16, 847u16,
+            863u16, 864u16, 865u16, 866u16, 867u16, 868u16, 869u16, 870u16,
         ],
         "minecraft:lightning_rods",
     );
     pub const MINECRAFT_LLAMA_FOOD: Tag = (
         &["wheat", "hay_block"],
-        &[1066u16, 579u16],
+        &[1089u16, 596u16],
         "minecraft:llama_food",
     );
     pub const MINECRAFT_LLAMA_TEMPT_ITEMS: Tag =
-        (&["hay_block"], &[579u16], "minecraft:llama_tempt_items");
+        (&["hay_block"], &[596u16], "minecraft:llama_tempt_items");
     pub const MINECRAFT_LOGS: Tag = (
         &[
             "dark_oak_log",
@@ -27005,11 +27614,11 @@ pub mod Item {
             "stripped_warped_hyphae",
         ],
         &[
-            170u16, 210u16, 184u16, 196u16, 169u16, 209u16, 185u16, 197u16, 163u16, 203u16, 178u16,
-            190u16, 167u16, 207u16, 182u16, 194u16, 165u16, 205u16, 180u16, 192u16, 166u16, 206u16,
-            181u16, 193u16, 164u16, 204u16, 179u16, 191u16, 171u16, 211u16, 186u16, 198u16, 168u16,
-            208u16, 183u16, 195u16, 172u16, 212u16, 187u16, 199u16, 175u16, 188u16, 213u16, 200u16,
-            176u16, 189u16, 214u16, 201u16,
+            182u16, 222u16, 196u16, 208u16, 181u16, 221u16, 197u16, 209u16, 175u16, 215u16, 190u16,
+            202u16, 179u16, 219u16, 194u16, 206u16, 177u16, 217u16, 192u16, 204u16, 178u16, 218u16,
+            193u16, 205u16, 176u16, 216u16, 191u16, 203u16, 183u16, 223u16, 198u16, 210u16, 180u16,
+            220u16, 195u16, 207u16, 184u16, 224u16, 199u16, 211u16, 187u16, 200u16, 225u16, 212u16,
+            188u16, 201u16, 226u16, 213u16,
         ],
         "minecraft:logs",
     );
@@ -27057,10 +27666,10 @@ pub mod Item {
             "stripped_poplar_wood",
         ],
         &[
-            170u16, 210u16, 184u16, 196u16, 169u16, 209u16, 185u16, 197u16, 163u16, 203u16, 178u16,
-            190u16, 167u16, 207u16, 182u16, 194u16, 165u16, 205u16, 180u16, 192u16, 166u16, 206u16,
-            181u16, 193u16, 164u16, 204u16, 179u16, 191u16, 171u16, 211u16, 186u16, 198u16, 168u16,
-            208u16, 183u16, 195u16, 172u16, 212u16, 187u16, 199u16,
+            182u16, 222u16, 196u16, 208u16, 181u16, 221u16, 197u16, 209u16, 175u16, 215u16, 190u16,
+            202u16, 179u16, 219u16, 194u16, 206u16, 177u16, 217u16, 192u16, 204u16, 178u16, 218u16,
+            193u16, 205u16, 176u16, 216u16, 191u16, 203u16, 183u16, 223u16, 198u16, 210u16, 180u16,
+            220u16, 195u16, 207u16, 184u16, 224u16, 199u16, 211u16,
         ],
         "minecraft:logs_that_burn",
     );
@@ -27084,8 +27693,8 @@ pub mod Item {
             "black_dye",
         ],
         &[
-            1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16, 1206u16, 1207u16,
-            1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 1214u16,
+            1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16, 1229u16, 1230u16, 1231u16,
+            1232u16, 1233u16, 1234u16, 1235u16, 1236u16, 1237u16, 1238u16,
         ],
         "minecraft:loom_dyes",
     );
@@ -27103,8 +27712,8 @@ pub mod Item {
             "bordure_indented_banner_pattern",
         ],
         &[
-            1494u16, 1495u16, 1496u16, 1497u16, 1498u16, 1499u16, 1500u16, 1501u16, 1502u16,
-            1503u16,
+            1520u16, 1521u16, 1522u16, 1523u16, 1524u16, 1525u16, 1526u16, 1527u16, 1528u16,
+            1529u16,
         ],
         "minecraft:loom_patterns",
     );
@@ -27115,12 +27724,12 @@ pub mod Item {
             "stripped_mangrove_log",
             "stripped_mangrove_wood",
         ],
-        &[171u16, 211u16, 186u16, 198u16],
+        &[183u16, 223u16, 198u16, 210u16],
         "minecraft:mangrove_logs",
     );
     pub const MINECRAFT_MAP_INVISIBILITY_EQUIPMENT: Tag = (
         &["carved_pumpkin"],
-        &[431u16],
+        &[447u16],
         "minecraft:map_invisibility_equipment",
     );
     pub const MINECRAFT_MEAT: Tag = (
@@ -27138,29 +27747,29 @@ pub mod Item {
             "rotten_flesh",
         ],
         &[
-            1260u16, 1262u16, 1261u16, 1263u16, 1416u16, 1098u16, 1401u16, 1415u16, 1097u16,
-            1400u16, 1264u16,
+            1284u16, 1286u16, 1285u16, 1287u16, 1441u16, 1121u16, 1426u16, 1440u16, 1120u16,
+            1425u16, 1288u16,
         ],
         "minecraft:meat",
     );
     pub const MINECRAFT_METAL_NUGGETS: Tag = (
         &["copper_nugget", "iron_nugget", "gold_nugget"],
-        &[1457u16, 1456u16, 1268u16],
+        &[1482u16, 1481u16, 1292u16],
         "minecraft:metal_nuggets",
     );
     pub const MINECRAFT_MOSS_BLOCKS: Tag = (
         &["moss_block", "pale_moss_block"],
-        &[333u16, 336u16],
+        &[345u16, 348u16],
         "minecraft:moss_blocks",
     );
     pub const MINECRAFT_MUD: Tag = (
         &["mud", "muddy_mangrove_roots"],
-        &[59u16, 174u16],
+        &[71u16, 186u16],
         "minecraft:mud",
     );
     pub const MINECRAFT_MUSHROOMS: Tag = (
         &["brown_mushroom", "red_mushroom", "shelf_mushroom"],
-        &[317u16, 318u16, 319u16],
+        &[329u16, 330u16, 331u16],
         "minecraft:mushrooms",
     );
     pub const MINECRAFT_NAUTILUS_BUCKET_FOOD: Tag = (
@@ -27170,7 +27779,7 @@ pub mod Item {
             "salmon_bucket",
             "tropical_fish_bucket",
         ],
-        &[1135u16, 1137u16, 1136u16, 1138u16],
+        &[1159u16, 1161u16, 1160u16, 1162u16],
         "minecraft:nautilus_bucket_food",
     );
     pub const MINECRAFT_NAUTILUS_FOOD: Tag = (
@@ -27187,19 +27796,19 @@ pub mod Item {
             "tropical_fish_bucket",
         ],
         &[
-            1190u16, 1194u16, 1191u16, 1195u16, 1193u16, 1192u16, 1135u16, 1137u16, 1136u16,
-            1138u16,
+            1214u16, 1218u16, 1215u16, 1219u16, 1217u16, 1216u16, 1159u16, 1161u16, 1160u16,
+            1162u16,
         ],
         "minecraft:nautilus_food",
     );
     pub const MINECRAFT_NAUTILUS_TAMING_ITEMS: Tag = (
         &["pufferfish_bucket", "pufferfish"],
-        &[1135u16, 1193u16],
+        &[1159u16, 1217u16],
         "minecraft:nautilus_taming_items",
     );
     pub const MINECRAFT_NETHERITE_TOOL_MATERIALS: Tag = (
         &["netherite_ingot"],
-        &[1023u16],
+        &[1046u16],
         "minecraft:netherite_tool_materials",
     );
     pub const MINECRAFT_NON_FLAMMABLE_WOOD: Tag = (
@@ -27238,9 +27847,9 @@ pub mod Item {
             "crimson_shelf",
         ],
         &[
-            176u16, 189u16, 214u16, 201u16, 175u16, 188u16, 213u16, 200u16, 74u16, 75u16, 353u16,
-            354u16, 886u16, 887u16, 428u16, 429u16, 922u16, 923u16, 943u16, 944u16, 527u16, 528u16,
-            869u16, 870u16, 900u16, 901u16, 1113u16, 1114u16, 1127u16, 1126u16, 389u16, 381u16,
+            188u16, 201u16, 226u16, 213u16, 187u16, 200u16, 225u16, 212u16, 86u16, 87u16, 365u16,
+            366u16, 909u16, 910u16, 444u16, 445u16, 945u16, 946u16, 966u16, 967u16, 544u16, 545u16,
+            892u16, 893u16, 923u16, 924u16, 1136u16, 1137u16, 1150u16, 1149u16, 401u16, 393u16,
         ],
         "minecraft:non_flammable_wood",
     );
@@ -27255,7 +27864,7 @@ pub mod Item {
             "player_head",
         ],
         &[
-            1387u16, 1384u16, 1388u16, 1389u16, 1385u16, 1390u16, 1386u16,
+            1412u16, 1409u16, 1413u16, 1414u16, 1410u16, 1415u16, 1411u16,
         ],
         "minecraft:noteblock_top_instruments",
     );
@@ -27266,12 +27875,12 @@ pub mod Item {
             "stripped_oak_log",
             "stripped_oak_wood",
         ],
-        &[163u16, 203u16, 178u16, 190u16],
+        &[175u16, 215u16, 190u16, 202u16],
         "minecraft:oak_logs",
     );
     pub const MINECRAFT_OCELOT_FOOD: Tag = (
         &["cod", "salmon"],
-        &[1190u16, 1191u16],
+        &[1214u16, 1215u16],
         "minecraft:ocelot_food",
     );
     pub const MINECRAFT_ORES: Tag = (
@@ -27296,8 +27905,8 @@ pub mod Item {
             "nether_quartz_ore",
         ],
         &[
-            97u16, 98u16, 99u16, 109u16, 100u16, 95u16, 96u16, 93u16, 94u16, 107u16, 108u16,
-            103u16, 104u16, 105u16, 106u16, 101u16, 102u16, 110u16,
+            109u16, 110u16, 111u16, 121u16, 112u16, 107u16, 108u16, 105u16, 106u16, 119u16, 120u16,
+            115u16, 116u16, 117u16, 118u16, 113u16, 114u16, 122u16,
         ],
         "minecraft:ores",
     );
@@ -27308,15 +27917,15 @@ pub mod Item {
             "stripped_pale_oak_log",
             "stripped_pale_oak_wood",
         ],
-        &[169u16, 209u16, 185u16, 197u16],
+        &[181u16, 221u16, 197u16, 209u16],
         "minecraft:pale_oak_logs",
     );
     pub const MINECRAFT_PANDA_EATS_FROM_GROUND: Tag = (
         &["bamboo", "cake"],
-        &[340u16, 1218u16],
+        &[352u16, 1242u16],
         "minecraft:panda_eats_from_ground",
     );
-    pub const MINECRAFT_PANDA_FOOD: Tag = (&["bamboo"], &[340u16], "minecraft:panda_food");
+    pub const MINECRAFT_PANDA_FOOD: Tag = (&["bamboo"], &[352u16], "minecraft:panda_food");
     pub const MINECRAFT_PARROT_FOOD: Tag = (
         &[
             "wheat_seeds",
@@ -27326,11 +27935,11 @@ pub mod Item {
             "torchflower_seeds",
             "pitcher_pod",
         ],
-        &[1065u16, 1259u16, 1258u16, 1439u16, 1436u16, 1437u16],
+        &[1088u16, 1283u16, 1282u16, 1464u16, 1461u16, 1462u16],
         "minecraft:parrot_food",
     );
     pub const MINECRAFT_PARROT_POISONOUS_FOOD: Tag =
-        (&["cookie"], &[1236u16], "minecraft:parrot_poisonous_food");
+        (&["cookie"], &[1260u16], "minecraft:parrot_poisonous_food");
     pub const MINECRAFT_PICKAXES: Tag = (
         &[
             "diamond_pickaxe",
@@ -27342,18 +27951,18 @@ pub mod Item {
             "copper_pickaxe",
         ],
         &[
-            1052u16, 1037u16, 1042u16, 1057u16, 1027u16, 1047u16, 1032u16,
+            1075u16, 1060u16, 1065u16, 1080u16, 1050u16, 1070u16, 1055u16,
         ],
         "minecraft:pickaxes",
     );
     pub const MINECRAFT_PIG_FOOD: Tag = (
         &["carrot", "potato", "beetroot"],
-        &[1378u16, 1379u16, 1438u16],
+        &[1403u16, 1404u16, 1463u16],
         "minecraft:pig_food",
     );
     pub const MINECRAFT_PIGLIN_FOOD: Tag = (
         &["porkchop", "cooked_porkchop"],
-        &[1097u16, 1098u16],
+        &[1120u16, 1121u16],
         "minecraft:piglin_food",
     );
     pub const MINECRAFT_PIGLIN_LOVED: Tag = (
@@ -27388,20 +27997,20 @@ pub mod Item {
             "golden_dandelion",
         ],
         &[
-            99u16, 109u16, 100u16, 128u16, 1540u16, 873u16, 1022u16, 1514u16, 1187u16, 1383u16,
-            1279u16, 1100u16, 1101u16, 1088u16, 1089u16, 1090u16, 1091u16, 1408u16, 1486u16,
-            1040u16, 1451u16, 1042u16, 1041u16, 1043u16, 1044u16, 1021u16, 115u16, 299u16,
+            111u16, 121u16, 112u16, 140u16, 1566u16, 896u16, 1045u16, 1540u16, 1211u16, 1408u16,
+            1303u16, 1123u16, 1124u16, 1111u16, 1112u16, 1113u16, 1114u16, 1433u16, 1512u16,
+            1063u16, 1476u16, 1065u16, 1064u16, 1066u16, 1067u16, 1044u16, 127u16, 311u16,
         ],
         "minecraft:piglin_loved",
     );
     pub const MINECRAFT_PIGLIN_PREFERRED_WEAPONS: Tag = (
         &["crossbow", "golden_spear"],
-        &[1491u16, 1451u16],
+        &[1517u16, 1476u16],
         "minecraft:piglin_preferred_weapons",
     );
     pub const MINECRAFT_PIGLIN_REPELLENTS: Tag = (
         &["soul_torch", "soul_lantern", "soul_campfire"],
-        &[439u16, 1516u16, 1528u16],
+        &[455u16, 1542u16, 1554u16],
         "minecraft:piglin_repellents",
     );
     pub const MINECRAFT_PIGLIN_SAFE_ARMOR: Tag = (
@@ -27411,12 +28020,12 @@ pub mod Item {
             "golden_leggings",
             "golden_boots",
         ],
-        &[1088u16, 1089u16, 1090u16, 1091u16],
+        &[1111u16, 1112u16, 1113u16, 1114u16],
         "minecraft:piglin_safe_armor",
     );
     pub const MINECRAFT_PILLAGER_PREFERRED_WEAPONS: Tag = (
         &["crossbow"],
-        &[1491u16],
+        &[1517u16],
         "minecraft:pillager_preferred_weapons",
     );
     pub const MINECRAFT_PLANKS: Tag = (
@@ -27436,8 +28045,8 @@ pub mod Item {
             "poplar_planks",
         ],
         &[
-            63u16, 64u16, 65u16, 66u16, 67u16, 69u16, 70u16, 74u16, 75u16, 71u16, 73u16, 68u16,
-            72u16,
+            75u16, 76u16, 77u16, 78u16, 79u16, 81u16, 82u16, 86u16, 87u16, 83u16, 85u16, 80u16,
+            84u16,
         ],
         "minecraft:planks",
     );
@@ -27448,57 +28057,57 @@ pub mod Item {
             "stripped_poplar_log",
             "stripped_poplar_wood",
         ],
-        &[172u16, 212u16, 187u16, 199u16],
+        &[184u16, 224u16, 199u16, 211u16],
         "minecraft:poplar_logs",
     );
     pub const MINECRAFT_RABBIT_FOOD: Tag = (
         &["carrot", "golden_carrot", "dandelion"],
-        &[1378u16, 1383u16, 298u16],
+        &[1403u16, 1408u16, 310u16],
         "minecraft:rabbit_food",
     );
     pub const MINECRAFT_RAILS: Tag = (
         &["rail", "powered_rail", "detector_rail", "activator_rail"],
-        &[947u16, 945u16, 946u16, 948u16],
+        &[970u16, 968u16, 969u16, 971u16],
         "minecraft:rails",
     );
     pub const MINECRAFT_REDSTONE_ORES: Tag = (
         &["redstone_ore", "deepslate_redstone_ore"],
-        &[101u16, 102u16],
+        &[113u16, 114u16],
         "minecraft:redstone_ores",
     );
     pub const MINECRAFT_REPAIRS_CHAIN_ARMOR: Tag =
-        (&["iron_ingot"], &[1018u16], "minecraft:repairs_chain_armor");
+        (&["iron_ingot"], &[1041u16], "minecraft:repairs_chain_armor");
     pub const MINECRAFT_REPAIRS_COPPER_ARMOR: Tag = (
         &["copper_ingot"],
-        &[1020u16],
+        &[1043u16],
         "minecraft:repairs_copper_armor",
     );
     pub const MINECRAFT_REPAIRS_DIAMOND_ARMOR: Tag =
-        (&["diamond"], &[1012u16], "minecraft:repairs_diamond_armor");
+        (&["diamond"], &[1035u16], "minecraft:repairs_diamond_armor");
     pub const MINECRAFT_REPAIRS_GOLD_ARMOR: Tag =
-        (&["gold_ingot"], &[1022u16], "minecraft:repairs_gold_armor");
+        (&["gold_ingot"], &[1045u16], "minecraft:repairs_gold_armor");
     pub const MINECRAFT_REPAIRS_IRON_ARMOR: Tag =
-        (&["iron_ingot"], &[1018u16], "minecraft:repairs_iron_armor");
+        (&["iron_ingot"], &[1041u16], "minecraft:repairs_iron_armor");
     pub const MINECRAFT_REPAIRS_LEATHER_ARMOR: Tag =
-        (&["leather"], &[1133u16], "minecraft:repairs_leather_armor");
+        (&["leather"], &[1157u16], "minecraft:repairs_leather_armor");
     pub const MINECRAFT_REPAIRS_NETHERITE_ARMOR: Tag = (
         &["netherite_ingot"],
-        &[1023u16],
+        &[1046u16],
         "minecraft:repairs_netherite_armor",
     );
     pub const MINECRAFT_REPAIRS_TURTLE_HELMET: Tag = (
         &["turtle_scute"],
-        &[1002u16],
+        &[1025u16],
         "minecraft:repairs_turtle_helmet",
     );
     pub const MINECRAFT_REPAIRS_WOLF_ARMOR: Tag = (
         &["armadillo_scute"],
-        &[1003u16],
+        &[1026u16],
         "minecraft:repairs_wolf_armor",
     );
     pub const MINECRAFT_SAND: Tag = (
         &["sand", "red_sand", "suspicious_sand"],
-        &[88u16, 91u16, 89u16],
+        &[100u16, 103u16, 101u16],
         "minecraft:sand",
     );
     pub const MINECRAFT_SAPLINGS: Tag = (
@@ -27517,16 +28126,41 @@ pub mod Item {
             "poplar_sapling",
         ],
         &[
-            77u16, 78u16, 79u16, 80u16, 81u16, 83u16, 84u16, 242u16, 243u16, 85u16, 82u16, 86u16,
+            89u16, 90u16, 91u16, 92u16, 93u16, 95u16, 96u16, 254u16, 255u16, 97u16, 94u16, 98u16,
         ],
         "minecraft:saplings",
     );
     pub const MINECRAFT_SHEARABLE_FROM_COPPER_GOLEM: Tag = (
         &["poppy"],
-        &[302u16],
+        &[314u16],
         "minecraft:shearable_from_copper_golem",
     );
-    pub const MINECRAFT_SHEEP_FOOD: Tag = (&["wheat"], &[1066u16], "minecraft:sheep_food");
+    pub const MINECRAFT_SHEEP_FOOD: Tag = (&["wheat"], &[1089u16], "minecraft:sheep_food");
+    pub const MINECRAFT_SHEEP_WOOL_DYES: Tag = (
+        &[
+            "white_dye",
+            "orange_dye",
+            "magenta_dye",
+            "light_blue_dye",
+            "yellow_dye",
+            "lime_dye",
+            "pink_dye",
+            "gray_dye",
+            "light_gray_dye",
+            "cyan_dye",
+            "purple_dye",
+            "blue_dye",
+            "brown_dye",
+            "green_dye",
+            "red_dye",
+            "black_dye",
+        ],
+        &[
+            1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16, 1229u16, 1230u16, 1231u16,
+            1232u16, 1233u16, 1234u16, 1235u16, 1236u16, 1237u16, 1238u16,
+        ],
+        "minecraft:sheep_wool_dyes",
+    );
     pub const MINECRAFT_SHOVELS: Tag = (
         &[
             "diamond_shovel",
@@ -27538,7 +28172,7 @@ pub mod Item {
             "copper_shovel",
         ],
         &[
-            1051u16, 1036u16, 1041u16, 1056u16, 1026u16, 1046u16, 1031u16,
+            1074u16, 1059u16, 1064u16, 1079u16, 1049u16, 1069u16, 1054u16,
         ],
         "minecraft:shovels",
     );
@@ -27563,8 +28197,8 @@ pub mod Item {
             "black_shulker_box",
         ],
         &[
-            656u16, 657u16, 658u16, 659u16, 660u16, 661u16, 662u16, 663u16, 664u16, 665u16, 666u16,
-            667u16, 668u16, 669u16, 670u16, 671u16, 672u16,
+            678u16, 679u16, 680u16, 681u16, 682u16, 683u16, 684u16, 685u16, 686u16, 687u16, 688u16,
+            689u16, 690u16, 691u16, 692u16, 693u16, 694u16,
         ],
         "minecraft:shulker_boxes",
     );
@@ -27585,13 +28219,13 @@ pub mod Item {
             "cherry_sign",
         ],
         &[
-            1102u16, 1103u16, 1104u16, 1106u16, 1105u16, 1108u16, 1109u16, 1113u16, 1114u16,
-            1110u16, 1111u16, 1112u16, 1107u16,
+            1125u16, 1126u16, 1127u16, 1129u16, 1128u16, 1131u16, 1132u16, 1136u16, 1137u16,
+            1133u16, 1134u16, 1135u16, 1130u16,
         ],
         "minecraft:signs",
     );
     pub const MINECRAFT_SKELETON_PREFERRED_WEAPONS: Tag =
-        (&["bow"], &[1008u16], "minecraft:skeleton_preferred_weapons");
+        (&["bow"], &[1031u16], "minecraft:skeleton_preferred_weapons");
     pub const MINECRAFT_SKULLS: Tag = (
         &[
             "player_head",
@@ -27603,7 +28237,7 @@ pub mod Item {
             "piglin_head",
         ],
         &[
-            1386u16, 1388u16, 1387u16, 1384u16, 1385u16, 1389u16, 1390u16,
+            1411u16, 1413u16, 1412u16, 1409u16, 1410u16, 1414u16, 1415u16,
         ],
         "minecraft:skulls",
     );
@@ -27654,6 +28288,9 @@ pub mod Item {
             "blackstone_slab",
             "polished_blackstone_slab",
             "polished_blackstone_brick_slab",
+            "calcite_slab",
+            "polished_calcite_slab",
+            "polished_calcite_brick_slab",
             "cut_copper_slab",
             "exposed_cut_copper_slab",
             "weathered_cut_copper_slab",
@@ -27678,6 +28315,8 @@ pub mod Item {
             "sulfur_slab",
             "polished_sulfur_slab",
             "sulfur_brick_slab",
+            "packed_ice_brick_slab",
+            "snow_brick_slab",
             "white_wool_slab",
             "orange_wool_slab",
             "magenta_wool_slab",
@@ -27712,16 +28351,16 @@ pub mod Item {
             "black_concrete_slab",
         ],
         &[
-            341u16, 342u16, 343u16, 344u16, 345u16, 347u16, 348u16, 353u16, 354u16, 349u16, 351u16,
-            346u16, 350u16, 355u16, 356u16, 362u16, 357u16, 360u16, 361u16, 364u16, 365u16, 366u16,
-            369u16, 370u16, 371u16, 368u16, 811u16, 359u16, 358u16, 812u16, 367u16, 807u16, 813u16,
-            810u16, 808u16, 814u16, 806u16, 818u16, 809u16, 815u16, 817u16, 816u16, 1538u16,
-            1542u16, 1546u16, 155u16, 156u16, 157u16, 158u16, 159u16, 160u16, 161u16, 162u16,
-            819u16, 820u16, 821u16, 822u16, 363u16, 352u16, 13u16, 18u16, 22u16, 490u16, 41u16,
-            45u16, 49u16, 28u16, 32u16, 36u16, 282u16, 283u16, 284u16, 285u16, 286u16, 287u16,
-            288u16, 289u16, 290u16, 291u16, 292u16, 293u16, 294u16, 295u16, 296u16, 297u16, 721u16,
-            722u16, 723u16, 724u16, 725u16, 726u16, 727u16, 728u16, 729u16, 730u16, 731u16, 732u16,
-            733u16, 734u16, 735u16, 736u16,
+            353u16, 354u16, 355u16, 356u16, 357u16, 359u16, 360u16, 365u16, 366u16, 361u16, 363u16,
+            358u16, 362u16, 367u16, 368u16, 374u16, 369u16, 372u16, 373u16, 376u16, 377u16, 378u16,
+            381u16, 382u16, 383u16, 380u16, 834u16, 371u16, 370u16, 835u16, 379u16, 830u16, 836u16,
+            833u16, 831u16, 837u16, 829u16, 841u16, 832u16, 838u16, 840u16, 839u16, 1564u16,
+            1568u16, 1572u16, 13u16, 17u16, 21u16, 167u16, 168u16, 169u16, 170u16, 171u16, 172u16,
+            173u16, 174u16, 842u16, 843u16, 844u16, 845u16, 375u16, 364u16, 25u16, 30u16, 34u16,
+            506u16, 53u16, 57u16, 61u16, 40u16, 44u16, 48u16, 616u16, 427u16, 294u16, 295u16,
+            296u16, 297u16, 298u16, 299u16, 300u16, 301u16, 302u16, 303u16, 304u16, 305u16, 306u16,
+            307u16, 308u16, 309u16, 743u16, 744u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16,
+            751u16, 752u16, 753u16, 754u16, 755u16, 756u16, 757u16, 758u16,
         ],
         "minecraft:slabs",
     );
@@ -27746,21 +28385,21 @@ pub mod Item {
             "golden_dandelion",
         ],
         &[
-            298u16, 300u16, 302u16, 303u16, 304u16, 305u16, 306u16, 307u16, 308u16, 309u16, 310u16,
-            311u16, 312u16, 313u16, 314u16, 301u16, 299u16,
+            310u16, 312u16, 314u16, 315u16, 316u16, 317u16, 318u16, 319u16, 320u16, 321u16, 322u16,
+            323u16, 324u16, 325u16, 326u16, 313u16, 311u16,
         ],
         "minecraft:small_flowers",
     );
     pub const MINECRAFT_SMELTS_TO_GLASS: Tag = (
         &["sand", "red_sand"],
-        &[88u16, 91u16],
+        &[100u16, 103u16],
         "minecraft:smelts_to_glass",
     );
     pub const MINECRAFT_SNIFFER_FOOD: Tag =
-        (&["torchflower_seeds"], &[1436u16], "minecraft:sniffer_food");
+        (&["torchflower_seeds"], &[1461u16], "minecraft:sniffer_food");
     pub const MINECRAFT_SOUL_FIRE_BASE_BLOCKS: Tag = (
         &["soul_sand", "soul_soil"],
-        &[434u16, 435u16],
+        &[450u16, 451u16],
         "minecraft:soul_fire_base_blocks",
     );
     pub const MINECRAFT_SPEARS: Tag = (
@@ -27774,7 +28413,7 @@ pub mod Item {
             "copper_spear",
         ],
         &[
-            1452u16, 1448u16, 1451u16, 1453u16, 1447u16, 1450u16, 1449u16,
+            1477u16, 1473u16, 1476u16, 1478u16, 1472u16, 1475u16, 1474u16,
         ],
         "minecraft:spears",
     );
@@ -27785,7 +28424,7 @@ pub mod Item {
             "stripped_spruce_log",
             "stripped_spruce_wood",
         ],
-        &[164u16, 204u16, 179u16, 191u16],
+        &[176u16, 216u16, 191u16, 203u16],
         "minecraft:spruce_logs",
     );
     pub const MINECRAFT_STAIRS: Tag = (
@@ -27855,6 +28494,11 @@ pub mod Item {
             "sulfur_stairs",
             "polished_sulfur_stairs",
             "sulfur_brick_stairs",
+            "packed_ice_brick_stairs",
+            "snow_brick_stairs",
+            "calcite_stairs",
+            "polished_calcite_stairs",
+            "polished_calcite_brick_stairs",
             "white_wool_stairs",
             "orange_wool_stairs",
             "magenta_wool_stairs",
@@ -27889,15 +28533,16 @@ pub mod Item {
             "black_concrete_stairs",
         ],
         &[
-            515u16, 516u16, 517u16, 518u16, 519u16, 521u16, 522u16, 527u16, 528u16, 523u16, 525u16,
-            520u16, 524u16, 409u16, 512u16, 493u16, 494u16, 502u16, 560u16, 647u16, 640u16, 641u16,
-            642u16, 401u16, 793u16, 794u16, 795u16, 789u16, 796u16, 792u16, 790u16, 797u16, 788u16,
-            801u16, 791u16, 798u16, 800u16, 799u16, 1539u16, 1543u16, 1547u16, 147u16, 148u16,
-            149u16, 150u16, 151u16, 152u16, 153u16, 154u16, 802u16, 803u16, 804u16, 805u16, 495u16,
-            526u16, 14u16, 19u16, 23u16, 489u16, 42u16, 46u16, 50u16, 29u16, 33u16, 37u16, 266u16,
-            267u16, 268u16, 269u16, 270u16, 271u16, 272u16, 273u16, 274u16, 275u16, 276u16, 277u16,
-            278u16, 279u16, 280u16, 281u16, 705u16, 706u16, 707u16, 708u16, 709u16, 710u16, 711u16,
-            712u16, 713u16, 714u16, 715u16, 716u16, 717u16, 718u16, 719u16, 720u16,
+            532u16, 533u16, 534u16, 535u16, 536u16, 538u16, 539u16, 544u16, 545u16, 540u16, 542u16,
+            537u16, 541u16, 421u16, 529u16, 509u16, 510u16, 518u16, 577u16, 669u16, 662u16, 663u16,
+            664u16, 413u16, 816u16, 817u16, 818u16, 812u16, 819u16, 815u16, 813u16, 820u16, 811u16,
+            824u16, 814u16, 821u16, 823u16, 822u16, 1565u16, 1569u16, 1573u16, 159u16, 160u16,
+            161u16, 162u16, 163u16, 164u16, 165u16, 166u16, 825u16, 826u16, 827u16, 828u16, 511u16,
+            543u16, 26u16, 31u16, 35u16, 505u16, 54u16, 58u16, 62u16, 41u16, 45u16, 49u16, 617u16,
+            426u16, 14u16, 18u16, 22u16, 278u16, 279u16, 280u16, 281u16, 282u16, 283u16, 284u16,
+            285u16, 286u16, 287u16, 288u16, 289u16, 290u16, 291u16, 292u16, 293u16, 727u16, 728u16,
+            729u16, 730u16, 731u16, 732u16, 733u16, 734u16, 735u16, 736u16, 737u16, 738u16, 739u16,
+            740u16, 741u16, 742u16,
         ],
         "minecraft:stairs",
     );
@@ -27908,29 +28553,29 @@ pub mod Item {
             "cracked_stone_bricks",
             "chiseled_stone_bricks",
         ],
-        &[449u16, 450u16, 451u16, 452u16],
+        &[465u16, 466u16, 467u16, 468u16],
         "minecraft:stone_bricks",
     );
     pub const MINECRAFT_STONE_BUTTONS: Tag = (
         &["stone_button", "polished_blackstone_button"],
-        &[856u16, 857u16],
+        &[879u16, 880u16],
         "minecraft:stone_buttons",
     );
     pub const MINECRAFT_STONE_CRAFTING_MATERIALS: Tag = (
         &["cobblestone", "blackstone", "cobbled_deepslate"],
-        &[62u16, 1537u16, 9u16],
+        &[74u16, 1563u16, 9u16],
         "minecraft:stone_crafting_materials",
     );
     pub const MINECRAFT_STONE_TOOL_MATERIALS: Tag = (
         &["cobblestone", "blackstone", "cobbled_deepslate"],
-        &[62u16, 1537u16, 9u16],
+        &[74u16, 1563u16, 9u16],
         "minecraft:stone_tool_materials",
     );
     pub const MINECRAFT_STRIDER_FOOD: Tag =
-        (&["warped_fungus"], &[321u16], "minecraft:strider_food");
+        (&["warped_fungus"], &[333u16], "minecraft:strider_food");
     pub const MINECRAFT_STRIDER_TEMPT_ITEMS: Tag = (
         &["warped_fungus", "warped_fungus_on_a_stick"],
-        &[321u16, 972u16],
+        &[333u16, 995u16],
         "minecraft:strider_tempt_items",
     );
     pub const MINECRAFT_SULFUR_CUBE_ARCHETYPE_BOUNCY: Tag = (
@@ -28001,18 +28646,23 @@ pub mod Item {
             "stripped_bamboo_block",
         ],
         &[
-            63u16, 64u16, 65u16, 66u16, 67u16, 69u16, 70u16, 74u16, 75u16, 71u16, 73u16, 68u16,
-            72u16, 76u16, 170u16, 210u16, 184u16, 196u16, 169u16, 209u16, 185u16, 197u16, 163u16,
-            203u16, 178u16, 190u16, 167u16, 207u16, 182u16, 194u16, 165u16, 205u16, 180u16, 192u16,
-            166u16, 206u16, 181u16, 193u16, 164u16, 204u16, 179u16, 191u16, 171u16, 211u16, 186u16,
-            198u16, 168u16, 208u16, 183u16, 195u16, 172u16, 212u16, 187u16, 199u16, 175u16, 188u16,
-            213u16, 200u16, 176u16, 189u16, 214u16, 201u16, 177u16, 202u16,
+            75u16, 76u16, 77u16, 78u16, 79u16, 81u16, 82u16, 86u16, 87u16, 83u16, 85u16, 80u16,
+            84u16, 88u16, 182u16, 222u16, 196u16, 208u16, 181u16, 221u16, 197u16, 209u16, 175u16,
+            215u16, 190u16, 202u16, 179u16, 219u16, 194u16, 206u16, 177u16, 217u16, 192u16, 204u16,
+            178u16, 218u16, 193u16, 205u16, 176u16, 216u16, 191u16, 203u16, 183u16, 223u16, 198u16,
+            210u16, 180u16, 220u16, 195u16, 207u16, 184u16, 224u16, 199u16, 211u16, 187u16, 200u16,
+            225u16, 212u16, 188u16, 201u16, 226u16, 213u16, 189u16, 214u16,
         ],
         "minecraft:sulfur_cube_archetype/bouncy",
     );
+    pub const MINECRAFT_SULFUR_CUBE_ARCHETYPE_COLD: Tag = (
+        &["blue_ice"],
+        &[808u16],
+        "minecraft:sulfur_cube_archetype/cold",
+    );
     pub const MINECRAFT_SULFUR_CUBE_ARCHETYPE_EXPLOSIVE: Tag = (
         &["tnt"],
-        &[853u16],
+        &[876u16],
         "minecraft:sulfur_cube_archetype/explosive",
     );
     pub const MINECRAFT_SULFUR_CUBE_ARCHETYPE_FAST_FLAT: Tag = (
@@ -28045,25 +28695,31 @@ pub mod Item {
             "verdant_froglight",
         ],
         &[
-            761u16, 762u16, 763u16, 764u16, 765u16, 756u16, 757u16, 758u16, 759u16, 760u16, 229u16,
-            230u16, 1144u16, 333u16, 336u16, 487u16, 488u16, 492u16, 483u16, 579u16, 430u16,
-            431u16, 432u16, 1573u16, 1575u16, 1574u16,
+            783u16, 784u16, 785u16, 786u16, 787u16, 778u16, 779u16, 780u16, 781u16, 782u16, 241u16,
+            242u16, 1168u16, 345u16, 348u16, 503u16, 504u16, 508u16, 499u16, 596u16, 446u16,
+            447u16, 448u16, 1601u16, 1603u16, 1602u16,
         ],
         "minecraft:sulfur_cube_archetype/fast_flat",
     );
     pub const MINECRAFT_SULFUR_CUBE_ARCHETYPE_FAST_SLIDING: Tag = (
-        &["blue_ice", "packed_ice", "snow_block"],
-        &[786u16, 597u16, 412u16],
+        &[
+            "packed_ice",
+            "packed_ice_bricks",
+            "chiseled_packed_ice",
+            "snow_block",
+            "snow_bricks",
+        ],
+        &[614u16, 615u16, 619u16, 424u16, 425u16],
         "minecraft:sulfur_cube_archetype/fast_sliding",
     );
     pub const MINECRAFT_SULFUR_CUBE_ARCHETYPE_HIGH_RESISTANCE: Tag = (
         &["soul_sand", "soul_soil"],
-        &[434u16, 435u16],
+        &[450u16, 451u16],
         "minecraft:sulfur_cube_archetype/high_resistance",
     );
     pub const MINECRAFT_SULFUR_CUBE_ARCHETYPE_HOT: Tag = (
         &["magma_block"],
-        &[650u16],
+        &[672u16],
         "minecraft:sulfur_cube_archetype/hot",
     );
     pub const MINECRAFT_SULFUR_CUBE_ARCHETYPE_LIGHT: Tag = (
@@ -28086,8 +28742,8 @@ pub mod Item {
             "black_wool",
         ],
         &[
-            250u16, 251u16, 252u16, 253u16, 254u16, 255u16, 256u16, 257u16, 258u16, 259u16, 260u16,
-            261u16, 262u16, 263u16, 264u16, 265u16,
+            262u16, 263u16, 264u16, 265u16, 266u16, 267u16, 268u16, 269u16, 270u16, 271u16, 272u16,
+            273u16, 274u16, 275u16, 276u16, 277u16,
         ],
         "minecraft:sulfur_cube_archetype/light",
     );
@@ -28122,9 +28778,9 @@ pub mod Item {
             "bone_block",
         ],
         &[
-            737u16, 738u16, 739u16, 740u16, 741u16, 742u16, 743u16, 744u16, 745u16, 746u16, 747u16,
-            748u16, 749u16, 750u16, 751u16, 752u16, 59u16, 174u16, 453u16, 112u16, 55u16, 56u16,
-            58u16, 57u16, 54u16, 415u16, 654u16,
+            759u16, 760u16, 761u16, 762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16,
+            770u16, 771u16, 772u16, 773u16, 774u16, 71u16, 186u16, 469u16, 124u16, 67u16, 68u16,
+            70u16, 69u16, 66u16, 431u16, 676u16,
         ],
         "minecraft:sulfur_cube_archetype/regular",
     );
@@ -28135,7 +28791,6 @@ pub mod Item {
             "basalt",
             "blackstone",
             "bricks",
-            "calcite",
             "chiseled_cinnabar",
             "chiseled_deepslate",
             "chiseled_nether_bricks",
@@ -28275,22 +28930,27 @@ pub mod Item {
             "green_glazed_terracotta",
             "red_glazed_terracotta",
             "black_glazed_terracotta",
+            "calcite",
+            "calcite_pillar",
+            "polished_calcite",
+            "polished_calcite_bricks",
+            "chiseled_soulshale",
         ],
         &[
-            117u16, 6u16, 436u16, 1537u16, 376u16, 11u16, 52u16, 459u16, 500u16, 1544u16, 556u16,
-            645u16, 235u16, 452u16, 39u16, 16u16, 25u16, 40u16, 48u16, 9u16, 62u16, 456u16, 458u16,
-            499u16, 1548u16, 451u16, 60u16, 1536u16, 646u16, 236u16, 639u16, 8u16, 455u16, 457u16,
-            129u16, 4u16, 53u16, 514u16, 509u16, 510u16, 1540u16, 441u16, 2u16, 233u16, 393u16,
-            450u16, 454u16, 498u16, 433u16, 833u16, 394u16, 7u16, 437u16, 1541u16, 1545u16, 44u16,
-            10u16, 5u16, 3u16, 31u16, 17u16, 637u16, 638u16, 399u16, 400u16, 557u16, 558u16,
-            110u16, 559u16, 653u16, 644u16, 854u16, 234u16, 643u16, 438u16, 372u16, 373u16, 374u16,
-            375u16, 1u16, 449u16, 26u16, 35u16, 12u16, 21u16, 61u16, 689u16, 690u16, 691u16,
-            692u16, 693u16, 694u16, 695u16, 696u16, 697u16, 698u16, 699u16, 700u16, 701u16, 702u16,
-            703u16, 704u16, 93u16, 94u16, 105u16, 106u16, 101u16, 102u16, 107u16, 108u16, 103u16,
-            104u16, 596u16, 561u16, 562u16, 563u16, 564u16, 565u16, 566u16, 567u16, 568u16, 569u16,
-            570u16, 571u16, 572u16, 573u16, 574u16, 575u16, 576u16, 673u16, 674u16, 675u16, 676u16,
-            677u16, 678u16, 679u16, 680u16, 681u16, 682u16, 683u16, 684u16, 685u16, 686u16, 687u16,
-            688u16,
+            129u16, 6u16, 452u16, 1563u16, 388u16, 64u16, 475u16, 516u16, 1570u16, 573u16, 667u16,
+            247u16, 468u16, 51u16, 28u16, 37u16, 52u16, 60u16, 9u16, 74u16, 472u16, 474u16, 515u16,
+            1574u16, 467u16, 72u16, 1562u16, 668u16, 248u16, 661u16, 8u16, 471u16, 473u16, 141u16,
+            4u16, 65u16, 531u16, 526u16, 527u16, 1566u16, 457u16, 2u16, 245u16, 405u16, 466u16,
+            470u16, 514u16, 449u16, 856u16, 406u16, 7u16, 453u16, 1567u16, 1571u16, 56u16, 10u16,
+            5u16, 3u16, 43u16, 29u16, 659u16, 660u16, 411u16, 412u16, 574u16, 575u16, 122u16,
+            576u16, 675u16, 666u16, 877u16, 246u16, 665u16, 454u16, 384u16, 385u16, 386u16, 387u16,
+            1u16, 465u16, 38u16, 47u16, 24u16, 33u16, 73u16, 711u16, 712u16, 713u16, 714u16,
+            715u16, 716u16, 717u16, 718u16, 719u16, 720u16, 721u16, 722u16, 723u16, 724u16, 725u16,
+            726u16, 105u16, 106u16, 117u16, 118u16, 113u16, 114u16, 119u16, 120u16, 115u16, 116u16,
+            613u16, 578u16, 579u16, 580u16, 581u16, 582u16, 583u16, 584u16, 585u16, 586u16, 587u16,
+            588u16, 589u16, 590u16, 591u16, 592u16, 593u16, 695u16, 696u16, 697u16, 698u16, 699u16,
+            700u16, 701u16, 702u16, 703u16, 704u16, 705u16, 706u16, 707u16, 708u16, 709u16, 710u16,
+            11u16, 12u16, 16u16, 20u16, 523u16,
         ],
         "minecraft:sulfur_cube_archetype/slow_bouncy",
     );
@@ -28344,11 +29004,11 @@ pub mod Item {
             "waxed_oxidized_chiseled_copper",
         ],
         &[
-            119u16, 128u16, 114u16, 115u16, 113u16, 99u16, 109u16, 100u16, 95u16, 96u16, 97u16,
-            98u16, 130u16, 111u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16, 126u16, 127u16,
-            1629u16, 1630u16, 1631u16, 1632u16, 1633u16, 1634u16, 1635u16, 1636u16, 139u16, 140u16,
-            141u16, 142u16, 143u16, 144u16, 145u16, 146u16, 131u16, 132u16, 133u16, 134u16, 135u16,
-            136u16, 137u16, 138u16,
+            131u16, 140u16, 126u16, 127u16, 125u16, 111u16, 121u16, 112u16, 107u16, 108u16, 109u16,
+            110u16, 142u16, 123u16, 132u16, 133u16, 134u16, 135u16, 136u16, 137u16, 138u16, 139u16,
+            1657u16, 1658u16, 1659u16, 1660u16, 1661u16, 1662u16, 1663u16, 1664u16, 151u16, 152u16,
+            153u16, 154u16, 155u16, 156u16, 157u16, 158u16, 143u16, 144u16, 145u16, 146u16, 147u16,
+            148u16, 149u16, 150u16,
         ],
         "minecraft:sulfur_cube_archetype/slow_flat",
     );
@@ -28362,16 +29022,16 @@ pub mod Item {
             "warped_wart_block",
             "shroomlight",
         ],
-        &[461u16, 462u16, 463u16, 496u16, 651u16, 652u16, 1529u16],
+        &[477u16, 478u16, 479u16, 512u16, 673u16, 674u16, 1555u16],
         "minecraft:sulfur_cube_archetype/slow_sliding",
     );
     pub const MINECRAFT_SULFUR_CUBE_ARCHETYPE_STICKY: Tag = (
         &["honeycomb_block"],
-        &[1534u16],
+        &[1560u16],
         "minecraft:sulfur_cube_archetype/sticky",
     );
     pub const MINECRAFT_SULFUR_CUBE_FOOD: Tag =
-        (&["slime_ball"], &[1147u16], "minecraft:sulfur_cube_food");
+        (&["slime_ball"], &[1171u16], "minecraft:sulfur_cube_food");
     pub const MINECRAFT_SULFUR_CUBE_SWALLOWABLE: Tag = (
         &[
             "oak_planks",
@@ -28553,9 +29213,11 @@ pub mod Item {
             "green_wool",
             "red_wool",
             "black_wool",
-            "blue_ice",
             "packed_ice",
+            "packed_ice_bricks",
+            "chiseled_packed_ice",
             "snow_block",
+            "snow_bricks",
             "brown_mushroom_block",
             "red_mushroom_block",
             "mushroom_stem",
@@ -28573,7 +29235,6 @@ pub mod Item {
             "basalt",
             "blackstone",
             "bricks",
-            "calcite",
             "chiseled_cinnabar",
             "chiseled_deepslate",
             "chiseled_nether_bricks",
@@ -28713,39 +29374,46 @@ pub mod Item {
             "green_glazed_terracotta",
             "red_glazed_terracotta",
             "black_glazed_terracotta",
+            "calcite",
+            "calcite_pillar",
+            "polished_calcite",
+            "polished_calcite_bricks",
+            "chiseled_soulshale",
+            "blue_ice",
         ],
         &[
-            63u16, 64u16, 65u16, 66u16, 67u16, 69u16, 70u16, 74u16, 75u16, 71u16, 73u16, 68u16,
-            72u16, 76u16, 170u16, 210u16, 184u16, 196u16, 169u16, 209u16, 185u16, 197u16, 163u16,
-            203u16, 178u16, 190u16, 167u16, 207u16, 182u16, 194u16, 165u16, 205u16, 180u16, 192u16,
-            166u16, 206u16, 181u16, 193u16, 164u16, 204u16, 179u16, 191u16, 171u16, 211u16, 186u16,
-            198u16, 168u16, 208u16, 183u16, 195u16, 172u16, 212u16, 187u16, 199u16, 175u16, 188u16,
-            213u16, 200u16, 176u16, 189u16, 214u16, 201u16, 177u16, 202u16, 737u16, 738u16, 739u16,
-            740u16, 741u16, 742u16, 743u16, 744u16, 745u16, 746u16, 747u16, 748u16, 749u16, 750u16,
-            751u16, 752u16, 59u16, 174u16, 453u16, 112u16, 55u16, 56u16, 58u16, 57u16, 54u16,
-            415u16, 654u16, 119u16, 128u16, 114u16, 115u16, 113u16, 99u16, 109u16, 100u16, 95u16,
-            96u16, 97u16, 98u16, 130u16, 111u16, 120u16, 121u16, 122u16, 123u16, 124u16, 125u16,
-            126u16, 127u16, 1629u16, 1630u16, 1631u16, 1632u16, 1633u16, 1634u16, 1635u16, 1636u16,
-            139u16, 140u16, 141u16, 142u16, 143u16, 144u16, 145u16, 146u16, 131u16, 132u16, 133u16,
-            134u16, 135u16, 136u16, 137u16, 138u16, 761u16, 762u16, 763u16, 764u16, 765u16, 756u16,
-            757u16, 758u16, 759u16, 760u16, 229u16, 230u16, 1144u16, 333u16, 336u16, 487u16,
-            488u16, 492u16, 483u16, 579u16, 430u16, 431u16, 432u16, 1573u16, 1575u16, 1574u16,
-            250u16, 251u16, 252u16, 253u16, 254u16, 255u16, 256u16, 257u16, 258u16, 259u16, 260u16,
-            261u16, 262u16, 263u16, 264u16, 265u16, 786u16, 597u16, 412u16, 461u16, 462u16, 463u16,
-            496u16, 651u16, 652u16, 1529u16, 1534u16, 434u16, 435u16, 853u16, 650u16, 117u16, 6u16,
-            436u16, 1537u16, 376u16, 11u16, 52u16, 459u16, 500u16, 1544u16, 556u16, 645u16, 235u16,
-            452u16, 39u16, 16u16, 25u16, 40u16, 48u16, 9u16, 62u16, 456u16, 458u16, 499u16,
-            1548u16, 451u16, 60u16, 1536u16, 646u16, 236u16, 639u16, 8u16, 455u16, 457u16, 129u16,
-            4u16, 53u16, 514u16, 509u16, 510u16, 1540u16, 441u16, 2u16, 233u16, 393u16, 450u16,
-            454u16, 498u16, 433u16, 833u16, 394u16, 7u16, 437u16, 1541u16, 1545u16, 44u16, 10u16,
-            5u16, 3u16, 31u16, 17u16, 637u16, 638u16, 399u16, 400u16, 557u16, 558u16, 110u16,
-            559u16, 653u16, 644u16, 854u16, 234u16, 643u16, 438u16, 372u16, 373u16, 374u16, 375u16,
-            1u16, 449u16, 26u16, 35u16, 12u16, 21u16, 61u16, 689u16, 690u16, 691u16, 692u16,
-            693u16, 694u16, 695u16, 696u16, 697u16, 698u16, 699u16, 700u16, 701u16, 702u16, 703u16,
-            704u16, 93u16, 94u16, 105u16, 106u16, 101u16, 102u16, 107u16, 108u16, 103u16, 104u16,
-            596u16, 561u16, 562u16, 563u16, 564u16, 565u16, 566u16, 567u16, 568u16, 569u16, 570u16,
-            571u16, 572u16, 573u16, 574u16, 575u16, 576u16, 673u16, 674u16, 675u16, 676u16, 677u16,
-            678u16, 679u16, 680u16, 681u16, 682u16, 683u16, 684u16, 685u16, 686u16, 687u16, 688u16,
+            75u16, 76u16, 77u16, 78u16, 79u16, 81u16, 82u16, 86u16, 87u16, 83u16, 85u16, 80u16,
+            84u16, 88u16, 182u16, 222u16, 196u16, 208u16, 181u16, 221u16, 197u16, 209u16, 175u16,
+            215u16, 190u16, 202u16, 179u16, 219u16, 194u16, 206u16, 177u16, 217u16, 192u16, 204u16,
+            178u16, 218u16, 193u16, 205u16, 176u16, 216u16, 191u16, 203u16, 183u16, 223u16, 198u16,
+            210u16, 180u16, 220u16, 195u16, 207u16, 184u16, 224u16, 199u16, 211u16, 187u16, 200u16,
+            225u16, 212u16, 188u16, 201u16, 226u16, 213u16, 189u16, 214u16, 759u16, 760u16, 761u16,
+            762u16, 763u16, 764u16, 765u16, 766u16, 767u16, 768u16, 769u16, 770u16, 771u16, 772u16,
+            773u16, 774u16, 71u16, 186u16, 469u16, 124u16, 67u16, 68u16, 70u16, 69u16, 66u16,
+            431u16, 676u16, 131u16, 140u16, 126u16, 127u16, 125u16, 111u16, 121u16, 112u16, 107u16,
+            108u16, 109u16, 110u16, 142u16, 123u16, 132u16, 133u16, 134u16, 135u16, 136u16, 137u16,
+            138u16, 139u16, 1657u16, 1658u16, 1659u16, 1660u16, 1661u16, 1662u16, 1663u16, 1664u16,
+            151u16, 152u16, 153u16, 154u16, 155u16, 156u16, 157u16, 158u16, 143u16, 144u16, 145u16,
+            146u16, 147u16, 148u16, 149u16, 150u16, 783u16, 784u16, 785u16, 786u16, 787u16, 778u16,
+            779u16, 780u16, 781u16, 782u16, 241u16, 242u16, 1168u16, 345u16, 348u16, 503u16,
+            504u16, 508u16, 499u16, 596u16, 446u16, 447u16, 448u16, 1601u16, 1603u16, 1602u16,
+            262u16, 263u16, 264u16, 265u16, 266u16, 267u16, 268u16, 269u16, 270u16, 271u16, 272u16,
+            273u16, 274u16, 275u16, 276u16, 277u16, 614u16, 615u16, 619u16, 424u16, 425u16, 477u16,
+            478u16, 479u16, 512u16, 673u16, 674u16, 1555u16, 1560u16, 450u16, 451u16, 876u16,
+            672u16, 129u16, 6u16, 452u16, 1563u16, 388u16, 64u16, 475u16, 516u16, 1570u16, 573u16,
+            667u16, 247u16, 468u16, 51u16, 28u16, 37u16, 52u16, 60u16, 9u16, 74u16, 472u16, 474u16,
+            515u16, 1574u16, 467u16, 72u16, 1562u16, 668u16, 248u16, 661u16, 8u16, 471u16, 473u16,
+            141u16, 4u16, 65u16, 531u16, 526u16, 527u16, 1566u16, 457u16, 2u16, 245u16, 405u16,
+            466u16, 470u16, 514u16, 449u16, 856u16, 406u16, 7u16, 453u16, 1567u16, 1571u16, 56u16,
+            10u16, 5u16, 3u16, 43u16, 29u16, 659u16, 660u16, 411u16, 412u16, 574u16, 575u16,
+            122u16, 576u16, 675u16, 666u16, 877u16, 246u16, 665u16, 454u16, 384u16, 385u16, 386u16,
+            387u16, 1u16, 465u16, 38u16, 47u16, 24u16, 33u16, 73u16, 711u16, 712u16, 713u16,
+            714u16, 715u16, 716u16, 717u16, 718u16, 719u16, 720u16, 721u16, 722u16, 723u16, 724u16,
+            725u16, 726u16, 105u16, 106u16, 117u16, 118u16, 113u16, 114u16, 119u16, 120u16, 115u16,
+            116u16, 613u16, 578u16, 579u16, 580u16, 581u16, 582u16, 583u16, 584u16, 585u16, 586u16,
+            587u16, 588u16, 589u16, 590u16, 591u16, 592u16, 593u16, 695u16, 696u16, 697u16, 698u16,
+            699u16, 700u16, 701u16, 702u16, 703u16, 704u16, 705u16, 706u16, 707u16, 708u16, 709u16,
+            710u16, 11u16, 12u16, 16u16, 20u16, 523u16, 808u16,
         ],
         "minecraft:sulfur_cube_swallowable",
     );
@@ -28760,7 +29428,7 @@ pub mod Item {
             "copper_sword",
         ],
         &[
-            1050u16, 1035u16, 1040u16, 1055u16, 1025u16, 1045u16, 1030u16,
+            1073u16, 1058u16, 1063u16, 1078u16, 1048u16, 1068u16, 1053u16,
         ],
         "minecraft:swords",
     );
@@ -28785,8 +29453,8 @@ pub mod Item {
             "black_terracotta",
         ],
         &[
-            596u16, 561u16, 562u16, 563u16, 564u16, 565u16, 566u16, 567u16, 568u16, 569u16, 570u16,
-            571u16, 572u16, 573u16, 574u16, 575u16, 576u16,
+            613u16, 578u16, 579u16, 580u16, 581u16, 582u16, 583u16, 584u16, 585u16, 586u16, 587u16,
+            588u16, 589u16, 590u16, 591u16, 592u16, 593u16,
         ],
         "minecraft:terracotta",
     );
@@ -28816,8 +29484,8 @@ pub mod Item {
             "waxed_oxidized_copper_trapdoor",
         ],
         &[
-            915u16, 913u16, 917u16, 918u16, 914u16, 911u16, 912u16, 922u16, 923u16, 919u16, 921u16,
-            916u16, 920u16, 910u16, 924u16, 925u16, 926u16, 927u16, 928u16, 929u16, 930u16, 931u16,
+            938u16, 936u16, 940u16, 941u16, 937u16, 934u16, 935u16, 945u16, 946u16, 942u16, 944u16,
+            939u16, 943u16, 933u16, 947u16, 948u16, 949u16, 950u16, 951u16, 952u16, 953u16, 954u16,
         ],
         "minecraft:trapdoors",
     );
@@ -28836,8 +29504,8 @@ pub mod Item {
             "resin_brick",
         ],
         &[
-            1016u16, 1020u16, 1012u16, 1013u16, 1022u16, 1018u16, 1014u16, 1023u16, 1015u16,
-            824u16, 1397u16,
+            1039u16, 1043u16, 1035u16, 1036u16, 1045u16, 1041u16, 1037u16, 1046u16, 1038u16,
+            847u16, 1422u16,
         ],
         "minecraft:trim_materials",
     );
@@ -28874,14 +29542,14 @@ pub mod Item {
             "turtle_helmet",
         ],
         &[
-            1071u16, 1075u16, 1079u16, 1091u16, 1083u16, 1087u16, 1095u16, 1070u16, 1074u16,
-            1078u16, 1090u16, 1082u16, 1086u16, 1094u16, 1069u16, 1073u16, 1077u16, 1089u16,
-            1081u16, 1085u16, 1093u16, 1068u16, 1072u16, 1076u16, 1088u16, 1080u16, 1084u16,
-            1092u16, 1001u16,
+            1094u16, 1098u16, 1102u16, 1114u16, 1106u16, 1110u16, 1118u16, 1093u16, 1097u16,
+            1101u16, 1113u16, 1105u16, 1109u16, 1117u16, 1092u16, 1096u16, 1100u16, 1112u16,
+            1104u16, 1108u16, 1116u16, 1091u16, 1095u16, 1099u16, 1111u16, 1103u16, 1107u16,
+            1115u16, 1024u16,
         ],
         "minecraft:trimmable_armor",
     );
-    pub const MINECRAFT_TURTLE_FOOD: Tag = (&["seagrass"], &[248u16], "minecraft:turtle_food");
+    pub const MINECRAFT_TURTLE_FOOD: Tag = (&["seagrass"], &[260u16], "minecraft:turtle_food");
     pub const MINECRAFT_VILLAGER_PICKS_UP: Tag = (
         &[
             "wheat_seeds",
@@ -28895,7 +29563,7 @@ pub mod Item {
             "beetroot",
         ],
         &[
-            1065u16, 1379u16, 1378u16, 1439u16, 1436u16, 1437u16, 1067u16, 1066u16, 1438u16,
+            1088u16, 1404u16, 1403u16, 1464u16, 1461u16, 1462u16, 1090u16, 1089u16, 1463u16,
         ],
         "minecraft:villager_picks_up",
     );
@@ -28908,7 +29576,7 @@ pub mod Item {
             "torchflower_seeds",
             "pitcher_pod",
         ],
-        &[1065u16, 1379u16, 1378u16, 1439u16, 1436u16, 1437u16],
+        &[1088u16, 1404u16, 1403u16, 1464u16, 1461u16, 1462u16],
         "minecraft:villager_plantable_seeds",
     );
     pub const MINECRAFT_WALLS: Tag = (
@@ -28945,11 +29613,17 @@ pub mod Item {
             "sulfur_wall",
             "polished_sulfur_wall",
             "sulfur_brick_wall",
+            "packed_ice_brick_wall",
+            "snow_brick_wall",
+            "calcite_wall",
+            "polished_calcite_wall",
+            "polished_calcite_brick_wall",
         ],
         &[
-            531u16, 532u16, 533u16, 534u16, 535u16, 536u16, 537u16, 538u16, 540u16, 541u16, 542u16,
-            543u16, 544u16, 545u16, 546u16, 548u16, 547u16, 549u16, 550u16, 552u16, 551u16, 539u16,
-            15u16, 20u16, 24u16, 491u16, 43u16, 47u16, 51u16, 30u16, 34u16, 38u16,
+            548u16, 549u16, 550u16, 551u16, 552u16, 553u16, 554u16, 555u16, 557u16, 558u16, 559u16,
+            560u16, 561u16, 562u16, 563u16, 565u16, 564u16, 566u16, 567u16, 569u16, 568u16, 556u16,
+            27u16, 32u16, 36u16, 507u16, 55u16, 59u16, 63u16, 42u16, 46u16, 50u16, 618u16, 428u16,
+            15u16, 19u16, 23u16,
         ],
         "minecraft:walls",
     );
@@ -28960,17 +29634,17 @@ pub mod Item {
             "warped_hyphae",
             "stripped_warped_hyphae",
         ],
-        &[176u16, 189u16, 214u16, 201u16],
+        &[188u16, 201u16, 226u16, 213u16],
         "minecraft:warped_stems",
     );
     pub const MINECRAFT_WART_BLOCKS: Tag = (
         &["nether_wart_block", "warped_wart_block"],
-        &[651u16, 652u16],
+        &[673u16, 674u16],
         "minecraft:wart_blocks",
     );
     pub const MINECRAFT_WITHER_SKELETON_DISLIKED_WEAPONS: Tag = (
         &["bow", "crossbow"],
-        &[1008u16, 1491u16],
+        &[1031u16, 1517u16],
         "minecraft:wither_skeleton_disliked_weapons",
     );
     pub const MINECRAFT_WOLF_COLLAR_DYES: Tag = (
@@ -28993,8 +29667,8 @@ pub mod Item {
             "black_dye",
         ],
         &[
-            1199u16, 1200u16, 1201u16, 1202u16, 1203u16, 1204u16, 1205u16, 1206u16, 1207u16,
-            1208u16, 1209u16, 1210u16, 1211u16, 1212u16, 1213u16, 1214u16,
+            1223u16, 1224u16, 1225u16, 1226u16, 1227u16, 1228u16, 1229u16, 1230u16, 1231u16,
+            1232u16, 1233u16, 1234u16, 1235u16, 1236u16, 1237u16, 1238u16,
         ],
         "minecraft:wolf_collar_dyes",
     );
@@ -29020,8 +29694,8 @@ pub mod Item {
             "rabbit_stew",
         ],
         &[
-            1260u16, 1262u16, 1261u16, 1263u16, 1416u16, 1098u16, 1401u16, 1415u16, 1097u16,
-            1400u16, 1264u16, 1190u16, 1194u16, 1191u16, 1195u16, 1192u16, 1193u16, 1402u16,
+            1284u16, 1286u16, 1285u16, 1287u16, 1441u16, 1121u16, 1426u16, 1440u16, 1120u16,
+            1425u16, 1288u16, 1214u16, 1218u16, 1215u16, 1219u16, 1216u16, 1217u16, 1427u16,
         ],
         "minecraft:wolf_food",
     );
@@ -29042,8 +29716,8 @@ pub mod Item {
             "poplar_button",
         ],
         &[
-            858u16, 859u16, 860u16, 861u16, 862u16, 864u16, 865u16, 869u16, 870u16, 866u16, 868u16,
-            863u16, 867u16,
+            881u16, 882u16, 883u16, 884u16, 885u16, 887u16, 888u16, 892u16, 893u16, 889u16, 891u16,
+            886u16, 890u16,
         ],
         "minecraft:wooden_buttons",
     );
@@ -29064,8 +29738,8 @@ pub mod Item {
             "poplar_door",
         ],
         &[
-            889u16, 890u16, 891u16, 892u16, 893u16, 895u16, 896u16, 900u16, 901u16, 897u16, 899u16,
-            894u16, 898u16,
+            912u16, 913u16, 914u16, 915u16, 916u16, 918u16, 919u16, 923u16, 924u16, 920u16, 922u16,
+            917u16, 921u16,
         ],
         "minecraft:wooden_doors",
     );
@@ -29086,8 +29760,8 @@ pub mod Item {
             "poplar_fence",
         ],
         &[
-            417u16, 421u16, 423u16, 424u16, 418u16, 419u16, 420u16, 428u16, 429u16, 425u16, 427u16,
-            422u16, 426u16,
+            433u16, 437u16, 439u16, 440u16, 434u16, 435u16, 436u16, 444u16, 445u16, 441u16, 443u16,
+            438u16, 442u16,
         ],
         "minecraft:wooden_fences",
     );
@@ -29108,8 +29782,8 @@ pub mod Item {
             "poplar_pressure_plate",
         ],
         &[
-            875u16, 876u16, 877u16, 878u16, 879u16, 881u16, 882u16, 886u16, 887u16, 883u16, 885u16,
-            880u16, 884u16,
+            898u16, 899u16, 900u16, 901u16, 902u16, 904u16, 905u16, 909u16, 910u16, 906u16, 908u16,
+            903u16, 907u16,
         ],
         "minecraft:wooden_pressure_plates",
     );
@@ -29130,8 +29804,8 @@ pub mod Item {
             "poplar_shelf",
         ],
         &[
-            377u16, 378u16, 379u16, 380u16, 381u16, 382u16, 383u16, 384u16, 386u16, 387u16, 388u16,
-            389u16, 385u16,
+            389u16, 390u16, 391u16, 392u16, 393u16, 394u16, 395u16, 396u16, 398u16, 399u16, 400u16,
+            401u16, 397u16,
         ],
         "minecraft:wooden_shelves",
     );
@@ -29152,8 +29826,8 @@ pub mod Item {
             "poplar_slab",
         ],
         &[
-            341u16, 342u16, 343u16, 344u16, 345u16, 347u16, 348u16, 353u16, 354u16, 349u16, 351u16,
-            346u16, 350u16,
+            353u16, 354u16, 355u16, 356u16, 357u16, 359u16, 360u16, 365u16, 366u16, 361u16, 363u16,
+            358u16, 362u16,
         ],
         "minecraft:wooden_slabs",
     );
@@ -29174,8 +29848,8 @@ pub mod Item {
             "poplar_stairs",
         ],
         &[
-            515u16, 516u16, 517u16, 518u16, 519u16, 521u16, 522u16, 527u16, 528u16, 523u16, 525u16,
-            520u16, 524u16,
+            532u16, 533u16, 534u16, 535u16, 536u16, 538u16, 539u16, 544u16, 545u16, 540u16, 542u16,
+            537u16, 541u16,
         ],
         "minecraft:wooden_stairs",
     );
@@ -29196,8 +29870,8 @@ pub mod Item {
             "poplar_planks",
         ],
         &[
-            63u16, 64u16, 65u16, 66u16, 67u16, 69u16, 70u16, 74u16, 75u16, 71u16, 73u16, 68u16,
-            72u16,
+            75u16, 76u16, 77u16, 78u16, 79u16, 81u16, 82u16, 86u16, 87u16, 83u16, 85u16, 80u16,
+            84u16,
         ],
         "minecraft:wooden_tool_materials",
     );
@@ -29218,8 +29892,8 @@ pub mod Item {
             "poplar_trapdoor",
         ],
         &[
-            915u16, 913u16, 917u16, 918u16, 914u16, 911u16, 912u16, 922u16, 923u16, 919u16, 921u16,
-            916u16, 920u16,
+            938u16, 936u16, 940u16, 941u16, 937u16, 934u16, 935u16, 945u16, 946u16, 942u16, 944u16,
+            939u16, 943u16,
         ],
         "minecraft:wooden_trapdoors",
     );
@@ -29243,8 +29917,8 @@ pub mod Item {
             "black_wool",
         ],
         &[
-            250u16, 251u16, 252u16, 253u16, 254u16, 255u16, 256u16, 257u16, 258u16, 259u16, 260u16,
-            261u16, 262u16, 263u16, 264u16, 265u16,
+            262u16, 263u16, 264u16, 265u16, 266u16, 267u16, 268u16, 269u16, 270u16, 271u16, 272u16,
+            273u16, 274u16, 275u16, 276u16, 277u16,
         ],
         "minecraft:wool",
     );
@@ -29268,8 +29942,8 @@ pub mod Item {
             "black_carpet",
         ],
         &[
-            580u16, 581u16, 582u16, 583u16, 584u16, 585u16, 586u16, 587u16, 588u16, 589u16, 590u16,
-            591u16, 592u16, 593u16, 594u16, 595u16,
+            597u16, 598u16, 599u16, 600u16, 601u16, 602u16, 603u16, 604u16, 605u16, 606u16, 607u16,
+            608u16, 609u16, 610u16, 611u16, 612u16,
         ],
         "minecraft:wool_carpets",
     );
@@ -29293,8 +29967,8 @@ pub mod Item {
             "black_wool_slab",
         ],
         &[
-            282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16, 289u16, 290u16, 291u16, 292u16,
-            293u16, 294u16, 295u16, 296u16, 297u16,
+            294u16, 295u16, 296u16, 297u16, 298u16, 299u16, 300u16, 301u16, 302u16, 303u16, 304u16,
+            305u16, 306u16, 307u16, 308u16, 309u16,
         ],
         "minecraft:wool_slabs",
     );
@@ -29318,15 +29992,15 @@ pub mod Item {
             "black_wool_stairs",
         ],
         &[
-            266u16, 267u16, 268u16, 269u16, 270u16, 271u16, 272u16, 273u16, 274u16, 275u16, 276u16,
-            277u16, 278u16, 279u16, 280u16, 281u16,
+            278u16, 279u16, 280u16, 281u16, 282u16, 283u16, 284u16, 285u16, 286u16, 287u16, 288u16,
+            289u16, 290u16, 291u16, 292u16, 293u16,
         ],
         "minecraft:wool_stairs",
     );
     pub const MINECRAFT_ZOMBIE_HORSE_FOOD: Tag =
-        (&["red_mushroom"], &[318u16], "minecraft:zombie_horse_food");
+        (&["red_mushroom"], &[330u16], "minecraft:zombie_horse_food");
 }
-static ITEM_TAGS: phf::Map<&'static str, &'static Tag> = phf::phf_map! { "c:animal_foods" => & Item :: C_ANIMAL_FOODS , "c:armors" => & Item :: C_ARMORS , "c:armors/horse" => & Item :: C_ARMORS_HORSE , "c:armors/humanoid" => & Item :: C_ARMORS_HUMANOID , "c:armors/nautilus" => & Item :: C_ARMORS_NAUTILUS , "c:armors/wolf" => & Item :: C_ARMORS_WOLF , "c:barrels" => & Item :: C_BARRELS , "c:barrels/wooden" => & Item :: C_BARRELS_WOODEN , "c:bars" => & Item :: C_BARS , "c:bars/copper" => & Item :: C_BARS_COPPER , "c:bars/iron" => & Item :: C_BARS_IRON , "c:bones" => & Item :: C_BONES , "c:bookshelves" => & Item :: C_BOOKSHELVES , "c:bricks" => & Item :: C_BRICKS , "c:bricks/nether" => & Item :: C_BRICKS_NETHER , "c:bricks/normal" => & Item :: C_BRICKS_NORMAL , "c:bricks/resin" => & Item :: C_BRICKS_RESIN , "c:buckets" => & Item :: C_BUCKETS , "c:buckets/empty" => & Item :: C_BUCKETS_EMPTY , "c:buckets/entity_dry" => & Item :: C_BUCKETS_ENTITY_DRY , "c:buckets/entity_water" => & Item :: C_BUCKETS_ENTITY_WATER , "c:buckets/lava" => & Item :: C_BUCKETS_LAVA , "c:buckets/milk" => & Item :: C_BUCKETS_MILK , "c:buckets/powder_snow" => & Item :: C_BUCKETS_POWDER_SNOW , "c:buckets/water" => & Item :: C_BUCKETS_WATER , "c:budding_blocks" => & Item :: C_BUDDING_BLOCKS , "c:buds" => & Item :: C_BUDS , "c:chains" => & Item :: C_CHAINS , "c:chests" => & Item :: C_CHESTS , "c:chests/ender" => & Item :: C_CHESTS_ENDER , "c:chests/trapped" => & Item :: C_CHESTS_TRAPPED , "c:chests/wooden" => & Item :: C_CHESTS_WOODEN , "c:clumps" => & Item :: C_CLUMPS , "c:clumps/resin" => & Item :: C_CLUMPS_RESIN , "c:clusters" => & Item :: C_CLUSTERS , "c:cobblestones" => & Item :: C_COBBLESTONES , "c:cobblestones/deepslate" => & Item :: C_COBBLESTONES_DEEPSLATE , "c:cobblestones/infested" => & Item :: C_COBBLESTONES_INFESTED , "c:cobblestones/mossy" => & Item :: C_COBBLESTONES_MOSSY , "c:cobblestones/normal" => & Item :: C_COBBLESTONES_NORMAL , "c:concrete_powders" => & Item :: C_CONCRETE_POWDERS , "c:concretes" => & Item :: C_CONCRETES , "c:crops" => & Item :: C_CROPS , "c:crops/beetroot" => & Item :: C_CROPS_BEETROOT , "c:crops/cactus" => & Item :: C_CROPS_CACTUS , "c:crops/carrot" => & Item :: C_CROPS_CARROT , "c:crops/cocoa_bean" => & Item :: C_CROPS_COCOA_BEAN , "c:crops/melon" => & Item :: C_CROPS_MELON , "c:crops/nether_wart" => & Item :: C_CROPS_NETHER_WART , "c:crops/potato" => & Item :: C_CROPS_POTATO , "c:crops/pumpkin" => & Item :: C_CROPS_PUMPKIN , "c:crops/sugar_cane" => & Item :: C_CROPS_SUGAR_CANE , "c:crops/wheat" => & Item :: C_CROPS_WHEAT , "c:drink_containing/bottle" => & Item :: C_DRINK_CONTAINING_BOTTLE , "c:drink_containing/bucket" => & Item :: C_DRINK_CONTAINING_BUCKET , "c:drinks" => & Item :: C_DRINKS , "c:drinks/honey" => & Item :: C_DRINKS_HONEY , "c:drinks/juice" => & Item :: C_DRINKS_JUICE , "c:drinks/magic" => & Item :: C_DRINKS_MAGIC , "c:drinks/milk" => & Item :: C_DRINKS_MILK , "c:drinks/ominous" => & Item :: C_DRINKS_OMINOUS , "c:drinks/water" => & Item :: C_DRINKS_WATER , "c:drinks/watery" => & Item :: C_DRINKS_WATERY , "c:dusts" => & Item :: C_DUSTS , "c:dusts/glowstone" => & Item :: C_DUSTS_GLOWSTONE , "c:dusts/redstone" => & Item :: C_DUSTS_REDSTONE , "c:dyeable" => & Item :: C_DYEABLE , "c:dyeable/dynamic" => & Item :: C_DYEABLE_DYNAMIC , "c:dyeable/simple" => & Item :: C_DYEABLE_SIMPLE , "c:dyeable/simple/redyeable" => & Item :: C_DYEABLE_SIMPLE_REDYEABLE , "c:dyeable/simple/undyed" => & Item :: C_DYEABLE_SIMPLE_UNDYED , "c:dyed" => & Item :: C_DYED , "c:dyed/black" => & Item :: C_DYED_BLACK , "c:dyed/blue" => & Item :: C_DYED_BLUE , "c:dyed/brown" => & Item :: C_DYED_BROWN , "c:dyed/cyan" => & Item :: C_DYED_CYAN , "c:dyed/gray" => & Item :: C_DYED_GRAY , "c:dyed/green" => & Item :: C_DYED_GREEN , "c:dyed/light_blue" => & Item :: C_DYED_LIGHT_BLUE , "c:dyed/light_gray" => & Item :: C_DYED_LIGHT_GRAY , "c:dyed/lime" => & Item :: C_DYED_LIME , "c:dyed/magenta" => & Item :: C_DYED_MAGENTA , "c:dyed/orange" => & Item :: C_DYED_ORANGE , "c:dyed/pink" => & Item :: C_DYED_PINK , "c:dyed/purple" => & Item :: C_DYED_PURPLE , "c:dyed/red" => & Item :: C_DYED_RED , "c:dyed/white" => & Item :: C_DYED_WHITE , "c:dyed/yellow" => & Item :: C_DYED_YELLOW , "c:dyes" => & Item :: C_DYES , "c:dyes/black" => & Item :: C_DYES_BLACK , "c:dyes/blue" => & Item :: C_DYES_BLUE , "c:dyes/brown" => & Item :: C_DYES_BROWN , "c:dyes/cyan" => & Item :: C_DYES_CYAN , "c:dyes/gray" => & Item :: C_DYES_GRAY , "c:dyes/green" => & Item :: C_DYES_GREEN , "c:dyes/light_blue" => & Item :: C_DYES_LIGHT_BLUE , "c:dyes/light_gray" => & Item :: C_DYES_LIGHT_GRAY , "c:dyes/lime" => & Item :: C_DYES_LIME , "c:dyes/magenta" => & Item :: C_DYES_MAGENTA , "c:dyes/orange" => & Item :: C_DYES_ORANGE , "c:dyes/pink" => & Item :: C_DYES_PINK , "c:dyes/purple" => & Item :: C_DYES_PURPLE , "c:dyes/red" => & Item :: C_DYES_RED , "c:dyes/white" => & Item :: C_DYES_WHITE , "c:dyes/yellow" => & Item :: C_DYES_YELLOW , "c:eggs" => & Item :: C_EGGS , "c:enchantables" => & Item :: C_ENCHANTABLES , "c:end_stones" => & Item :: C_END_STONES , "c:ender_pearls" => & Item :: C_ENDER_PEARLS , "c:feathers" => & Item :: C_FEATHERS , "c:fence_gates" => & Item :: C_FENCE_GATES , "c:fence_gates/wooden" => & Item :: C_FENCE_GATES_WOODEN , "c:fences" => & Item :: C_FENCES , "c:fences/nether_brick" => & Item :: C_FENCES_NETHER_BRICK , "c:fences/wooden" => & Item :: C_FENCES_WOODEN , "c:fertilizers" => & Item :: C_FERTILIZERS , "c:flowers" => & Item :: C_FLOWERS , "c:flowers/small" => & Item :: C_FLOWERS_SMALL , "c:flowers/tall" => & Item :: C_FLOWERS_TALL , "c:foods" => & Item :: C_FOODS , "c:foods/berry" => & Item :: C_FOODS_BERRY , "c:foods/bread" => & Item :: C_FOODS_BREAD , "c:foods/candy" => & Item :: C_FOODS_CANDY , "c:foods/cooked_fish" => & Item :: C_FOODS_COOKED_FISH , "c:foods/cooked_meat" => & Item :: C_FOODS_COOKED_MEAT , "c:foods/cookie" => & Item :: C_FOODS_COOKIE , "c:foods/dough" => & Item :: C_FOODS_DOUGH , "c:foods/edible_when_placed" => & Item :: C_FOODS_EDIBLE_WHEN_PLACED , "c:foods/food_poisoning" => & Item :: C_FOODS_FOOD_POISONING , "c:foods/fruit" => & Item :: C_FOODS_FRUIT , "c:foods/golden" => & Item :: C_FOODS_GOLDEN , "c:foods/pie" => & Item :: C_FOODS_PIE , "c:foods/raw_fish" => & Item :: C_FOODS_RAW_FISH , "c:foods/raw_meat" => & Item :: C_FOODS_RAW_MEAT , "c:foods/soup" => & Item :: C_FOODS_SOUP , "c:foods/vegetable" => & Item :: C_FOODS_VEGETABLE , "c:froglights" => & Item :: C_FROGLIGHTS , "c:gems" => & Item :: C_GEMS , "c:gems/amethyst" => & Item :: C_GEMS_AMETHYST , "c:gems/diamond" => & Item :: C_GEMS_DIAMOND , "c:gems/emerald" => & Item :: C_GEMS_EMERALD , "c:gems/lapis" => & Item :: C_GEMS_LAPIS , "c:gems/prismarine" => & Item :: C_GEMS_PRISMARINE , "c:gems/quartz" => & Item :: C_GEMS_QUARTZ , "c:glass_blocks" => & Item :: C_GLASS_BLOCKS , "c:glass_blocks/cheap" => & Item :: C_GLASS_BLOCKS_CHEAP , "c:glass_blocks/colorless" => & Item :: C_GLASS_BLOCKS_COLORLESS , "c:glass_blocks/tinted" => & Item :: C_GLASS_BLOCKS_TINTED , "c:glass_panes" => & Item :: C_GLASS_PANES , "c:glass_panes/colorless" => & Item :: C_GLASS_PANES_COLORLESS , "c:glazed_terracottas" => & Item :: C_GLAZED_TERRACOTTAS , "c:gravels" => & Item :: C_GRAVELS , "c:gunpowders" => & Item :: C_GUNPOWDERS , "c:hidden_from_recipe_viewers" => & Item :: C_HIDDEN_FROM_RECIPE_VIEWERS , "c:ingots" => & Item :: C_INGOTS , "c:ingots/copper" => & Item :: C_INGOTS_COPPER , "c:ingots/gold" => & Item :: C_INGOTS_GOLD , "c:ingots/iron" => & Item :: C_INGOTS_IRON , "c:ingots/netherite" => & Item :: C_INGOTS_NETHERITE , "c:leathers" => & Item :: C_LEATHERS , "c:mushrooms" => & Item :: C_MUSHROOMS , "c:music_discs" => & Item :: C_MUSIC_DISCS , "c:natural_logs" => & Item :: C_NATURAL_LOGS , "c:natural_logs/nether" => & Item :: C_NATURAL_LOGS_NETHER , "c:natural_logs/overworld" => & Item :: C_NATURAL_LOGS_OVERWORLD , "c:natural_woods" => & Item :: C_NATURAL_WOODS , "c:nether_stars" => & Item :: C_NETHER_STARS , "c:netherracks" => & Item :: C_NETHERRACKS , "c:nuggets" => & Item :: C_NUGGETS , "c:nuggets/copper" => & Item :: C_NUGGETS_COPPER , "c:nuggets/gold" => & Item :: C_NUGGETS_GOLD , "c:nuggets/iron" => & Item :: C_NUGGETS_IRON , "c:obsidians" => & Item :: C_OBSIDIANS , "c:obsidians/crying" => & Item :: C_OBSIDIANS_CRYING , "c:obsidians/normal" => & Item :: C_OBSIDIANS_NORMAL , "c:ore_bearing_ground/deepslate" => & Item :: C_ORE_BEARING_GROUND_DEEPSLATE , "c:ore_bearing_ground/netherrack" => & Item :: C_ORE_BEARING_GROUND_NETHERRACK , "c:ore_bearing_ground/stone" => & Item :: C_ORE_BEARING_GROUND_STONE , "c:ore_rates/dense" => & Item :: C_ORE_RATES_DENSE , "c:ore_rates/singular" => & Item :: C_ORE_RATES_SINGULAR , "c:ore_rates/sparse" => & Item :: C_ORE_RATES_SPARSE , "c:ores" => & Item :: C_ORES , "c:ores/coal" => & Item :: C_ORES_COAL , "c:ores/copper" => & Item :: C_ORES_COPPER , "c:ores/diamond" => & Item :: C_ORES_DIAMOND , "c:ores/emerald" => & Item :: C_ORES_EMERALD , "c:ores/gold" => & Item :: C_ORES_GOLD , "c:ores/iron" => & Item :: C_ORES_IRON , "c:ores/lapis" => & Item :: C_ORES_LAPIS , "c:ores/netherite_scrap" => & Item :: C_ORES_NETHERITE_SCRAP , "c:ores/quartz" => & Item :: C_ORES_QUARTZ , "c:ores/redstone" => & Item :: C_ORES_REDSTONE , "c:ores_in_ground/deepslate" => & Item :: C_ORES_IN_GROUND_DEEPSLATE , "c:ores_in_ground/netherrack" => & Item :: C_ORES_IN_GROUND_NETHERRACK , "c:ores_in_ground/stone" => & Item :: C_ORES_IN_GROUND_STONE , "c:player_workstations/crafting_tables" => & Item :: C_PLAYER_WORKSTATIONS_CRAFTING_TABLES , "c:player_workstations/furnaces" => & Item :: C_PLAYER_WORKSTATIONS_FURNACES , "c:potions" => & Item :: C_POTIONS , "c:potions/bottle" => & Item :: C_POTIONS_BOTTLE , "c:pumpkins" => & Item :: C_PUMPKINS , "c:pumpkins/carved" => & Item :: C_PUMPKINS_CARVED , "c:pumpkins/jack_o_lanterns" => & Item :: C_PUMPKINS_JACK_O_LANTERNS , "c:pumpkins/normal" => & Item :: C_PUMPKINS_NORMAL , "c:raw_materials" => & Item :: C_RAW_MATERIALS , "c:raw_materials/copper" => & Item :: C_RAW_MATERIALS_COPPER , "c:raw_materials/gold" => & Item :: C_RAW_MATERIALS_GOLD , "c:raw_materials/iron" => & Item :: C_RAW_MATERIALS_IRON , "c:rods" => & Item :: C_RODS , "c:rods/blaze" => & Item :: C_RODS_BLAZE , "c:rods/breeze" => & Item :: C_RODS_BREEZE , "c:rods/wooden" => & Item :: C_RODS_WOODEN , "c:ropes" => & Item :: C_ROPES , "c:sands" => & Item :: C_SANDS , "c:sands/colorless" => & Item :: C_SANDS_COLORLESS , "c:sands/red" => & Item :: C_SANDS_RED , "c:sandstone/blocks" => & Item :: C_SANDSTONE_BLOCKS , "c:sandstone/red_blocks" => & Item :: C_SANDSTONE_RED_BLOCKS , "c:sandstone/red_slabs" => & Item :: C_SANDSTONE_RED_SLABS , "c:sandstone/red_stairs" => & Item :: C_SANDSTONE_RED_STAIRS , "c:sandstone/slabs" => & Item :: C_SANDSTONE_SLABS , "c:sandstone/stairs" => & Item :: C_SANDSTONE_STAIRS , "c:sandstone/uncolored_blocks" => & Item :: C_SANDSTONE_UNCOLORED_BLOCKS , "c:sandstone/uncolored_slabs" => & Item :: C_SANDSTONE_UNCOLORED_SLABS , "c:sandstone/uncolored_stairs" => & Item :: C_SANDSTONE_UNCOLORED_STAIRS , "c:seeds" => & Item :: C_SEEDS , "c:seeds/beetroot" => & Item :: C_SEEDS_BEETROOT , "c:seeds/melon" => & Item :: C_SEEDS_MELON , "c:seeds/pitcher_plant" => & Item :: C_SEEDS_PITCHER_PLANT , "c:seeds/pumpkin" => & Item :: C_SEEDS_PUMPKIN , "c:seeds/torchflower" => & Item :: C_SEEDS_TORCHFLOWER , "c:seeds/wheat" => & Item :: C_SEEDS_WHEAT , "c:shulker_boxes" => & Item :: C_SHULKER_BOXES , "c:slime_balls" => & Item :: C_SLIME_BALLS , "c:stones" => & Item :: C_STONES , "c:storage_blocks" => & Item :: C_STORAGE_BLOCKS , "c:storage_blocks/bone_meal" => & Item :: C_STORAGE_BLOCKS_BONE_MEAL , "c:storage_blocks/coal" => & Item :: C_STORAGE_BLOCKS_COAL , "c:storage_blocks/copper" => & Item :: C_STORAGE_BLOCKS_COPPER , "c:storage_blocks/diamond" => & Item :: C_STORAGE_BLOCKS_DIAMOND , "c:storage_blocks/dried_kelp" => & Item :: C_STORAGE_BLOCKS_DRIED_KELP , "c:storage_blocks/emerald" => & Item :: C_STORAGE_BLOCKS_EMERALD , "c:storage_blocks/gold" => & Item :: C_STORAGE_BLOCKS_GOLD , "c:storage_blocks/iron" => & Item :: C_STORAGE_BLOCKS_IRON , "c:storage_blocks/lapis" => & Item :: C_STORAGE_BLOCKS_LAPIS , "c:storage_blocks/netherite" => & Item :: C_STORAGE_BLOCKS_NETHERITE , "c:storage_blocks/raw_copper" => & Item :: C_STORAGE_BLOCKS_RAW_COPPER , "c:storage_blocks/raw_gold" => & Item :: C_STORAGE_BLOCKS_RAW_GOLD , "c:storage_blocks/raw_iron" => & Item :: C_STORAGE_BLOCKS_RAW_IRON , "c:storage_blocks/redstone" => & Item :: C_STORAGE_BLOCKS_REDSTONE , "c:storage_blocks/resin" => & Item :: C_STORAGE_BLOCKS_RESIN , "c:storage_blocks/slime" => & Item :: C_STORAGE_BLOCKS_SLIME , "c:storage_blocks/wheat" => & Item :: C_STORAGE_BLOCKS_WHEAT , "c:strings" => & Item :: C_STRINGS , "c:stripped_logs" => & Item :: C_STRIPPED_LOGS , "c:stripped_woods" => & Item :: C_STRIPPED_WOODS , "c:tools" => & Item :: C_TOOLS , "c:tools/bow" => & Item :: C_TOOLS_BOW , "c:tools/brush" => & Item :: C_TOOLS_BRUSH , "c:tools/crossbow" => & Item :: C_TOOLS_CROSSBOW , "c:tools/fishing_rod" => & Item :: C_TOOLS_FISHING_ROD , "c:tools/igniter" => & Item :: C_TOOLS_IGNITER , "c:tools/mace" => & Item :: C_TOOLS_MACE , "c:tools/melee_weapon" => & Item :: C_TOOLS_MELEE_WEAPON , "c:tools/mining_tool" => & Item :: C_TOOLS_MINING_TOOL , "c:tools/ranged_weapon" => & Item :: C_TOOLS_RANGED_WEAPON , "c:tools/shear" => & Item :: C_TOOLS_SHEAR , "c:tools/shield" => & Item :: C_TOOLS_SHIELD , "c:tools/trident" => & Item :: C_TOOLS_TRIDENT , "c:tools/wrench" => & Item :: C_TOOLS_WRENCH , "c:villager_job_sites" => & Item :: C_VILLAGER_JOB_SITES , "minecraft:acacia_logs" => & Item :: MINECRAFT_ACACIA_LOGS , "minecraft:anvil" => & Item :: MINECRAFT_ANVIL , "minecraft:armadillo_food" => & Item :: MINECRAFT_ARMADILLO_FOOD , "minecraft:arrows" => & Item :: MINECRAFT_ARROWS , "minecraft:axes" => & Item :: MINECRAFT_AXES , "minecraft:axolotl_food" => & Item :: MINECRAFT_AXOLOTL_FOOD , "minecraft:bamboo_blocks" => & Item :: MINECRAFT_BAMBOO_BLOCKS , "minecraft:banners" => & Item :: MINECRAFT_BANNERS , "minecraft:bars" => & Item :: MINECRAFT_BARS , "minecraft:beacon_payment_items" => & Item :: MINECRAFT_BEACON_PAYMENT_ITEMS , "minecraft:beds" => & Item :: MINECRAFT_BEDS , "minecraft:bee_food" => & Item :: MINECRAFT_BEE_FOOD , "minecraft:birch_logs" => & Item :: MINECRAFT_BIRCH_LOGS , "minecraft:boats" => & Item :: MINECRAFT_BOATS , "minecraft:book_cloning_target" => & Item :: MINECRAFT_BOOK_CLONING_TARGET , "minecraft:bookshelf_books" => & Item :: MINECRAFT_BOOKSHELF_BOOKS , "minecraft:breaks_decorated_pots" => & Item :: MINECRAFT_BREAKS_DECORATED_POTS , "minecraft:brewing_potion_inputs" => & Item :: MINECRAFT_BREWING_POTION_INPUTS , "minecraft:bundles" => & Item :: MINECRAFT_BUNDLES , "minecraft:buttons" => & Item :: MINECRAFT_BUTTONS , "minecraft:camel_food" => & Item :: MINECRAFT_CAMEL_FOOD , "minecraft:camel_husk_food" => & Item :: MINECRAFT_CAMEL_HUSK_FOOD , "minecraft:candles" => & Item :: MINECRAFT_CANDLES , "minecraft:cat_collar_dyes" => & Item :: MINECRAFT_CAT_COLLAR_DYES , "minecraft:cat_food" => & Item :: MINECRAFT_CAT_FOOD , "minecraft:cauldron_can_remove_dye" => & Item :: MINECRAFT_CAULDRON_CAN_REMOVE_DYE , "minecraft:chains" => & Item :: MINECRAFT_CHAINS , "minecraft:cherry_logs" => & Item :: MINECRAFT_CHERRY_LOGS , "minecraft:chest_armor" => & Item :: MINECRAFT_CHEST_ARMOR , "minecraft:chest_boats" => & Item :: MINECRAFT_CHEST_BOATS , "minecraft:chicken_food" => & Item :: MINECRAFT_CHICKEN_FOOD , "minecraft:clonable_maps" => & Item :: MINECRAFT_CLONABLE_MAPS , "minecraft:cluster_max_harvestables" => & Item :: MINECRAFT_CLUSTER_MAX_HARVESTABLES , "minecraft:coal_ores" => & Item :: MINECRAFT_COAL_ORES , "minecraft:coals" => & Item :: MINECRAFT_COALS , "minecraft:compasses" => & Item :: MINECRAFT_COMPASSES , "minecraft:completes_find_tree_tutorial" => & Item :: MINECRAFT_COMPLETES_FIND_TREE_TUTORIAL , "minecraft:concrete" => & Item :: MINECRAFT_CONCRETE , "minecraft:concrete_powders" => & Item :: MINECRAFT_CONCRETE_POWDERS , "minecraft:concrete_slabs" => & Item :: MINECRAFT_CONCRETE_SLABS , "minecraft:concrete_stairs" => & Item :: MINECRAFT_CONCRETE_STAIRS , "minecraft:copper" => & Item :: MINECRAFT_COPPER , "minecraft:copper_chests" => & Item :: MINECRAFT_COPPER_CHESTS , "minecraft:copper_golem_statues" => & Item :: MINECRAFT_COPPER_GOLEM_STATUES , "minecraft:copper_ores" => & Item :: MINECRAFT_COPPER_ORES , "minecraft:copper_tool_materials" => & Item :: MINECRAFT_COPPER_TOOL_MATERIALS , "minecraft:cow_food" => & Item :: MINECRAFT_COW_FOOD , "minecraft:creeper_drop_music_discs" => & Item :: MINECRAFT_CREEPER_DROP_MUSIC_DISCS , "minecraft:creeper_igniters" => & Item :: MINECRAFT_CREEPER_IGNITERS , "minecraft:crimson_stems" => & Item :: MINECRAFT_CRIMSON_STEMS , "minecraft:cushions" => & Item :: MINECRAFT_CUSHIONS , "minecraft:dampens_vibrations" => & Item :: MINECRAFT_DAMPENS_VIBRATIONS , "minecraft:dark_oak_logs" => & Item :: MINECRAFT_DARK_OAK_LOGS , "minecraft:decorated_pot_ingredients" => & Item :: MINECRAFT_DECORATED_POT_INGREDIENTS , "minecraft:decorated_pot_sherds" => & Item :: MINECRAFT_DECORATED_POT_SHERDS , "minecraft:diamond_ores" => & Item :: MINECRAFT_DIAMOND_ORES , "minecraft:diamond_tool_materials" => & Item :: MINECRAFT_DIAMOND_TOOL_MATERIALS , "minecraft:dirt" => & Item :: MINECRAFT_DIRT , "minecraft:doors" => & Item :: MINECRAFT_DOORS , "minecraft:douses_campfires" => & Item :: MINECRAFT_DOUSES_CAMPFIRES , "minecraft:drowned_preferred_weapons" => & Item :: MINECRAFT_DROWNED_PREFERRED_WEAPONS , "minecraft:duplicates_allays" => & Item :: MINECRAFT_DUPLICATES_ALLAYS , "minecraft:dyes" => & Item :: MINECRAFT_DYES , "minecraft:eggs" => & Item :: MINECRAFT_EGGS , "minecraft:emerald_ores" => & Item :: MINECRAFT_EMERALD_ORES , "minecraft:enchantable/armor" => & Item :: MINECRAFT_ENCHANTABLE_ARMOR , "minecraft:enchantable/bow" => & Item :: MINECRAFT_ENCHANTABLE_BOW , "minecraft:enchantable/chest_armor" => & Item :: MINECRAFT_ENCHANTABLE_CHEST_ARMOR , "minecraft:enchantable/crossbow" => & Item :: MINECRAFT_ENCHANTABLE_CROSSBOW , "minecraft:enchantable/durability" => & Item :: MINECRAFT_ENCHANTABLE_DURABILITY , "minecraft:enchantable/equippable" => & Item :: MINECRAFT_ENCHANTABLE_EQUIPPABLE , "minecraft:enchantable/fire_aspect" => & Item :: MINECRAFT_ENCHANTABLE_FIRE_ASPECT , "minecraft:enchantable/fishing" => & Item :: MINECRAFT_ENCHANTABLE_FISHING , "minecraft:enchantable/foot_armor" => & Item :: MINECRAFT_ENCHANTABLE_FOOT_ARMOR , "minecraft:enchantable/head_armor" => & Item :: MINECRAFT_ENCHANTABLE_HEAD_ARMOR , "minecraft:enchantable/leg_armor" => & Item :: MINECRAFT_ENCHANTABLE_LEG_ARMOR , "minecraft:enchantable/lunge" => & Item :: MINECRAFT_ENCHANTABLE_LUNGE , "minecraft:enchantable/mace" => & Item :: MINECRAFT_ENCHANTABLE_MACE , "minecraft:enchantable/melee_weapon" => & Item :: MINECRAFT_ENCHANTABLE_MELEE_WEAPON , "minecraft:enchantable/mining" => & Item :: MINECRAFT_ENCHANTABLE_MINING , "minecraft:enchantable/mining_loot" => & Item :: MINECRAFT_ENCHANTABLE_MINING_LOOT , "minecraft:enchantable/sharp_weapon" => & Item :: MINECRAFT_ENCHANTABLE_SHARP_WEAPON , "minecraft:enchantable/sweeping" => & Item :: MINECRAFT_ENCHANTABLE_SWEEPING , "minecraft:enchantable/trident" => & Item :: MINECRAFT_ENCHANTABLE_TRIDENT , "minecraft:enchantable/vanishing" => & Item :: MINECRAFT_ENCHANTABLE_VANISHING , "minecraft:enchantable/weapon" => & Item :: MINECRAFT_ENCHANTABLE_WEAPON , "minecraft:extendable_maps" => & Item :: MINECRAFT_EXTENDABLE_MAPS , "minecraft:fence_gates" => & Item :: MINECRAFT_FENCE_GATES , "minecraft:fences" => & Item :: MINECRAFT_FENCES , "minecraft:fishes" => & Item :: MINECRAFT_FISHES , "minecraft:flowers" => & Item :: MINECRAFT_FLOWERS , "minecraft:foot_armor" => & Item :: MINECRAFT_FOOT_ARMOR , "minecraft:fox_food" => & Item :: MINECRAFT_FOX_FOOD , "minecraft:freeze_immune_wearables" => & Item :: MINECRAFT_FREEZE_IMMUNE_WEARABLES , "minecraft:frog_food" => & Item :: MINECRAFT_FROG_FOOD , "minecraft:furnace_fuel_bottom_takeable" => & Item :: MINECRAFT_FURNACE_FUEL_BOTTOM_TAKEABLE , "minecraft:furnace_minecart_fuel" => & Item :: MINECRAFT_FURNACE_MINECART_FUEL , "minecraft:gaze_disguise_equipment" => & Item :: MINECRAFT_GAZE_DISGUISE_EQUIPMENT , "minecraft:glazed_terracotta" => & Item :: MINECRAFT_GLAZED_TERRACOTTA , "minecraft:goat_food" => & Item :: MINECRAFT_GOAT_FOOD , "minecraft:gold_ores" => & Item :: MINECRAFT_GOLD_ORES , "minecraft:gold_tool_materials" => & Item :: MINECRAFT_GOLD_TOOL_MATERIALS , "minecraft:grass_blocks" => & Item :: MINECRAFT_GRASS_BLOCKS , "minecraft:hanging_signs" => & Item :: MINECRAFT_HANGING_SIGNS , "minecraft:happy_ghast_food" => & Item :: MINECRAFT_HAPPY_GHAST_FOOD , "minecraft:happy_ghast_tempt_items" => & Item :: MINECRAFT_HAPPY_GHAST_TEMPT_ITEMS , "minecraft:harnesses" => & Item :: MINECRAFT_HARNESSES , "minecraft:head_armor" => & Item :: MINECRAFT_HEAD_ARMOR , "minecraft:hoes" => & Item :: MINECRAFT_HOES , "minecraft:hoglin_food" => & Item :: MINECRAFT_HOGLIN_FOOD , "minecraft:horse_food" => & Item :: MINECRAFT_HORSE_FOOD , "minecraft:horse_tempt_items" => & Item :: MINECRAFT_HORSE_TEMPT_ITEMS , "minecraft:ignored_by_piglin_babies" => & Item :: MINECRAFT_IGNORED_BY_PIGLIN_BABIES , "minecraft:iron_ores" => & Item :: MINECRAFT_IRON_ORES , "minecraft:iron_tool_materials" => & Item :: MINECRAFT_IRON_TOOL_MATERIALS , "minecraft:jungle_logs" => & Item :: MINECRAFT_JUNGLE_LOGS , "minecraft:lanterns" => & Item :: MINECRAFT_LANTERNS , "minecraft:lapis_ores" => & Item :: MINECRAFT_LAPIS_ORES , "minecraft:leaves" => & Item :: MINECRAFT_LEAVES , "minecraft:lectern_books" => & Item :: MINECRAFT_LECTERN_BOOKS , "minecraft:leg_armor" => & Item :: MINECRAFT_LEG_ARMOR , "minecraft:lightning_rods" => & Item :: MINECRAFT_LIGHTNING_RODS , "minecraft:llama_food" => & Item :: MINECRAFT_LLAMA_FOOD , "minecraft:llama_tempt_items" => & Item :: MINECRAFT_LLAMA_TEMPT_ITEMS , "minecraft:logs" => & Item :: MINECRAFT_LOGS , "minecraft:logs_that_burn" => & Item :: MINECRAFT_LOGS_THAT_BURN , "minecraft:loom_dyes" => & Item :: MINECRAFT_LOOM_DYES , "minecraft:loom_patterns" => & Item :: MINECRAFT_LOOM_PATTERNS , "minecraft:mangrove_logs" => & Item :: MINECRAFT_MANGROVE_LOGS , "minecraft:map_invisibility_equipment" => & Item :: MINECRAFT_MAP_INVISIBILITY_EQUIPMENT , "minecraft:meat" => & Item :: MINECRAFT_MEAT , "minecraft:metal_nuggets" => & Item :: MINECRAFT_METAL_NUGGETS , "minecraft:moss_blocks" => & Item :: MINECRAFT_MOSS_BLOCKS , "minecraft:mud" => & Item :: MINECRAFT_MUD , "minecraft:mushrooms" => & Item :: MINECRAFT_MUSHROOMS , "minecraft:nautilus_bucket_food" => & Item :: MINECRAFT_NAUTILUS_BUCKET_FOOD , "minecraft:nautilus_food" => & Item :: MINECRAFT_NAUTILUS_FOOD , "minecraft:nautilus_taming_items" => & Item :: MINECRAFT_NAUTILUS_TAMING_ITEMS , "minecraft:netherite_tool_materials" => & Item :: MINECRAFT_NETHERITE_TOOL_MATERIALS , "minecraft:non_flammable_wood" => & Item :: MINECRAFT_NON_FLAMMABLE_WOOD , "minecraft:noteblock_top_instruments" => & Item :: MINECRAFT_NOTEBLOCK_TOP_INSTRUMENTS , "minecraft:oak_logs" => & Item :: MINECRAFT_OAK_LOGS , "minecraft:ocelot_food" => & Item :: MINECRAFT_OCELOT_FOOD , "minecraft:ores" => & Item :: MINECRAFT_ORES , "minecraft:pale_oak_logs" => & Item :: MINECRAFT_PALE_OAK_LOGS , "minecraft:panda_eats_from_ground" => & Item :: MINECRAFT_PANDA_EATS_FROM_GROUND , "minecraft:panda_food" => & Item :: MINECRAFT_PANDA_FOOD , "minecraft:parrot_food" => & Item :: MINECRAFT_PARROT_FOOD , "minecraft:parrot_poisonous_food" => & Item :: MINECRAFT_PARROT_POISONOUS_FOOD , "minecraft:pickaxes" => & Item :: MINECRAFT_PICKAXES , "minecraft:pig_food" => & Item :: MINECRAFT_PIG_FOOD , "minecraft:piglin_food" => & Item :: MINECRAFT_PIGLIN_FOOD , "minecraft:piglin_loved" => & Item :: MINECRAFT_PIGLIN_LOVED , "minecraft:piglin_preferred_weapons" => & Item :: MINECRAFT_PIGLIN_PREFERRED_WEAPONS , "minecraft:piglin_repellents" => & Item :: MINECRAFT_PIGLIN_REPELLENTS , "minecraft:piglin_safe_armor" => & Item :: MINECRAFT_PIGLIN_SAFE_ARMOR , "minecraft:pillager_preferred_weapons" => & Item :: MINECRAFT_PILLAGER_PREFERRED_WEAPONS , "minecraft:planks" => & Item :: MINECRAFT_PLANKS , "minecraft:poplar_logs" => & Item :: MINECRAFT_POPLAR_LOGS , "minecraft:rabbit_food" => & Item :: MINECRAFT_RABBIT_FOOD , "minecraft:rails" => & Item :: MINECRAFT_RAILS , "minecraft:redstone_ores" => & Item :: MINECRAFT_REDSTONE_ORES , "minecraft:repairs_chain_armor" => & Item :: MINECRAFT_REPAIRS_CHAIN_ARMOR , "minecraft:repairs_copper_armor" => & Item :: MINECRAFT_REPAIRS_COPPER_ARMOR , "minecraft:repairs_diamond_armor" => & Item :: MINECRAFT_REPAIRS_DIAMOND_ARMOR , "minecraft:repairs_gold_armor" => & Item :: MINECRAFT_REPAIRS_GOLD_ARMOR , "minecraft:repairs_iron_armor" => & Item :: MINECRAFT_REPAIRS_IRON_ARMOR , "minecraft:repairs_leather_armor" => & Item :: MINECRAFT_REPAIRS_LEATHER_ARMOR , "minecraft:repairs_netherite_armor" => & Item :: MINECRAFT_REPAIRS_NETHERITE_ARMOR , "minecraft:repairs_turtle_helmet" => & Item :: MINECRAFT_REPAIRS_TURTLE_HELMET , "minecraft:repairs_wolf_armor" => & Item :: MINECRAFT_REPAIRS_WOLF_ARMOR , "minecraft:sand" => & Item :: MINECRAFT_SAND , "minecraft:saplings" => & Item :: MINECRAFT_SAPLINGS , "minecraft:shearable_from_copper_golem" => & Item :: MINECRAFT_SHEARABLE_FROM_COPPER_GOLEM , "minecraft:sheep_food" => & Item :: MINECRAFT_SHEEP_FOOD , "minecraft:shovels" => & Item :: MINECRAFT_SHOVELS , "minecraft:shulker_boxes" => & Item :: MINECRAFT_SHULKER_BOXES , "minecraft:signs" => & Item :: MINECRAFT_SIGNS , "minecraft:skeleton_preferred_weapons" => & Item :: MINECRAFT_SKELETON_PREFERRED_WEAPONS , "minecraft:skulls" => & Item :: MINECRAFT_SKULLS , "minecraft:slabs" => & Item :: MINECRAFT_SLABS , "minecraft:small_flowers" => & Item :: MINECRAFT_SMALL_FLOWERS , "minecraft:smelts_to_glass" => & Item :: MINECRAFT_SMELTS_TO_GLASS , "minecraft:sniffer_food" => & Item :: MINECRAFT_SNIFFER_FOOD , "minecraft:soul_fire_base_blocks" => & Item :: MINECRAFT_SOUL_FIRE_BASE_BLOCKS , "minecraft:spears" => & Item :: MINECRAFT_SPEARS , "minecraft:spruce_logs" => & Item :: MINECRAFT_SPRUCE_LOGS , "minecraft:stairs" => & Item :: MINECRAFT_STAIRS , "minecraft:stone_bricks" => & Item :: MINECRAFT_STONE_BRICKS , "minecraft:stone_buttons" => & Item :: MINECRAFT_STONE_BUTTONS , "minecraft:stone_crafting_materials" => & Item :: MINECRAFT_STONE_CRAFTING_MATERIALS , "minecraft:stone_tool_materials" => & Item :: MINECRAFT_STONE_TOOL_MATERIALS , "minecraft:strider_food" => & Item :: MINECRAFT_STRIDER_FOOD , "minecraft:strider_tempt_items" => & Item :: MINECRAFT_STRIDER_TEMPT_ITEMS , "minecraft:sulfur_cube_archetype/bouncy" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_BOUNCY , "minecraft:sulfur_cube_archetype/explosive" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_EXPLOSIVE , "minecraft:sulfur_cube_archetype/fast_flat" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_FAST_FLAT , "minecraft:sulfur_cube_archetype/fast_sliding" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_FAST_SLIDING , "minecraft:sulfur_cube_archetype/high_resistance" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_HIGH_RESISTANCE , "minecraft:sulfur_cube_archetype/hot" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_HOT , "minecraft:sulfur_cube_archetype/light" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_LIGHT , "minecraft:sulfur_cube_archetype/regular" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_REGULAR , "minecraft:sulfur_cube_archetype/slow_bouncy" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY , "minecraft:sulfur_cube_archetype/slow_flat" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_SLOW_FLAT , "minecraft:sulfur_cube_archetype/slow_sliding" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_SLOW_SLIDING , "minecraft:sulfur_cube_archetype/sticky" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_STICKY , "minecraft:sulfur_cube_food" => & Item :: MINECRAFT_SULFUR_CUBE_FOOD , "minecraft:sulfur_cube_swallowable" => & Item :: MINECRAFT_SULFUR_CUBE_SWALLOWABLE , "minecraft:swords" => & Item :: MINECRAFT_SWORDS , "minecraft:terracotta" => & Item :: MINECRAFT_TERRACOTTA , "minecraft:trapdoors" => & Item :: MINECRAFT_TRAPDOORS , "minecraft:trim_materials" => & Item :: MINECRAFT_TRIM_MATERIALS , "minecraft:trimmable_armor" => & Item :: MINECRAFT_TRIMMABLE_ARMOR , "minecraft:turtle_food" => & Item :: MINECRAFT_TURTLE_FOOD , "minecraft:villager_picks_up" => & Item :: MINECRAFT_VILLAGER_PICKS_UP , "minecraft:villager_plantable_seeds" => & Item :: MINECRAFT_VILLAGER_PLANTABLE_SEEDS , "minecraft:walls" => & Item :: MINECRAFT_WALLS , "minecraft:warped_stems" => & Item :: MINECRAFT_WARPED_STEMS , "minecraft:wart_blocks" => & Item :: MINECRAFT_WART_BLOCKS , "minecraft:wither_skeleton_disliked_weapons" => & Item :: MINECRAFT_WITHER_SKELETON_DISLIKED_WEAPONS , "minecraft:wolf_collar_dyes" => & Item :: MINECRAFT_WOLF_COLLAR_DYES , "minecraft:wolf_food" => & Item :: MINECRAFT_WOLF_FOOD , "minecraft:wooden_buttons" => & Item :: MINECRAFT_WOODEN_BUTTONS , "minecraft:wooden_doors" => & Item :: MINECRAFT_WOODEN_DOORS , "minecraft:wooden_fences" => & Item :: MINECRAFT_WOODEN_FENCES , "minecraft:wooden_pressure_plates" => & Item :: MINECRAFT_WOODEN_PRESSURE_PLATES , "minecraft:wooden_shelves" => & Item :: MINECRAFT_WOODEN_SHELVES , "minecraft:wooden_slabs" => & Item :: MINECRAFT_WOODEN_SLABS , "minecraft:wooden_stairs" => & Item :: MINECRAFT_WOODEN_STAIRS , "minecraft:wooden_tool_materials" => & Item :: MINECRAFT_WOODEN_TOOL_MATERIALS , "minecraft:wooden_trapdoors" => & Item :: MINECRAFT_WOODEN_TRAPDOORS , "minecraft:wool" => & Item :: MINECRAFT_WOOL , "minecraft:wool_carpets" => & Item :: MINECRAFT_WOOL_CARPETS , "minecraft:wool_slabs" => & Item :: MINECRAFT_WOOL_SLABS , "minecraft:wool_stairs" => & Item :: MINECRAFT_WOOL_STAIRS , "minecraft:zombie_horse_food" => & Item :: MINECRAFT_ZOMBIE_HORSE_FOOD };
+static ITEM_TAGS: phf::Map<&'static str, &'static Tag> = phf::phf_map! { "c:animal_foods" => & Item :: C_ANIMAL_FOODS , "c:armors" => & Item :: C_ARMORS , "c:armors/horse" => & Item :: C_ARMORS_HORSE , "c:armors/humanoid" => & Item :: C_ARMORS_HUMANOID , "c:armors/nautilus" => & Item :: C_ARMORS_NAUTILUS , "c:armors/wolf" => & Item :: C_ARMORS_WOLF , "c:barrels" => & Item :: C_BARRELS , "c:barrels/wooden" => & Item :: C_BARRELS_WOODEN , "c:bars" => & Item :: C_BARS , "c:bars/copper" => & Item :: C_BARS_COPPER , "c:bars/iron" => & Item :: C_BARS_IRON , "c:bones" => & Item :: C_BONES , "c:bookshelves" => & Item :: C_BOOKSHELVES , "c:bricks" => & Item :: C_BRICKS , "c:bricks/nether" => & Item :: C_BRICKS_NETHER , "c:bricks/normal" => & Item :: C_BRICKS_NORMAL , "c:bricks/resin" => & Item :: C_BRICKS_RESIN , "c:buckets" => & Item :: C_BUCKETS , "c:buckets/empty" => & Item :: C_BUCKETS_EMPTY , "c:buckets/entity_dry" => & Item :: C_BUCKETS_ENTITY_DRY , "c:buckets/entity_water" => & Item :: C_BUCKETS_ENTITY_WATER , "c:buckets/lava" => & Item :: C_BUCKETS_LAVA , "c:buckets/milk" => & Item :: C_BUCKETS_MILK , "c:buckets/powder_snow" => & Item :: C_BUCKETS_POWDER_SNOW , "c:buckets/water" => & Item :: C_BUCKETS_WATER , "c:budding_blocks" => & Item :: C_BUDDING_BLOCKS , "c:buds" => & Item :: C_BUDS , "c:chains" => & Item :: C_CHAINS , "c:chests" => & Item :: C_CHESTS , "c:chests/ender" => & Item :: C_CHESTS_ENDER , "c:chests/trapped" => & Item :: C_CHESTS_TRAPPED , "c:chests/wooden" => & Item :: C_CHESTS_WOODEN , "c:clumps" => & Item :: C_CLUMPS , "c:clumps/resin" => & Item :: C_CLUMPS_RESIN , "c:clusters" => & Item :: C_CLUSTERS , "c:cobblestones" => & Item :: C_COBBLESTONES , "c:cobblestones/deepslate" => & Item :: C_COBBLESTONES_DEEPSLATE , "c:cobblestones/infested" => & Item :: C_COBBLESTONES_INFESTED , "c:cobblestones/mossy" => & Item :: C_COBBLESTONES_MOSSY , "c:cobblestones/normal" => & Item :: C_COBBLESTONES_NORMAL , "c:concrete_powders" => & Item :: C_CONCRETE_POWDERS , "c:concretes" => & Item :: C_CONCRETES , "c:crops" => & Item :: C_CROPS , "c:crops/beetroot" => & Item :: C_CROPS_BEETROOT , "c:crops/cactus" => & Item :: C_CROPS_CACTUS , "c:crops/carrot" => & Item :: C_CROPS_CARROT , "c:crops/cocoa_bean" => & Item :: C_CROPS_COCOA_BEAN , "c:crops/melon" => & Item :: C_CROPS_MELON , "c:crops/nether_wart" => & Item :: C_CROPS_NETHER_WART , "c:crops/potato" => & Item :: C_CROPS_POTATO , "c:crops/pumpkin" => & Item :: C_CROPS_PUMPKIN , "c:crops/sugar_cane" => & Item :: C_CROPS_SUGAR_CANE , "c:crops/wheat" => & Item :: C_CROPS_WHEAT , "c:drink_containing/bottle" => & Item :: C_DRINK_CONTAINING_BOTTLE , "c:drink_containing/bucket" => & Item :: C_DRINK_CONTAINING_BUCKET , "c:drinks" => & Item :: C_DRINKS , "c:drinks/honey" => & Item :: C_DRINKS_HONEY , "c:drinks/juice" => & Item :: C_DRINKS_JUICE , "c:drinks/magic" => & Item :: C_DRINKS_MAGIC , "c:drinks/milk" => & Item :: C_DRINKS_MILK , "c:drinks/ominous" => & Item :: C_DRINKS_OMINOUS , "c:drinks/water" => & Item :: C_DRINKS_WATER , "c:drinks/watery" => & Item :: C_DRINKS_WATERY , "c:dusts" => & Item :: C_DUSTS , "c:dusts/glowstone" => & Item :: C_DUSTS_GLOWSTONE , "c:dusts/redstone" => & Item :: C_DUSTS_REDSTONE , "c:dyeable" => & Item :: C_DYEABLE , "c:dyeable/dynamic" => & Item :: C_DYEABLE_DYNAMIC , "c:dyeable/simple" => & Item :: C_DYEABLE_SIMPLE , "c:dyeable/simple/redyeable" => & Item :: C_DYEABLE_SIMPLE_REDYEABLE , "c:dyeable/simple/undyed" => & Item :: C_DYEABLE_SIMPLE_UNDYED , "c:dyed" => & Item :: C_DYED , "c:dyed/black" => & Item :: C_DYED_BLACK , "c:dyed/blue" => & Item :: C_DYED_BLUE , "c:dyed/brown" => & Item :: C_DYED_BROWN , "c:dyed/cyan" => & Item :: C_DYED_CYAN , "c:dyed/gray" => & Item :: C_DYED_GRAY , "c:dyed/green" => & Item :: C_DYED_GREEN , "c:dyed/light_blue" => & Item :: C_DYED_LIGHT_BLUE , "c:dyed/light_gray" => & Item :: C_DYED_LIGHT_GRAY , "c:dyed/lime" => & Item :: C_DYED_LIME , "c:dyed/magenta" => & Item :: C_DYED_MAGENTA , "c:dyed/orange" => & Item :: C_DYED_ORANGE , "c:dyed/pink" => & Item :: C_DYED_PINK , "c:dyed/purple" => & Item :: C_DYED_PURPLE , "c:dyed/red" => & Item :: C_DYED_RED , "c:dyed/white" => & Item :: C_DYED_WHITE , "c:dyed/yellow" => & Item :: C_DYED_YELLOW , "c:dyes" => & Item :: C_DYES , "c:dyes/black" => & Item :: C_DYES_BLACK , "c:dyes/blue" => & Item :: C_DYES_BLUE , "c:dyes/brown" => & Item :: C_DYES_BROWN , "c:dyes/cyan" => & Item :: C_DYES_CYAN , "c:dyes/gray" => & Item :: C_DYES_GRAY , "c:dyes/green" => & Item :: C_DYES_GREEN , "c:dyes/light_blue" => & Item :: C_DYES_LIGHT_BLUE , "c:dyes/light_gray" => & Item :: C_DYES_LIGHT_GRAY , "c:dyes/lime" => & Item :: C_DYES_LIME , "c:dyes/magenta" => & Item :: C_DYES_MAGENTA , "c:dyes/orange" => & Item :: C_DYES_ORANGE , "c:dyes/pink" => & Item :: C_DYES_PINK , "c:dyes/purple" => & Item :: C_DYES_PURPLE , "c:dyes/red" => & Item :: C_DYES_RED , "c:dyes/white" => & Item :: C_DYES_WHITE , "c:dyes/yellow" => & Item :: C_DYES_YELLOW , "c:eggs" => & Item :: C_EGGS , "c:enchantables" => & Item :: C_ENCHANTABLES , "c:end_stones" => & Item :: C_END_STONES , "c:ender_pearls" => & Item :: C_ENDER_PEARLS , "c:feathers" => & Item :: C_FEATHERS , "c:fence_gates" => & Item :: C_FENCE_GATES , "c:fence_gates/wooden" => & Item :: C_FENCE_GATES_WOODEN , "c:fences" => & Item :: C_FENCES , "c:fences/nether_brick" => & Item :: C_FENCES_NETHER_BRICK , "c:fences/wooden" => & Item :: C_FENCES_WOODEN , "c:fertilizers" => & Item :: C_FERTILIZERS , "c:flowers" => & Item :: C_FLOWERS , "c:flowers/small" => & Item :: C_FLOWERS_SMALL , "c:flowers/tall" => & Item :: C_FLOWERS_TALL , "c:foods" => & Item :: C_FOODS , "c:foods/berry" => & Item :: C_FOODS_BERRY , "c:foods/bread" => & Item :: C_FOODS_BREAD , "c:foods/candy" => & Item :: C_FOODS_CANDY , "c:foods/cooked_fish" => & Item :: C_FOODS_COOKED_FISH , "c:foods/cooked_meat" => & Item :: C_FOODS_COOKED_MEAT , "c:foods/cookie" => & Item :: C_FOODS_COOKIE , "c:foods/dough" => & Item :: C_FOODS_DOUGH , "c:foods/edible_when_placed" => & Item :: C_FOODS_EDIBLE_WHEN_PLACED , "c:foods/food_poisoning" => & Item :: C_FOODS_FOOD_POISONING , "c:foods/fruit" => & Item :: C_FOODS_FRUIT , "c:foods/golden" => & Item :: C_FOODS_GOLDEN , "c:foods/pie" => & Item :: C_FOODS_PIE , "c:foods/raw_fish" => & Item :: C_FOODS_RAW_FISH , "c:foods/raw_meat" => & Item :: C_FOODS_RAW_MEAT , "c:foods/soup" => & Item :: C_FOODS_SOUP , "c:foods/vegetable" => & Item :: C_FOODS_VEGETABLE , "c:froglights" => & Item :: C_FROGLIGHTS , "c:gems" => & Item :: C_GEMS , "c:gems/amethyst" => & Item :: C_GEMS_AMETHYST , "c:gems/diamond" => & Item :: C_GEMS_DIAMOND , "c:gems/emerald" => & Item :: C_GEMS_EMERALD , "c:gems/lapis" => & Item :: C_GEMS_LAPIS , "c:gems/prismarine" => & Item :: C_GEMS_PRISMARINE , "c:gems/quartz" => & Item :: C_GEMS_QUARTZ , "c:glass_blocks" => & Item :: C_GLASS_BLOCKS , "c:glass_blocks/cheap" => & Item :: C_GLASS_BLOCKS_CHEAP , "c:glass_blocks/colorless" => & Item :: C_GLASS_BLOCKS_COLORLESS , "c:glass_blocks/tinted" => & Item :: C_GLASS_BLOCKS_TINTED , "c:glass_panes" => & Item :: C_GLASS_PANES , "c:glass_panes/colorless" => & Item :: C_GLASS_PANES_COLORLESS , "c:glazed_terracottas" => & Item :: C_GLAZED_TERRACOTTAS , "c:gravels" => & Item :: C_GRAVELS , "c:gunpowders" => & Item :: C_GUNPOWDERS , "c:hidden_from_recipe_viewers" => & Item :: C_HIDDEN_FROM_RECIPE_VIEWERS , "c:ingots" => & Item :: C_INGOTS , "c:ingots/copper" => & Item :: C_INGOTS_COPPER , "c:ingots/gold" => & Item :: C_INGOTS_GOLD , "c:ingots/iron" => & Item :: C_INGOTS_IRON , "c:ingots/netherite" => & Item :: C_INGOTS_NETHERITE , "c:leathers" => & Item :: C_LEATHERS , "c:mushrooms" => & Item :: C_MUSHROOMS , "c:music_discs" => & Item :: C_MUSIC_DISCS , "c:natural_logs" => & Item :: C_NATURAL_LOGS , "c:natural_logs/nether" => & Item :: C_NATURAL_LOGS_NETHER , "c:natural_logs/overworld" => & Item :: C_NATURAL_LOGS_OVERWORLD , "c:natural_woods" => & Item :: C_NATURAL_WOODS , "c:nether_stars" => & Item :: C_NETHER_STARS , "c:netherracks" => & Item :: C_NETHERRACKS , "c:nuggets" => & Item :: C_NUGGETS , "c:nuggets/copper" => & Item :: C_NUGGETS_COPPER , "c:nuggets/gold" => & Item :: C_NUGGETS_GOLD , "c:nuggets/iron" => & Item :: C_NUGGETS_IRON , "c:obsidians" => & Item :: C_OBSIDIANS , "c:obsidians/crying" => & Item :: C_OBSIDIANS_CRYING , "c:obsidians/normal" => & Item :: C_OBSIDIANS_NORMAL , "c:ore_bearing_ground/deepslate" => & Item :: C_ORE_BEARING_GROUND_DEEPSLATE , "c:ore_bearing_ground/netherrack" => & Item :: C_ORE_BEARING_GROUND_NETHERRACK , "c:ore_bearing_ground/stone" => & Item :: C_ORE_BEARING_GROUND_STONE , "c:ore_rates/dense" => & Item :: C_ORE_RATES_DENSE , "c:ore_rates/singular" => & Item :: C_ORE_RATES_SINGULAR , "c:ore_rates/sparse" => & Item :: C_ORE_RATES_SPARSE , "c:ores" => & Item :: C_ORES , "c:ores/coal" => & Item :: C_ORES_COAL , "c:ores/copper" => & Item :: C_ORES_COPPER , "c:ores/diamond" => & Item :: C_ORES_DIAMOND , "c:ores/emerald" => & Item :: C_ORES_EMERALD , "c:ores/gold" => & Item :: C_ORES_GOLD , "c:ores/iron" => & Item :: C_ORES_IRON , "c:ores/lapis" => & Item :: C_ORES_LAPIS , "c:ores/netherite_scrap" => & Item :: C_ORES_NETHERITE_SCRAP , "c:ores/quartz" => & Item :: C_ORES_QUARTZ , "c:ores/redstone" => & Item :: C_ORES_REDSTONE , "c:ores_in_ground/deepslate" => & Item :: C_ORES_IN_GROUND_DEEPSLATE , "c:ores_in_ground/netherrack" => & Item :: C_ORES_IN_GROUND_NETHERRACK , "c:ores_in_ground/stone" => & Item :: C_ORES_IN_GROUND_STONE , "c:player_workstations/crafting_tables" => & Item :: C_PLAYER_WORKSTATIONS_CRAFTING_TABLES , "c:player_workstations/furnaces" => & Item :: C_PLAYER_WORKSTATIONS_FURNACES , "c:potions" => & Item :: C_POTIONS , "c:potions/bottle" => & Item :: C_POTIONS_BOTTLE , "c:pumpkins" => & Item :: C_PUMPKINS , "c:pumpkins/carved" => & Item :: C_PUMPKINS_CARVED , "c:pumpkins/jack_o_lanterns" => & Item :: C_PUMPKINS_JACK_O_LANTERNS , "c:pumpkins/normal" => & Item :: C_PUMPKINS_NORMAL , "c:raw_materials" => & Item :: C_RAW_MATERIALS , "c:raw_materials/copper" => & Item :: C_RAW_MATERIALS_COPPER , "c:raw_materials/gold" => & Item :: C_RAW_MATERIALS_GOLD , "c:raw_materials/iron" => & Item :: C_RAW_MATERIALS_IRON , "c:rods" => & Item :: C_RODS , "c:rods/blaze" => & Item :: C_RODS_BLAZE , "c:rods/breeze" => & Item :: C_RODS_BREEZE , "c:rods/wooden" => & Item :: C_RODS_WOODEN , "c:ropes" => & Item :: C_ROPES , "c:sands" => & Item :: C_SANDS , "c:sands/colorless" => & Item :: C_SANDS_COLORLESS , "c:sands/red" => & Item :: C_SANDS_RED , "c:sandstone/blocks" => & Item :: C_SANDSTONE_BLOCKS , "c:sandstone/red_blocks" => & Item :: C_SANDSTONE_RED_BLOCKS , "c:sandstone/red_slabs" => & Item :: C_SANDSTONE_RED_SLABS , "c:sandstone/red_stairs" => & Item :: C_SANDSTONE_RED_STAIRS , "c:sandstone/slabs" => & Item :: C_SANDSTONE_SLABS , "c:sandstone/stairs" => & Item :: C_SANDSTONE_STAIRS , "c:sandstone/uncolored_blocks" => & Item :: C_SANDSTONE_UNCOLORED_BLOCKS , "c:sandstone/uncolored_slabs" => & Item :: C_SANDSTONE_UNCOLORED_SLABS , "c:sandstone/uncolored_stairs" => & Item :: C_SANDSTONE_UNCOLORED_STAIRS , "c:seeds" => & Item :: C_SEEDS , "c:seeds/beetroot" => & Item :: C_SEEDS_BEETROOT , "c:seeds/melon" => & Item :: C_SEEDS_MELON , "c:seeds/pitcher_plant" => & Item :: C_SEEDS_PITCHER_PLANT , "c:seeds/pumpkin" => & Item :: C_SEEDS_PUMPKIN , "c:seeds/torchflower" => & Item :: C_SEEDS_TORCHFLOWER , "c:seeds/wheat" => & Item :: C_SEEDS_WHEAT , "c:shulker_boxes" => & Item :: C_SHULKER_BOXES , "c:slime_balls" => & Item :: C_SLIME_BALLS , "c:stones" => & Item :: C_STONES , "c:storage_blocks" => & Item :: C_STORAGE_BLOCKS , "c:storage_blocks/bone_meal" => & Item :: C_STORAGE_BLOCKS_BONE_MEAL , "c:storage_blocks/coal" => & Item :: C_STORAGE_BLOCKS_COAL , "c:storage_blocks/copper" => & Item :: C_STORAGE_BLOCKS_COPPER , "c:storage_blocks/diamond" => & Item :: C_STORAGE_BLOCKS_DIAMOND , "c:storage_blocks/dried_kelp" => & Item :: C_STORAGE_BLOCKS_DRIED_KELP , "c:storage_blocks/emerald" => & Item :: C_STORAGE_BLOCKS_EMERALD , "c:storage_blocks/gold" => & Item :: C_STORAGE_BLOCKS_GOLD , "c:storage_blocks/iron" => & Item :: C_STORAGE_BLOCKS_IRON , "c:storage_blocks/lapis" => & Item :: C_STORAGE_BLOCKS_LAPIS , "c:storage_blocks/netherite" => & Item :: C_STORAGE_BLOCKS_NETHERITE , "c:storage_blocks/raw_copper" => & Item :: C_STORAGE_BLOCKS_RAW_COPPER , "c:storage_blocks/raw_gold" => & Item :: C_STORAGE_BLOCKS_RAW_GOLD , "c:storage_blocks/raw_iron" => & Item :: C_STORAGE_BLOCKS_RAW_IRON , "c:storage_blocks/redstone" => & Item :: C_STORAGE_BLOCKS_REDSTONE , "c:storage_blocks/resin" => & Item :: C_STORAGE_BLOCKS_RESIN , "c:storage_blocks/slime" => & Item :: C_STORAGE_BLOCKS_SLIME , "c:storage_blocks/wheat" => & Item :: C_STORAGE_BLOCKS_WHEAT , "c:strings" => & Item :: C_STRINGS , "c:stripped_logs" => & Item :: C_STRIPPED_LOGS , "c:stripped_woods" => & Item :: C_STRIPPED_WOODS , "c:tools" => & Item :: C_TOOLS , "c:tools/bow" => & Item :: C_TOOLS_BOW , "c:tools/brush" => & Item :: C_TOOLS_BRUSH , "c:tools/crossbow" => & Item :: C_TOOLS_CROSSBOW , "c:tools/fishing_rod" => & Item :: C_TOOLS_FISHING_ROD , "c:tools/igniter" => & Item :: C_TOOLS_IGNITER , "c:tools/mace" => & Item :: C_TOOLS_MACE , "c:tools/melee_weapon" => & Item :: C_TOOLS_MELEE_WEAPON , "c:tools/mining_tool" => & Item :: C_TOOLS_MINING_TOOL , "c:tools/ranged_weapon" => & Item :: C_TOOLS_RANGED_WEAPON , "c:tools/shear" => & Item :: C_TOOLS_SHEAR , "c:tools/shield" => & Item :: C_TOOLS_SHIELD , "c:tools/trident" => & Item :: C_TOOLS_TRIDENT , "c:tools/wrench" => & Item :: C_TOOLS_WRENCH , "c:villager_job_sites" => & Item :: C_VILLAGER_JOB_SITES , "minecraft:acacia_logs" => & Item :: MINECRAFT_ACACIA_LOGS , "minecraft:anvil" => & Item :: MINECRAFT_ANVIL , "minecraft:armadillo_food" => & Item :: MINECRAFT_ARMADILLO_FOOD , "minecraft:arrows" => & Item :: MINECRAFT_ARROWS , "minecraft:axes" => & Item :: MINECRAFT_AXES , "minecraft:axolotl_food" => & Item :: MINECRAFT_AXOLOTL_FOOD , "minecraft:bamboo_blocks" => & Item :: MINECRAFT_BAMBOO_BLOCKS , "minecraft:banners" => & Item :: MINECRAFT_BANNERS , "minecraft:bars" => & Item :: MINECRAFT_BARS , "minecraft:beacon_payment_items" => & Item :: MINECRAFT_BEACON_PAYMENT_ITEMS , "minecraft:beds" => & Item :: MINECRAFT_BEDS , "minecraft:bee_food" => & Item :: MINECRAFT_BEE_FOOD , "minecraft:birch_logs" => & Item :: MINECRAFT_BIRCH_LOGS , "minecraft:boats" => & Item :: MINECRAFT_BOATS , "minecraft:book_cloning_target" => & Item :: MINECRAFT_BOOK_CLONING_TARGET , "minecraft:bookshelf_books" => & Item :: MINECRAFT_BOOKSHELF_BOOKS , "minecraft:breaks_decorated_pots" => & Item :: MINECRAFT_BREAKS_DECORATED_POTS , "minecraft:brewing_potion_inputs" => & Item :: MINECRAFT_BREWING_POTION_INPUTS , "minecraft:bundles" => & Item :: MINECRAFT_BUNDLES , "minecraft:buttons" => & Item :: MINECRAFT_BUTTONS , "minecraft:camel_food" => & Item :: MINECRAFT_CAMEL_FOOD , "minecraft:camel_husk_food" => & Item :: MINECRAFT_CAMEL_HUSK_FOOD , "minecraft:candles" => & Item :: MINECRAFT_CANDLES , "minecraft:cat_collar_dyes" => & Item :: MINECRAFT_CAT_COLLAR_DYES , "minecraft:cat_food" => & Item :: MINECRAFT_CAT_FOOD , "minecraft:cauldron_can_remove_dye" => & Item :: MINECRAFT_CAULDRON_CAN_REMOVE_DYE , "minecraft:chains" => & Item :: MINECRAFT_CHAINS , "minecraft:cherry_logs" => & Item :: MINECRAFT_CHERRY_LOGS , "minecraft:chest_armor" => & Item :: MINECRAFT_CHEST_ARMOR , "minecraft:chest_boats" => & Item :: MINECRAFT_CHEST_BOATS , "minecraft:chicken_food" => & Item :: MINECRAFT_CHICKEN_FOOD , "minecraft:clonable_maps" => & Item :: MINECRAFT_CLONABLE_MAPS , "minecraft:cluster_max_harvestables" => & Item :: MINECRAFT_CLUSTER_MAX_HARVESTABLES , "minecraft:coal_ores" => & Item :: MINECRAFT_COAL_ORES , "minecraft:coals" => & Item :: MINECRAFT_COALS , "minecraft:compasses" => & Item :: MINECRAFT_COMPASSES , "minecraft:completes_find_tree_tutorial" => & Item :: MINECRAFT_COMPLETES_FIND_TREE_TUTORIAL , "minecraft:concrete" => & Item :: MINECRAFT_CONCRETE , "minecraft:concrete_powders" => & Item :: MINECRAFT_CONCRETE_POWDERS , "minecraft:concrete_slabs" => & Item :: MINECRAFT_CONCRETE_SLABS , "minecraft:concrete_stairs" => & Item :: MINECRAFT_CONCRETE_STAIRS , "minecraft:copper" => & Item :: MINECRAFT_COPPER , "minecraft:copper_chests" => & Item :: MINECRAFT_COPPER_CHESTS , "minecraft:copper_golem_statues" => & Item :: MINECRAFT_COPPER_GOLEM_STATUES , "minecraft:copper_ores" => & Item :: MINECRAFT_COPPER_ORES , "minecraft:copper_tool_materials" => & Item :: MINECRAFT_COPPER_TOOL_MATERIALS , "minecraft:cow_food" => & Item :: MINECRAFT_COW_FOOD , "minecraft:creeper_drop_music_discs" => & Item :: MINECRAFT_CREEPER_DROP_MUSIC_DISCS , "minecraft:creeper_igniters" => & Item :: MINECRAFT_CREEPER_IGNITERS , "minecraft:crimson_stems" => & Item :: MINECRAFT_CRIMSON_STEMS , "minecraft:cushions" => & Item :: MINECRAFT_CUSHIONS , "minecraft:dampens_vibrations" => & Item :: MINECRAFT_DAMPENS_VIBRATIONS , "minecraft:dark_oak_logs" => & Item :: MINECRAFT_DARK_OAK_LOGS , "minecraft:decorated_pot_ingredients" => & Item :: MINECRAFT_DECORATED_POT_INGREDIENTS , "minecraft:decorated_pot_sherds" => & Item :: MINECRAFT_DECORATED_POT_SHERDS , "minecraft:diamond_ores" => & Item :: MINECRAFT_DIAMOND_ORES , "minecraft:diamond_tool_materials" => & Item :: MINECRAFT_DIAMOND_TOOL_MATERIALS , "minecraft:dirt" => & Item :: MINECRAFT_DIRT , "minecraft:doors" => & Item :: MINECRAFT_DOORS , "minecraft:douses_campfires" => & Item :: MINECRAFT_DOUSES_CAMPFIRES , "minecraft:drowned_preferred_weapons" => & Item :: MINECRAFT_DROWNED_PREFERRED_WEAPONS , "minecraft:duplicates_allays" => & Item :: MINECRAFT_DUPLICATES_ALLAYS , "minecraft:dyes" => & Item :: MINECRAFT_DYES , "minecraft:eggs" => & Item :: MINECRAFT_EGGS , "minecraft:emerald_ores" => & Item :: MINECRAFT_EMERALD_ORES , "minecraft:enchantable/armor" => & Item :: MINECRAFT_ENCHANTABLE_ARMOR , "minecraft:enchantable/bow" => & Item :: MINECRAFT_ENCHANTABLE_BOW , "minecraft:enchantable/chest_armor" => & Item :: MINECRAFT_ENCHANTABLE_CHEST_ARMOR , "minecraft:enchantable/crossbow" => & Item :: MINECRAFT_ENCHANTABLE_CROSSBOW , "minecraft:enchantable/durability" => & Item :: MINECRAFT_ENCHANTABLE_DURABILITY , "minecraft:enchantable/equippable" => & Item :: MINECRAFT_ENCHANTABLE_EQUIPPABLE , "minecraft:enchantable/fire_aspect" => & Item :: MINECRAFT_ENCHANTABLE_FIRE_ASPECT , "minecraft:enchantable/fishing" => & Item :: MINECRAFT_ENCHANTABLE_FISHING , "minecraft:enchantable/foot_armor" => & Item :: MINECRAFT_ENCHANTABLE_FOOT_ARMOR , "minecraft:enchantable/head_armor" => & Item :: MINECRAFT_ENCHANTABLE_HEAD_ARMOR , "minecraft:enchantable/leg_armor" => & Item :: MINECRAFT_ENCHANTABLE_LEG_ARMOR , "minecraft:enchantable/lunge" => & Item :: MINECRAFT_ENCHANTABLE_LUNGE , "minecraft:enchantable/mace" => & Item :: MINECRAFT_ENCHANTABLE_MACE , "minecraft:enchantable/melee_weapon" => & Item :: MINECRAFT_ENCHANTABLE_MELEE_WEAPON , "minecraft:enchantable/mining" => & Item :: MINECRAFT_ENCHANTABLE_MINING , "minecraft:enchantable/mining_loot" => & Item :: MINECRAFT_ENCHANTABLE_MINING_LOOT , "minecraft:enchantable/sharp_weapon" => & Item :: MINECRAFT_ENCHANTABLE_SHARP_WEAPON , "minecraft:enchantable/sweeping" => & Item :: MINECRAFT_ENCHANTABLE_SWEEPING , "minecraft:enchantable/trident" => & Item :: MINECRAFT_ENCHANTABLE_TRIDENT , "minecraft:enchantable/vanishing" => & Item :: MINECRAFT_ENCHANTABLE_VANISHING , "minecraft:enchantable/weapon" => & Item :: MINECRAFT_ENCHANTABLE_WEAPON , "minecraft:extendable_maps" => & Item :: MINECRAFT_EXTENDABLE_MAPS , "minecraft:fence_gates" => & Item :: MINECRAFT_FENCE_GATES , "minecraft:fences" => & Item :: MINECRAFT_FENCES , "minecraft:fishes" => & Item :: MINECRAFT_FISHES , "minecraft:flowers" => & Item :: MINECRAFT_FLOWERS , "minecraft:foot_armor" => & Item :: MINECRAFT_FOOT_ARMOR , "minecraft:fox_food" => & Item :: MINECRAFT_FOX_FOOD , "minecraft:freeze_immune_wearables" => & Item :: MINECRAFT_FREEZE_IMMUNE_WEARABLES , "minecraft:frog_food" => & Item :: MINECRAFT_FROG_FOOD , "minecraft:frostbite_preferred_weapons" => & Item :: MINECRAFT_FROSTBITE_PREFERRED_WEAPONS , "minecraft:furnace_fuel_bottom_takeable" => & Item :: MINECRAFT_FURNACE_FUEL_BOTTOM_TAKEABLE , "minecraft:furnace_minecart_fuel" => & Item :: MINECRAFT_FURNACE_MINECART_FUEL , "minecraft:gaze_disguise_equipment" => & Item :: MINECRAFT_GAZE_DISGUISE_EQUIPMENT , "minecraft:glazed_terracotta" => & Item :: MINECRAFT_GLAZED_TERRACOTTA , "minecraft:goat_food" => & Item :: MINECRAFT_GOAT_FOOD , "minecraft:gold_ores" => & Item :: MINECRAFT_GOLD_ORES , "minecraft:gold_tool_materials" => & Item :: MINECRAFT_GOLD_TOOL_MATERIALS , "minecraft:grass_blocks" => & Item :: MINECRAFT_GRASS_BLOCKS , "minecraft:hanging_signs" => & Item :: MINECRAFT_HANGING_SIGNS , "minecraft:happy_ghast_food" => & Item :: MINECRAFT_HAPPY_GHAST_FOOD , "minecraft:happy_ghast_tempt_items" => & Item :: MINECRAFT_HAPPY_GHAST_TEMPT_ITEMS , "minecraft:harnesses" => & Item :: MINECRAFT_HARNESSES , "minecraft:head_armor" => & Item :: MINECRAFT_HEAD_ARMOR , "minecraft:hoes" => & Item :: MINECRAFT_HOES , "minecraft:hoglin_food" => & Item :: MINECRAFT_HOGLIN_FOOD , "minecraft:horse_food" => & Item :: MINECRAFT_HORSE_FOOD , "minecraft:horse_tempt_items" => & Item :: MINECRAFT_HORSE_TEMPT_ITEMS , "minecraft:ignored_by_piglin_babies" => & Item :: MINECRAFT_IGNORED_BY_PIGLIN_BABIES , "minecraft:iron_ores" => & Item :: MINECRAFT_IRON_ORES , "minecraft:iron_tool_materials" => & Item :: MINECRAFT_IRON_TOOL_MATERIALS , "minecraft:jukebox_containers" => & Item :: MINECRAFT_JUKEBOX_CONTAINERS , "minecraft:jungle_logs" => & Item :: MINECRAFT_JUNGLE_LOGS , "minecraft:knocks_back_players_even_with_zero_damage" => & Item :: MINECRAFT_KNOCKS_BACK_PLAYERS_EVEN_WITH_ZERO_DAMAGE , "minecraft:lanterns" => & Item :: MINECRAFT_LANTERNS , "minecraft:lapis_ores" => & Item :: MINECRAFT_LAPIS_ORES , "minecraft:leaves" => & Item :: MINECRAFT_LEAVES , "minecraft:lectern_books" => & Item :: MINECRAFT_LECTERN_BOOKS , "minecraft:leg_armor" => & Item :: MINECRAFT_LEG_ARMOR , "minecraft:lightning_rods" => & Item :: MINECRAFT_LIGHTNING_RODS , "minecraft:llama_food" => & Item :: MINECRAFT_LLAMA_FOOD , "minecraft:llama_tempt_items" => & Item :: MINECRAFT_LLAMA_TEMPT_ITEMS , "minecraft:logs" => & Item :: MINECRAFT_LOGS , "minecraft:logs_that_burn" => & Item :: MINECRAFT_LOGS_THAT_BURN , "minecraft:loom_dyes" => & Item :: MINECRAFT_LOOM_DYES , "minecraft:loom_patterns" => & Item :: MINECRAFT_LOOM_PATTERNS , "minecraft:mangrove_logs" => & Item :: MINECRAFT_MANGROVE_LOGS , "minecraft:map_invisibility_equipment" => & Item :: MINECRAFT_MAP_INVISIBILITY_EQUIPMENT , "minecraft:meat" => & Item :: MINECRAFT_MEAT , "minecraft:metal_nuggets" => & Item :: MINECRAFT_METAL_NUGGETS , "minecraft:moss_blocks" => & Item :: MINECRAFT_MOSS_BLOCKS , "minecraft:mud" => & Item :: MINECRAFT_MUD , "minecraft:mushrooms" => & Item :: MINECRAFT_MUSHROOMS , "minecraft:nautilus_bucket_food" => & Item :: MINECRAFT_NAUTILUS_BUCKET_FOOD , "minecraft:nautilus_food" => & Item :: MINECRAFT_NAUTILUS_FOOD , "minecraft:nautilus_taming_items" => & Item :: MINECRAFT_NAUTILUS_TAMING_ITEMS , "minecraft:netherite_tool_materials" => & Item :: MINECRAFT_NETHERITE_TOOL_MATERIALS , "minecraft:non_flammable_wood" => & Item :: MINECRAFT_NON_FLAMMABLE_WOOD , "minecraft:noteblock_top_instruments" => & Item :: MINECRAFT_NOTEBLOCK_TOP_INSTRUMENTS , "minecraft:oak_logs" => & Item :: MINECRAFT_OAK_LOGS , "minecraft:ocelot_food" => & Item :: MINECRAFT_OCELOT_FOOD , "minecraft:ores" => & Item :: MINECRAFT_ORES , "minecraft:pale_oak_logs" => & Item :: MINECRAFT_PALE_OAK_LOGS , "minecraft:panda_eats_from_ground" => & Item :: MINECRAFT_PANDA_EATS_FROM_GROUND , "minecraft:panda_food" => & Item :: MINECRAFT_PANDA_FOOD , "minecraft:parrot_food" => & Item :: MINECRAFT_PARROT_FOOD , "minecraft:parrot_poisonous_food" => & Item :: MINECRAFT_PARROT_POISONOUS_FOOD , "minecraft:pickaxes" => & Item :: MINECRAFT_PICKAXES , "minecraft:pig_food" => & Item :: MINECRAFT_PIG_FOOD , "minecraft:piglin_food" => & Item :: MINECRAFT_PIGLIN_FOOD , "minecraft:piglin_loved" => & Item :: MINECRAFT_PIGLIN_LOVED , "minecraft:piglin_preferred_weapons" => & Item :: MINECRAFT_PIGLIN_PREFERRED_WEAPONS , "minecraft:piglin_repellents" => & Item :: MINECRAFT_PIGLIN_REPELLENTS , "minecraft:piglin_safe_armor" => & Item :: MINECRAFT_PIGLIN_SAFE_ARMOR , "minecraft:pillager_preferred_weapons" => & Item :: MINECRAFT_PILLAGER_PREFERRED_WEAPONS , "minecraft:planks" => & Item :: MINECRAFT_PLANKS , "minecraft:poplar_logs" => & Item :: MINECRAFT_POPLAR_LOGS , "minecraft:rabbit_food" => & Item :: MINECRAFT_RABBIT_FOOD , "minecraft:rails" => & Item :: MINECRAFT_RAILS , "minecraft:redstone_ores" => & Item :: MINECRAFT_REDSTONE_ORES , "minecraft:repairs_chain_armor" => & Item :: MINECRAFT_REPAIRS_CHAIN_ARMOR , "minecraft:repairs_copper_armor" => & Item :: MINECRAFT_REPAIRS_COPPER_ARMOR , "minecraft:repairs_diamond_armor" => & Item :: MINECRAFT_REPAIRS_DIAMOND_ARMOR , "minecraft:repairs_gold_armor" => & Item :: MINECRAFT_REPAIRS_GOLD_ARMOR , "minecraft:repairs_iron_armor" => & Item :: MINECRAFT_REPAIRS_IRON_ARMOR , "minecraft:repairs_leather_armor" => & Item :: MINECRAFT_REPAIRS_LEATHER_ARMOR , "minecraft:repairs_netherite_armor" => & Item :: MINECRAFT_REPAIRS_NETHERITE_ARMOR , "minecraft:repairs_turtle_helmet" => & Item :: MINECRAFT_REPAIRS_TURTLE_HELMET , "minecraft:repairs_wolf_armor" => & Item :: MINECRAFT_REPAIRS_WOLF_ARMOR , "minecraft:sand" => & Item :: MINECRAFT_SAND , "minecraft:saplings" => & Item :: MINECRAFT_SAPLINGS , "minecraft:shearable_from_copper_golem" => & Item :: MINECRAFT_SHEARABLE_FROM_COPPER_GOLEM , "minecraft:sheep_food" => & Item :: MINECRAFT_SHEEP_FOOD , "minecraft:sheep_wool_dyes" => & Item :: MINECRAFT_SHEEP_WOOL_DYES , "minecraft:shovels" => & Item :: MINECRAFT_SHOVELS , "minecraft:shulker_boxes" => & Item :: MINECRAFT_SHULKER_BOXES , "minecraft:signs" => & Item :: MINECRAFT_SIGNS , "minecraft:skeleton_preferred_weapons" => & Item :: MINECRAFT_SKELETON_PREFERRED_WEAPONS , "minecraft:skulls" => & Item :: MINECRAFT_SKULLS , "minecraft:slabs" => & Item :: MINECRAFT_SLABS , "minecraft:small_flowers" => & Item :: MINECRAFT_SMALL_FLOWERS , "minecraft:smelts_to_glass" => & Item :: MINECRAFT_SMELTS_TO_GLASS , "minecraft:sniffer_food" => & Item :: MINECRAFT_SNIFFER_FOOD , "minecraft:soul_fire_base_blocks" => & Item :: MINECRAFT_SOUL_FIRE_BASE_BLOCKS , "minecraft:spears" => & Item :: MINECRAFT_SPEARS , "minecraft:spruce_logs" => & Item :: MINECRAFT_SPRUCE_LOGS , "minecraft:stairs" => & Item :: MINECRAFT_STAIRS , "minecraft:stone_bricks" => & Item :: MINECRAFT_STONE_BRICKS , "minecraft:stone_buttons" => & Item :: MINECRAFT_STONE_BUTTONS , "minecraft:stone_crafting_materials" => & Item :: MINECRAFT_STONE_CRAFTING_MATERIALS , "minecraft:stone_tool_materials" => & Item :: MINECRAFT_STONE_TOOL_MATERIALS , "minecraft:strider_food" => & Item :: MINECRAFT_STRIDER_FOOD , "minecraft:strider_tempt_items" => & Item :: MINECRAFT_STRIDER_TEMPT_ITEMS , "minecraft:sulfur_cube_archetype/bouncy" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_BOUNCY , "minecraft:sulfur_cube_archetype/cold" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_COLD , "minecraft:sulfur_cube_archetype/explosive" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_EXPLOSIVE , "minecraft:sulfur_cube_archetype/fast_flat" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_FAST_FLAT , "minecraft:sulfur_cube_archetype/fast_sliding" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_FAST_SLIDING , "minecraft:sulfur_cube_archetype/high_resistance" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_HIGH_RESISTANCE , "minecraft:sulfur_cube_archetype/hot" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_HOT , "minecraft:sulfur_cube_archetype/light" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_LIGHT , "minecraft:sulfur_cube_archetype/regular" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_REGULAR , "minecraft:sulfur_cube_archetype/slow_bouncy" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY , "minecraft:sulfur_cube_archetype/slow_flat" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_SLOW_FLAT , "minecraft:sulfur_cube_archetype/slow_sliding" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_SLOW_SLIDING , "minecraft:sulfur_cube_archetype/sticky" => & Item :: MINECRAFT_SULFUR_CUBE_ARCHETYPE_STICKY , "minecraft:sulfur_cube_food" => & Item :: MINECRAFT_SULFUR_CUBE_FOOD , "minecraft:sulfur_cube_swallowable" => & Item :: MINECRAFT_SULFUR_CUBE_SWALLOWABLE , "minecraft:swords" => & Item :: MINECRAFT_SWORDS , "minecraft:terracotta" => & Item :: MINECRAFT_TERRACOTTA , "minecraft:trapdoors" => & Item :: MINECRAFT_TRAPDOORS , "minecraft:trim_materials" => & Item :: MINECRAFT_TRIM_MATERIALS , "minecraft:trimmable_armor" => & Item :: MINECRAFT_TRIMMABLE_ARMOR , "minecraft:turtle_food" => & Item :: MINECRAFT_TURTLE_FOOD , "minecraft:villager_picks_up" => & Item :: MINECRAFT_VILLAGER_PICKS_UP , "minecraft:villager_plantable_seeds" => & Item :: MINECRAFT_VILLAGER_PLANTABLE_SEEDS , "minecraft:walls" => & Item :: MINECRAFT_WALLS , "minecraft:warped_stems" => & Item :: MINECRAFT_WARPED_STEMS , "minecraft:wart_blocks" => & Item :: MINECRAFT_WART_BLOCKS , "minecraft:wither_skeleton_disliked_weapons" => & Item :: MINECRAFT_WITHER_SKELETON_DISLIKED_WEAPONS , "minecraft:wolf_collar_dyes" => & Item :: MINECRAFT_WOLF_COLLAR_DYES , "minecraft:wolf_food" => & Item :: MINECRAFT_WOLF_FOOD , "minecraft:wooden_buttons" => & Item :: MINECRAFT_WOODEN_BUTTONS , "minecraft:wooden_doors" => & Item :: MINECRAFT_WOODEN_DOORS , "minecraft:wooden_fences" => & Item :: MINECRAFT_WOODEN_FENCES , "minecraft:wooden_pressure_plates" => & Item :: MINECRAFT_WOODEN_PRESSURE_PLATES , "minecraft:wooden_shelves" => & Item :: MINECRAFT_WOODEN_SHELVES , "minecraft:wooden_slabs" => & Item :: MINECRAFT_WOODEN_SLABS , "minecraft:wooden_stairs" => & Item :: MINECRAFT_WOODEN_STAIRS , "minecraft:wooden_tool_materials" => & Item :: MINECRAFT_WOODEN_TOOL_MATERIALS , "minecraft:wooden_trapdoors" => & Item :: MINECRAFT_WOODEN_TRAPDOORS , "minecraft:wool" => & Item :: MINECRAFT_WOOL , "minecraft:wool_carpets" => & Item :: MINECRAFT_WOOL_CARPETS , "minecraft:wool_slabs" => & Item :: MINECRAFT_WOOL_SLABS , "minecraft:wool_stairs" => & Item :: MINECRAFT_WOOL_STAIRS , "minecraft:zombie_horse_food" => & Item :: MINECRAFT_ZOMBIE_HORSE_FOOD };
 #[allow(non_snake_case)]
 pub mod PaintingVariant {
     use super::Tag;
@@ -29503,12 +30177,14 @@ pub mod Potion {
             "long_weakness",
             "slow_falling",
             "long_slow_falling",
+            "freezing",
+            "long_freezing",
         ],
         &[
             42u16, 44u16, 45u16, 43u16, 4u16, 5u16, 6u16, 7u16, 11u16, 12u16, 8u16, 9u16, 10u16,
             16u16, 17u16, 18u16, 19u16, 20u16, 21u16, 13u16, 14u16, 15u16, 22u16, 23u16, 24u16,
             25u16, 26u16, 27u16, 28u16, 29u16, 30u16, 31u16, 32u16, 33u16, 34u16, 35u16, 36u16,
-            37u16, 38u16, 40u16, 41u16,
+            37u16, 38u16, 40u16, 41u16, 46u16, 47u16,
         ],
         "minecraft:tradeable",
     );
@@ -30234,6 +30910,7 @@ pub mod VillagerTrade {
             "wandering_trader/emerald_red_sand",
             "wandering_trader/emerald_pointed_dripstone",
             "wandering_trader/emerald_sulfur_spike",
+            "wandering_trader/emerald_icicle",
             "wandering_trader/emerald_rooted_dirt",
             "wandering_trader/emerald_moss_block",
             "wandering_trader/emerald_pale_moss_block",
@@ -30243,6 +30920,7 @@ pub mod VillagerTrade {
             "wandering_trader/emerald_golden_dandelion",
             "wandering_trader/emerald_name_tag",
             "wandering_trader/emerald_shelf_mushroom",
+            "wandering_trader/emerald_ice_crystal",
         ],
         &[],
         "minecraft:wandering_trader/common",
@@ -30322,7 +31000,7 @@ pub mod WorldgenBiome {
             "frozen_river",
         ],
         &[
-            12u16, 10u16, 14u16, 13u16, 23u16, 36u16, 6u16, 30u16, 60u16, 42u16, 25u16,
+            12u16, 10u16, 14u16, 13u16, 23u16, 37u16, 6u16, 31u16, 61u16, 43u16, 25u16,
         ],
         "c:is_aquatic",
     );
@@ -30333,18 +31011,18 @@ pub mod WorldgenBiome {
     );
     pub const C_IS_BADLANDS: Tag = (
         &["badlands", "eroded_badlands", "wooded_badlands"],
-        &[0u16, 20u16, 66u16],
+        &[0u16, 20u16, 67u16],
         "c:is_badlands",
     );
-    pub const C_IS_BEACH: Tag = (&["beach", "snowy_beach"], &[3u16, 46u16], "c:is_beach");
+    pub const C_IS_BEACH: Tag = (&["beach", "snowy_beach"], &[3u16, 47u16], "c:is_beach");
     pub const C_IS_BIRCH_FOREST: Tag = (
         &["birch_forest", "old_growth_birch_forest"],
-        &[4u16, 37u16],
+        &[4u16, 38u16],
         "c:is_birch_forest",
     );
     pub const C_IS_CAVE: Tag = (
         &["lush_caves", "dripstone_caves", "sulfur_caves", "deep_dark"],
-        &[31u16, 16u16, 54u16, 11u16],
+        &[32u16, 16u16, 55u16, 11u16],
         "c:is_cave",
     );
     pub const C_IS_COLD: Tag = (
@@ -30376,8 +31054,8 @@ pub mod WorldgenBiome {
             "end_barrens",
         ],
         &[
-            57u16, 38u16, 39u16, 64u16, 63u16, 62u16, 47u16, 27u16, 26u16, 48u16, 28u16, 24u16,
-            53u16, 46u16, 49u16, 25u16, 6u16, 23u16, 10u16, 12u16, 58u16, 45u16, 19u16, 18u16,
+            58u16, 39u16, 40u16, 65u16, 64u16, 63u16, 48u16, 28u16, 26u16, 49u16, 29u16, 24u16,
+            54u16, 47u16, 50u16, 25u16, 6u16, 23u16, 10u16, 12u16, 59u16, 46u16, 19u16, 18u16,
             17u16,
         ],
         "c:is_cold",
@@ -30390,7 +31068,7 @@ pub mod WorldgenBiome {
             "end_highlands",
             "end_barrens",
         ],
-        &[58u16, 45u16, 19u16, 18u16, 17u16],
+        &[59u16, 46u16, 19u16, 18u16, 17u16],
         "c:is_cold/end",
     );
     pub const C_IS_COLD_NETHER: Tag = (&[], &[], "c:is_cold/nether");
@@ -30418,14 +31096,14 @@ pub mod WorldgenBiome {
             "deep_frozen_ocean",
         ],
         &[
-            57u16, 38u16, 39u16, 64u16, 63u16, 62u16, 47u16, 27u16, 26u16, 48u16, 28u16, 24u16,
-            53u16, 46u16, 49u16, 25u16, 6u16, 23u16, 10u16, 12u16,
+            58u16, 39u16, 40u16, 65u16, 64u16, 63u16, 48u16, 28u16, 26u16, 49u16, 29u16, 24u16,
+            54u16, 47u16, 50u16, 25u16, 6u16, 23u16, 10u16, 12u16,
         ],
         "c:is_cold/overworld",
     );
     pub const C_IS_DARK_FOREST: Tag = (
         &["dark_forest", "pale_garden"],
-        &[9u16, 40u16],
+        &[9u16, 41u16],
         "c:is_dark_forest",
     );
     pub const C_IS_DEAD: Tag = (&[], &[], "c:is_dead");
@@ -30449,7 +31127,7 @@ pub mod WorldgenBiome {
             "bamboo_jungle",
             "mangrove_swamp",
         ],
-        &[9u16, 40u16, 37u16, 39u16, 29u16, 1u16, 32u16],
+        &[9u16, 41u16, 38u16, 40u16, 30u16, 1u16, 33u16],
         "c:is_dense_vegetation",
     );
     pub const C_IS_DENSE_VEGETATION_END: Tag = (&[], &[], "c:is_dense_vegetation/end");
@@ -30464,7 +31142,7 @@ pub mod WorldgenBiome {
             "bamboo_jungle",
             "mangrove_swamp",
         ],
-        &[9u16, 40u16, 37u16, 39u16, 29u16, 1u16, 32u16],
+        &[9u16, 41u16, 38u16, 40u16, 30u16, 1u16, 33u16],
         "c:is_dense_vegetation/overworld",
     );
     pub const C_IS_DESERT: Tag = (&["desert"], &[15u16], "c:is_desert");
@@ -30489,8 +31167,8 @@ pub mod WorldgenBiome {
             "end_barrens",
         ],
         &[
-            15u16, 0u16, 66u16, 20u16, 43u16, 44u16, 65u16, 35u16, 7u16, 61u16, 50u16, 2u16, 58u16,
-            45u16, 19u16, 18u16, 17u16,
+            15u16, 0u16, 67u16, 20u16, 44u16, 45u16, 66u16, 36u16, 7u16, 62u16, 51u16, 2u16, 59u16,
+            46u16, 19u16, 18u16, 17u16,
         ],
         "c:is_dry",
     );
@@ -30502,7 +31180,7 @@ pub mod WorldgenBiome {
             "end_highlands",
             "end_barrens",
         ],
-        &[58u16, 45u16, 19u16, 18u16, 17u16],
+        &[59u16, 46u16, 19u16, 18u16, 17u16],
         "c:is_dry/end",
     );
     pub const C_IS_DRY_NETHER: Tag = (
@@ -30513,7 +31191,7 @@ pub mod WorldgenBiome {
             "soul_sand_valley",
             "basalt_deltas",
         ],
-        &[35u16, 7u16, 61u16, 50u16, 2u16],
+        &[36u16, 7u16, 62u16, 51u16, 2u16],
         "c:is_dry/nether",
     );
     pub const C_IS_DRY_OVERWORLD: Tag = (
@@ -30526,7 +31204,7 @@ pub mod WorldgenBiome {
             "savanna_plateau",
             "windswept_savanna",
         ],
-        &[15u16, 0u16, 66u16, 20u16, 43u16, 44u16, 65u16],
+        &[15u16, 0u16, 67u16, 20u16, 44u16, 45u16, 66u16],
         "c:is_dry/overworld",
     );
     pub const C_IS_END: Tag = (
@@ -30537,7 +31215,7 @@ pub mod WorldgenBiome {
             "small_end_islands",
             "end_barrens",
         ],
-        &[58u16, 18u16, 19u16, 45u16, 17u16],
+        &[59u16, 18u16, 19u16, 46u16, 17u16],
         "c:is_end",
     );
     pub const C_IS_FLORAL: Tag = (
@@ -30547,7 +31225,7 @@ pub mod WorldgenBiome {
             "cherry_grove",
             "flower_forest",
         ],
-        &[55u16, 33u16, 5u16, 21u16],
+        &[56u16, 34u16, 5u16, 21u16],
         "c:is_floral",
     );
     pub const C_IS_FLOWER_FOREST: Tag = (&["flower_forest"], &[21u16], "c:is_flower_forest");
@@ -30562,7 +31240,7 @@ pub mod WorldgenBiome {
             "pale_garden",
             "grove",
         ],
-        &[22u16, 21u16, 4u16, 37u16, 8u16, 9u16, 40u16, 26u16],
+        &[22u16, 21u16, 4u16, 38u16, 8u16, 9u16, 41u16, 26u16],
         "c:is_forest",
     );
     pub const C_IS_HILL: Tag = (
@@ -30571,7 +31249,7 @@ pub mod WorldgenBiome {
             "windswept_forest",
             "windswept_gravelly_hills",
         ],
-        &[64u16, 62u16, 63u16],
+        &[65u16, 63u16, 64u16],
         "c:is_hill",
     );
     pub const C_IS_HOT: Tag = (
@@ -30596,8 +31274,8 @@ pub mod WorldgenBiome {
             "basalt_deltas",
         ],
         &[
-            29u16, 1u16, 51u16, 15u16, 0u16, 66u16, 20u16, 43u16, 44u16, 65u16, 52u16, 34u16,
-            60u16, 35u16, 7u16, 61u16, 50u16, 2u16,
+            30u16, 1u16, 52u16, 15u16, 0u16, 67u16, 20u16, 44u16, 45u16, 66u16, 53u16, 35u16,
+            61u16, 36u16, 7u16, 62u16, 51u16, 2u16,
         ],
         "c:is_hot",
     );
@@ -30610,7 +31288,7 @@ pub mod WorldgenBiome {
             "soul_sand_valley",
             "basalt_deltas",
         ],
-        &[35u16, 7u16, 61u16, 50u16, 2u16],
+        &[36u16, 7u16, 62u16, 51u16, 2u16],
         "c:is_hot/nether",
     );
     pub const C_IS_HOT_OVERWORLD: Tag = (
@@ -30630,17 +31308,17 @@ pub mod WorldgenBiome {
             "warm_ocean",
         ],
         &[
-            29u16, 1u16, 51u16, 15u16, 0u16, 66u16, 20u16, 43u16, 44u16, 65u16, 52u16, 34u16, 60u16,
+            30u16, 1u16, 52u16, 15u16, 0u16, 67u16, 20u16, 44u16, 45u16, 66u16, 53u16, 35u16, 61u16,
         ],
         "c:is_hot/overworld",
     );
-    pub const C_IS_ICY: Tag = (&["frozen_peaks", "ice_spikes"], &[24u16, 27u16], "c:is_icy");
+    pub const C_IS_ICY: Tag = (&["frozen_peaks", "ice_spikes"], &[24u16, 28u16], "c:is_icy");
     pub const C_IS_JUNGLE: Tag = (
         &["bamboo_jungle", "jungle", "sparse_jungle"],
-        &[1u16, 29u16, 51u16],
+        &[1u16, 30u16, 52u16],
         "c:is_jungle",
     );
-    pub const C_IS_LUSH: Tag = (&["lush_caves"], &[31u16], "c:is_lush");
+    pub const C_IS_LUSH: Tag = (&["lush_caves"], &[32u16], "c:is_lush");
     pub const C_IS_MAGICAL: Tag = (&[], &[], "c:is_magical");
     pub const C_IS_MOUNTAIN: Tag = (
         &[
@@ -30652,20 +31330,20 @@ pub mod WorldgenBiome {
             "cherry_grove",
             "grove",
         ],
-        &[33u16, 24u16, 28u16, 52u16, 48u16, 5u16, 26u16],
+        &[34u16, 24u16, 29u16, 53u16, 49u16, 5u16, 26u16],
         "c:is_mountain",
     );
     pub const C_IS_MOUNTAIN_PEAK: Tag = (
         &["frozen_peaks", "jagged_peaks", "stony_peaks"],
-        &[24u16, 28u16, 52u16],
+        &[24u16, 29u16, 53u16],
         "c:is_mountain/peak",
     );
     pub const C_IS_MOUNTAIN_SLOPE: Tag = (
         &["snowy_slopes", "meadow", "grove", "cherry_grove"],
-        &[48u16, 33u16, 26u16, 5u16],
+        &[49u16, 34u16, 26u16, 5u16],
         "c:is_mountain/slope",
     );
-    pub const C_IS_MUSHROOM: Tag = (&["mushroom_fields"], &[34u16], "c:is_mushroom");
+    pub const C_IS_MUSHROOM: Tag = (&["mushroom_fields"], &[35u16], "c:is_mushroom");
     pub const C_IS_NETHER: Tag = (
         &[
             "nether_wastes",
@@ -30674,12 +31352,12 @@ pub mod WorldgenBiome {
             "warped_forest",
             "basalt_deltas",
         ],
-        &[35u16, 50u16, 7u16, 61u16, 2u16],
+        &[36u16, 51u16, 7u16, 62u16, 2u16],
         "c:is_nether",
     );
     pub const C_IS_NETHER_FOREST: Tag = (
         &["warped_forest", "crimson_forest"],
-        &[61u16, 7u16],
+        &[62u16, 7u16],
         "c:is_nether_forest",
     );
     pub const C_IS_OCEAN: Tag = (
@@ -30694,7 +31372,7 @@ pub mod WorldgenBiome {
             "lukewarm_ocean",
             "warm_ocean",
         ],
-        &[12u16, 10u16, 14u16, 13u16, 23u16, 36u16, 6u16, 30u16, 60u16],
+        &[12u16, 10u16, 14u16, 13u16, 23u16, 37u16, 6u16, 31u16, 61u16],
         "c:is_ocean",
     );
     pub const C_IS_OLD_GROWTH: Tag = (
@@ -30703,7 +31381,7 @@ pub mod WorldgenBiome {
             "old_growth_pine_taiga",
             "old_growth_spruce_taiga",
         ],
-        &[37u16, 38u16, 39u16],
+        &[38u16, 39u16, 40u16],
         "c:is_old_growth",
     );
     pub const C_IS_OUTER_END_ISLAND: Tag = (
@@ -30769,19 +31447,20 @@ pub mod WorldgenBiome {
             "lush_caves",
             "sulfur_caves",
             "deep_dark",
+            "ice_caves",
         ],
         &[
-            34u16, 12u16, 23u16, 10u16, 6u16, 14u16, 36u16, 13u16, 30u16, 60u16, 53u16, 56u16,
-            32u16, 48u16, 47u16, 46u16, 63u16, 26u16, 64u16, 49u16, 62u16, 57u16, 41u16, 33u16,
-            3u16, 22u16, 39u16, 21u16, 4u16, 9u16, 40u16, 44u16, 43u16, 29u16, 0u16, 15u16, 66u16,
-            28u16, 52u16, 25u16, 42u16, 27u16, 8u16, 38u16, 55u16, 37u16, 51u16, 1u16, 20u16,
-            65u16, 5u16, 24u16, 16u16, 31u16, 54u16, 11u16,
+            35u16, 12u16, 23u16, 10u16, 6u16, 14u16, 37u16, 13u16, 31u16, 61u16, 54u16, 57u16,
+            33u16, 49u16, 48u16, 47u16, 64u16, 26u16, 65u16, 50u16, 63u16, 58u16, 42u16, 34u16,
+            3u16, 22u16, 40u16, 21u16, 4u16, 9u16, 41u16, 45u16, 44u16, 30u16, 0u16, 15u16, 67u16,
+            29u16, 53u16, 25u16, 43u16, 28u16, 8u16, 39u16, 56u16, 38u16, 52u16, 1u16, 20u16,
+            66u16, 5u16, 24u16, 16u16, 32u16, 55u16, 11u16, 27u16,
         ],
         "c:is_overworld",
     );
     pub const C_IS_PLAINS: Tag = (
         &["plains", "sunflower_plains"],
-        &[41u16, 55u16],
+        &[42u16, 56u16],
         "c:is_plains",
     );
     pub const C_IS_PLATEAU: Tag = (
@@ -30791,7 +31470,7 @@ pub mod WorldgenBiome {
             "cherry_grove",
             "meadow",
         ],
-        &[66u16, 44u16, 5u16, 33u16],
+        &[67u16, 45u16, 5u16, 34u16],
         "c:is_plateau",
     );
     pub const C_IS_RARE: Tag = (
@@ -30812,12 +31491,12 @@ pub mod WorldgenBiome {
             "deep_dark",
         ],
         &[
-            55u16, 21u16, 37u16, 39u16, 1u16, 51u16, 20u16, 44u16, 65u16, 27u16, 63u16, 40u16,
-            34u16, 11u16,
+            56u16, 21u16, 38u16, 40u16, 1u16, 52u16, 20u16, 45u16, 66u16, 28u16, 64u16, 41u16,
+            35u16, 11u16,
         ],
         "c:is_rare",
     );
-    pub const C_IS_RIVER: Tag = (&["river", "frozen_river"], &[42u16, 25u16], "c:is_river");
+    pub const C_IS_RIVER: Tag = (&["river", "frozen_river"], &[43u16, 25u16], "c:is_river");
     pub const C_IS_SANDY: Tag = (
         &[
             "desert",
@@ -30826,12 +31505,12 @@ pub mod WorldgenBiome {
             "eroded_badlands",
             "beach",
         ],
-        &[15u16, 0u16, 66u16, 20u16, 3u16],
+        &[15u16, 0u16, 67u16, 20u16, 3u16],
         "c:is_sandy",
     );
     pub const C_IS_SAVANNA: Tag = (
         &["savanna", "savanna_plateau", "windswept_savanna"],
-        &[43u16, 44u16, 65u16],
+        &[44u16, 45u16, 66u16],
         "c:is_savanna",
     );
     pub const C_IS_SHALLOW_OCEAN: Tag = (
@@ -30842,7 +31521,7 @@ pub mod WorldgenBiome {
             "cold_ocean",
             "frozen_ocean",
         ],
-        &[36u16, 30u16, 60u16, 6u16, 23u16],
+        &[37u16, 31u16, 61u16, 6u16, 23u16],
         "c:is_shallow_ocean",
     );
     pub const C_IS_SNOWY: Tag = (
@@ -30856,10 +31535,10 @@ pub mod WorldgenBiome {
             "jagged_peaks",
             "frozen_peaks",
         ],
-        &[46u16, 47u16, 27u16, 49u16, 26u16, 48u16, 28u16, 24u16],
+        &[47u16, 48u16, 28u16, 50u16, 26u16, 49u16, 29u16, 24u16],
         "c:is_snowy",
     );
-    pub const C_IS_SNOWY_PLAINS: Tag = (&["snowy_plains"], &[47u16], "c:is_snowy_plains");
+    pub const C_IS_SNOWY_PLAINS: Tag = (&["snowy_plains"], &[48u16], "c:is_snowy_plains");
     pub const C_IS_SPARSE_VEGETATION: Tag = (
         &[
             "wooded_badlands",
@@ -30875,7 +31554,7 @@ pub mod WorldgenBiome {
             "frozen_peaks",
         ],
         &[
-            66u16, 43u16, 44u16, 51u16, 65u16, 62u16, 64u16, 63u16, 48u16, 28u16, 24u16,
+            67u16, 44u16, 45u16, 52u16, 66u16, 63u16, 65u16, 64u16, 49u16, 29u16, 24u16,
         ],
         "c:is_sparse_vegetation",
     );
@@ -30896,17 +31575,17 @@ pub mod WorldgenBiome {
             "frozen_peaks",
         ],
         &[
-            66u16, 43u16, 44u16, 51u16, 65u16, 62u16, 64u16, 63u16, 48u16, 28u16, 24u16,
+            67u16, 44u16, 45u16, 52u16, 66u16, 63u16, 65u16, 64u16, 49u16, 29u16, 24u16,
         ],
         "c:is_sparse_vegetation/overworld",
     );
     pub const C_IS_SPOOKY: Tag = (
         &["dark_forest", "pale_garden", "deep_dark"],
-        &[9u16, 40u16, 11u16],
+        &[9u16, 41u16, 11u16],
         "c:is_spooky",
     );
-    pub const C_IS_STONY_SHORES: Tag = (&["stony_shore"], &[53u16], "c:is_stony_shores");
-    pub const C_IS_SWAMP: Tag = (&["mangrove_swamp", "swamp"], &[32u16, 56u16], "c:is_swamp");
+    pub const C_IS_STONY_SHORES: Tag = (&["stony_shore"], &[54u16], "c:is_stony_shores");
+    pub const C_IS_SWAMP: Tag = (&["mangrove_swamp", "swamp"], &[33u16, 57u16], "c:is_swamp");
     pub const C_IS_TAIGA: Tag = (
         &[
             "taiga",
@@ -30914,7 +31593,7 @@ pub mod WorldgenBiome {
             "old_growth_pine_taiga",
             "old_growth_spruce_taiga",
         ],
-        &[57u16, 49u16, 38u16, 39u16],
+        &[58u16, 50u16, 39u16, 40u16],
         "c:is_taiga",
     );
     pub const C_IS_TEMPERATE: Tag = (
@@ -30936,8 +31615,8 @@ pub mod WorldgenBiome {
             "deep_ocean",
         ],
         &[
-            41u16, 55u16, 22u16, 21u16, 4u16, 37u16, 9u16, 40u16, 5u16, 33u16, 56u16, 32u16, 3u16,
-            36u16, 14u16,
+            42u16, 56u16, 22u16, 21u16, 4u16, 38u16, 9u16, 41u16, 5u16, 34u16, 57u16, 33u16, 3u16,
+            37u16, 14u16,
         ],
         "c:is_temperate",
     );
@@ -30962,8 +31641,8 @@ pub mod WorldgenBiome {
             "deep_ocean",
         ],
         &[
-            41u16, 55u16, 22u16, 21u16, 4u16, 37u16, 9u16, 40u16, 5u16, 33u16, 56u16, 32u16, 3u16,
-            36u16, 14u16,
+            42u16, 56u16, 22u16, 21u16, 4u16, 38u16, 9u16, 41u16, 5u16, 34u16, 57u16, 33u16, 3u16,
+            37u16, 14u16,
         ],
         "c:is_temperate/overworld",
     );
@@ -30975,7 +31654,7 @@ pub mod WorldgenBiome {
             "old_growth_spruce_taiga",
             "grove",
         ],
-        &[57u16, 49u16, 38u16, 39u16, 26u16],
+        &[58u16, 50u16, 39u16, 40u16, 26u16],
         "c:is_tree/coniferous",
     );
     pub const C_IS_TREE_DECIDUOUS: Tag = (
@@ -30988,25 +31667,25 @@ pub mod WorldgenBiome {
             "pale_garden",
             "windswept_forest",
         ],
-        &[22u16, 21u16, 4u16, 37u16, 9u16, 40u16, 62u16],
+        &[22u16, 21u16, 4u16, 38u16, 9u16, 41u16, 63u16],
         "c:is_tree/deciduous",
     );
     pub const C_IS_TREE_JUNGLE: Tag = (
         &["bamboo_jungle", "jungle", "sparse_jungle"],
-        &[1u16, 29u16, 51u16],
+        &[1u16, 30u16, 52u16],
         "c:is_tree/jungle",
     );
     pub const C_IS_TREE_SAVANNA: Tag = (
         &["savanna", "savanna_plateau", "windswept_savanna"],
-        &[43u16, 44u16, 65u16],
+        &[44u16, 45u16, 66u16],
         "c:is_tree/savanna",
     );
     pub const C_IS_UNDERGROUND: Tag = (
         &["lush_caves", "dripstone_caves", "sulfur_caves", "deep_dark"],
-        &[31u16, 16u16, 54u16, 11u16],
+        &[32u16, 16u16, 55u16, 11u16],
         "c:is_underground",
     );
-    pub const C_IS_VOID: Tag = (&["the_void"], &[59u16], "c:is_void");
+    pub const C_IS_VOID: Tag = (&["the_void"], &[60u16], "c:is_void");
     pub const C_IS_WASTELAND: Tag = (&[], &[], "c:is_wasteland");
     pub const C_IS_WET: Tag = (
         &[
@@ -31020,7 +31699,7 @@ pub mod WorldgenBiome {
             "dripstone_caves",
             "sulfur_caves",
         ],
-        &[56u16, 32u16, 29u16, 1u16, 51u16, 3u16, 31u16, 16u16, 54u16],
+        &[57u16, 33u16, 30u16, 1u16, 52u16, 3u16, 32u16, 16u16, 55u16],
         "c:is_wet",
     );
     pub const C_IS_WET_END: Tag = (&[], &[], "c:is_wet/end");
@@ -31037,7 +31716,7 @@ pub mod WorldgenBiome {
             "dripstone_caves",
             "sulfur_caves",
         ],
-        &[56u16, 32u16, 29u16, 1u16, 51u16, 3u16, 31u16, 16u16, 54u16],
+        &[57u16, 33u16, 30u16, 1u16, 52u16, 3u16, 32u16, 16u16, 55u16],
         "c:is_wet/overworld",
     );
     pub const C_IS_WINDSWEPT: Tag = (
@@ -31047,12 +31726,12 @@ pub mod WorldgenBiome {
             "windswept_forest",
             "windswept_savanna",
         ],
-        &[64u16, 63u16, 62u16, 65u16],
+        &[65u16, 64u16, 63u16, 66u16],
         "c:is_windswept",
     );
     pub const C_NO_DEFAULT_MONSTERS: Tag = (
         &["mushroom_fields", "deep_dark"],
-        &[34u16, 11u16],
+        &[35u16, 11u16],
         "c:no_default_monsters",
     );
     pub const C_PRIMARY_WOOD_TYPE: Tag = (
@@ -31082,21 +31761,21 @@ pub mod WorldgenBiome {
             "warped_forest",
         ],
         &[
-            22u16, 21u16, 56u16, 66u16, 4u16, 37u16, 57u16, 49u16, 39u16, 38u16, 26u16, 29u16,
-            51u16, 43u16, 44u16, 65u16, 9u16, 32u16, 5u16, 40u16, 1u16, 7u16, 61u16,
+            22u16, 21u16, 57u16, 67u16, 4u16, 38u16, 58u16, 50u16, 40u16, 39u16, 26u16, 30u16,
+            52u16, 44u16, 45u16, 66u16, 9u16, 33u16, 5u16, 41u16, 1u16, 7u16, 62u16,
         ],
         "c:primary_wood_type",
     );
     pub const C_PRIMARY_WOOD_TYPE_ACACIA: Tag = (
         &["savanna", "savanna_plateau", "windswept_savanna"],
-        &[43u16, 44u16, 65u16],
+        &[44u16, 45u16, 66u16],
         "c:primary_wood_type/acacia",
     );
     pub const C_PRIMARY_WOOD_TYPE_BAMBOO: Tag =
         (&["bamboo_jungle"], &[1u16], "c:primary_wood_type/bamboo");
     pub const C_PRIMARY_WOOD_TYPE_BIRCH: Tag = (
         &["birch_forest", "old_growth_birch_forest"],
-        &[4u16, 37u16],
+        &[4u16, 38u16],
         "c:primary_wood_type/birch",
     );
     pub const C_PRIMARY_WOOD_TYPE_CHERRY: Tag =
@@ -31107,21 +31786,21 @@ pub mod WorldgenBiome {
         (&["dark_forest"], &[9u16], "c:primary_wood_type/dark_oak");
     pub const C_PRIMARY_WOOD_TYPE_JUNGLE: Tag = (
         &["jungle", "sparse_jungle"],
-        &[29u16, 51u16],
+        &[30u16, 52u16],
         "c:primary_wood_type/jungle",
     );
     pub const C_PRIMARY_WOOD_TYPE_MANGROVE: Tag = (
         &["mangrove_swamp"],
-        &[32u16],
+        &[33u16],
         "c:primary_wood_type/mangrove",
     );
     pub const C_PRIMARY_WOOD_TYPE_OAK: Tag = (
         &["forest", "flower_forest", "swamp", "wooded_badlands"],
-        &[22u16, 21u16, 56u16, 66u16],
+        &[22u16, 21u16, 57u16, 67u16],
         "c:primary_wood_type/oak",
     );
     pub const C_PRIMARY_WOOD_TYPE_PALE_OAK: Tag =
-        (&["pale_garden"], &[40u16], "c:primary_wood_type/pale_oak");
+        (&["pale_garden"], &[41u16], "c:primary_wood_type/pale_oak");
     pub const C_PRIMARY_WOOD_TYPE_SPRUCE: Tag = (
         &[
             "taiga",
@@ -31130,20 +31809,31 @@ pub mod WorldgenBiome {
             "old_growth_pine_taiga",
             "grove",
         ],
-        &[57u16, 49u16, 39u16, 38u16, 26u16],
+        &[58u16, 50u16, 40u16, 39u16, 26u16],
         "c:primary_wood_type/spruce",
     );
     pub const C_PRIMARY_WOOD_TYPE_WARPED: Tag =
-        (&["warped_forest"], &[61u16], "c:primary_wood_type/warped");
+        (&["warped_forest"], &[62u16], "c:primary_wood_type/warped");
     pub const MINECRAFT_ALLOWS_SURFACE_SLIME_SPAWNS: Tag = (
         &["swamp", "mangrove_swamp"],
-        &[56u16, 32u16],
+        &[57u16, 33u16],
         "minecraft:allows_surface_slime_spawns",
     );
     pub const MINECRAFT_ALLOWS_TROPICAL_FISH_SPAWNS_AT_ANY_HEIGHT: Tag = (
         &["lush_caves"],
-        &[31u16],
+        &[32u16],
         "minecraft:allows_tropical_fish_spawns_at_any_height",
+    );
+    pub const MINECRAFT_GENERATED_IN_BELOW_ZERO_RETROGEN: Tag = (
+        &[
+            "lush_caves",
+            "deep_dark",
+            "dripstone_caves",
+            "sulfur_caves",
+            "ice_caves",
+        ],
+        &[32u16, 11u16, 16u16, 55u16, 27u16],
+        "minecraft:generated_in_below_zero_retrogen",
     );
     pub const MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_BAMBOO_JUNGLE: Tag = (
         &["bamboo_jungle"],
@@ -31177,62 +31867,62 @@ pub mod WorldgenBiome {
     );
     pub const MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_MEADOW: Tag = (
         &["meadow"],
-        &[33u16],
+        &[34u16],
         "minecraft:has_structure/abandoned_camp_meadow",
     );
     pub const MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_OLD_GROWTH_BIRCH_FOREST: Tag = (
         &["old_growth_birch_forest"],
-        &[37u16],
+        &[38u16],
         "minecraft:has_structure/abandoned_camp_old_growth_birch_forest",
     );
     pub const MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_OLD_GROWTH_PINE_TAIGA: Tag = (
         &["old_growth_pine_taiga"],
-        &[38u16],
+        &[39u16],
         "minecraft:has_structure/abandoned_camp_old_growth_pine_taiga",
     );
     pub const MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_OLD_GROWTH_SPRUCE_TAIGA: Tag = (
         &["old_growth_spruce_taiga"],
-        &[39u16],
+        &[40u16],
         "minecraft:has_structure/abandoned_camp_old_growth_spruce_taiga",
     );
     pub const MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_PALE_GARDEN: Tag = (
         &["pale_garden"],
-        &[40u16],
+        &[41u16],
         "minecraft:has_structure/abandoned_camp_pale_garden",
     );
     pub const MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_SAVANNA: Tag = (
         &["savanna"],
-        &[43u16],
+        &[44u16],
         "minecraft:has_structure/abandoned_camp_savanna",
     );
     pub const MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_SNOWY_TAIGA: Tag = (
         &["snowy_taiga"],
-        &[49u16],
+        &[50u16],
         "minecraft:has_structure/abandoned_camp_snowy_taiga",
     );
     pub const MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_SPARSE_JUNGLE: Tag = (
         &["sparse_jungle"],
-        &[51u16],
+        &[52u16],
         "minecraft:has_structure/abandoned_camp_sparse_jungle",
     );
     pub const MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_SWAMP: Tag = (
         &["swamp"],
-        &[56u16],
+        &[57u16],
         "minecraft:has_structure/abandoned_camp_swamp",
     );
     pub const MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_TAIGA: Tag = (
         &["taiga"],
-        &[57u16],
+        &[58u16],
         "minecraft:has_structure/abandoned_camp_taiga",
     );
     pub const MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_WINDSWEPT_FOREST: Tag = (
         &["windswept_forest"],
-        &[62u16],
+        &[63u16],
         "minecraft:has_structure/abandoned_camp_windswept_forest",
     );
     pub const MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_WOODED_BADLANDS: Tag = (
         &["wooded_badlands"],
-        &[66u16],
+        &[67u16],
         "minecraft:has_structure/abandoned_camp_wooded_badlands",
     );
     pub const MINECRAFT_HAS_STRUCTURE_ANCIENT_CITY: Tag = (
@@ -31247,12 +31937,12 @@ pub mod WorldgenBiome {
             "soul_sand_valley",
             "warped_forest",
         ],
-        &[7u16, 35u16, 50u16, 61u16],
+        &[7u16, 36u16, 51u16, 62u16],
         "minecraft:has_structure/bastion_remnant",
     );
     pub const MINECRAFT_HAS_STRUCTURE_BURIED_TREASURE: Tag = (
         &["beach", "snowy_beach"],
-        &[3u16, 46u16],
+        &[3u16, 47u16],
         "minecraft:has_structure/buried_treasure",
     );
     pub const MINECRAFT_HAS_STRUCTURE_DESERT_PYRAMID: Tag = (
@@ -31267,12 +31957,12 @@ pub mod WorldgenBiome {
     );
     pub const MINECRAFT_HAS_STRUCTURE_IGLOO: Tag = (
         &["snowy_taiga", "snowy_plains", "snowy_slopes"],
-        &[49u16, 47u16, 48u16],
+        &[50u16, 48u16, 49u16],
         "minecraft:has_structure/igloo",
     );
     pub const MINECRAFT_HAS_STRUCTURE_JUNGLE_TEMPLE: Tag = (
         &["bamboo_jungle", "jungle"],
-        &[1u16, 29u16],
+        &[1u16, 30u16],
         "minecraft:has_structure/jungle_temple",
     );
     pub const MINECRAFT_HAS_STRUCTURE_MINESHAFT: Tag = (
@@ -31329,19 +32019,20 @@ pub mod WorldgenBiome {
             "dripstone_caves",
             "lush_caves",
             "sulfur_caves",
+            "ice_caves",
         ],
         &[
-            12u16, 10u16, 14u16, 13u16, 23u16, 36u16, 6u16, 30u16, 60u16, 42u16, 25u16, 3u16,
-            46u16, 33u16, 24u16, 28u16, 52u16, 48u16, 5u16, 64u16, 62u16, 63u16, 57u16, 49u16,
-            38u16, 39u16, 1u16, 29u16, 51u16, 22u16, 21u16, 4u16, 37u16, 8u16, 9u16, 40u16, 26u16,
-            53u16, 34u16, 27u16, 65u16, 15u16, 43u16, 47u16, 41u16, 55u16, 56u16, 32u16, 44u16,
-            16u16, 31u16, 54u16,
+            12u16, 10u16, 14u16, 13u16, 23u16, 37u16, 6u16, 31u16, 61u16, 43u16, 25u16, 3u16,
+            47u16, 34u16, 24u16, 29u16, 53u16, 49u16, 5u16, 65u16, 63u16, 64u16, 58u16, 50u16,
+            39u16, 40u16, 1u16, 30u16, 52u16, 22u16, 21u16, 4u16, 38u16, 8u16, 9u16, 41u16, 26u16,
+            54u16, 35u16, 28u16, 66u16, 15u16, 44u16, 48u16, 42u16, 56u16, 57u16, 33u16, 45u16,
+            16u16, 32u16, 55u16, 27u16,
         ],
         "minecraft:has_structure/mineshaft",
     );
     pub const MINECRAFT_HAS_STRUCTURE_MINESHAFT_MESA: Tag = (
         &["badlands", "eroded_badlands", "wooded_badlands"],
-        &[0u16, 20u16, 66u16],
+        &[0u16, 20u16, 67u16],
         "minecraft:has_structure/mineshaft_mesa",
     );
     pub const MINECRAFT_HAS_STRUCTURE_NETHER_FORTRESS: Tag = (
@@ -31352,12 +32043,12 @@ pub mod WorldgenBiome {
             "warped_forest",
             "basalt_deltas",
         ],
-        &[35u16, 50u16, 7u16, 61u16, 2u16],
+        &[36u16, 51u16, 7u16, 62u16, 2u16],
         "minecraft:has_structure/nether_fortress",
     );
     pub const MINECRAFT_HAS_STRUCTURE_NETHER_FOSSIL: Tag = (
         &["soul_sand_valley"],
-        &[50u16],
+        &[51u16],
         "minecraft:has_structure/nether_fossil",
     );
     pub const MINECRAFT_HAS_STRUCTURE_OCEAN_MONUMENT: Tag = (
@@ -31379,12 +32070,12 @@ pub mod WorldgenBiome {
             "deep_cold_ocean",
             "deep_ocean",
         ],
-        &[23u16, 6u16, 36u16, 12u16, 10u16, 14u16],
+        &[23u16, 6u16, 37u16, 12u16, 10u16, 14u16],
         "minecraft:has_structure/ocean_ruin_cold",
     );
     pub const MINECRAFT_HAS_STRUCTURE_OCEAN_RUIN_WARM: Tag = (
         &["lukewarm_ocean", "warm_ocean", "deep_lukewarm_ocean"],
-        &[30u16, 60u16, 13u16],
+        &[31u16, 61u16, 13u16],
         "minecraft:has_structure/ocean_ruin_warm",
     );
     pub const MINECRAFT_HAS_STRUCTURE_PILLAGER_OUTPOST: Tag = (
@@ -31403,7 +32094,7 @@ pub mod WorldgenBiome {
             "grove",
         ],
         &[
-            15u16, 41u16, 43u16, 47u16, 57u16, 33u16, 24u16, 28u16, 52u16, 48u16, 5u16, 26u16,
+            15u16, 42u16, 44u16, 48u16, 58u16, 34u16, 24u16, 29u16, 53u16, 49u16, 5u16, 26u16,
         ],
         "minecraft:has_structure/pillager_outpost",
     );
@@ -31414,7 +32105,7 @@ pub mod WorldgenBiome {
     );
     pub const MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_JUNGLE: Tag = (
         &["bamboo_jungle", "jungle", "sparse_jungle"],
-        &[1u16, 29u16, 51u16],
+        &[1u16, 30u16, 52u16],
         "minecraft:has_structure/ruined_portal_jungle",
     );
     pub const MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_MOUNTAIN: Tag = (
@@ -31436,8 +32127,8 @@ pub mod WorldgenBiome {
             "cherry_grove",
         ],
         &[
-            0u16, 20u16, 66u16, 64u16, 62u16, 63u16, 44u16, 65u16, 53u16, 33u16, 24u16, 28u16,
-            52u16, 48u16, 5u16,
+            0u16, 20u16, 67u16, 65u16, 63u16, 64u16, 45u16, 66u16, 54u16, 34u16, 24u16, 29u16,
+            53u16, 49u16, 5u16,
         ],
         "minecraft:has_structure/ruined_portal_mountain",
     );
@@ -31449,7 +32140,7 @@ pub mod WorldgenBiome {
             "warped_forest",
             "basalt_deltas",
         ],
-        &[35u16, 50u16, 7u16, 61u16, 2u16],
+        &[36u16, 51u16, 7u16, 62u16, 2u16],
         "minecraft:has_structure/ruined_portal_nether",
     );
     pub const MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_OCEAN: Tag = (
@@ -31464,7 +32155,7 @@ pub mod WorldgenBiome {
             "lukewarm_ocean",
             "warm_ocean",
         ],
-        &[12u16, 10u16, 14u16, 13u16, 23u16, 36u16, 6u16, 30u16, 60u16],
+        &[12u16, 10u16, 14u16, 13u16, 23u16, 37u16, 6u16, 31u16, 61u16],
         "minecraft:has_structure/ruined_portal_ocean",
     );
     pub const MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_STANDARD: Tag = (
@@ -31489,6 +32180,7 @@ pub mod WorldgenBiome {
             "ice_spikes",
             "dripstone_caves",
             "lush_caves",
+            "ice_caves",
             "sulfur_caves",
             "savanna",
             "snowy_plains",
@@ -31496,14 +32188,15 @@ pub mod WorldgenBiome {
             "sunflower_plains",
         ],
         &[
-            3u16, 46u16, 42u16, 25u16, 57u16, 49u16, 38u16, 39u16, 22u16, 21u16, 4u16, 37u16, 8u16,
-            9u16, 40u16, 26u16, 34u16, 27u16, 16u16, 31u16, 54u16, 43u16, 47u16, 41u16, 55u16,
+            3u16, 47u16, 43u16, 25u16, 58u16, 50u16, 39u16, 40u16, 22u16, 21u16, 4u16, 38u16, 8u16,
+            9u16, 41u16, 26u16, 35u16, 28u16, 16u16, 32u16, 27u16, 55u16, 44u16, 48u16, 42u16,
+            56u16,
         ],
         "minecraft:has_structure/ruined_portal_standard",
     );
     pub const MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_SWAMP: Tag = (
         &["swamp", "mangrove_swamp"],
-        &[56u16, 32u16],
+        &[57u16, 33u16],
         "minecraft:has_structure/ruined_portal_swamp",
     );
     pub const MINECRAFT_HAS_STRUCTURE_SHIPWRECK: Tag = (
@@ -31518,12 +32211,12 @@ pub mod WorldgenBiome {
             "lukewarm_ocean",
             "warm_ocean",
         ],
-        &[12u16, 10u16, 14u16, 13u16, 23u16, 36u16, 6u16, 30u16, 60u16],
+        &[12u16, 10u16, 14u16, 13u16, 23u16, 37u16, 6u16, 31u16, 61u16],
         "minecraft:has_structure/shipwreck",
     );
     pub const MINECRAFT_HAS_STRUCTURE_SHIPWRECK_BEACHED: Tag = (
         &["beach", "snowy_beach"],
-        &[3u16, 46u16],
+        &[3u16, 47u16],
         "minecraft:has_structure/shipwreck_beached",
     );
     pub const MINECRAFT_HAS_STRUCTURE_STRONGHOLD: Tag = (
@@ -31584,18 +32277,19 @@ pub mod WorldgenBiome {
             "lush_caves",
             "sulfur_caves",
             "deep_dark",
+            "ice_caves",
         ],
         &[
-            34u16, 12u16, 23u16, 10u16, 6u16, 14u16, 36u16, 13u16, 30u16, 60u16, 53u16, 56u16,
-            32u16, 48u16, 47u16, 46u16, 63u16, 26u16, 64u16, 49u16, 62u16, 57u16, 41u16, 33u16,
-            3u16, 22u16, 39u16, 21u16, 4u16, 9u16, 40u16, 44u16, 43u16, 29u16, 0u16, 15u16, 66u16,
-            28u16, 52u16, 25u16, 42u16, 27u16, 8u16, 38u16, 55u16, 37u16, 51u16, 1u16, 20u16,
-            65u16, 5u16, 24u16, 16u16, 31u16, 54u16, 11u16,
+            35u16, 12u16, 23u16, 10u16, 6u16, 14u16, 37u16, 13u16, 31u16, 61u16, 54u16, 57u16,
+            33u16, 49u16, 48u16, 47u16, 64u16, 26u16, 65u16, 50u16, 63u16, 58u16, 42u16, 34u16,
+            3u16, 22u16, 40u16, 21u16, 4u16, 9u16, 41u16, 45u16, 44u16, 30u16, 0u16, 15u16, 67u16,
+            29u16, 53u16, 25u16, 43u16, 28u16, 8u16, 39u16, 56u16, 38u16, 52u16, 1u16, 20u16,
+            66u16, 5u16, 24u16, 16u16, 32u16, 55u16, 11u16, 27u16,
         ],
         "minecraft:has_structure/stronghold",
     );
     pub const MINECRAFT_HAS_STRUCTURE_SWAMP_HUT: Tag =
-        (&["swamp"], &[56u16], "minecraft:has_structure/swamp_hut");
+        (&["swamp"], &[57u16], "minecraft:has_structure/swamp_hut");
     pub const MINECRAFT_HAS_STRUCTURE_TRAIL_RUINS: Tag = (
         &[
             "taiga",
@@ -31605,7 +32299,7 @@ pub mod WorldgenBiome {
             "old_growth_birch_forest",
             "jungle",
         ],
-        &[57u16, 49u16, 38u16, 39u16, 37u16, 29u16],
+        &[58u16, 50u16, 39u16, 40u16, 38u16, 30u16],
         "minecraft:has_structure/trail_ruins",
     );
     pub const MINECRAFT_HAS_STRUCTURE_TRIAL_CHAMBERS: Tag = (
@@ -31665,13 +32359,14 @@ pub mod WorldgenBiome {
             "dripstone_caves",
             "lush_caves",
             "sulfur_caves",
+            "ice_caves",
         ],
         &[
-            34u16, 12u16, 23u16, 10u16, 6u16, 14u16, 36u16, 13u16, 30u16, 60u16, 53u16, 56u16,
-            32u16, 48u16, 47u16, 46u16, 63u16, 26u16, 64u16, 49u16, 62u16, 57u16, 41u16, 33u16,
-            3u16, 22u16, 39u16, 21u16, 4u16, 9u16, 40u16, 44u16, 43u16, 29u16, 0u16, 15u16, 66u16,
-            28u16, 52u16, 25u16, 42u16, 27u16, 8u16, 38u16, 55u16, 37u16, 51u16, 1u16, 20u16,
-            65u16, 5u16, 24u16, 16u16, 31u16, 54u16,
+            35u16, 12u16, 23u16, 10u16, 6u16, 14u16, 37u16, 13u16, 31u16, 61u16, 54u16, 57u16,
+            33u16, 49u16, 48u16, 47u16, 64u16, 26u16, 65u16, 50u16, 63u16, 58u16, 42u16, 34u16,
+            3u16, 22u16, 40u16, 21u16, 4u16, 9u16, 41u16, 45u16, 44u16, 30u16, 0u16, 15u16, 67u16,
+            29u16, 53u16, 25u16, 43u16, 28u16, 8u16, 39u16, 56u16, 38u16, 52u16, 1u16, 20u16,
+            66u16, 5u16, 24u16, 16u16, 32u16, 55u16, 27u16,
         ],
         "minecraft:has_structure/trial_chambers",
     );
@@ -31682,38 +32377,49 @@ pub mod WorldgenBiome {
     );
     pub const MINECRAFT_HAS_STRUCTURE_VILLAGE_PLAINS: Tag = (
         &["plains", "meadow"],
-        &[41u16, 33u16],
+        &[42u16, 34u16],
         "minecraft:has_structure/village_plains",
     );
     pub const MINECRAFT_HAS_STRUCTURE_VILLAGE_SAVANNA: Tag = (
         &["savanna"],
-        &[43u16],
+        &[44u16],
         "minecraft:has_structure/village_savanna",
     );
     pub const MINECRAFT_HAS_STRUCTURE_VILLAGE_SNOWY: Tag = (
         &["snowy_plains"],
-        &[47u16],
+        &[48u16],
         "minecraft:has_structure/village_snowy",
     );
     pub const MINECRAFT_HAS_STRUCTURE_VILLAGE_TAIGA: Tag = (
         &["taiga"],
-        &[57u16],
+        &[58u16],
         "minecraft:has_structure/village_taiga",
     );
     pub const MINECRAFT_HAS_STRUCTURE_WOODLAND_MANSION: Tag = (
         &["dark_forest", "pale_garden"],
-        &[9u16, 40u16],
+        &[9u16, 41u16],
         "minecraft:has_structure/woodland_mansion",
     );
     pub const MINECRAFT_IS_BADLANDS: Tag = (
         &["badlands", "eroded_badlands", "wooded_badlands"],
-        &[0u16, 20u16, 66u16],
+        &[0u16, 20u16, 67u16],
         "minecraft:is_badlands",
     );
     pub const MINECRAFT_IS_BEACH: Tag = (
         &["beach", "snowy_beach"],
-        &[3u16, 46u16],
+        &[3u16, 47u16],
         "minecraft:is_beach",
+    );
+    pub const MINECRAFT_IS_CAVE: Tag = (
+        &[
+            "lush_caves",
+            "deep_dark",
+            "dripstone_caves",
+            "sulfur_caves",
+            "ice_caves",
+        ],
+        &[32u16, 11u16, 16u16, 55u16, 27u16],
+        "minecraft:is_cave",
     );
     pub const MINECRAFT_IS_DEEP_OCEAN: Tag = (
         &[
@@ -31733,7 +32439,7 @@ pub mod WorldgenBiome {
             "small_end_islands",
             "end_barrens",
         ],
-        &[58u16, 18u16, 19u16, 45u16, 17u16],
+        &[59u16, 18u16, 19u16, 46u16, 17u16],
         "minecraft:is_end",
     );
     pub const MINECRAFT_IS_FOREST: Tag = (
@@ -31747,7 +32453,7 @@ pub mod WorldgenBiome {
             "pale_garden",
             "grove",
         ],
-        &[22u16, 21u16, 4u16, 37u16, 8u16, 9u16, 40u16, 26u16],
+        &[22u16, 21u16, 4u16, 38u16, 8u16, 9u16, 41u16, 26u16],
         "minecraft:is_forest",
     );
     pub const MINECRAFT_IS_HILL: Tag = (
@@ -31756,12 +32462,12 @@ pub mod WorldgenBiome {
             "windswept_forest",
             "windswept_gravelly_hills",
         ],
-        &[64u16, 62u16, 63u16],
+        &[65u16, 63u16, 64u16],
         "minecraft:is_hill",
     );
     pub const MINECRAFT_IS_JUNGLE: Tag = (
         &["bamboo_jungle", "jungle", "sparse_jungle"],
-        &[1u16, 29u16, 51u16],
+        &[1u16, 30u16, 52u16],
         "minecraft:is_jungle",
     );
     pub const MINECRAFT_IS_MOUNTAIN: Tag = (
@@ -31773,7 +32479,7 @@ pub mod WorldgenBiome {
             "snowy_slopes",
             "cherry_grove",
         ],
-        &[33u16, 24u16, 28u16, 52u16, 48u16, 5u16],
+        &[34u16, 24u16, 29u16, 53u16, 49u16, 5u16],
         "minecraft:is_mountain",
     );
     pub const MINECRAFT_IS_NETHER: Tag = (
@@ -31784,7 +32490,7 @@ pub mod WorldgenBiome {
             "warped_forest",
             "basalt_deltas",
         ],
-        &[35u16, 50u16, 7u16, 61u16, 2u16],
+        &[36u16, 51u16, 7u16, 62u16, 2u16],
         "minecraft:is_nether",
     );
     pub const MINECRAFT_IS_OCEAN: Tag = (
@@ -31799,7 +32505,7 @@ pub mod WorldgenBiome {
             "lukewarm_ocean",
             "warm_ocean",
         ],
-        &[12u16, 10u16, 14u16, 13u16, 23u16, 36u16, 6u16, 30u16, 60u16],
+        &[12u16, 10u16, 14u16, 13u16, 23u16, 37u16, 6u16, 31u16, 61u16],
         "minecraft:is_ocean",
     );
     pub const MINECRAFT_IS_OVERWORLD: Tag = (
@@ -31860,24 +32566,25 @@ pub mod WorldgenBiome {
             "lush_caves",
             "sulfur_caves",
             "deep_dark",
+            "ice_caves",
         ],
         &[
-            34u16, 12u16, 23u16, 10u16, 6u16, 14u16, 36u16, 13u16, 30u16, 60u16, 53u16, 56u16,
-            32u16, 48u16, 47u16, 46u16, 63u16, 26u16, 64u16, 49u16, 62u16, 57u16, 41u16, 33u16,
-            3u16, 22u16, 39u16, 21u16, 4u16, 9u16, 40u16, 44u16, 43u16, 29u16, 0u16, 15u16, 66u16,
-            28u16, 52u16, 25u16, 42u16, 27u16, 8u16, 38u16, 55u16, 37u16, 51u16, 1u16, 20u16,
-            65u16, 5u16, 24u16, 16u16, 31u16, 54u16, 11u16,
+            35u16, 12u16, 23u16, 10u16, 6u16, 14u16, 37u16, 13u16, 31u16, 61u16, 54u16, 57u16,
+            33u16, 49u16, 48u16, 47u16, 64u16, 26u16, 65u16, 50u16, 63u16, 58u16, 42u16, 34u16,
+            3u16, 22u16, 40u16, 21u16, 4u16, 9u16, 41u16, 45u16, 44u16, 30u16, 0u16, 15u16, 67u16,
+            29u16, 53u16, 25u16, 43u16, 28u16, 8u16, 39u16, 56u16, 38u16, 52u16, 1u16, 20u16,
+            66u16, 5u16, 24u16, 16u16, 32u16, 55u16, 11u16, 27u16,
         ],
         "minecraft:is_overworld",
     );
     pub const MINECRAFT_IS_RIVER: Tag = (
         &["river", "frozen_river"],
-        &[42u16, 25u16],
+        &[43u16, 25u16],
         "minecraft:is_river",
     );
     pub const MINECRAFT_IS_SAVANNA: Tag = (
         &["savanna", "savanna_plateau", "windswept_savanna"],
-        &[43u16, 44u16, 65u16],
+        &[44u16, 45u16, 66u16],
         "minecraft:is_savanna",
     );
     pub const MINECRAFT_IS_TAIGA: Tag = (
@@ -31887,14 +32594,14 @@ pub mod WorldgenBiome {
             "old_growth_pine_taiga",
             "old_growth_spruce_taiga",
         ],
-        &[57u16, 49u16, 38u16, 39u16],
+        &[58u16, 50u16, 39u16, 40u16],
         "minecraft:is_taiga",
     );
     pub const MINECRAFT_MINESHAFT_BLOCKING: Tag =
         (&["deep_dark"], &[11u16], "minecraft:mineshaft_blocking");
     pub const MINECRAFT_MORE_FREQUENT_DROWNED_SPAWNS: Tag = (
         &["river", "frozen_river"],
-        &[42u16, 25u16],
+        &[43u16, 25u16],
         "minecraft:more_frequent_drowned_spawns",
     );
     pub const MINECRAFT_POLAR_BEARS_SPAWN_ON_ALTERNATE_BLOCKS: Tag = (
@@ -31904,12 +32611,12 @@ pub mod WorldgenBiome {
     );
     pub const MINECRAFT_PRODUCES_CORALS_FROM_BONEMEAL: Tag = (
         &["warm_ocean"],
-        &[60u16],
+        &[61u16],
         "minecraft:produces_corals_from_bonemeal",
     );
     pub const MINECRAFT_REDUCE_WATER_AMBIENT_SPAWNS: Tag = (
         &["river", "frozen_river"],
-        &[42u16, 25u16],
+        &[43u16, 25u16],
         "minecraft:reduce_water_ambient_spawns",
     );
     pub const MINECRAFT_REQUIRED_OCEAN_MONUMENT_SURROUNDING: Tag = (
@@ -31927,7 +32634,7 @@ pub mod WorldgenBiome {
             "frozen_river",
         ],
         &[
-            12u16, 10u16, 14u16, 13u16, 23u16, 36u16, 6u16, 30u16, 60u16, 42u16, 25u16,
+            12u16, 10u16, 14u16, 13u16, 23u16, 37u16, 6u16, 31u16, 61u16, 43u16, 25u16,
         ],
         "minecraft:required_ocean_monument_surrounding",
     );
@@ -31960,11 +32667,12 @@ pub mod WorldgenBiome {
             "windswept_hills",
             "stony_peaks",
             "dappled_forest",
+            "ice_caves",
         ],
         &[
-            47u16, 27u16, 24u16, 28u16, 48u16, 23u16, 12u16, 26u16, 11u16, 25u16, 49u16, 46u16,
-            58u16, 18u16, 19u16, 45u16, 17u16, 6u16, 10u16, 38u16, 39u16, 57u16, 62u16, 63u16,
-            64u16, 52u16, 8u16,
+            48u16, 28u16, 24u16, 29u16, 49u16, 23u16, 12u16, 26u16, 11u16, 25u16, 50u16, 47u16,
+            59u16, 18u16, 19u16, 46u16, 17u16, 6u16, 10u16, 39u16, 40u16, 58u16, 63u16, 64u16,
+            65u16, 53u16, 8u16, 27u16,
         ],
         "minecraft:spawns_cold_variant_farm_animals",
     );
@@ -31987,16 +32695,22 @@ pub mod WorldgenBiome {
             "end_midlands",
             "small_end_islands",
             "end_barrens",
+            "ice_caves",
         ],
         &[
-            47u16, 27u16, 24u16, 28u16, 48u16, 23u16, 12u16, 26u16, 11u16, 25u16, 49u16, 46u16,
-            58u16, 18u16, 19u16, 45u16, 17u16,
+            48u16, 28u16, 24u16, 29u16, 49u16, 23u16, 12u16, 26u16, 11u16, 25u16, 50u16, 47u16,
+            59u16, 18u16, 19u16, 46u16, 17u16, 27u16,
         ],
         "minecraft:spawns_cold_variant_frogs",
     );
+    pub const MINECRAFT_SPAWNS_COLD_VARIANTS_UNDERGROUND: Tag = (
+        &["ice_caves"],
+        &[27u16],
+        "minecraft:spawns_cold_variants_underground",
+    );
     pub const MINECRAFT_SPAWNS_CORAL_VARIANT_ZOMBIE_NAUTILUS: Tag = (
         &["warm_ocean"],
-        &[60u16],
+        &[61u16],
         "minecraft:spawns_coral_variant_zombie_nautilus",
     );
     pub const MINECRAFT_SPAWNS_GOLD_RABBITS: Tag =
@@ -32013,9 +32727,10 @@ pub mod WorldgenBiome {
             "jagged_peaks",
             "snowy_slopes",
             "grove",
+            "ice_caves",
         ],
         &[
-            47u16, 27u16, 23u16, 49u16, 25u16, 46u16, 24u16, 28u16, 48u16, 26u16,
+            48u16, 28u16, 23u16, 50u16, 25u16, 47u16, 24u16, 29u16, 49u16, 26u16, 27u16,
         ],
         "minecraft:spawns_snow_foxes",
     );
@@ -32042,8 +32757,8 @@ pub mod WorldgenBiome {
             "lukewarm_ocean",
         ],
         &[
-            15u16, 60u16, 1u16, 29u16, 51u16, 43u16, 44u16, 65u16, 35u16, 50u16, 7u16, 61u16, 2u16,
-            0u16, 20u16, 66u16, 32u16, 13u16, 30u16,
+            15u16, 61u16, 1u16, 30u16, 52u16, 44u16, 45u16, 66u16, 36u16, 51u16, 7u16, 62u16, 2u16,
+            0u16, 20u16, 67u16, 33u16, 13u16, 31u16,
         ],
         "minecraft:spawns_warm_variant_farm_animals",
     );
@@ -32068,8 +32783,8 @@ pub mod WorldgenBiome {
             "mangrove_swamp",
         ],
         &[
-            15u16, 60u16, 1u16, 29u16, 51u16, 43u16, 44u16, 65u16, 35u16, 50u16, 7u16, 61u16, 2u16,
-            0u16, 20u16, 66u16, 32u16,
+            15u16, 61u16, 1u16, 30u16, 52u16, 44u16, 45u16, 66u16, 36u16, 51u16, 7u16, 62u16, 2u16,
+            0u16, 20u16, 67u16, 33u16,
         ],
         "minecraft:spawns_warm_variant_frogs",
     );
@@ -32085,9 +32800,10 @@ pub mod WorldgenBiome {
             "jagged_peaks",
             "snowy_slopes",
             "grove",
+            "ice_caves",
         ],
         &[
-            47u16, 27u16, 23u16, 49u16, 25u16, 46u16, 24u16, 28u16, 48u16, 26u16,
+            48u16, 28u16, 23u16, 50u16, 25u16, 47u16, 24u16, 29u16, 49u16, 26u16, 27u16,
         ],
         "minecraft:spawns_white_rabbits",
     );
@@ -32131,12 +32847,13 @@ pub mod WorldgenBiome {
             "dripstone_caves",
             "lush_caves",
             "sulfur_caves",
+            "ice_caves",
         ],
         &[
-            41u16, 55u16, 47u16, 27u16, 15u16, 22u16, 21u16, 4u16, 9u16, 40u16, 37u16, 38u16,
-            39u16, 57u16, 49u16, 43u16, 44u16, 64u16, 63u16, 62u16, 65u16, 29u16, 51u16, 1u16,
-            0u16, 20u16, 66u16, 33u16, 5u16, 26u16, 48u16, 24u16, 28u16, 52u16, 34u16, 16u16,
-            31u16, 54u16,
+            42u16, 56u16, 48u16, 28u16, 15u16, 22u16, 21u16, 4u16, 9u16, 41u16, 38u16, 39u16,
+            40u16, 58u16, 50u16, 44u16, 45u16, 65u16, 64u16, 63u16, 66u16, 30u16, 52u16, 1u16,
+            0u16, 20u16, 67u16, 34u16, 5u16, 26u16, 49u16, 24u16, 29u16, 53u16, 35u16, 16u16,
+            32u16, 55u16, 27u16,
         ],
         "minecraft:stronghold_biased_to",
     );
@@ -32157,23 +32874,23 @@ pub mod WorldgenBiome {
             "mangrove_swamp",
         ],
         &[
-            12u16, 10u16, 14u16, 13u16, 23u16, 36u16, 6u16, 30u16, 60u16, 42u16, 25u16, 56u16,
-            32u16,
+            12u16, 10u16, 14u16, 13u16, 23u16, 37u16, 6u16, 31u16, 61u16, 43u16, 25u16, 57u16,
+            33u16,
         ],
         "minecraft:water_on_map_outlines",
     );
     pub const MINECRAFT_WITHOUT_WANDERING_TRADER_SPAWNS: Tag = (
         &["the_void"],
-        &[59u16],
+        &[60u16],
         "minecraft:without_wandering_trader_spawns",
     );
     pub const MINECRAFT_WITHOUT_ZOMBIE_SIEGES: Tag = (
         &["mushroom_fields"],
-        &[34u16],
+        &[35u16],
         "minecraft:without_zombie_sieges",
     );
 }
-static WORLDGENBIOME_TAGS: phf::Map<&'static str, &'static Tag> = phf::phf_map! { "c:hidden_from_locator_selection" => & WorldgenBiome :: C_HIDDEN_FROM_LOCATOR_SELECTION , "c:is_aquatic" => & WorldgenBiome :: C_IS_AQUATIC , "c:is_aquatic_icy" => & WorldgenBiome :: C_IS_AQUATIC_ICY , "c:is_badlands" => & WorldgenBiome :: C_IS_BADLANDS , "c:is_beach" => & WorldgenBiome :: C_IS_BEACH , "c:is_birch_forest" => & WorldgenBiome :: C_IS_BIRCH_FOREST , "c:is_cave" => & WorldgenBiome :: C_IS_CAVE , "c:is_cold" => & WorldgenBiome :: C_IS_COLD , "c:is_cold/end" => & WorldgenBiome :: C_IS_COLD_END , "c:is_cold/nether" => & WorldgenBiome :: C_IS_COLD_NETHER , "c:is_cold/overworld" => & WorldgenBiome :: C_IS_COLD_OVERWORLD , "c:is_dark_forest" => & WorldgenBiome :: C_IS_DARK_FOREST , "c:is_dead" => & WorldgenBiome :: C_IS_DEAD , "c:is_deep_ocean" => & WorldgenBiome :: C_IS_DEEP_OCEAN , "c:is_dense_vegetation" => & WorldgenBiome :: C_IS_DENSE_VEGETATION , "c:is_dense_vegetation/end" => & WorldgenBiome :: C_IS_DENSE_VEGETATION_END , "c:is_dense_vegetation/nether" => & WorldgenBiome :: C_IS_DENSE_VEGETATION_NETHER , "c:is_dense_vegetation/overworld" => & WorldgenBiome :: C_IS_DENSE_VEGETATION_OVERWORLD , "c:is_desert" => & WorldgenBiome :: C_IS_DESERT , "c:is_dry" => & WorldgenBiome :: C_IS_DRY , "c:is_dry/end" => & WorldgenBiome :: C_IS_DRY_END , "c:is_dry/nether" => & WorldgenBiome :: C_IS_DRY_NETHER , "c:is_dry/overworld" => & WorldgenBiome :: C_IS_DRY_OVERWORLD , "c:is_end" => & WorldgenBiome :: C_IS_END , "c:is_floral" => & WorldgenBiome :: C_IS_FLORAL , "c:is_flower_forest" => & WorldgenBiome :: C_IS_FLOWER_FOREST , "c:is_forest" => & WorldgenBiome :: C_IS_FOREST , "c:is_hill" => & WorldgenBiome :: C_IS_HILL , "c:is_hot" => & WorldgenBiome :: C_IS_HOT , "c:is_hot/end" => & WorldgenBiome :: C_IS_HOT_END , "c:is_hot/nether" => & WorldgenBiome :: C_IS_HOT_NETHER , "c:is_hot/overworld" => & WorldgenBiome :: C_IS_HOT_OVERWORLD , "c:is_icy" => & WorldgenBiome :: C_IS_ICY , "c:is_jungle" => & WorldgenBiome :: C_IS_JUNGLE , "c:is_lush" => & WorldgenBiome :: C_IS_LUSH , "c:is_magical" => & WorldgenBiome :: C_IS_MAGICAL , "c:is_mountain" => & WorldgenBiome :: C_IS_MOUNTAIN , "c:is_mountain/peak" => & WorldgenBiome :: C_IS_MOUNTAIN_PEAK , "c:is_mountain/slope" => & WorldgenBiome :: C_IS_MOUNTAIN_SLOPE , "c:is_mushroom" => & WorldgenBiome :: C_IS_MUSHROOM , "c:is_nether" => & WorldgenBiome :: C_IS_NETHER , "c:is_nether_forest" => & WorldgenBiome :: C_IS_NETHER_FOREST , "c:is_ocean" => & WorldgenBiome :: C_IS_OCEAN , "c:is_old_growth" => & WorldgenBiome :: C_IS_OLD_GROWTH , "c:is_outer_end_island" => & WorldgenBiome :: C_IS_OUTER_END_ISLAND , "c:is_overworld" => & WorldgenBiome :: C_IS_OVERWORLD , "c:is_plains" => & WorldgenBiome :: C_IS_PLAINS , "c:is_plateau" => & WorldgenBiome :: C_IS_PLATEAU , "c:is_rare" => & WorldgenBiome :: C_IS_RARE , "c:is_river" => & WorldgenBiome :: C_IS_RIVER , "c:is_sandy" => & WorldgenBiome :: C_IS_SANDY , "c:is_savanna" => & WorldgenBiome :: C_IS_SAVANNA , "c:is_shallow_ocean" => & WorldgenBiome :: C_IS_SHALLOW_OCEAN , "c:is_snowy" => & WorldgenBiome :: C_IS_SNOWY , "c:is_snowy_plains" => & WorldgenBiome :: C_IS_SNOWY_PLAINS , "c:is_sparse_vegetation" => & WorldgenBiome :: C_IS_SPARSE_VEGETATION , "c:is_sparse_vegetation/end" => & WorldgenBiome :: C_IS_SPARSE_VEGETATION_END , "c:is_sparse_vegetation/nether" => & WorldgenBiome :: C_IS_SPARSE_VEGETATION_NETHER , "c:is_sparse_vegetation/overworld" => & WorldgenBiome :: C_IS_SPARSE_VEGETATION_OVERWORLD , "c:is_spooky" => & WorldgenBiome :: C_IS_SPOOKY , "c:is_stony_shores" => & WorldgenBiome :: C_IS_STONY_SHORES , "c:is_swamp" => & WorldgenBiome :: C_IS_SWAMP , "c:is_taiga" => & WorldgenBiome :: C_IS_TAIGA , "c:is_temperate" => & WorldgenBiome :: C_IS_TEMPERATE , "c:is_temperate/end" => & WorldgenBiome :: C_IS_TEMPERATE_END , "c:is_temperate/nether" => & WorldgenBiome :: C_IS_TEMPERATE_NETHER , "c:is_temperate/overworld" => & WorldgenBiome :: C_IS_TEMPERATE_OVERWORLD , "c:is_tree/coniferous" => & WorldgenBiome :: C_IS_TREE_CONIFEROUS , "c:is_tree/deciduous" => & WorldgenBiome :: C_IS_TREE_DECIDUOUS , "c:is_tree/jungle" => & WorldgenBiome :: C_IS_TREE_JUNGLE , "c:is_tree/savanna" => & WorldgenBiome :: C_IS_TREE_SAVANNA , "c:is_underground" => & WorldgenBiome :: C_IS_UNDERGROUND , "c:is_void" => & WorldgenBiome :: C_IS_VOID , "c:is_wasteland" => & WorldgenBiome :: C_IS_WASTELAND , "c:is_wet" => & WorldgenBiome :: C_IS_WET , "c:is_wet/end" => & WorldgenBiome :: C_IS_WET_END , "c:is_wet/nether" => & WorldgenBiome :: C_IS_WET_NETHER , "c:is_wet/overworld" => & WorldgenBiome :: C_IS_WET_OVERWORLD , "c:is_windswept" => & WorldgenBiome :: C_IS_WINDSWEPT , "c:no_default_monsters" => & WorldgenBiome :: C_NO_DEFAULT_MONSTERS , "c:primary_wood_type" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE , "c:primary_wood_type/acacia" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_ACACIA , "c:primary_wood_type/bamboo" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_BAMBOO , "c:primary_wood_type/birch" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_BIRCH , "c:primary_wood_type/cherry" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_CHERRY , "c:primary_wood_type/crimson" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_CRIMSON , "c:primary_wood_type/dark_oak" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_DARK_OAK , "c:primary_wood_type/jungle" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_JUNGLE , "c:primary_wood_type/mangrove" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_MANGROVE , "c:primary_wood_type/oak" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_OAK , "c:primary_wood_type/pale_oak" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_PALE_OAK , "c:primary_wood_type/spruce" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_SPRUCE , "c:primary_wood_type/warped" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_WARPED , "minecraft:allows_surface_slime_spawns" => & WorldgenBiome :: MINECRAFT_ALLOWS_SURFACE_SLIME_SPAWNS , "minecraft:allows_tropical_fish_spawns_at_any_height" => & WorldgenBiome :: MINECRAFT_ALLOWS_TROPICAL_FISH_SPAWNS_AT_ANY_HEIGHT , "minecraft:has_structure/abandoned_camp_bamboo_jungle" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_BAMBOO_JUNGLE , "minecraft:has_structure/abandoned_camp_birch_forest" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_BIRCH_FOREST , "minecraft:has_structure/abandoned_camp_cherry_grove" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_CHERRY_GROVE , "minecraft:has_structure/abandoned_camp_dappled_forest" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_DAPPLED_FOREST , "minecraft:has_structure/abandoned_camp_flower_forest" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_FLOWER_FOREST , "minecraft:has_structure/abandoned_camp_forest" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_FOREST , "minecraft:has_structure/abandoned_camp_meadow" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_MEADOW , "minecraft:has_structure/abandoned_camp_old_growth_birch_forest" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_OLD_GROWTH_BIRCH_FOREST , "minecraft:has_structure/abandoned_camp_old_growth_pine_taiga" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_OLD_GROWTH_PINE_TAIGA , "minecraft:has_structure/abandoned_camp_old_growth_spruce_taiga" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_OLD_GROWTH_SPRUCE_TAIGA , "minecraft:has_structure/abandoned_camp_pale_garden" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_PALE_GARDEN , "minecraft:has_structure/abandoned_camp_savanna" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_SAVANNA , "minecraft:has_structure/abandoned_camp_snowy_taiga" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_SNOWY_TAIGA , "minecraft:has_structure/abandoned_camp_sparse_jungle" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_SPARSE_JUNGLE , "minecraft:has_structure/abandoned_camp_swamp" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_SWAMP , "minecraft:has_structure/abandoned_camp_taiga" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_TAIGA , "minecraft:has_structure/abandoned_camp_windswept_forest" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_WINDSWEPT_FOREST , "minecraft:has_structure/abandoned_camp_wooded_badlands" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_WOODED_BADLANDS , "minecraft:has_structure/ancient_city" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ANCIENT_CITY , "minecraft:has_structure/bastion_remnant" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_BASTION_REMNANT , "minecraft:has_structure/buried_treasure" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_BURIED_TREASURE , "minecraft:has_structure/desert_pyramid" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_DESERT_PYRAMID , "minecraft:has_structure/end_city" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_END_CITY , "minecraft:has_structure/igloo" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_IGLOO , "minecraft:has_structure/jungle_temple" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_JUNGLE_TEMPLE , "minecraft:has_structure/mineshaft" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_MINESHAFT , "minecraft:has_structure/mineshaft_mesa" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_MINESHAFT_MESA , "minecraft:has_structure/nether_fortress" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_NETHER_FORTRESS , "minecraft:has_structure/nether_fossil" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_NETHER_FOSSIL , "minecraft:has_structure/ocean_monument" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_OCEAN_MONUMENT , "minecraft:has_structure/ocean_ruin_cold" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_OCEAN_RUIN_COLD , "minecraft:has_structure/ocean_ruin_warm" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_OCEAN_RUIN_WARM , "minecraft:has_structure/pillager_outpost" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_PILLAGER_OUTPOST , "minecraft:has_structure/ruined_portal_desert" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_DESERT , "minecraft:has_structure/ruined_portal_jungle" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_JUNGLE , "minecraft:has_structure/ruined_portal_mountain" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_MOUNTAIN , "minecraft:has_structure/ruined_portal_nether" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_NETHER , "minecraft:has_structure/ruined_portal_ocean" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_OCEAN , "minecraft:has_structure/ruined_portal_standard" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_STANDARD , "minecraft:has_structure/ruined_portal_swamp" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_SWAMP , "minecraft:has_structure/shipwreck" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_SHIPWRECK , "minecraft:has_structure/shipwreck_beached" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_SHIPWRECK_BEACHED , "minecraft:has_structure/stronghold" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_STRONGHOLD , "minecraft:has_structure/swamp_hut" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_SWAMP_HUT , "minecraft:has_structure/trail_ruins" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_TRAIL_RUINS , "minecraft:has_structure/trial_chambers" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_TRIAL_CHAMBERS , "minecraft:has_structure/village_desert" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_VILLAGE_DESERT , "minecraft:has_structure/village_plains" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_VILLAGE_PLAINS , "minecraft:has_structure/village_savanna" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_VILLAGE_SAVANNA , "minecraft:has_structure/village_snowy" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_VILLAGE_SNOWY , "minecraft:has_structure/village_taiga" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_VILLAGE_TAIGA , "minecraft:has_structure/woodland_mansion" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_WOODLAND_MANSION , "minecraft:is_badlands" => & WorldgenBiome :: MINECRAFT_IS_BADLANDS , "minecraft:is_beach" => & WorldgenBiome :: MINECRAFT_IS_BEACH , "minecraft:is_deep_ocean" => & WorldgenBiome :: MINECRAFT_IS_DEEP_OCEAN , "minecraft:is_end" => & WorldgenBiome :: MINECRAFT_IS_END , "minecraft:is_forest" => & WorldgenBiome :: MINECRAFT_IS_FOREST , "minecraft:is_hill" => & WorldgenBiome :: MINECRAFT_IS_HILL , "minecraft:is_jungle" => & WorldgenBiome :: MINECRAFT_IS_JUNGLE , "minecraft:is_mountain" => & WorldgenBiome :: MINECRAFT_IS_MOUNTAIN , "minecraft:is_nether" => & WorldgenBiome :: MINECRAFT_IS_NETHER , "minecraft:is_ocean" => & WorldgenBiome :: MINECRAFT_IS_OCEAN , "minecraft:is_overworld" => & WorldgenBiome :: MINECRAFT_IS_OVERWORLD , "minecraft:is_river" => & WorldgenBiome :: MINECRAFT_IS_RIVER , "minecraft:is_savanna" => & WorldgenBiome :: MINECRAFT_IS_SAVANNA , "minecraft:is_taiga" => & WorldgenBiome :: MINECRAFT_IS_TAIGA , "minecraft:mineshaft_blocking" => & WorldgenBiome :: MINECRAFT_MINESHAFT_BLOCKING , "minecraft:more_frequent_drowned_spawns" => & WorldgenBiome :: MINECRAFT_MORE_FREQUENT_DROWNED_SPAWNS , "minecraft:polar_bears_spawn_on_alternate_blocks" => & WorldgenBiome :: MINECRAFT_POLAR_BEARS_SPAWN_ON_ALTERNATE_BLOCKS , "minecraft:produces_corals_from_bonemeal" => & WorldgenBiome :: MINECRAFT_PRODUCES_CORALS_FROM_BONEMEAL , "minecraft:reduce_water_ambient_spawns" => & WorldgenBiome :: MINECRAFT_REDUCE_WATER_AMBIENT_SPAWNS , "minecraft:required_ocean_monument_surrounding" => & WorldgenBiome :: MINECRAFT_REQUIRED_OCEAN_MONUMENT_SURROUNDING , "minecraft:spawns_cold_variant_farm_animals" => & WorldgenBiome :: MINECRAFT_SPAWNS_COLD_VARIANT_FARM_ANIMALS , "minecraft:spawns_cold_variant_frogs" => & WorldgenBiome :: MINECRAFT_SPAWNS_COLD_VARIANT_FROGS , "minecraft:spawns_coral_variant_zombie_nautilus" => & WorldgenBiome :: MINECRAFT_SPAWNS_CORAL_VARIANT_ZOMBIE_NAUTILUS , "minecraft:spawns_gold_rabbits" => & WorldgenBiome :: MINECRAFT_SPAWNS_GOLD_RABBITS , "minecraft:spawns_snow_foxes" => & WorldgenBiome :: MINECRAFT_SPAWNS_SNOW_FOXES , "minecraft:spawns_warm_variant_farm_animals" => & WorldgenBiome :: MINECRAFT_SPAWNS_WARM_VARIANT_FARM_ANIMALS , "minecraft:spawns_warm_variant_frogs" => & WorldgenBiome :: MINECRAFT_SPAWNS_WARM_VARIANT_FROGS , "minecraft:spawns_white_rabbits" => & WorldgenBiome :: MINECRAFT_SPAWNS_WHITE_RABBITS , "minecraft:stronghold_biased_to" => & WorldgenBiome :: MINECRAFT_STRONGHOLD_BIASED_TO , "minecraft:water_on_map_outlines" => & WorldgenBiome :: MINECRAFT_WATER_ON_MAP_OUTLINES , "minecraft:without_wandering_trader_spawns" => & WorldgenBiome :: MINECRAFT_WITHOUT_WANDERING_TRADER_SPAWNS , "minecraft:without_zombie_sieges" => & WorldgenBiome :: MINECRAFT_WITHOUT_ZOMBIE_SIEGES };
+static WORLDGENBIOME_TAGS: phf::Map<&'static str, &'static Tag> = phf::phf_map! { "c:hidden_from_locator_selection" => & WorldgenBiome :: C_HIDDEN_FROM_LOCATOR_SELECTION , "c:is_aquatic" => & WorldgenBiome :: C_IS_AQUATIC , "c:is_aquatic_icy" => & WorldgenBiome :: C_IS_AQUATIC_ICY , "c:is_badlands" => & WorldgenBiome :: C_IS_BADLANDS , "c:is_beach" => & WorldgenBiome :: C_IS_BEACH , "c:is_birch_forest" => & WorldgenBiome :: C_IS_BIRCH_FOREST , "c:is_cave" => & WorldgenBiome :: C_IS_CAVE , "c:is_cold" => & WorldgenBiome :: C_IS_COLD , "c:is_cold/end" => & WorldgenBiome :: C_IS_COLD_END , "c:is_cold/nether" => & WorldgenBiome :: C_IS_COLD_NETHER , "c:is_cold/overworld" => & WorldgenBiome :: C_IS_COLD_OVERWORLD , "c:is_dark_forest" => & WorldgenBiome :: C_IS_DARK_FOREST , "c:is_dead" => & WorldgenBiome :: C_IS_DEAD , "c:is_deep_ocean" => & WorldgenBiome :: C_IS_DEEP_OCEAN , "c:is_dense_vegetation" => & WorldgenBiome :: C_IS_DENSE_VEGETATION , "c:is_dense_vegetation/end" => & WorldgenBiome :: C_IS_DENSE_VEGETATION_END , "c:is_dense_vegetation/nether" => & WorldgenBiome :: C_IS_DENSE_VEGETATION_NETHER , "c:is_dense_vegetation/overworld" => & WorldgenBiome :: C_IS_DENSE_VEGETATION_OVERWORLD , "c:is_desert" => & WorldgenBiome :: C_IS_DESERT , "c:is_dry" => & WorldgenBiome :: C_IS_DRY , "c:is_dry/end" => & WorldgenBiome :: C_IS_DRY_END , "c:is_dry/nether" => & WorldgenBiome :: C_IS_DRY_NETHER , "c:is_dry/overworld" => & WorldgenBiome :: C_IS_DRY_OVERWORLD , "c:is_end" => & WorldgenBiome :: C_IS_END , "c:is_floral" => & WorldgenBiome :: C_IS_FLORAL , "c:is_flower_forest" => & WorldgenBiome :: C_IS_FLOWER_FOREST , "c:is_forest" => & WorldgenBiome :: C_IS_FOREST , "c:is_hill" => & WorldgenBiome :: C_IS_HILL , "c:is_hot" => & WorldgenBiome :: C_IS_HOT , "c:is_hot/end" => & WorldgenBiome :: C_IS_HOT_END , "c:is_hot/nether" => & WorldgenBiome :: C_IS_HOT_NETHER , "c:is_hot/overworld" => & WorldgenBiome :: C_IS_HOT_OVERWORLD , "c:is_icy" => & WorldgenBiome :: C_IS_ICY , "c:is_jungle" => & WorldgenBiome :: C_IS_JUNGLE , "c:is_lush" => & WorldgenBiome :: C_IS_LUSH , "c:is_magical" => & WorldgenBiome :: C_IS_MAGICAL , "c:is_mountain" => & WorldgenBiome :: C_IS_MOUNTAIN , "c:is_mountain/peak" => & WorldgenBiome :: C_IS_MOUNTAIN_PEAK , "c:is_mountain/slope" => & WorldgenBiome :: C_IS_MOUNTAIN_SLOPE , "c:is_mushroom" => & WorldgenBiome :: C_IS_MUSHROOM , "c:is_nether" => & WorldgenBiome :: C_IS_NETHER , "c:is_nether_forest" => & WorldgenBiome :: C_IS_NETHER_FOREST , "c:is_ocean" => & WorldgenBiome :: C_IS_OCEAN , "c:is_old_growth" => & WorldgenBiome :: C_IS_OLD_GROWTH , "c:is_outer_end_island" => & WorldgenBiome :: C_IS_OUTER_END_ISLAND , "c:is_overworld" => & WorldgenBiome :: C_IS_OVERWORLD , "c:is_plains" => & WorldgenBiome :: C_IS_PLAINS , "c:is_plateau" => & WorldgenBiome :: C_IS_PLATEAU , "c:is_rare" => & WorldgenBiome :: C_IS_RARE , "c:is_river" => & WorldgenBiome :: C_IS_RIVER , "c:is_sandy" => & WorldgenBiome :: C_IS_SANDY , "c:is_savanna" => & WorldgenBiome :: C_IS_SAVANNA , "c:is_shallow_ocean" => & WorldgenBiome :: C_IS_SHALLOW_OCEAN , "c:is_snowy" => & WorldgenBiome :: C_IS_SNOWY , "c:is_snowy_plains" => & WorldgenBiome :: C_IS_SNOWY_PLAINS , "c:is_sparse_vegetation" => & WorldgenBiome :: C_IS_SPARSE_VEGETATION , "c:is_sparse_vegetation/end" => & WorldgenBiome :: C_IS_SPARSE_VEGETATION_END , "c:is_sparse_vegetation/nether" => & WorldgenBiome :: C_IS_SPARSE_VEGETATION_NETHER , "c:is_sparse_vegetation/overworld" => & WorldgenBiome :: C_IS_SPARSE_VEGETATION_OVERWORLD , "c:is_spooky" => & WorldgenBiome :: C_IS_SPOOKY , "c:is_stony_shores" => & WorldgenBiome :: C_IS_STONY_SHORES , "c:is_swamp" => & WorldgenBiome :: C_IS_SWAMP , "c:is_taiga" => & WorldgenBiome :: C_IS_TAIGA , "c:is_temperate" => & WorldgenBiome :: C_IS_TEMPERATE , "c:is_temperate/end" => & WorldgenBiome :: C_IS_TEMPERATE_END , "c:is_temperate/nether" => & WorldgenBiome :: C_IS_TEMPERATE_NETHER , "c:is_temperate/overworld" => & WorldgenBiome :: C_IS_TEMPERATE_OVERWORLD , "c:is_tree/coniferous" => & WorldgenBiome :: C_IS_TREE_CONIFEROUS , "c:is_tree/deciduous" => & WorldgenBiome :: C_IS_TREE_DECIDUOUS , "c:is_tree/jungle" => & WorldgenBiome :: C_IS_TREE_JUNGLE , "c:is_tree/savanna" => & WorldgenBiome :: C_IS_TREE_SAVANNA , "c:is_underground" => & WorldgenBiome :: C_IS_UNDERGROUND , "c:is_void" => & WorldgenBiome :: C_IS_VOID , "c:is_wasteland" => & WorldgenBiome :: C_IS_WASTELAND , "c:is_wet" => & WorldgenBiome :: C_IS_WET , "c:is_wet/end" => & WorldgenBiome :: C_IS_WET_END , "c:is_wet/nether" => & WorldgenBiome :: C_IS_WET_NETHER , "c:is_wet/overworld" => & WorldgenBiome :: C_IS_WET_OVERWORLD , "c:is_windswept" => & WorldgenBiome :: C_IS_WINDSWEPT , "c:no_default_monsters" => & WorldgenBiome :: C_NO_DEFAULT_MONSTERS , "c:primary_wood_type" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE , "c:primary_wood_type/acacia" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_ACACIA , "c:primary_wood_type/bamboo" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_BAMBOO , "c:primary_wood_type/birch" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_BIRCH , "c:primary_wood_type/cherry" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_CHERRY , "c:primary_wood_type/crimson" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_CRIMSON , "c:primary_wood_type/dark_oak" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_DARK_OAK , "c:primary_wood_type/jungle" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_JUNGLE , "c:primary_wood_type/mangrove" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_MANGROVE , "c:primary_wood_type/oak" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_OAK , "c:primary_wood_type/pale_oak" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_PALE_OAK , "c:primary_wood_type/spruce" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_SPRUCE , "c:primary_wood_type/warped" => & WorldgenBiome :: C_PRIMARY_WOOD_TYPE_WARPED , "minecraft:allows_surface_slime_spawns" => & WorldgenBiome :: MINECRAFT_ALLOWS_SURFACE_SLIME_SPAWNS , "minecraft:allows_tropical_fish_spawns_at_any_height" => & WorldgenBiome :: MINECRAFT_ALLOWS_TROPICAL_FISH_SPAWNS_AT_ANY_HEIGHT , "minecraft:generated_in_below_zero_retrogen" => & WorldgenBiome :: MINECRAFT_GENERATED_IN_BELOW_ZERO_RETROGEN , "minecraft:has_structure/abandoned_camp_bamboo_jungle" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_BAMBOO_JUNGLE , "minecraft:has_structure/abandoned_camp_birch_forest" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_BIRCH_FOREST , "minecraft:has_structure/abandoned_camp_cherry_grove" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_CHERRY_GROVE , "minecraft:has_structure/abandoned_camp_dappled_forest" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_DAPPLED_FOREST , "minecraft:has_structure/abandoned_camp_flower_forest" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_FLOWER_FOREST , "minecraft:has_structure/abandoned_camp_forest" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_FOREST , "minecraft:has_structure/abandoned_camp_meadow" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_MEADOW , "minecraft:has_structure/abandoned_camp_old_growth_birch_forest" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_OLD_GROWTH_BIRCH_FOREST , "minecraft:has_structure/abandoned_camp_old_growth_pine_taiga" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_OLD_GROWTH_PINE_TAIGA , "minecraft:has_structure/abandoned_camp_old_growth_spruce_taiga" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_OLD_GROWTH_SPRUCE_TAIGA , "minecraft:has_structure/abandoned_camp_pale_garden" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_PALE_GARDEN , "minecraft:has_structure/abandoned_camp_savanna" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_SAVANNA , "minecraft:has_structure/abandoned_camp_snowy_taiga" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_SNOWY_TAIGA , "minecraft:has_structure/abandoned_camp_sparse_jungle" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_SPARSE_JUNGLE , "minecraft:has_structure/abandoned_camp_swamp" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_SWAMP , "minecraft:has_structure/abandoned_camp_taiga" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_TAIGA , "minecraft:has_structure/abandoned_camp_windswept_forest" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_WINDSWEPT_FOREST , "minecraft:has_structure/abandoned_camp_wooded_badlands" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ABANDONED_CAMP_WOODED_BADLANDS , "minecraft:has_structure/ancient_city" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_ANCIENT_CITY , "minecraft:has_structure/bastion_remnant" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_BASTION_REMNANT , "minecraft:has_structure/buried_treasure" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_BURIED_TREASURE , "minecraft:has_structure/desert_pyramid" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_DESERT_PYRAMID , "minecraft:has_structure/end_city" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_END_CITY , "minecraft:has_structure/igloo" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_IGLOO , "minecraft:has_structure/jungle_temple" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_JUNGLE_TEMPLE , "minecraft:has_structure/mineshaft" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_MINESHAFT , "minecraft:has_structure/mineshaft_mesa" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_MINESHAFT_MESA , "minecraft:has_structure/nether_fortress" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_NETHER_FORTRESS , "minecraft:has_structure/nether_fossil" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_NETHER_FOSSIL , "minecraft:has_structure/ocean_monument" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_OCEAN_MONUMENT , "minecraft:has_structure/ocean_ruin_cold" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_OCEAN_RUIN_COLD , "minecraft:has_structure/ocean_ruin_warm" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_OCEAN_RUIN_WARM , "minecraft:has_structure/pillager_outpost" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_PILLAGER_OUTPOST , "minecraft:has_structure/ruined_portal_desert" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_DESERT , "minecraft:has_structure/ruined_portal_jungle" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_JUNGLE , "minecraft:has_structure/ruined_portal_mountain" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_MOUNTAIN , "minecraft:has_structure/ruined_portal_nether" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_NETHER , "minecraft:has_structure/ruined_portal_ocean" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_OCEAN , "minecraft:has_structure/ruined_portal_standard" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_STANDARD , "minecraft:has_structure/ruined_portal_swamp" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_RUINED_PORTAL_SWAMP , "minecraft:has_structure/shipwreck" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_SHIPWRECK , "minecraft:has_structure/shipwreck_beached" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_SHIPWRECK_BEACHED , "minecraft:has_structure/stronghold" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_STRONGHOLD , "minecraft:has_structure/swamp_hut" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_SWAMP_HUT , "minecraft:has_structure/trail_ruins" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_TRAIL_RUINS , "minecraft:has_structure/trial_chambers" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_TRIAL_CHAMBERS , "minecraft:has_structure/village_desert" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_VILLAGE_DESERT , "minecraft:has_structure/village_plains" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_VILLAGE_PLAINS , "minecraft:has_structure/village_savanna" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_VILLAGE_SAVANNA , "minecraft:has_structure/village_snowy" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_VILLAGE_SNOWY , "minecraft:has_structure/village_taiga" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_VILLAGE_TAIGA , "minecraft:has_structure/woodland_mansion" => & WorldgenBiome :: MINECRAFT_HAS_STRUCTURE_WOODLAND_MANSION , "minecraft:is_badlands" => & WorldgenBiome :: MINECRAFT_IS_BADLANDS , "minecraft:is_beach" => & WorldgenBiome :: MINECRAFT_IS_BEACH , "minecraft:is_cave" => & WorldgenBiome :: MINECRAFT_IS_CAVE , "minecraft:is_deep_ocean" => & WorldgenBiome :: MINECRAFT_IS_DEEP_OCEAN , "minecraft:is_end" => & WorldgenBiome :: MINECRAFT_IS_END , "minecraft:is_forest" => & WorldgenBiome :: MINECRAFT_IS_FOREST , "minecraft:is_hill" => & WorldgenBiome :: MINECRAFT_IS_HILL , "minecraft:is_jungle" => & WorldgenBiome :: MINECRAFT_IS_JUNGLE , "minecraft:is_mountain" => & WorldgenBiome :: MINECRAFT_IS_MOUNTAIN , "minecraft:is_nether" => & WorldgenBiome :: MINECRAFT_IS_NETHER , "minecraft:is_ocean" => & WorldgenBiome :: MINECRAFT_IS_OCEAN , "minecraft:is_overworld" => & WorldgenBiome :: MINECRAFT_IS_OVERWORLD , "minecraft:is_river" => & WorldgenBiome :: MINECRAFT_IS_RIVER , "minecraft:is_savanna" => & WorldgenBiome :: MINECRAFT_IS_SAVANNA , "minecraft:is_taiga" => & WorldgenBiome :: MINECRAFT_IS_TAIGA , "minecraft:mineshaft_blocking" => & WorldgenBiome :: MINECRAFT_MINESHAFT_BLOCKING , "minecraft:more_frequent_drowned_spawns" => & WorldgenBiome :: MINECRAFT_MORE_FREQUENT_DROWNED_SPAWNS , "minecraft:polar_bears_spawn_on_alternate_blocks" => & WorldgenBiome :: MINECRAFT_POLAR_BEARS_SPAWN_ON_ALTERNATE_BLOCKS , "minecraft:produces_corals_from_bonemeal" => & WorldgenBiome :: MINECRAFT_PRODUCES_CORALS_FROM_BONEMEAL , "minecraft:reduce_water_ambient_spawns" => & WorldgenBiome :: MINECRAFT_REDUCE_WATER_AMBIENT_SPAWNS , "minecraft:required_ocean_monument_surrounding" => & WorldgenBiome :: MINECRAFT_REQUIRED_OCEAN_MONUMENT_SURROUNDING , "minecraft:spawns_cold_variant_farm_animals" => & WorldgenBiome :: MINECRAFT_SPAWNS_COLD_VARIANT_FARM_ANIMALS , "minecraft:spawns_cold_variant_frogs" => & WorldgenBiome :: MINECRAFT_SPAWNS_COLD_VARIANT_FROGS , "minecraft:spawns_cold_variants_underground" => & WorldgenBiome :: MINECRAFT_SPAWNS_COLD_VARIANTS_UNDERGROUND , "minecraft:spawns_coral_variant_zombie_nautilus" => & WorldgenBiome :: MINECRAFT_SPAWNS_CORAL_VARIANT_ZOMBIE_NAUTILUS , "minecraft:spawns_gold_rabbits" => & WorldgenBiome :: MINECRAFT_SPAWNS_GOLD_RABBITS , "minecraft:spawns_snow_foxes" => & WorldgenBiome :: MINECRAFT_SPAWNS_SNOW_FOXES , "minecraft:spawns_warm_variant_farm_animals" => & WorldgenBiome :: MINECRAFT_SPAWNS_WARM_VARIANT_FARM_ANIMALS , "minecraft:spawns_warm_variant_frogs" => & WorldgenBiome :: MINECRAFT_SPAWNS_WARM_VARIANT_FROGS , "minecraft:spawns_white_rabbits" => & WorldgenBiome :: MINECRAFT_SPAWNS_WHITE_RABBITS , "minecraft:stronghold_biased_to" => & WorldgenBiome :: MINECRAFT_STRONGHOLD_BIASED_TO , "minecraft:water_on_map_outlines" => & WorldgenBiome :: MINECRAFT_WATER_ON_MAP_OUTLINES , "minecraft:without_wandering_trader_spawns" => & WorldgenBiome :: MINECRAFT_WITHOUT_WANDERING_TRADER_SPAWNS , "minecraft:without_zombie_sieges" => & WorldgenBiome :: MINECRAFT_WITHOUT_ZOMBIE_SIEGES };
 #[allow(non_snake_case)]
 pub mod WorldgenConfiguredFeature {
     use super::Tag;
@@ -32434,6 +33151,7 @@ pub const fn get_latest_map(key: RegistryKey) -> &'static phf::Map<&'static str,
     match key {
         RegistryKey::BannerPattern => &BANNERPATTERN_TAGS,
         RegistryKey::Block => &BLOCK_TAGS,
+        RegistryKey::BlockSoundSet => &BLOCKSOUNDSET_TAGS,
         RegistryKey::DamageType => &DAMAGETYPE_TAGS,
         RegistryKey::Dialog => &DIALOG_TAGS,
         RegistryKey::Enchantment => &ENCHANTMENT_TAGS,

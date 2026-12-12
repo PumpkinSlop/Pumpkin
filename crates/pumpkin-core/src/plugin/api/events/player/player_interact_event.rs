@@ -2,8 +2,9 @@ use std::sync::Arc;
 
 use crate::entity::player::Player;
 use crate::world::World;
-use pumpkin_data::Block;
+use pumpkin_data::{Block, BlockDirection};
 use pumpkin_macros::{Event, cancellable};
+use pumpkin_util::Hand;
 use pumpkin_util::math::position::BlockPos;
 
 use super::PlayerEvent;
@@ -27,6 +28,12 @@ pub struct PlayerInteractEvent {
 
     /// The position of the block that was clicked, if any.
     pub clicked_pos: Option<BlockPos>,
+
+    /// The block face that was clicked, if any.
+    pub clicked_face: Option<BlockDirection>,
+
+    /// The hand used to perform the interaction.
+    pub hand: Hand,
 
     /// The block that was interacted with.
     pub block: &'static Block,
@@ -52,6 +59,8 @@ impl PlayerInteractEvent {
         block: &'static Block,
         clicked_pos: Option<BlockPos>,
         world: Arc<World>,
+        clicked_face: Option<BlockDirection>,
+        hand: Hand,
     ) -> Self {
         Self {
             player: Arc::clone(player),
@@ -59,6 +68,8 @@ impl PlayerInteractEvent {
             action,
             block,
             clicked_pos,
+            clicked_face,
+            hand,
             cancelled: false,
         }
     }
