@@ -20,9 +20,6 @@ pub struct BlockBreakEvent {
     /// The player who is breaking the block, if applicable.
     pub player: Option<Arc<Player>>,
 
-    /// The world the block is being broken in.
-    pub world: Arc<World>,
-
     /// The block that is being broken.
     pub block: &'static Block,
 
@@ -57,12 +54,10 @@ impl BlockBreakEvent {
         block_position: BlockPos,
         exp: u32,
         drop: bool,
-        world: Arc<World>,
     ) -> Self {
         Self {
             world,
             player,
-            world,
             block,
             block_position,
             exp,

@@ -6788,7 +6788,6 @@ impl World {
             *position,
             0,
             !flags.contains(BlockFlags::SKIP_DROPS),
-            Arc::clone(self),
         );
         if let Some(server) = self.server.upgrade() {
             event = server.plugin_manager.fire_blocking(&server, event);

@@ -13,8 +13,8 @@ use crate::pumpkin::plugin::{
     },
     item_stack::ItemStack as WitHostItemStack,
 };
-use pumpkin_data::BlockDirection;
 use crate::state::{InventoryProvider, PluginHostState};
+use pumpkin_data::BlockDirection;
 use pumpkin_inventory::player::player_inventory::PlayerInventory;
 use pumpkin_inventory::{Clearable, Inventory};
 use pumpkin_protocol::codec::item_stack_seralizer::ItemStackSerializer;
