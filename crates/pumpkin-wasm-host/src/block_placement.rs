@@ -4,7 +4,7 @@ use crate::pumpkin::plugin::block_placement::{
 use pumpkin_core::plugin::permissions;
 use pumpkin_data::Block;
 use pumpkin_data::block_registry::{PlacementRule, PlacementSource};
-use pumpkin_wasm_host_common::state::PluginHostState;
+use crate::state::PluginHostState;
 use tracing::info;
 
 fn from_wit_source(source: WitPlacementSource) -> PlacementSource {

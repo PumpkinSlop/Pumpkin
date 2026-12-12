@@ -8,7 +8,7 @@ use crate::{pumpkin, run_blocking};
 use pumpkin_core::plugin::resource_pack::{
     add_asset, pack_url, plugin_packs, sha1_hex, store_hashed_assets, zip_assets,
 };
-use pumpkin_wasm_host_common::state::PluginHostState;
+use crate::state::PluginHostState;
 use std::collections::BTreeMap;
 use wasmtime::component::{Accessor, HasSelf, Resource};
 

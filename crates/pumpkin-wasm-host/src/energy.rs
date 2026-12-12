@@ -3,7 +3,7 @@ use crate::pumpkin::plugin::energy::{Host, Storage as WitStorage};
 use crate::pumpkin::plugin::world::World;
 use pumpkin_core::plugin::energy::{self, Storage, with_energy};
 use pumpkin_util::math::position::BlockPos;
-use pumpkin_wasm_host_common::state::PluginHostState;
+use crate::state::PluginHostState;
 use wasmtime::component::Resource;
 
 const fn from_wit_pos(pos: WitBlockPos) -> BlockPos {

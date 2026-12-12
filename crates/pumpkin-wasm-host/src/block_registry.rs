@@ -2,7 +2,7 @@ use crate::pumpkin::plugin::block_registry::{
     FallbackKind as WitFallbackKind, Host, PluginBlockState as WitPluginBlockState,
 };
 use pumpkin_core::plugin::block_registry::{FallbackKind, PluginBlockState, with_plugin_blocks};
-use pumpkin_wasm_host_common::state::PluginHostState;
+use crate::state::PluginHostState;
 
 const fn from_wit_kind(kind: WitFallbackKind) -> FallbackKind {
     match kind {

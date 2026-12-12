@@ -1,7 +1,7 @@
 use crate::pumpkin::plugin::{config_phase::Host, uuid::Uuid};
 use crate::uuid::UuidExt;
 use pumpkin_core::plugin::config_phase;
-use pumpkin_wasm_host_common::state::PluginHostState;
+use crate::state::PluginHostState;
 
 impl Host for PluginHostState {
     fn hold(&mut self, player_uuid: Uuid) -> wasmtime::Result<Result<(), String>> {

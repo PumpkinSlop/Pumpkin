@@ -8,7 +8,7 @@ use pumpkin_data::item::Item;
 use pumpkin_data::item_registry::ItemRegistration;
 use pumpkin_data::tag::RegistryKey;
 use pumpkin_protocol::codec::data_component::deserialize;
-use pumpkin_wasm_host_common::state::PluginHostState;
+use crate::state::PluginHostState;
 use tracing::{info, warn};
 
 fn to_wit_entry(item: &Item) -> WitItemEntry {

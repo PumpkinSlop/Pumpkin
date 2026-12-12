@@ -12,7 +12,7 @@ use pumpkin_data::block_registry::{
 };
 use pumpkin_data::item::Item;
 use pumpkin_data::{Block, BlockDirection, BlockId};
-use pumpkin_wasm_host_common::state::PluginHostState;
+use crate::state::PluginHostState;
 use tracing::info;
 
 const fn from_wit_direction(direction: WitConnectDirection) -> BlockDirection {
