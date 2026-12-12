@@ -1,9 +1,9 @@
 use crate::pumpkin::plugin::common::BlockPos as WitBlockPos;
 use crate::pumpkin::plugin::energy::{Host, Storage as WitStorage};
 use crate::pumpkin::plugin::world::World;
+use crate::state::PluginHostState;
 use pumpkin_core::plugin::energy::{self, Storage, with_energy};
 use pumpkin_util::math::position::BlockPos;
-use crate::state::PluginHostState;
 use wasmtime::component::Resource;
 
 const fn from_wit_pos(pos: WitBlockPos) -> BlockPos {

@@ -1,6 +1,6 @@
 use crate::pumpkin::plugin::plugin_block_entity::Host;
-use pumpkin_core::plugin::block_entity::with_plugin_block_entities;
 use crate::state::PluginHostState;
+use pumpkin_core::plugin::block_entity::with_plugin_block_entities;
 
 impl Host for PluginHostState {
     fn register_type(

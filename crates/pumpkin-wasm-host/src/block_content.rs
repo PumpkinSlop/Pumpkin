@@ -5,6 +5,7 @@ use crate::pumpkin::plugin::block_content::{
     ConnectTarget as WitConnectTarget, Host, PropertyKind as WitPropertyKind,
     PropertyValue as WitPropertyValue,
 };
+use crate::state::PluginHostState;
 use pumpkin_core::plugin::permissions;
 use pumpkin_data::block_registry::{
     BlockDrops, BlockRegistration, ConnectRule, ConnectTarget, PropertyDefinition, PropertyKind,
@@ -12,7 +13,6 @@ use pumpkin_data::block_registry::{
 };
 use pumpkin_data::item::Item;
 use pumpkin_data::{Block, BlockDirection, BlockId};
-use crate::state::PluginHostState;
 use tracing::info;
 
 const fn from_wit_direction(direction: WitConnectDirection) -> BlockDirection {

@@ -2,13 +2,13 @@ use crate::item_stack::from_wit_data_component;
 use crate::pumpkin::plugin::item_content::{
     Host, ItemDefinition as WitItemDefinition, ItemEntry as WitItemEntry,
 };
+use crate::state::PluginHostState;
 use pumpkin_core::plugin::permissions;
 use pumpkin_data::dynamic_tag;
 use pumpkin_data::item::Item;
 use pumpkin_data::item_registry::ItemRegistration;
 use pumpkin_data::tag::RegistryKey;
 use pumpkin_protocol::codec::data_component::deserialize;
-use crate::state::PluginHostState;
 use tracing::{info, warn};
 
 fn to_wit_entry(item: &Item) -> WitItemEntry {

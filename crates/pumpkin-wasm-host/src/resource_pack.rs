@@ -3,12 +3,12 @@ use crate::pumpkin::plugin::resource_pack::{
     BuiltPack as WitBuiltPack, HashedAsset as WitHashedAsset, Host, HostPackBuilder,
     HostPackBuilderWithStore, PackBuilder as WitPackBuilder,
 };
+use crate::state::PluginHostState;
 use crate::uuid::UuidExt;
 use crate::{pumpkin, run_blocking};
 use pumpkin_core::plugin::resource_pack::{
     add_asset, pack_url, plugin_packs, sha1_hex, store_hashed_assets, zip_assets,
 };
-use crate::state::PluginHostState;
 use std::collections::BTreeMap;
 use wasmtime::component::{Accessor, HasSelf, Resource};
 

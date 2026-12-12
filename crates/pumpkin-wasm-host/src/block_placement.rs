@@ -1,10 +1,10 @@
 use crate::pumpkin::plugin::block_placement::{
     Host, PlacementRule as WitPlacementRule, PlacementSource as WitPlacementSource,
 };
+use crate::state::PluginHostState;
 use pumpkin_core::plugin::permissions;
 use pumpkin_data::Block;
 use pumpkin_data::block_registry::{PlacementRule, PlacementSource};
-use crate::state::PluginHostState;
 use tracing::info;
 
 fn from_wit_source(source: WitPlacementSource) -> PlacementSource {

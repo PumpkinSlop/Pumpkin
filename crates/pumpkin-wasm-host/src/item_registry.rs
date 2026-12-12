@@ -1,6 +1,6 @@
 use crate::pumpkin::plugin::item_registry::{Host, PluginItem as WitPluginItem};
-use pumpkin_core::plugin::item_registry::with_plugin_items;
 use crate::state::PluginHostState;
+use pumpkin_core::plugin::item_registry::with_plugin_items;
 
 fn to_wit_item(item: pumpkin_core::plugin::item_registry::PluginItem) -> WitPluginItem {
     WitPluginItem {
