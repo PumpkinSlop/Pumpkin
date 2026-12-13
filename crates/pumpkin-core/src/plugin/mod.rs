@@ -2259,22 +2259,28 @@ impl PluginManager {
     }
 
     /// Like [`Self::register_dyn`], but skipped once `accept` returns `false`.
+    ///
+    /// Handlers are kept sorted by [`EventPriority`] (Highest first, Lowest last) and run in
+    /// that order, with registration order inside one priority. This holds for blocking and
+    /// non-blocking handlers and for every registration path (native and wasm).
     pub(crate) fn register_dyn_if(
         &self,
         event_type: &'static str,
         handler: &Arc<dyn DynEventHandler>,
         accept: impl Fn() -> bool,
     ) {
+        let priority = handler.get_priority().clone();
         self.handlers.rcu(|handlers| {
             // Checked per attempt: an rcu that lost to the unload sweep sees the change on retry
             if !accept() {
                 return Arc::clone(handlers);
             }
             let mut new_handlers = (**handlers).clone();
-            new_handlers
-                .entry(event_type)
-                .or_default()
-                .push(handler.clone());
+            let list = new_handlers.entry(event_type).or_default();
+            // Keep the list ordered Highest -> Lowest. A handler goes after every one of its
+            // own priority (or higher), so registration order breaks ties.
+            let at = list.partition_point(|existing| *existing.get_priority() <= priority);
+            list.insert(at, handler.clone());
             Arc::new(new_handlers)
         });
     }

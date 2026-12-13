@@ -1231,3 +1231,133 @@ async fn topological_sort_skips_only_the_broken_plugin() {
         )]
     );
 }
+
+/// Records its tag when a blocking handler runs.
+struct OrderRw(&'static str, Arc<SyncMutex<Vec<&'static str>>>);
+
+impl EventRwHandler<ServerTickStartEvent> for OrderRw {
+    fn handle<'a>(
+        &'a self,
+        _server: &'a Arc<Server>,
+        _event: &'a mut ServerTickStartEvent,
+    ) -> BoxFuture<'a, ()> {
+        Box::pin(async move {
+            self.1
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .push(self.0);
+        })
+    }
+}
+
+/// Records its tag when a notification handler starts.
+struct OrderRo(&'static str, Arc<SyncMutex<Vec<&'static str>>>);
+
+impl EventRoHandler<ServerTickStartEvent> for OrderRo {
+    fn handle<'a>(
+        &'a self,
+        _server: &'a Arc<Server>,
+        _event: &'a ServerTickStartEvent,
+    ) -> BoxFuture<'a, ()> {
+        Box::pin(async move {
+            self.1
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .push(self.0);
+        })
+    }
+}
+
+/// A later registration at a higher priority runs first, and equal priorities keep their
+/// registration order.
+#[tokio::test(flavor = "multi_thread")]
+async fn handlers_run_by_priority_then_registration_order() {
+    let world = tempfile::tempdir().unwrap();
+    let server = test_server(&world, Arc::new(TestLoader::default())).await;
+    let manager = &server.plugin_manager;
+    let ran = Arc::new(SyncMutex::new(Vec::new()));
+
+    // Registered in the order a plugin load would: the Lowest one first, High one later.
+    let blocking = [
+        ("lowest-1", EventPriority::Lowest),
+        ("normal-1", EventPriority::Normal),
+        ("lowest-2", EventPriority::Lowest),
+        ("high-1", EventPriority::High),
+        ("normal-2", EventPriority::Normal),
+        ("highest-1", EventPriority::Highest),
+        ("high-2", EventPriority::High),
+        ("low-1", EventPriority::Low),
+    ];
+    for (tag, priority) in blocking {
+        manager.register_blocking::<ServerTickStartEvent, _>(
+            Arc::new(OrderRw(tag, ran.clone())),
+            priority,
+            None,
+        );
+    }
+    manager.fire(&server, ServerTickStartEvent::new(0)).await;
+    assert_eq!(
+        *ran.lock().unwrap(),
+        [
+            "highest-1",
+            "high-1",
+            "high-2",
+            "normal-1",
+            "normal-2",
+            "low-1",
+            "lowest-1",
+            "lowest-2",
+        ]
+    );
+}
+
+/// Notification handlers are ordered the same way, interleaved with blocking ones.
+#[tokio::test(flavor = "multi_thread")]
+async fn nonblocking_handlers_are_ordered_by_priority_too() {
+    let world = tempfile::tempdir().unwrap();
+    let server = test_server(&world, Arc::new(TestLoader::default())).await;
+    let manager = &server.plugin_manager;
+    let ran = Arc::new(SyncMutex::new(Vec::new()));
+
+    manager.register_nonblocking::<ServerTickStartEvent, _>(
+        Arc::new(OrderRo("ro-lowest", ran.clone())),
+        EventPriority::Lowest,
+        None,
+    );
+    manager.register_blocking::<ServerTickStartEvent, _>(
+        Arc::new(OrderRw("rw-lowest", ran.clone())),
+        EventPriority::Lowest,
+        None,
+    );
+    manager.register_nonblocking::<ServerTickStartEvent, _>(
+        Arc::new(OrderRo("ro-high", ran.clone())),
+        EventPriority::High,
+        None,
+    );
+    manager.register_blocking::<ServerTickStartEvent, _>(
+        Arc::new(OrderRw("rw-high", ran.clone())),
+        EventPriority::High,
+        None,
+    );
+
+    let snapshot = manager.handlers.load();
+    let list = &snapshot[ServerTickStartEvent::get_name_static()];
+    let order: Vec<_> = list
+        .iter()
+        .map(|handler| (handler.get_priority().clone(), handler.is_blocking()))
+        .collect();
+    assert_eq!(
+        order,
+        [
+            (EventPriority::High, false),
+            (EventPriority::High, true),
+            (EventPriority::Lowest, false),
+            (EventPriority::Lowest, true),
+        ]
+    );
+
+    manager.fire(&server, ServerTickStartEvent::new(0)).await;
+    let ran = ran.lock().unwrap();
+    // Blocking handlers run first (in priority order), then notifications start in order.
+    assert_eq!(*ran, ["rw-high", "rw-lowest", "ro-high", "ro-lowest"]);
+}
