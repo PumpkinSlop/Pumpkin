@@ -4,6 +4,7 @@ use std::sync::Arc;
 use pumpkin_data::{Block, BlockDirection, BlockId, BlockStateId};
 use pumpkin_util::math::position::BlockPos;
 use pumpkin_world::world::BlockFlags;
+use rustc_hash::FxHashMap;
 use tracing::error;
 
 use super::World;
@@ -47,16 +48,19 @@ struct UpdateStack<W> {
     submitted: usize,
     limit: usize,
     gave_up: bool,
+    /// Updates submitted per source block, reported when the limit is hit.
+    by_source: FxHashMap<BlockId, u32>,
 }
 
 impl<W: Clone> UpdateStack<W> {
-    const fn new(limit: usize) -> Self {
+    fn new(limit: usize) -> Self {
         Self {
             remaining: Vec::new(),
             staged: Vec::new(),
             submitted: 0,
             limit,
             gave_up: false,
+            by_source: FxHashMap::default(),
         }
     }
 
@@ -65,8 +69,17 @@ impl<W: Clone> UpdateStack<W> {
             if self.submitted >= self.limit {
                 if !self.gave_up {
                     self.gave_up = true;
+                    let mut top: Vec<(BlockId, u32)> =
+                        self.by_source.iter().map(|(b, n)| (*b, *n)).collect();
+                    top.sort_by_key(|(_, n)| std::cmp::Reverse(*n));
+                    let top = top
+                        .iter()
+                        .take(5)
+                        .map(|(b, n)| format!("{}={n}", Block::from_id(*b).name))
+                        .collect::<Vec<_>>()
+                        .join(", ");
                     error!(
-                        "block updates chained beyond {}, updates starting at {} have been skipped",
+                        "block updates chained beyond {}, updates starting at {} have been skipped (top update sources: {top})",
                         self.limit,
                         kind.position()
                     );
@@ -74,6 +87,13 @@ impl<W: Clone> UpdateStack<W> {
                 return;
             }
             self.submitted += 1;
+            let source = match kind {
+                UpdateKind::Neighbor { source_block, .. } => source_block,
+                UpdateKind::Shape {
+                    neighbor_state_id, ..
+                } => Block::from_state_id(neighbor_state_id).id,
+            };
+            *self.by_source.entry(source).or_insert(0) += 1;
             self.staged.push(QueuedUpdate {
                 world: world.clone(),
                 kind,
